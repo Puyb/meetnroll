@@ -15,8 +15,9 @@
     "mentions_legales": "Mentions légales"
   },
   "accueil": {
-    "titre": "Trouve ton équipe, trouvez vos équipiers",
-    "texte": "Les courses ouvertes apparaîtront ici."
+    "titre": "Trouve ton équipe. Trouvez vos équipiers.",
+    "aucune_course": "Aucune course pour le moment.",
+    "creer_course": "Organisateur ? Créez votre course"
   },
   "introuvable": {
     "titre": "Page introuvable",
@@ -31,7 +32,8 @@
     "email": "Adresse e-mail",
     "code": "Code reçu par e-mail",
     "valider": "Valider",
-    "code_invalide": "Ce code n'est pas valide."
+    "code_invalide": "Ce code n'est pas valide.",
+    "erreur_chargement": "Impossible de charger cette page. Réessayez dans quelques instants."
   },
   "inscription": {
     "titre": "Créer un compte",
@@ -65,5 +67,40 @@
     "langue_emails_aide": "Langue des e-mails que vous recevez",
     "session": "Session",
     "deconnexion": "Se déconnecter"
+  },
+  "course": {
+    "nb_equipiers": "Aucun équipier ne cherche d'équipe | {n} équipier cherche une équipe | {n} équipiers cherchent une équipe",
+    "nb_equipes": "Aucune équipe n'a de place | {n} équipe a des places | {n} équipes ont des places",
+    "inscriptions_closes": "Inscriptions closes",
+    "sans_equipe": "Je veux participer, mais je n'ai pas d'équipe",
+    "avec_equipe": "J'ai une équipe qui propose des places",
+    "terminee": "Cette course est terminée (elle a eu lieu le {date}).",
+    "organise_par": "Organisée par {nom}",
+    "site": "Site de la course",
+    "inscriptions_officielles": "Inscriptions officielles",
+    "closes_depuis": "Les inscriptions sont closes depuis le {date}. Vous pouvez encore consulter les annonces.",
+    "publier_equipier": "Publier mon annonce",
+    "publier_equipe": "Publier l'annonce de mon équipe",
+    "categories": "Catégories"
+  },
+  "categorie": {
+    "equipiers_fixe": "{n} équipier | {n} équipiers",
+    "equipiers": "{min} à {max} équipiers",
+    "age_entre": "{min} à {max} ans",
+    "age_min": "{n} ans et plus",
+    "age_max": "{n} ans et moins",
+    "sexe_H": "Hommes",
+    "sexe_F": "Femmes",
+    "sexe_HX": "Hommes ou mixte",
+    "sexe_FX": "Femmes ou mixte",
+    "sexe_X": "Mixte",
+    "sexe_aucun": "Sans critère",
+    "patins_quad": "Quad",
+    "patins_en_ligne": "Patins en ligne"
+  },
+  "en_preparation": {
+    "titre": "Bientôt disponible",
+    "texte": "Cette page arrive très bientôt sur Meet and Roll.",
+    "retour_course": "Retour à la course"
   }
 }

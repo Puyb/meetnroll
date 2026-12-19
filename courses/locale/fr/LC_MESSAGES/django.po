@@ -1,0 +1,27 @@
+# Catalogue francais : seulement les pluriels. Le francais est la langue source, mais sans ce
+# catalogue ngettext appliquerait la regle anglaise (« 0 equipiers »).
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "%(n)d équipier cherche une équipe"
+msgid_plural "%(n)d équipiers cherchent une équipe"
+msgstr[0] "%(n)d équipier cherche une équipe"
+msgstr[1] "%(n)d équipiers cherchent une équipe"
+
+msgid "%(n)d équipe a des places"
+msgid_plural "%(n)d équipes ont des places"
+msgstr[0] "%(n)d équipe a des places"
+msgstr[1] "%(n)d équipes ont des places"
+
+msgid "%d course activée."
+msgid_plural "%d courses activées."
+msgstr[0] "%d course activée."
+msgstr[1] "%d courses activées."
+
+msgid "%d course désactivée."
+msgid_plural "%d courses désactivées."
+msgstr[0] "%d course désactivée."
+msgstr[1] "%d courses désactivées."

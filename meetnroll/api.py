@@ -12,3 +12,4 @@ api = NinjaAPI(
 )
 
 api.add_router("/", "comptes.api.router")
+api.add_router("/", "courses.api.router")

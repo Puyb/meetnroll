@@ -1,13 +1,15 @@
 import { flushPromises } from '@vue/test-utils'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { appliquerLangue, langueInitiale } from '@/i18n'
-import { monterApp } from './aides'
+import { monterApp, simulerFetch } from './aides'
 
 describe('App', () => {
   beforeEach(() => {
     localStorage.clear()
     appliquerLangue('fr')
+    simulerFetch({ 'GET /api/v1/courses': [{ status: 200, body: [] }] })
   })
+  afterEach(() => vi.unstubAllGlobals())
 
   it('affiche l en-tete, la page et le pied de page', async () => {
     const { wrapper } = await monterApp('/')

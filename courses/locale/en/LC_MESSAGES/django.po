@@ -275,3 +275,22 @@ msgid "%d course désactivée."
 msgid_plural "%d courses désactivées."
 msgstr[0] "%d race deactivated."
 msgstr[1] "%d races deactivated."
+
+msgid "Meet and Roll — la bourse aux équipiers"
+msgstr "Meet and Roll — the team-mate exchange"
+
+msgid "Équipiers sans équipe et équipes qui ont des places : trouvez-vous pour les courses de roller en équipe."
+msgstr "Skaters without a team and teams with open spots: find each other for team roller races."
+
+msgid "%(nom)s — Meet and Roll"
+msgstr "%(nom)s — Meet and Roll"
+
+msgid "%(n)d équipier cherche une équipe"
+msgid_plural "%(n)d équipiers cherchent une équipe"
+msgstr[0] "%(n)d skater is looking for a team"
+msgstr[1] "%(n)d skaters are looking for a team"
+
+msgid "%(n)d équipe a des places"
+msgid_plural "%(n)d équipes ont des places"
+msgstr[0] "%(n)d team has open spots"
+msgstr[1] "%(n)d teams have open spots"

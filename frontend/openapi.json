@@ -90,6 +90,86 @@
           }
         ]
       }
+    },
+    "/api/v1/courses": {
+      "get": {
+        "operationId": "courses_api_liste_courses",
+        "summary": "Liste Courses",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CourseCarteOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "description": "Courses visibles (activees, publiees, non terminees), par date croissante.",
+        "tags": [
+          "courses"
+        ],
+        "security": [
+          {
+            "_Public": []
+          }
+        ]
+      }
+    },
+    "/api/v1/courses/{uid}": {
+      "get": {
+        "operationId": "courses_api_detail_course",
+        "summary": "Detail Course",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "uid",
+            "schema": {
+              "title": "Uid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoursePublicOut"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "Gone",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CourseTermineeOut"
+                }
+              }
+            }
+          }
+        },
+        "description": "200 si la course est visible, 410 si elle est terminee, 404 sinon.",
+        "tags": [
+          "courses"
+        ],
+        "security": [
+          {
+            "_Public": []
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -157,6 +237,294 @@
         ],
         "title": "MoiIn",
         "type": "object"
+      },
+      "CourseCarteOut": {
+        "properties": {
+          "uid": {
+            "title": "Uid",
+            "type": "string"
+          },
+          "nom": {
+            "title": "Nom",
+            "type": "string"
+          },
+          "logo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Logo"
+          },
+          "date_course": {
+            "format": "date",
+            "title": "Date Course",
+            "type": "string"
+          },
+          "ville": {
+            "title": "Ville",
+            "type": "string"
+          },
+          "pays": {
+            "title": "Pays",
+            "type": "string"
+          },
+          "periode": {
+            "enum": [
+              "ouverte",
+              "close",
+              "terminee"
+            ],
+            "title": "Periode",
+            "type": "string"
+          },
+          "nb_equipiers": {
+            "title": "Nb Equipiers",
+            "type": "integer"
+          },
+          "nb_equipes": {
+            "title": "Nb Equipes",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "uid",
+          "nom",
+          "logo",
+          "date_course",
+          "ville",
+          "pays",
+          "periode",
+          "nb_equipiers",
+          "nb_equipes"
+        ],
+        "title": "CourseCarteOut",
+        "type": "object"
+      },
+      "CategoriePublicOut": {
+        "properties": {
+          "nom": {
+            "title": "Nom",
+            "type": "string"
+          },
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "min_equipiers": {
+            "title": "Min Equipiers",
+            "type": "integer"
+          },
+          "max_equipiers": {
+            "title": "Max Equipiers",
+            "type": "integer"
+          },
+          "min_age": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Age"
+          },
+          "max_age": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Age"
+          },
+          "sexe": {
+            "title": "Sexe",
+            "type": "string"
+          },
+          "patins": {
+            "title": "Patins",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          }
+        },
+        "required": [
+          "nom",
+          "code",
+          "min_equipiers",
+          "max_equipiers",
+          "min_age",
+          "max_age",
+          "sexe",
+          "patins",
+          "description"
+        ],
+        "title": "CategoriePublicOut",
+        "type": "object"
+      },
+      "CoursePublicOut": {
+        "properties": {
+          "uid": {
+            "title": "Uid",
+            "type": "string"
+          },
+          "nom": {
+            "title": "Nom",
+            "type": "string"
+          },
+          "logo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Logo"
+          },
+          "date_course": {
+            "format": "date",
+            "title": "Date Course",
+            "type": "string"
+          },
+          "ville": {
+            "title": "Ville",
+            "type": "string"
+          },
+          "pays": {
+            "title": "Pays",
+            "type": "string"
+          },
+          "periode": {
+            "enum": [
+              "ouverte",
+              "close",
+              "terminee"
+            ],
+            "title": "Periode",
+            "type": "string"
+          },
+          "nb_equipiers": {
+            "title": "Nb Equipiers",
+            "type": "integer"
+          },
+          "nb_equipes": {
+            "title": "Nb Equipes",
+            "type": "integer"
+          },
+          "organisateur": {
+            "title": "Organisateur",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          },
+          "url_inscription": {
+            "title": "Url Inscription",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "date_fermeture_inscriptions": {
+            "format": "date",
+            "title": "Date Fermeture Inscriptions",
+            "type": "string"
+          },
+          "epreuves": {
+            "items": {
+              "$ref": "#/components/schemas/EpreuveOut"
+            },
+            "title": "Epreuves",
+            "type": "array"
+          }
+        },
+        "required": [
+          "uid",
+          "nom",
+          "logo",
+          "date_course",
+          "ville",
+          "pays",
+          "periode",
+          "nb_equipiers",
+          "nb_equipes",
+          "organisateur",
+          "url",
+          "url_inscription",
+          "description",
+          "date_fermeture_inscriptions",
+          "epreuves"
+        ],
+        "title": "CoursePublicOut",
+        "type": "object"
+      },
+      "EpreuveOut": {
+        "properties": {
+          "nom": {
+            "title": "Nom",
+            "type": "string"
+          },
+          "categories": {
+            "items": {
+              "$ref": "#/components/schemas/CategoriePublicOut"
+            },
+            "title": "Categories",
+            "type": "array"
+          }
+        },
+        "required": [
+          "nom",
+          "categories"
+        ],
+        "title": "EpreuveOut",
+        "type": "object"
+      },
+      "CourseTermineeOut": {
+        "properties": {
+          "uid": {
+            "title": "Uid",
+            "type": "string"
+          },
+          "nom": {
+            "title": "Nom",
+            "type": "string"
+          },
+          "date_course": {
+            "format": "date",
+            "title": "Date Course",
+            "type": "string"
+          },
+          "periode": {
+            "enum": [
+              "ouverte",
+              "close",
+              "terminee"
+            ],
+            "title": "Periode",
+            "type": "string"
+          }
+        },
+        "required": [
+          "uid",
+          "nom",
+          "date_course",
+          "periode"
+        ],
+        "title": "CourseTermineeOut",
+        "type": "object"
       }
     },
     "securitySchemes": {
@@ -164,6 +532,11 @@
         "type": "apiKey",
         "in": "cookie",
         "name": "__Host-mnr_session"
+      },
+      "_Public": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "__Host-mnr_csrf"
       }
     }
   },

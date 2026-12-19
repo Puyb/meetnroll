@@ -51,6 +51,17 @@ export const routes: RouteRecordRaw[] = [
     meta: { titre: 'compte.titre', requiresAuth: true },
   },
   {
+    path: '/courses/:uid',
+    name: 'course',
+    component: () => import('@/views/courses/CourseVue.vue'),
+  },
+  // Ecrans des taches 2.4 et 2.5 : page d'attente en attendant leur livraison.
+  ...['equipes', 'equipiers', 'publier/equipier', 'publier/equipe'].map((suite) => ({
+    path: `/courses/:uid/${suite}`,
+    component: () => import('@/views/EnPreparationVue.vue'),
+    meta: { titre: 'en_preparation.titre' },
+  })),
+  {
     path: '/:pathMatch(.*)*',
     name: 'introuvable',
     component: () => import('@/views/PageIntrouvable.vue'),

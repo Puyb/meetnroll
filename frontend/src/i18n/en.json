@@ -15,8 +15,9 @@
     "mentions_legales": "Legal notice"
   },
   "accueil": {
-    "titre": "Find your team, find your teammates",
-    "texte": "Open races will be listed here."
+    "titre": "Find your team. Find your team-mates.",
+    "aucune_course": "No races at the moment.",
+    "creer_course": "Organiser? Create your race"
   },
   "introuvable": {
     "titre": "Page not found",
@@ -31,7 +32,8 @@
     "email": "Email address",
     "code": "Code received by email",
     "valider": "Confirm",
-    "code_invalide": "This code is not valid."
+    "code_invalide": "This code is not valid.",
+    "erreur_chargement": "This page could not be loaded. Please try again in a moment."
   },
   "inscription": {
     "titre": "Create an account",
@@ -65,5 +67,40 @@
     "langue_emails_aide": "Language of the emails you receive",
     "session": "Session",
     "deconnexion": "Log out"
+  },
+  "course": {
+    "nb_equipiers": "No skaters looking for a team | {n} skater looking for a team | {n} skaters looking for a team",
+    "nb_equipes": "No teams with open spots | {n} team with open spots | {n} teams with open spots",
+    "inscriptions_closes": "Registrations closed",
+    "sans_equipe": "I want to take part, but I don't have a team",
+    "avec_equipe": "My team has open spots",
+    "terminee": "This race is over (it took place on {date}).",
+    "organise_par": "Organised by {nom}",
+    "site": "Race website",
+    "inscriptions_officielles": "Official registrations",
+    "closes_depuis": "Registrations have been closed since {date}. You can still browse the listings.",
+    "publier_equipier": "Post my listing",
+    "publier_equipe": "Post my team's listing",
+    "categories": "Categories"
+  },
+  "categorie": {
+    "equipiers_fixe": "{n} skater | {n} skaters",
+    "equipiers": "{min} to {max} skaters",
+    "age_entre": "{min} to {max} years old",
+    "age_min": "{n} and over",
+    "age_max": "{n} and under",
+    "sexe_H": "Men",
+    "sexe_F": "Women",
+    "sexe_HX": "Men or mixed",
+    "sexe_FX": "Women or mixed",
+    "sexe_X": "Mixed",
+    "sexe_aucun": "No restriction",
+    "patins_quad": "Quad skates",
+    "patins_en_ligne": "Inline skates"
+  },
+  "en_preparation": {
+    "titre": "Coming soon",
+    "texte": "This page is coming to Meet and Roll very soon.",
+    "retour_course": "Back to the race"
   }
 }

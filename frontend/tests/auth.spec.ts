@@ -8,6 +8,7 @@ import { appliquerLangue, i18n } from '@/i18n'
 import { destinationSure } from '@/navigation'
 import { installerGardes, routes } from '@/router'
 import { useAuthStore } from '@/stores/auth'
+import { simulerFetch, type Reponse } from './aides'
 
 const MOI = {
   id: 1,
@@ -15,33 +16,6 @@ const MOI = {
   email_verifie: true,
   langue: 'fr',
   est_admin: false,
-}
-
-type Reponse = { status: number; body: unknown }
-
-/** Simule fetch : une file de reponses par « METHODE chemin ». */
-function simulerFetch(reponses: Record<string, Reponse[]>) {
-  const appels: { cle: string; corps?: unknown; entetes: Record<string, string> }[] = []
-  const espion = vi.fn(async (url: string | Request, options: RequestInit = {}) => {
-    const requete = url instanceof Request ? url : new Request(`http://localhost${url}`, options)
-    const chemin = new URL(requete.url).pathname
-    const cle = `${requete.method} ${chemin}`
-    const texte = requete.method === 'GET' ? '' : await requete.clone().text()
-    appels.push({
-      cle,
-      corps: texte ? JSON.parse(texte) : undefined,
-      entetes: Object.fromEntries(requete.headers.entries()),
-    })
-    const file = reponses[cle] ?? []
-    const r = file.length > 1 ? file.shift()! : file[0]
-    if (!r) throw new Error(`Appel inattendu : ${cle}`)
-    return new Response(JSON.stringify(r.body), {
-      status: r.status,
-      headers: { 'Content-Type': 'application/json' },
-    })
-  })
-  vi.stubGlobal('fetch', espion)
-  return appels
 }
 
 const NON_CONNECTE: Reponse = {

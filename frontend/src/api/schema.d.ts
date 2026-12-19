@@ -42,6 +42,46 @@ export interface paths {
         patch: operations["comptes_api_modifier_moi"];
         trace?: never;
     };
+    "/api/v1/courses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Liste Courses
+         * @description Courses visibles (activees, publiees, non terminees), par date croissante.
+         */
+        get: operations["courses_api_liste_courses"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{uid}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Detail Course
+         * @description 200 si la course est visible, 410 si elle est terminee, 404 sinon.
+         */
+        get: operations["courses_api_detail_course"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -74,6 +114,120 @@ export interface components {
              * @enum {string}
              */
             langue: "fr" | "en";
+        };
+        /** CourseCarteOut */
+        CourseCarteOut: {
+            /** Uid */
+            uid: string;
+            /** Nom */
+            nom: string;
+            /** Logo */
+            logo: string | null;
+            /**
+             * Date Course
+             * Format: date
+             */
+            date_course: string;
+            /** Ville */
+            ville: string;
+            /** Pays */
+            pays: string;
+            /**
+             * Periode
+             * @enum {string}
+             */
+            periode: "ouverte" | "close" | "terminee";
+            /** Nb Equipiers */
+            nb_equipiers: number;
+            /** Nb Equipes */
+            nb_equipes: number;
+        };
+        /** CategoriePublicOut */
+        CategoriePublicOut: {
+            /** Nom */
+            nom: string;
+            /** Code */
+            code: string;
+            /** Min Equipiers */
+            min_equipiers: number;
+            /** Max Equipiers */
+            max_equipiers: number;
+            /** Min Age */
+            min_age: number | null;
+            /** Max Age */
+            max_age: number | null;
+            /** Sexe */
+            sexe: string;
+            /** Patins */
+            patins: string;
+            /** Description */
+            description: string;
+        };
+        /** CoursePublicOut */
+        CoursePublicOut: {
+            /** Uid */
+            uid: string;
+            /** Nom */
+            nom: string;
+            /** Logo */
+            logo: string | null;
+            /**
+             * Date Course
+             * Format: date
+             */
+            date_course: string;
+            /** Ville */
+            ville: string;
+            /** Pays */
+            pays: string;
+            /**
+             * Periode
+             * @enum {string}
+             */
+            periode: "ouverte" | "close" | "terminee";
+            /** Nb Equipiers */
+            nb_equipiers: number;
+            /** Nb Equipes */
+            nb_equipes: number;
+            /** Organisateur */
+            organisateur: string;
+            /** Url */
+            url: string;
+            /** Url Inscription */
+            url_inscription: string;
+            /** Description */
+            description: string;
+            /**
+             * Date Fermeture Inscriptions
+             * Format: date
+             */
+            date_fermeture_inscriptions: string;
+            /** Epreuves */
+            epreuves: components["schemas"]["EpreuveOut"][];
+        };
+        /** EpreuveOut */
+        EpreuveOut: {
+            /** Nom */
+            nom: string;
+            /** Categories */
+            categories: components["schemas"]["CategoriePublicOut"][];
+        };
+        /** CourseTermineeOut */
+        CourseTermineeOut: {
+            /** Uid */
+            uid: string;
+            /** Nom */
+            nom: string;
+            /**
+             * Date Course
+             * Format: date
+             */
+            date_course: string;
+            /**
+             * Periode
+             * @enum {string}
+             */
+            periode: "ouverte" | "close" | "terminee";
         };
     };
     responses: never;
@@ -144,6 +298,57 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MoiOut"];
+                };
+            };
+        };
+    };
+    courses_api_liste_courses: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseCarteOut"][];
+                };
+            };
+        };
+    };
+    courses_api_detail_course: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                uid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CoursePublicOut"];
+                };
+            };
+            /** @description Gone */
+            410: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseTermineeOut"];
                 };
             };
         };
