@@ -104,6 +104,9 @@ CSRF_COOKIE_SAMESITE = "Lax"
 LANGUAGE_COOKIE_SAMESITE = "Lax"
 # Le prefixe __Host- impose Path=/ : ne jamais modifier SESSION_COOKIE_PATH ni CSRF_COOKIE_PATH.
 
+# E-mails (fiche 0.5) : True = envoi direct sans passer par le worker Channels (tests).
+MAILS_SYNCHRONES = False
+
 # Integration enduroller (lot 7), vide par defaut
 ENDUROLLER_URL = ""
 ENDUROLLER_SECRET = ""

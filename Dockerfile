@@ -9,7 +9,7 @@ ENV PYTHONUNBUFFERED=1 \
     DJANGO_SETTINGS_MODULE=meetnroll.settings \
     LOCAL_SETTINGS=.docker
 
-RUN apt-get update && apt-get install -y --no-install-recommends libpq-dev \
+RUN apt-get update && apt-get install -y --no-install-recommends libpq-dev gettext \
     && rm -rf /var/lib/apt/lists/*
 
 # supercronic : execute deploy/crontab dans le service `cron`

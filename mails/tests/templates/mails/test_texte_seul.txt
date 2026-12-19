@@ -1,0 +1,1 @@
+{% extends "mails/base.txt" %}{% block contenu %}Texte seul{% endblock %}

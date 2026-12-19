@@ -1,0 +1,30 @@
+# Traductions anglaises de l'app mails.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "Meet and Roll, la bourse aux équipiers des courses de roller"
+msgstr "Meet and Roll, the teammate exchange for team roller races"
+
+msgid "Proposé par les 24h Rollers"
+msgstr "Brought to you by 24h Rollers"
+
+#, python-format
+msgid "Bonjour %(prenom)s !"
+msgstr "Hello %(prenom)s!"
+
+msgid "Sujet du gabarit"
+msgstr "Template subject"
+
+msgid "En attente"
+msgstr "Pending"
+
+msgid "Envoyé"
+msgstr "Sent"
+
+msgid "Erreur"
+msgstr "Error"
+
+msgid "Bounce"
+msgstr "Bounce"

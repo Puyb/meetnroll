@@ -1,0 +1,1 @@
+{% extends "mails/base.txt" %}{% load i18n %}{% block contenu %}{% blocktranslate %}Bonjour {{ prenom }} !{% endblocktranslate %}{% endblock %}

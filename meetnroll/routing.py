@@ -1,6 +1,10 @@
-"""Routage Channels. Le consommateur du canal `mail` est fourni par l'app `mails` (0.5)."""
+"""Routage Channels : le canal ``mail`` est consomme par le service ``worker``."""
 from channels.routing import ChannelNameRouter, ProtocolTypeRouter
 
+from mails.consumers import MailConsumer
+
 application = ProtocolTypeRouter({
-    "channel": ChannelNameRouter({}),
+    "channel": ChannelNameRouter({
+        "mail": MailConsumer.as_asgi(),
+    }),
 })

@@ -1,0 +1,10 @@
+{% load i18n %}{% autoescape off %}Meet and Roll
+=============
+
+{% block contenu %}{% endblock %}
+
+--
+{% translate "Meet and Roll, la bourse aux équipiers des courses de roller" %}
+{{ SITE_URL }}
+{% translate "Proposé par les 24h Rollers" %}{% block desinscription %}{% endblock %}
+{% endautoescape %}
