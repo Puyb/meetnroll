@@ -1,0 +1,98 @@
+# Integration continue (fiche 0.6) : tests, migrations, lint, types, client d'API a jour, build.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+env:
+  # Reglages lus par meetnroll/settings/docker.py
+  LOCAL_SETTINGS: .docker
+  SECRET_KEY: ci-cle-de-test
+  DEBUG: "True"
+  HTTPS: "False"
+  ALLOWED_HOSTS: localhost
+  DB_HOST: localhost
+  DB_NAME: meetnroll
+  DB_USER: meetnroll
+  DB_PASSWORD: meetnroll
+  REDIS_HOST: localhost
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgres:16
+        env:
+          POSTGRES_DB: meetnroll
+          POSTGRES_USER: meetnroll
+          POSTGRES_PASSWORD: meetnroll
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U meetnroll" --health-interval 2s
+          --health-timeout 5s --health-retries 30
+      redis:
+        image: redis:7
+        ports: ["6379:6379"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements.txt -r requirements_dev.txt
+      - name: Lint Python (ruff)
+        run: ruff check .
+      - name: Migrations manquantes
+        run: python manage.py makemigrations --check --dry-run
+      - name: Tests
+        env:
+          # DeprecationWarning de nos apps en erreurs (les bibliotheques tierces en emettent trop)
+          PYTHONWARNINGS: >-
+            error::DeprecationWarning:comptes,error::DeprecationWarning:courses,error::DeprecationWarning:annonces,error::DeprecationWarning:messagerie,error::DeprecationWarning:matchmaking,error::DeprecationWarning:moderation,error::DeprecationWarning:mails,error::DeprecationWarning:integration,error::DeprecationWarning:meetnroll
+        run: python manage.py test
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run type-check
+      - run: npm run test
+      - run: npm run build
+
+  api:
+    # Schema OpenAPI et client TypeScript a jour (fiche 0.3)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: pip install -r requirements.txt
+      - run: SANS_DOCKER=1 scripts/api-check.sh
+
+  image:
+    # Image de production (pas de registre : le build se fait sur le serveur)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t meetnroll .

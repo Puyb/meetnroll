@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Meet and Roll v2 : un site qui met en relation des équipiers sans équipe et des équipes de roller (courses d'endurance) qui ont des places à pourvoir. Le projet est porté par l'organisateur des 24h du Mans, et les 24h du Mans sont la course cible du MVP.
 
-**Il n'y a pas encore de code.** Le dépôt ne contient que la conception :
+Le socle technique (lot 0) est livré ; les fonctionnalités métier arrivent avec les lots 1 et suivants. La conception :
 
 - `docs/specification.md` : la spécification. **Elle fait foi.** Toutes les décisions du porteur sont tracées au §11 (Q1 à Q29), avec les sections concernées.
 - `docs/taches/README.md` : conventions du code, gabarit des fiches et index des tâches avec leurs dépendances.
@@ -17,17 +17,26 @@ Le travail se fait **tâche par tâche** : lire la fiche, puis les sections de l
 
 **Quand une décision change** : mettre à jour la spec (section concernée et tableau du §11), toutes les fiches touchées (les trouver par `grep` dans `docs/taches/`) et l'index si les dépendances bougent. Une fiche ne doit jamais contredire la spec.
 
-## Commandes (prévues par la fiche 0.1, valables une fois celle-ci livrée)
+## Commandes
 
 ```
-cp .env.example .env && docker compose up        # django, worker, cron, db, redis
-docker compose exec django ./manage.py createsuperuser
+cp .env.example .env
+cp docker-compose.override.yml.dist docker-compose.override.yml   # dev : code monté + serveur Vite (VITE_DEV=True)
+docker compose up --build                         # django, worker, cron, db, redis (+ vite avec l'override)
+docker compose exec django ./manage.py createsuperuser --email moi@exemple.fr   # sans mot de passe
 scripts/test.sh                                   # tests backend dans Docker (vrai PostgreSQL) ; échoue aussi si une migration manque
-scripts/test.sh annonces.tests.test_cycle_de_vie  # un module, une classe ou une méthode
-scripts/test-e2e.sh                               # Playwright (fiche 4.6)
+scripts/test.sh comptes.tests.test_comptes        # un module, une classe ou une méthode
+scripts/node.sh npm run test                      # Vitest (Node tourne dans un conteneur : rien à installer sur l'hôte)
+scripts/node.sh npm run lint                      # ESLint ; aussi : type-check, build
+scripts/api-check.sh --ecrire                     # après toute modification d'API : regénère frontend/openapi.json et src/api/schema.d.ts (à committer)
+scripts/test-e2e.sh                               # Playwright (fiche 4.6, pas encore livrée)
 ```
 
-Le service `mail-in` (relève IMAP, fiche 3.4) n'est déclaré que sous le profil compose `mail-in`. Les tâches planifiées sont des commandes `manage.py` lancées par le service `cron` (supercronic + `deploy/crontab`). Le frontend se trouve dans `frontend/` (Vite, Vitest), voir la fiche 0.4.
+Lint Python : `ruff check .` (config `ruff.toml`). La CI (`.github/workflows/ci.yml`) lance backend, frontend, `api-check` et le build de l'image. Production : `docker-compose.prod.yml` et `deploy/README.md`.
+
+Le service `mail-in` (relève IMAP, fiche 3.4) n'est déclaré que sous le profil compose `mail-in`. Les tâches planifiées sont des commandes `manage.py` lancées par le service `cron` (supercronic + `deploy/crontab`).
+
+Pièges déjà rencontrés : `docker compose up --build` qui ne reconstruit pas toujours l'image avant de répondre (vérifier le code dans le conteneur en cas de comportement « ancien ») ; redis-py est épinglé en 5.2 (la v8 casse channels_redis) ; PrimeVue est épinglé en 4.5 (MIT ; la v5 est sous licence commerciale PrimeUI) ; TypeScript reste en 5.x (la v7 casse l'outillage) ; dans les tests Vitest, `fetch` est simulé via `vi.stubGlobal` (le client openapi-fetch le résout à chaque appel).
 
 ## Pile et projet de référence
 

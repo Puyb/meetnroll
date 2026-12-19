@@ -41,3 +41,7 @@ scripts/api-check.sh --ecrire         # après une modification d'API : schéma 
 ## Configuration
 
 Tout passe par `.env`, voir [`.env.example`](.env.example) : aucun secret n'est écrit dans `docker-compose.yml`. Le domaine public se règle avec `SITE_DOMAIN` (`meet.enduroller.fr` par défaut), dont dérivent `SITE_URL`, `ALLOWED_HOSTS`, `REPLY_DOMAIN` et `DEFAULT_FROM_EMAIL`. Mettre `HTTPS=True` en production : les cookies passent alors en `Secure`, avec le préfixe `__Host-`.
+
+## Déploiement
+
+Production : `docker-compose.prod.yml`, documentation dans [`deploy/README.md`](deploy/README.md) (installation, reverse proxy, sauvegardes et restauration, déménagement).

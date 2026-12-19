@@ -1,0 +1,30 @@
+# Production (fiche 0.6) :
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+# Le code est copie dans l'image (pas de montage), le reverse proxy est en facade.
+x-prod: &prod
+  build:
+    context: .
+    args:
+      DEBUG: "False"   # pas de dependances de developpement dans l'image de production
+  restart: unless-stopped
+  environment:
+    DEBUG: "False"
+    DEV_SERVER: "False"
+    VITE_DEV: "False"
+
+services:
+  django:
+    <<: *prod
+    ports: !override
+      - "127.0.0.1:8000:8000"
+  worker:
+    <<: *prod
+  cron:
+    <<: *prod
+  mail-in:
+    # A activer une fois la fiche 3.4 livree : --profile mail-in
+    <<: *prod
+  db:
+    restart: unless-stopped
+  redis:
+    restart: unless-stopped

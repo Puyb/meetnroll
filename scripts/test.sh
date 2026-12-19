@@ -17,7 +17,8 @@ fi
 
 docker compose --profile test up -d db redis
 echo -n "Attente de PostgreSQL..."
-until docker compose --profile test exec -T db sh -c 'pg_isready -U "$POSTGRES_USER" -d "$POSTGRES_DB"' >/dev/null 2>&1; do
+until docker compose --profile test exec -T db \
+        sh -c 'pg_isready -h 127.0.0.1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"' >/dev/null 2>&1; do
     echo -n "."
     sleep 1
 done

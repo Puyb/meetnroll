@@ -64,7 +64,14 @@ DJANGO_VITE["default"]["dev_mode"] = DEBUG and env_bool("VITE_DEV", False)  # no
 DJANGO_VITE["default"]["dev_server_host"] = env("VITE_HOTE", "localhost")  # noqa: F405
 
 if env_bool("HTTPS", True):
+    # Derriere le reverse proxy (fiche 0.6)
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    if not DEBUG:
+        # HSTS sur le seul nom de Meet and Roll : jamais includeSubDomains decide ici
+        # (pose sur le domaine parent, il engagerait tout enduroller.fr).
+        SECURE_HSTS_SECONDS = int(env("HSTS_SECONDES", "86400"))
+        SECURE_HSTS_INCLUDE_SUBDOMAINS = False
+        SECURE_HSTS_PRELOAD = False
 
 if DEBUG and sys.argv[1:2] != ["test"]:
     # La barre de debug refuse de fonctionner pendant les tests.
