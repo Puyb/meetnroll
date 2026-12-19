@@ -2,6 +2,8 @@
 Django==5.2.20
 channels==4.3.2
 channels-redis==4.3.0
+# redis-py 8 provoque des TimeoutError dans channels_redis (bzpopmin) : version compatible epinglee
+redis==5.2.1
 daphne==4.2.3
 psycopg[binary]==3.3.10
 django-countries==9.1.0
