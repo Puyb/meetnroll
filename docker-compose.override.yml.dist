@@ -1,5 +1,6 @@
 # Modele de surcharges locales : copier en docker-compose.override.yml (ignore par git).
-# Monte le code pour le developpement (rechargement automatique de runserver).
+# Monte le code pour le developpement (rechargement automatique de runserver) et lance le
+# serveur Vite (rechargement a chaud de la SPA, avec VITE_DEV=True dans .env).
 services:
   django:
     volumes:
@@ -14,3 +15,14 @@ services:
   test:
     volumes:
       - ./:/app
+  vite:
+    image: node:20
+    user: "${UID:-1000}:${GID:-1000}"
+    environment:
+      HOME: /tmp
+    working_dir: /depot/frontend
+    command: sh -c "npm ci --no-audit --no-fund && npm run dev"
+    volumes:
+      - ./:/depot
+    ports:
+      - "5173:5173"

@@ -1,3 +1,11 @@
+# Etage frontend : build Vite de la SPA (fichiers + manifeste dans /frontend_dist)
+FROM node:20 AS frontend
+WORKDIR /frontend
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY frontend/ ./
+RUN npm run build
+
 FROM python:3.12
 
 ARG DEBUG=False
@@ -25,6 +33,7 @@ RUN pip install --no-cache-dir -r requirements.txt \
     && if [ "$DEBUG" = "True" ]; then pip install --no-cache-dir -r requirements_dev.txt; fi
 
 COPY . /app/
+COPY --from=frontend /frontend_dist /app/frontend_dist
 
 EXPOSE 8000
 

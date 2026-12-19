@@ -1,0 +1,29 @@
+{
+  "site": {
+    "slogan": "La bourse aux équipiers des courses de roller en équipe",
+    "propose_par": "Proposé par les 24h Rollers"
+  },
+  "entete": {
+    "accueil": "Accueil",
+    "connexion": "Connexion",
+    "langue": "Langue"
+  },
+  "pied": {
+    "confidentialite": "Confidentialité",
+    "cgu": "Conditions d'utilisation",
+    "mentions_legales": "Mentions légales"
+  },
+  "accueil": {
+    "titre": "Trouve ton équipe, trouvez vos équipiers",
+    "texte": "Les courses ouvertes apparaîtront ici."
+  },
+  "introuvable": {
+    "titre": "Page introuvable",
+    "texte": "Cette page n'existe pas ou n'est plus disponible.",
+    "retour": "Retour à l'accueil"
+  },
+  "langues": {
+    "fr": "Français",
+    "en": "English"
+  }
+}

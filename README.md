@@ -26,6 +26,18 @@ scripts/test.sh comptes.tests.test_user      # un module, une classe ou une mét
 
 Le script échoue aussi si une migration manque.
 
+## Frontend (Vue 3)
+
+La SPA (`frontend/`) est servie par Django via django-vite. En développement, le service `vite` de l'override assure le rechargement à chaud (`VITE_DEV=True` dans `.env`). En production, l'image contient les fichiers construits. Node n'est pas nécessaire sur la machine : `scripts/node.sh` lance les commandes dans un conteneur Node 20.
+
+```
+scripts/node.sh npm ci
+scripts/node.sh npm run test          # Vitest
+scripts/node.sh npm run lint          # ESLint (aucune chaîne d'interface en dur : tout passe par vue-i18n)
+scripts/node.sh npm run type-check
+scripts/api-check.sh --ecrire         # après une modification d'API : schéma OpenAPI et client TypeScript
+```
+
 ## Configuration
 
 Tout passe par `.env`, voir [`.env.example`](.env.example) : aucun secret n'est écrit dans `docker-compose.yml`. Le domaine public se règle avec `SITE_DOMAIN` (`meet.enduroller.fr` par défaut), dont dérivent `SITE_URL`, `ALLOWED_HOSTS`, `REPLY_DOMAIN` et `DEFAULT_FROM_EMAIL`. Mettre `HTTPS=True` en production : les cookies passent alors en `Secure`, avec le préfixe `__Host-`.

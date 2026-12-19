@@ -9,16 +9,18 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 EXPORT=(./manage.py export_openapi_schema --api meetnroll.api.api --indent 2)
+# Le schema contient le nom du cookie de session, qui depend de HTTPS : on fixe la valeur de
+# production pour que l'export soit identique partout.
 
 if [ -n "${SANS_DOCKER:-}" ]; then
-    "${EXPORT[@]}" > frontend/openapi.json
+    HTTPS=True "${EXPORT[@]}" > frontend/openapi.json
     (cd frontend && npm ci --no-audit --no-fund && npm run api:generate)
 else
     [ -f .env ] || cp .env.example .env
-    docker compose --profile test run --build --rm -T --no-deps test "${EXPORT[@]}" \
+    docker compose --profile test build test >&2
+    docker compose --profile test run --rm -T --no-deps -e HTTPS=True test "${EXPORT[@]}" \
         > frontend/openapi.json
-    docker run --rm -v "$PWD/frontend:/frontend" -w /frontend node:20 \
-        sh -c "npm ci --no-audit --no-fund && npm run api:generate"
+    scripts/node.sh sh -c "npm ci --no-audit --no-fund && npm run api:generate"
 fi
 
 if [ "${1:-}" = "--ecrire" ]; then

@@ -20,6 +20,8 @@ else:
 if len(sys.argv) > 1 and sys.argv[1] == "test":
     # Les e-mails sont expedies directement (sans le worker), vers le backend locmem des tests.
     MAILS_SYNCHRONES = True
+    # Les tests ne dependent pas d'un build du frontend (pas de manifeste Vite requis).
+    DJANGO_VITE["default"]["dev_mode"] = True  # noqa: F405
     # `manage.py test` ne lance jamais le consommateur du canal `mail` : avec Redis, la file
     # jamais videe finirait par saturer (ChannelFull). Couche en memoire, comme dans enduroller.
     CHANNEL_LAYERS = {  # noqa: F405

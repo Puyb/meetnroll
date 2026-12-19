@@ -55,6 +55,10 @@ ENDUROLLER_API_KEY = env("ENDUROLLER_API_KEY")
 
 MEDIA_ROOT = env("MEDIA_ROOT", "/app/media")
 
+# Serveur Vite (rechargement a chaud) seulement en developpement, si VITE_DEV=True
+DJANGO_VITE["default"]["dev_mode"] = DEBUG and env_bool("VITE_DEV", False)  # noqa: F405
+DJANGO_VITE["default"]["dev_server_host"] = env("VITE_HOTE", "localhost")  # noqa: F405
+
 if env_bool("HTTPS", True):
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 

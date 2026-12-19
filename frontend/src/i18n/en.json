@@ -1,0 +1,29 @@
+{
+  "site": {
+    "slogan": "The teammate exchange for team roller races",
+    "propose_par": "Brought to you by 24h Rollers"
+  },
+  "entete": {
+    "accueil": "Home",
+    "connexion": "Log in",
+    "langue": "Language"
+  },
+  "pied": {
+    "confidentialite": "Privacy",
+    "cgu": "Terms of use",
+    "mentions_legales": "Legal notice"
+  },
+  "accueil": {
+    "titre": "Find your team, find your teammates",
+    "texte": "Open races will be listed here."
+  },
+  "introuvable": {
+    "titre": "Page not found",
+    "texte": "This page does not exist or is no longer available.",
+    "retour": "Back to home"
+  },
+  "langues": {
+    "fr": "Français",
+    "en": "English"
+  }
+}

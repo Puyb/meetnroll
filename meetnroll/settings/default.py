@@ -22,6 +22,7 @@ INSTALLED_APPS = [
     "django.contrib.postgres",
     "channels",
     "ninja",
+    "django_vite",
     "comptes",
     "courses",
     "annonces",
@@ -92,6 +93,8 @@ USE_TZ = True
 
 STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "_static"
+# Fichiers construits par Vite (npm run build), collectes sous /static/ (fiche 0.4)
+STATICFILES_DIRS = [d for d in [BASE_DIR / "frontend_dist"] if d.is_dir()]
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
@@ -104,6 +107,17 @@ SESSION_COOKIE_SAMESITE = "Lax"
 CSRF_COOKIE_SAMESITE = "Lax"
 LANGUAGE_COOKIE_SAMESITE = "Lax"
 # Le prefixe __Host- impose Path=/ : ne jamais modifier SESSION_COOKIE_PATH ni CSRF_COOKIE_PATH.
+
+# SPA Vue servie par django-vite (fiche 0.4). En dev_mode, les scripts viennent du serveur Vite.
+DJANGO_VITE = {
+    "default": {
+        "dev_mode": False,
+        "dev_server_protocol": "http",
+        "dev_server_host": "localhost",
+        "dev_server_port": 5173,
+        "manifest_path": BASE_DIR / "frontend_dist" / "manifest.json",
+    }
+}
 
 # API django-ninja (fiche 0.3)
 NINJA_PAGINATION_CLASS = "ninja.pagination.PageNumberPagination"
