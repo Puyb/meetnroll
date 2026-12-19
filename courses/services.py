@@ -88,6 +88,9 @@ def dupliquer_course(source, proprietaire, nom, uid, date_course, date_fermeture
                      date_age=None) -> Course:
     """Copie la course et ses categories, sauf les dates, l'uid, l'etat et la cle enduroller.
 
+    La copie est activee d'office si la source est active et appartient au meme proprietaire
+    (l'admin est alors simplement notifie, fiche 1.4) ; sinon elle attend l'activation.
+
     Les annonces et les conversations ne sont jamais copiees. Le fichier du logo est copie :
     supprimer le logo de l'une n'affecte pas l'autre.
     """
@@ -98,7 +101,10 @@ def dupliquer_course(source, proprietaire, nom, uid, date_course, date_fermeture
         date_course=date_course,
         date_fermeture_inscriptions=date_fermeture_inscriptions,
         date_age=date_age,
-        active=False,
+        # Activation d'office (fiche 1.4) : le proprietaire duplique une de SES courses deja
+        # activee. Evaluee maintenant : apres une reaffectation, le nouveau proprietaire en
+        # beneficie. Jamais publiee d'office.
+        active=source.active and source.proprietaire_id == proprietaire.pk,
         publiee=False,
         modele=False,
         dupliquee_de=source,

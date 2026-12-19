@@ -1,4 +1,4 @@
-"""Admin des courses : revue et activation par l'admin du site (fiche 1.2)."""
+"""Admin des courses : revue et activation (fiche 1.2), reaffectation du proprietaire (1.4)."""
 from django.contrib import admin, messages
 from django.utils.translation import gettext_lazy as _
 from django.utils.translation import ngettext
@@ -24,6 +24,23 @@ class PeriodeFilter(admin.SimpleListFilter):
         return queryset
 
 
+class ProprietaireFilter(admin.SimpleListFilter):
+    """Une course sans proprietaire (compte supprime, fiche 4.5) peut etre reaffectee."""
+
+    title = _("propriétaire")
+    parameter_name = "proprietaire"
+
+    def lookups(self, request, model_admin):
+        return [("sans", _("Sans propriétaire")), ("avec", _("Avec propriétaire"))]
+
+    def queryset(self, request, queryset):
+        if self.value() == "sans":
+            return queryset.filter(proprietaire__isnull=True)
+        if self.value() == "avec":
+            return queryset.filter(proprietaire__isnull=False)
+        return queryset
+
+
 class CategorieInline(admin.TabularInline):
     model = Categorie
     extra = 0
@@ -35,12 +52,16 @@ class CategorieInline(admin.TabularInline):
 class CourseAdmin(admin.ModelAdmin):
     list_display = ("nom", "uid", "proprietaire", "organisateur", "lien_organisation",
                     "date_course", "date_fermeture_inscriptions", "active", "publiee", "cree_le")
-    list_filter = ("active", "publiee", "lien_organisation", "modele", PeriodeFilter)
+    list_filter = ("active", "publiee", "lien_organisation", "modele", PeriodeFilter,
+                   ProprietaireFilter)
     search_fields = ("nom", "uid", "organisateur", "proprietaire__email")
     ordering = ("active", "-cree_le")  # courses en attente d'activation d'abord
     date_hierarchy = "date_course"
     list_select_related = ("proprietaire",)
     readonly_fields = ("dupliquee_de", "cree_le", "modifie_le")
+    # Reaffectation (passage de relais dans une association) : recherche par e-mail,
+    # tracee par le journal de l'admin (LogEntry).
+    autocomplete_fields = ["proprietaire"]
     inlines = [CategorieInline]
     actions = ["activer", "desactiver"]
     fieldsets = (

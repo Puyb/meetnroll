@@ -1,4 +1,4 @@
-"""E-mails du cycle de vie d'une course (fiche 1.2), declenches par Course.save()."""
+"""E-mails du cycle de vie d'une course (fiches 1.2 et 1.4), declenches par Course.save()."""
 from django.conf import settings
 from django.urls import reverse
 
@@ -35,6 +35,11 @@ def _aux_admins(course, gabarit, type):
 def course_nouvelle(course):
     """Une course attend l'activation de l'admin."""
     _aux_admins(course, "courses/course_nouvelle", "course_nouvelle")
+
+
+def course_activee_office(course):
+    """Course dupliquee par son proprietaire a partir d'une de ses courses deja activees."""
+    _aux_admins(course, "courses/course_activee_office", "course_activee_office")
 
 
 def course_activee(course):

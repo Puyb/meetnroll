@@ -1,0 +1,9 @@
+{% extends "mails/base.txt" %}{% load i18n %}{% block contenu %}{% blocktranslate with nom=course.nom source=course.dupliquee_de.nom %}La course {{ nom }} a été activée d'office : elle est dupliquée de {{ source }}, qui appartient au même propriétaire et était déjà activée.{% endblocktranslate %}
+
+{% translate "Course" %} : {{ course.nom }} ({{ course.uid }})
+{% translate "Propriétaire" %} : {{ proprietaire.email|default:"—" }}
+{% translate "Date de la course" %} : {{ course.date_course|date:"d/m/Y" }}
+{% translate "Fermeture des inscriptions" %} : {{ course.date_fermeture_inscriptions|date:"d/m/Y" }}
+
+{% translate "Aucune action n'est nécessaire. Pour la désactiver si besoin :" %}
+{{ lien_admin }}{% endblock %}

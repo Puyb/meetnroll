@@ -309,3 +309,21 @@ msgstr "This code is already used in this race."
 
 msgid "Liste de catégories invalide."
 msgstr "Invalid list of categories."
+
+msgid "Course activée d'office : %(nom)s"
+msgstr "Race automatically activated: %(nom)s"
+
+msgid "La course %(nom)s a été activée d'office : elle est dupliquée de %(source)s, qui appartient au même propriétaire et était déjà activée."
+msgstr "The race %(nom)s was automatically activated: it is a duplicate of %(source)s, which has the same owner and was already activated."
+
+msgid "La course <strong>%(nom)s</strong> a été activée d'office : elle est dupliquée de %(source)s, qui appartient au même propriétaire et était déjà activée."
+msgstr "The race <strong>%(nom)s</strong> was automatically activated: it is a duplicate of %(source)s, which has the same owner and was already activated."
+
+msgid "Aucune action n'est nécessaire. Pour la désactiver si besoin :"
+msgstr "No action is needed. To deactivate it if necessary:"
+
+msgid "Sans propriétaire"
+msgstr "Without owner"
+
+msgid "Avec propriétaire"
+msgstr "With owner"

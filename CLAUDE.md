@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Meet and Roll v2 : un site qui met en relation des équipiers sans équipe et des équipes de roller (courses d'endurance) qui ont des places à pourvoir. Le projet est porté par l'organisateur des 24h du Mans, et les 24h du Mans sont la course cible du MVP.
 
-Le socle technique (lot 0) est livré ; les fonctionnalités métier arrivent avec les lots 1 et suivants. La conception :
+Le socle technique (lot 0) et les courses (lot 1 : modèles, admin, écrans propriétaire, accueil et page de course) sont livrés ; les profils et annonces arrivent avec le lot 2. Les routes des listes et des formulaires d'annonce (2.4, 2.5) pointent pour l'instant vers une page « bientôt disponible ». La conception :
 
 - `docs/specification.md` : la spécification. **Elle fait foi.** Toutes les décisions du porteur sont tracées au §11 (Q1 à Q29), avec les sections concernées.
 - `docs/taches/README.md` : conventions du code, gabarit des fiches et index des tâches avec leurs dépendances.

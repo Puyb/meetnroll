@@ -126,7 +126,7 @@ class Course(models.Model):
         return f"/courses/{self.uid}"
 
     def save(self, *args, **kwargs):
-        """Envoie les e-mails d'activation (fiche 1.2), comme dans enduroller.
+        """Envoie les e-mails d'activation (fiches 1.2 et 1.4), comme dans enduroller.
 
         Toute mise a jour de ``active`` doit donc passer par save(), jamais par update().
         """
@@ -142,6 +142,10 @@ class Course(models.Model):
         if creation:
             if not self.active:
                 notifications.course_nouvelle(self)
+            elif self.dupliquee_de_id:
+                # Activation d'office (fiche 1.4) : pas d'e-mail « course activee » au
+                # proprietaire, puisqu'il n'y a pas de passage de False a True.
+                notifications.course_activee_office(self)
         elif active_avant is False and self.active:
             notifications.course_activee(self)
 

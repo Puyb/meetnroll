@@ -171,7 +171,7 @@
       "lien_organisation": "Aide l'admin à valider votre course.",
       "date_fermeture": "Les inscriptions sont closes à partir de ce jour.",
       "date_age": "Par défaut, la date de la course.",
-      "duplication": "Les informations, le logo et les catégories sont copiés. Les dates sont à saisir ; les annonces ne sont pas reprises.",
+      "duplication": "Les informations, le logo et les catégories sont copiés. Les dates sont à saisir ; les annonces ne sont pas reprises. Si la course d'origine est activée, la copie l'est aussi d'office : vous n'aurez plus qu'à la publier.",
       "activation": "La course sera vérifiée par l'admin de Meet and Roll avant d'apparaître sur le site."
     }
   },

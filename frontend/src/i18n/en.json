@@ -171,7 +171,7 @@
       "lien_organisation": "Helps the admin validate your race.",
       "date_fermeture": "Registrations are closed from this day on.",
       "date_age": "Defaults to the race date.",
-      "duplication": "Details, logo and categories are copied. Enter the new dates; listings are not carried over.",
+      "duplication": "Details, logo and categories are copied. Enter the new dates; listings are not carried over. If the original race is activated, the copy is activated automatically: you will only need to publish it.",
       "activation": "The race will be checked by the Meet and Roll admin before it appears on the site."
     }
   },
