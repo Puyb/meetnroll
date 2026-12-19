@@ -1,0 +1,277 @@
+# Traductions anglaises de l'app courses.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "période"
+msgstr "period"
+
+msgid "Organisation"
+msgstr "Organisation"
+
+msgid "Dates"
+msgstr "Dates"
+
+msgid "Technique"
+msgstr "Technical"
+
+msgid "Activer les courses sélectionnées"
+msgstr "Activate selected races"
+
+msgid "Désactiver les courses sélectionnées"
+msgstr "Deactivate selected races"
+
+msgid "Homme"
+msgstr "Man"
+
+msgid "Femme"
+msgstr "Woman"
+
+msgid "Hommes"
+msgstr "Men"
+
+msgid "Femmes"
+msgstr "Women"
+
+msgid "Hommes ou mixte"
+msgstr "Men or mixed"
+
+msgid "Femmes ou mixte"
+msgstr "Women or mixed"
+
+msgid "Mixte"
+msgstr "Mixed"
+
+msgid "Sans critère"
+msgstr "No restriction"
+
+msgid "Indifférent"
+msgstr "Any"
+
+msgid "En ligne"
+msgstr "Inline"
+
+msgid "Quad"
+msgstr "Quad"
+
+msgid "Organisateur officiel"
+msgstr "Official organiser"
+
+msgid "Bénévole ou fan"
+msgstr "Volunteer or fan"
+
+msgid "Autre"
+msgstr "Other"
+
+msgid "Lettres minuscules, chiffres et tirets uniquement (par exemple 24h-du-mans-2027)."
+msgstr "Lowercase letters, digits and hyphens only (for example 24h-du-mans-2027)."
+
+msgid "Cet identifiant est réservé."
+msgstr "This identifier is reserved."
+
+msgid "Inscriptions ouvertes"
+msgstr "Registrations open"
+
+msgid "Inscriptions closes"
+msgstr "Registrations closed"
+
+msgid "Terminée"
+msgstr "Finished"
+
+msgid "propriétaire"
+msgstr "owner"
+
+msgid "nom"
+msgstr "name"
+
+msgid "identifiant"
+msgstr "identifier"
+
+msgid "Utilisé dans l'adresse de la page, par exemple 24h-du-mans-2027."
+msgstr "Used in the page address, for example 24h-du-mans-2027."
+
+msgid "organisateur"
+msgstr "organiser"
+
+msgid "ville"
+msgstr "city"
+
+msgid "pays"
+msgstr "country"
+
+msgid "site web de la course"
+msgstr "race website"
+
+msgid "inscriptions officielles"
+msgstr "official registrations"
+
+msgid "logo"
+msgstr "logo"
+
+msgid "description"
+msgstr "description"
+
+msgid "lien avec l'organisation"
+msgstr "relationship with the organisation"
+
+msgid "date de la course"
+msgstr "race date"
+
+msgid "fermeture des inscriptions"
+msgstr "registration closing date"
+
+msgid "Les inscriptions sont closes à partir de ce jour."
+msgstr "Registrations are closed from this day on."
+
+msgid "date de calcul des âges"
+msgstr "age reference date"
+
+msgid "À défaut, la date de la course."
+msgstr "Defaults to the race date."
+
+msgid "activée"
+msgstr "activated"
+
+msgid "publiée"
+msgstr "published"
+
+msgid "dupliquée de"
+msgstr "duplicated from"
+
+msgid "proposée comme modèle"
+msgstr "offered as a template"
+
+msgid "clé enduroller"
+msgstr "enduroller key"
+
+msgid "créée le"
+msgstr "created on"
+
+msgid "modifiée le"
+msgstr "modified on"
+
+msgid "course"
+msgstr "race"
+
+msgid "courses"
+msgstr "races"
+
+msgid "Une course doit avoir un propriétaire."
+msgstr "A race must have an owner."
+
+msgid "La fermeture des inscriptions doit précéder la course."
+msgstr "Registrations must close before the race."
+
+msgid "code"
+msgstr "code"
+
+msgid "épreuve"
+msgstr "event"
+
+msgid "Regroupement à l'affichage, par exemple 24h, 12h ou 6h."
+msgstr "Display grouping, for example 24h, 12h or 6h."
+
+msgid "ordre"
+msgstr "order"
+
+msgid "équipiers minimum"
+msgstr "minimum team members"
+
+msgid "équipiers maximum"
+msgstr "maximum team members"
+
+msgid "âge minimum"
+msgstr "minimum age"
+
+msgid "âge maximum"
+msgstr "maximum age"
+
+msgid "sexe"
+msgstr "sex"
+
+msgid "patins"
+msgstr "skates"
+
+msgid "Règles complémentaires (âge moyen, etc.), non vérifiées par le site."
+msgstr "Additional rules (average age, etc.), not checked by the site."
+
+msgid "catégorie"
+msgstr "category"
+
+msgid "catégories"
+msgstr "categories"
+
+msgid "Au moins un équipier."
+msgstr "At least one team member."
+
+msgid "Le maximum doit être supérieur ou égal au minimum."
+msgstr "The maximum must be greater than or equal to the minimum."
+
+msgid "L'âge maximum doit être supérieur ou égal à l'âge minimum."
+msgstr "The maximum age must be greater than or equal to the minimum age."
+
+msgid "Votre course <strong>%(nom)s</strong> est activée."
+msgstr "Your race <strong>%(nom)s</strong> has been activated."
+
+msgid "Elle est publiée : elle apparaît dès maintenant sur Meet and Roll."
+msgstr "It is published: it now appears on Meet and Roll."
+
+msgid "Voir la page de la course"
+msgstr "View the race page"
+
+msgid "Publiez-la depuis « Mes courses » pour qu'elle apparaisse sur le site :"
+msgstr "Publish it from “My races” so that it appears on the site:"
+
+msgid "Gérer ma course"
+msgstr "Manage my race"
+
+msgid "Votre course %(nom)s est activée"
+msgstr "Your race %(nom)s has been activated"
+
+msgid "Votre course %(nom)s est activée."
+msgstr "Your race %(nom)s has been activated."
+
+msgid "Une nouvelle course attend votre activation."
+msgstr "A new race is waiting for your activation."
+
+msgid "Course"
+msgstr "Race"
+
+msgid "Organisateur"
+msgstr "Organiser"
+
+msgid "Lien avec l'organisation"
+msgstr "Relationship with the organisation"
+
+msgid "Propriétaire"
+msgstr "Owner"
+
+msgid "Date de la course"
+msgstr "Race date"
+
+msgid "Fermeture des inscriptions"
+msgstr "Registration closing date"
+
+msgid "Site web"
+msgstr "Website"
+
+msgid "Ouvrir dans l'admin"
+msgstr "Open in the admin"
+
+msgid "Nouvelle course à activer : %(nom)s"
+msgstr "New race to activate: %(nom)s"
+
+msgid "Pour l'activer, ouvrez la course dans l'admin et cochez « activée » :"
+msgstr "To activate it, open the race in the admin and tick “activated”:"
+
+msgid "%d course activée."
+msgid_plural "%d courses activées."
+msgstr[0] "%d race activated."
+msgstr[1] "%d races activated."
+
+msgid "%d course désactivée."
+msgid_plural "%d courses désactivées."
+msgstr[0] "%d race deactivated."
+msgstr[1] "%d races deactivated."

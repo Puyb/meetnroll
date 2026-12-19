@@ -121,6 +121,29 @@ class Course(models.Model):
     def __str__(self):
         return self.nom
 
+    def get_absolute_url(self):
+        return f"/courses/{self.uid}"
+
+    def save(self, *args, **kwargs):
+        """Envoie les e-mails d'activation (fiche 1.2), comme dans enduroller.
+
+        Toute mise a jour de ``active`` doit donc passer par save(), jamais par update().
+        """
+        from . import notifications
+
+        creation = self._state.adding
+        active_avant = None
+        if not creation:
+            active_avant = (
+                type(self).objects.filter(pk=self.pk).values_list("active", flat=True).first()
+            )
+        super().save(*args, **kwargs)
+        if creation:
+            if not self.active:
+                notifications.course_nouvelle(self)
+        elif active_avant is False and self.active:
+            notifications.course_activee(self)
+
     def clean(self):
         super().clean()
         if self._state.adding and not self.proprietaire_id:

@@ -1,0 +1,5 @@
+{% extends "mails/base.txt" %}{% load i18n %}{% block contenu %}{% blocktranslate with nom=course.nom %}Votre course {{ nom }} est activée.{% endblocktranslate %}
+
+{% if course.publiee %}{% translate "Elle est publiée : elle apparaît dès maintenant sur Meet and Roll." %}
+{{ lien_public }}{% else %}{% translate "Publiez-la depuis « Mes courses » pour qu'elle apparaisse sur le site :" %}
+{{ lien_gestion }}{% endif %}{% endblock %}

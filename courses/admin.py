@@ -1,22 +1,84 @@
-from django.contrib import admin
+"""Admin des courses : revue et activation par l'admin du site (fiche 1.2)."""
+from django.contrib import admin, messages
+from django.utils.translation import gettext_lazy as _
+from django.utils.translation import ngettext
 
-from .models import Categorie, Course
+from .models import Categorie, Course, aujourd_hui
+
+
+class PeriodeFilter(admin.SimpleListFilter):
+    title = _("période")
+    parameter_name = "periode"
+
+    def lookups(self, request, model_admin):
+        return Course.Periode.choices
+
+    def queryset(self, request, queryset):
+        jour = aujourd_hui()
+        if self.value() == Course.Periode.OUVERTE:
+            return queryset.filter(date_fermeture_inscriptions__gt=jour)
+        if self.value() == Course.Periode.CLOSE:
+            return queryset.filter(date_fermeture_inscriptions__lte=jour, date_course__gte=jour)
+        if self.value() == Course.Periode.TERMINEE:
+            return queryset.filter(date_course__lt=jour)
+        return queryset
 
 
 class CategorieInline(admin.TabularInline):
     model = Categorie
     extra = 0
+    fields = ("ordre", "epreuve", "nom", "code", "min_equipiers", "max_equipiers",
+              "min_age", "max_age", "sexe", "patins")
 
 
 @admin.register(Course)
 class CourseAdmin(admin.ModelAdmin):
-    list_display = ("nom", "uid", "proprietaire", "date_course", "active", "publiee")
+    list_display = ("nom", "uid", "proprietaire", "organisateur", "lien_organisation",
+                    "date_course", "date_fermeture_inscriptions", "active", "publiee", "cree_le")
+    list_filter = ("active", "publiee", "lien_organisation", "modele", PeriodeFilter)
     search_fields = ("nom", "uid", "organisateur", "proprietaire__email")
+    ordering = ("active", "-cree_le")  # courses en attente d'activation d'abord
+    date_hierarchy = "date_course"
+    list_select_related = ("proprietaire",)
+    readonly_fields = ("dupliquee_de", "cree_le", "modifie_le")
     inlines = [CategorieInline]
+    actions = ["activer", "desactiver"]
+    fieldsets = (
+        (None, {"fields": ("nom", "uid", "proprietaire", "active", "publiee", "modele")}),
+        (_("Organisation"), {"fields": ("organisateur", "lien_organisation", "ville", "pays",
+                                        "url", "url_inscription", "logo", "description")}),
+        (_("Dates"), {"fields": ("date_course", "date_fermeture_inscriptions", "date_age")}),
+        (_("Technique"), {"fields": ("dupliquee_de", "enduroller_key", "cree_le", "modifie_le"),
+                          "classes": ("collapse",)}),
+    )
+
+    def _basculer(self, request, queryset, active):
+        # save() et non update() : c'est save() qui envoie l'e-mail au proprietaire.
+        modifiees = 0
+        for course in queryset.filter(active=not active):
+            course.active = active
+            course.save(update_fields=["active", "modifie_le"])
+            modifiees += 1
+        return modifiees
+
+    @admin.action(description=_("Activer les courses sélectionnées"), permissions=["change"])
+    def activer(self, request, queryset):
+        n = self._basculer(request, queryset, True)
+        self.message_user(request, ngettext("%d course activée.", "%d courses activées.", n) % n,
+                          messages.SUCCESS)
+
+    @admin.action(description=_("Désactiver les courses sélectionnées"), permissions=["change"])
+    def desactiver(self, request, queryset):
+        n = self._basculer(request, queryset, False)
+        self.message_user(
+            request, ngettext("%d course désactivée.", "%d courses désactivées.", n) % n,
+            messages.SUCCESS,
+        )
 
 
 @admin.register(Categorie)
 class CategorieAdmin(admin.ModelAdmin):
     list_display = ("nom", "code", "course", "epreuve", "ordre")
-    list_filter = ("course",)
-    search_fields = ("nom", "code", "course__nom")
+    list_filter = (("course", admin.RelatedOnlyFieldListFilter),)
+    search_fields = ("nom", "code", "course__nom", "course__uid")
+    list_select_related = ("course",)

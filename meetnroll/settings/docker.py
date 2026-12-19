@@ -41,7 +41,9 @@ EMAIL_USE_TLS = env_bool("EMAIL_USE_TLS", True)
 if DEBUG and not EMAIL_HOST:
     EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 SERVER_EMAIL = env("SERVER_EMAIL", DEFAULT_FROM_EMAIL)  # noqa: F405 (defini par reglages_domaine)
-ADMINS = [("", adresse) for adresse in env_list("ADMIN_EMAILS")]
+# Admin du site : erreurs 500 (ADMINS) et notifications metier (nouvelle course a activer...)
+ADMIN_EMAILS = env_list("ADMIN_EMAILS")
+ADMINS = [("", adresse) for adresse in ADMIN_EMAILS]
 
 IMAP_HOST = env("IMAP_HOST")
 IMAP_PORT = int(env("IMAP_PORT", "993"))

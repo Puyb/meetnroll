@@ -1,0 +1,12 @@
+{% extends "mails/base.txt" %}{% load i18n %}{% block contenu %}{% translate "Une nouvelle course attend votre activation." %}
+
+{% translate "Course" %} : {{ course.nom }} ({{ course.uid }})
+{% translate "Organisateur" %} : {{ course.organisateur }}
+{% translate "Lien avec l'organisation" %} : {{ course.get_lien_organisation_display }}
+{% translate "Propriétaire" %} : {{ proprietaire.email|default:"—" }}
+{% translate "Date de la course" %} : {{ course.date_course|date:"d/m/Y" }}
+{% translate "Fermeture des inscriptions" %} : {{ course.date_fermeture_inscriptions|date:"d/m/Y" }}
+{% translate "Site web" %} : {{ course.url }}
+
+{% translate "Pour l'activer, ouvrez la course dans l'admin et cochez « activée » :" %}
+{{ lien_admin }}{% endblock %}

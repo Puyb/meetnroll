@@ -100,6 +100,9 @@ STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "_static"
 # Fichiers construits par Vite (npm run build), collectes sous /static/ (fiche 0.4)
 STATICFILES_DIRS = [d for d in [BASE_DIR / "frontend_dist"] if d.is_dir()]
+# Destinataires des notifications de l'admin du site (fiche 1.2) ; lu dans .env par docker.py
+ADMIN_EMAILS: list[str] = []
+
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 

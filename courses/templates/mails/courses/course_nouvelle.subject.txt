@@ -1,0 +1,1 @@
+{% load i18n %}{% blocktranslate with nom=course.nom %}Nouvelle course à activer : {{ nom }}{% endblocktranslate %}
