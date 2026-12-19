@@ -18,3 +18,11 @@ class UserFactory(factory.django.DjangoModelFactory):
             self.set_unusable_password()
         if create:
             self.save(update_fields=["password"])
+
+    @factory.post_generation
+    def verifie(self, create, extracted, **kwargs):
+        """``UserFactory(verifie=True)`` : adresse e-mail verifiee (allauth)."""
+        if create and extracted:
+            from allauth.account.models import EmailAddress
+
+            EmailAddress.objects.create(user=self, email=self.email, primary=True, verified=True)

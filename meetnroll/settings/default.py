@@ -91,6 +91,13 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 LANGUAGE_CODE = "fr"
 LANGUAGES = [("fr", _("Français")), ("en", _("English"))]
+# Langues proposees dans les profils et annonces (ISO 639-1), les plus courantes en tete.
+# Libelles : Intl.DisplayNames cote frontend.
+LANGUES_PROPOSEES = [
+    "fr", "en", "de", "it", "nl", "es", "pt",
+    "ar", "ca", "cs", "da", "el", "eu", "fi", "hr", "hu", "ja", "ko", "lb", "no", "pl",
+    "ro", "ru", "sk", "sl", "sr", "sv", "tr", "uk", "zh",
+]
 LOCALE_PATHS = [BASE_DIR / "locale"]
 TIME_ZONE = "Europe/Paris"
 USE_I18N = True

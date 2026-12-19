@@ -1,16 +1,24 @@
 """Requetes de lecture partagees (fiche 1.5)."""
-from django.db.models import IntegerField, Value
+from django.db.models import Count, IntegerField, OuterRef, Subquery
+from django.db.models.functions import Coalesce
+
+
+def _nombre_listables(modele):
+    sous_requete = (
+        modele.objects.listables().filter(course=OuterRef("pk")).order_by()
+        .values("course").annotate(n=Count("pk")).values("n")[:1]
+    )
+    return Coalesce(Subquery(sous_requete, output_field=IntegerField()), 0)
 
 
 def avec_compteurs(queryset):
-    """Annote ``nb_equipiers`` et ``nb_equipes`` : annonces actives et publiques de la course.
+    """Annote ``nb_equipiers`` et ``nb_equipes`` : annonces listees publiquement (actives,
+    publiques, compte verifie ; fiche 2.5), en sous-requetes pour eviter les N+1."""
+    from annonces.models import AnnonceEquipe, AnnonceEquipier
 
-    Valent 0 tant que les annonces (fiche 2.1) n'existent pas ; 2.1 remplace ces valeurs par
-    des sous-requetes (pas de N+1 sur la liste des courses).
-    """
     return queryset.annotate(
-        nb_equipiers=Value(0, output_field=IntegerField()),
-        nb_equipes=Value(0, output_field=IntegerField()),
+        nb_equipiers=_nombre_listables(AnnonceEquipier),
+        nb_equipes=_nombre_listables(AnnonceEquipe),
     )
 
 
