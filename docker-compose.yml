@@ -18,6 +18,12 @@ services:
     command: ./docker-start.sh
     ports:
       - "8000:8000"
+    healthcheck:
+      test: ["CMD", "./scripts/sante.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
     volumes:
       - media:/app/media
 

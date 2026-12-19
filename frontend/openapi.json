@@ -1,0 +1,118 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Meet and Roll",
+    "version": "1",
+    "description": ""
+  },
+  "paths": {
+    "/api/v1/sante": {
+      "get": {
+        "operationId": "comptes_api_sante",
+        "summary": "Sante",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SanteOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "comptes"
+        ]
+      }
+    },
+    "/api/v1/moi": {
+      "get": {
+        "operationId": "comptes_api_moi",
+        "summary": "Moi",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MoiOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "comptes"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "SanteOut": {
+        "properties": {
+          "ok": {
+            "title": "Ok",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "title": "SanteOut",
+        "type": "object"
+      },
+      "MoiOut": {
+        "description": "Le seul schema qui contient une adresse e-mail : celle du compte connecte.",
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "email_verifie": {
+            "title": "Email Verifie",
+            "type": "boolean"
+          },
+          "langue": {
+            "title": "Langue",
+            "type": "string"
+          },
+          "est_admin": {
+            "title": "Est Admin",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "email",
+          "email_verifie",
+          "langue",
+          "est_admin"
+        ],
+        "title": "MoiOut",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "SessionAuth": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "__Host-mnr_session"
+      }
+    }
+  },
+  "servers": []
+}

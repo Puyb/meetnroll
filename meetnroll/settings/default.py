@@ -21,6 +21,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "django.contrib.postgres",
     "channels",
+    "ninja",
     "comptes",
     "courses",
     "annonces",
@@ -103,6 +104,11 @@ SESSION_COOKIE_SAMESITE = "Lax"
 CSRF_COOKIE_SAMESITE = "Lax"
 LANGUAGE_COOKIE_SAMESITE = "Lax"
 # Le prefixe __Host- impose Path=/ : ne jamais modifier SESSION_COOKIE_PATH ni CSRF_COOKIE_PATH.
+
+# API django-ninja (fiche 0.3)
+NINJA_PAGINATION_CLASS = "ninja.pagination.PageNumberPagination"
+NINJA_PAGINATION_PER_PAGE = 20
+NINJA_PAGINATION_MAX_PER_PAGE_SIZE = 100
 
 # E-mails (fiche 0.5) : True = envoi direct sans passer par le worker Channels (tests).
 MAILS_SYNCHRONES = False

@@ -1,0 +1,67 @@
+"""Conventions partagees par toutes les API (fiche 0.3, docs/api.md).
+
+- ``public`` (authentification par defaut) : lecture ouverte a tous ; le jeton CSRF est
+  exige sur les methodes modifiantes, meme pour un visiteur anonyme.
+- ``session`` : membre connecte (cookie de session) ; CSRF exige sur les methodes modifiantes.
+- ``membre_verifie`` : decorateur qui refuse (403) un compte dont l'e-mail n'est pas verifie.
+- ``erreur_champ`` : erreur de validation metier (422) rattachee a un champ du formulaire.
+"""
+from functools import wraps
+
+from django.conf import settings
+from django.http import Http404
+from ninja.errors import HttpError, ValidationError
+from ninja.openapi.views import openapi_json
+from ninja.security import SessionAuth
+from ninja.security.apikey import APIKeyCookie
+
+from comptes.verification import email_verifie
+
+
+class _Public(APIKeyCookie):
+    """Laisse passer tout le monde, mais verifie le CSRF sur les methodes modifiantes."""
+
+    param_name = settings.CSRF_COOKIE_NAME
+    openapi_name = "csrf"
+
+    def authenticate(self, request, key):
+        return request.user if request.user.is_authenticated else True
+
+
+public = _Public()
+session = SessionAuth()
+
+
+def membre_verifie(vue):
+    @wraps(vue)
+    def wrapper(request, *args, **kwargs):
+        if not request.user.is_authenticated:
+            raise HttpError(401, "Non connecté")
+        if not email_verifie(request.user):
+            raise HttpError(403, "Adresse e-mail non vérifiée")
+        return vue(request, *args, **kwargs)
+
+    return wrapper
+
+
+def erreur_champ(champ: str, message: str, type: str = "value_error") -> ValidationError:
+    """A lever dans une vue : ``raise erreur_champ("nom", "Ce nom est deja pris")``."""
+    return ValidationError([{"loc": ["body", champ], "msg": message, "type": type}])
+
+
+def docs_seulement_en_debug(vue):
+    """La documentation interactive n'est servie que si DEBUG (verifie a chaque requete).
+
+    ninja applique ce decorateur aussi au schema openapi.json, qui reste toujours disponible :
+    il ne decrit que la forme de l'API, pas les donnees.
+    """
+    if getattr(vue, "func", None) is openapi_json:
+        return vue
+
+    @wraps(vue)
+    def wrapper(request, *args, **kwargs):
+        if not settings.DEBUG:
+            raise Http404
+        return vue(request, *args, **kwargs)
+
+    return wrapper
