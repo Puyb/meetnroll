@@ -15,6 +15,8 @@ docker compose exec django ./manage.py createsuperuser    # demande un e-mail, p
 
 Le site répond sur http://localhost:8000 et l'admin sur http://localhost:8000/admin/.
 
+Données de démonstration (idempotent) : `docker compose exec django ./manage.py setup_donnees_demo` crée le compte `demo@example.com` et une course active et publiée, avec 7 catégories reprises d'un modèle d'enduroller.
+
 Services lancés : `django` (site), `worker` (envoi des e-mails, canal Channels `mail`), `cron` (tâches planifiées de `deploy/crontab`), `db` (PostgreSQL) et `redis`. Le service `mail-in` (relève IMAP des réponses) ne démarre qu'avec `--profile mail-in`.
 
 ## Tests

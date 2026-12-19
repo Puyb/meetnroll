@@ -23,6 +23,7 @@ INSTALLED_APPS = [
     "channels",
     "ninja",
     "django_vite",
+    "django_countries",
     "allauth",
     "allauth.account",
     "allauth.headless",
