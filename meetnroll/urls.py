@@ -2,10 +2,31 @@ from django.conf import settings
 from django.contrib import admin
 from django.urls import include, path, re_path
 
+from comptes.views import connexion_admin, refus_mot_de_passe
+
 from .api import api
 from .views import spa
 
+# Aucun mot de passe (fiche 0.2) : ces points d'entree d'allauth repondent 404.
+# Ils sont declares AVANT l'include d'allauth ; le test des 404 sert de garde-fou
+# a chaque montee de version d'allauth (les chemins peuvent changer).
+CHEMINS_MOT_DE_PASSE = [
+    "auth/login",
+    "auth/reauthenticate",
+    "auth/password/request",
+    "auth/password/reset",
+    "account/password/change",
+]
+refus = [
+    path(f"_allauth/{client}/v1/{chemin}", refus_mot_de_passe)
+    for client in ("browser", "app")
+    for chemin in CHEMINS_MOT_DE_PASSE
+]
+
 urlpatterns = [
+    *refus,
+    path("_allauth/", include("allauth.headless.urls")),
+    path("admin/login/", connexion_admin, name="connexion_admin"),
     path("admin/", admin.site.urls),
     path("api/v1/", api.urls),
 ]

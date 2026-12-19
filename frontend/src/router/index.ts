@@ -1,10 +1,15 @@
-import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
+import { createRouter, createWebHistory, type Router, type RouteRecordRaw } from 'vue-router'
 import { i18n } from '@/i18n'
+import { useAuthStore } from '@/stores/auth'
 
 declare module 'vue-router' {
   interface RouteMeta {
     /** Cle i18n du titre de la page (document.title). */
     titre?: string
+    /** Reserve aux membres connectes (redirection vers /connexion?next=...). */
+    requiresAuth?: boolean
+    /** Reserve aux comptes dont l'e-mail est verifie. */
+    requiresVerifiedEmail?: boolean
   }
 }
 
@@ -16,6 +21,36 @@ export const routes: RouteRecordRaw[] = [
     component: () => import('@/views/AccueilVue.vue'),
   },
   {
+    path: '/inscription',
+    name: 'inscription',
+    component: () => import('@/views/comptes/InscriptionVue.vue'),
+    meta: { titre: 'inscription.titre' },
+  },
+  {
+    path: '/connexion',
+    name: 'connexion',
+    component: () => import('@/views/comptes/ConnexionVue.vue'),
+    meta: { titre: 'connexion.titre' },
+  },
+  {
+    path: '/connexion/code',
+    name: 'connexion-code',
+    component: () => import('@/views/comptes/ConnexionCodeVue.vue'),
+    meta: { titre: 'connexion.titre' },
+  },
+  {
+    path: '/compte/verification/:key?',
+    name: 'verification',
+    component: () => import('@/views/comptes/VerificationVue.vue'),
+    meta: { titre: 'verification.titre' },
+  },
+  {
+    path: '/compte',
+    name: 'compte',
+    component: () => import('@/views/comptes/CompteVue.vue'),
+    meta: { titre: 'compte.titre', requiresAuth: true },
+  },
+  {
     path: '/:pathMatch(.*)*',
     name: 'introuvable',
     component: () => import('@/views/PageIntrouvable.vue'),
@@ -23,8 +58,24 @@ export const routes: RouteRecordRaw[] = [
   },
 ]
 
+/** Gardes « connecte » et « e-mail verifie ». */
+export function installerGardes(routeur: Router): void {
+  routeur.beforeEach(async (to) => {
+    const auth = useAuthStore()
+    if (!auth.charge) await auth.chargerSession()
+    if ((to.meta.requiresAuth || to.meta.requiresVerifiedEmail) && !auth.connecte) {
+      return { path: '/connexion', query: { next: to.fullPath } }
+    }
+    if (to.meta.requiresVerifiedEmail && !auth.emailVerifie) {
+      return { path: '/compte/verification', query: { next: to.fullPath } }
+    }
+    return true
+  })
+}
+
 export function creerRouteur() {
   const routeur = createRouter({ history: createWebHistory(), routes })
+  installerGardes(routeur)
   routeur.afterEach((to) => {
     const titre = to.meta.titre ? i18n.global.t(to.meta.titre) : null
     document.title = titre ? `${titre} · Meet and Roll` : 'Meet and Roll'

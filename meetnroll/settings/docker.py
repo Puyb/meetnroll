@@ -10,6 +10,10 @@ DEBUG = env_bool("DEBUG", False)
 TEMPLATES[0]["OPTIONS"]["debug"] = DEBUG
 
 globals().update(reglages_domaine())
+HEADLESS_FRONTEND_URLS = {
+    "account_confirm_email": f"{SITE_URL}/compte/verification/{{key}}",  # noqa: F405
+    "account_signup": f"{SITE_URL}/inscription",  # noqa: F405
+}
 
 DATABASES = {
     "default": {

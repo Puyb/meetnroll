@@ -33,3 +33,33 @@ body {
   margin: 0 auto;
   padding: 0 var(--mnr-gouttiere);
 }
+
+.mnr-formulaire-etroit {
+  max-width: 460px;
+}
+.mnr-formulaire-etroit form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: flex-start;
+}
+.mnr-champ {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+.mnr-champ input,
+.mnr-champ select {
+  width: 100%;
+}
+.mnr-case {
+  flex-direction: row;
+  align-items: center;
+}
+.mnr-erreur {
+  color: #b42318;
+}
+.mnr-succes {
+  color: #067647;
+}

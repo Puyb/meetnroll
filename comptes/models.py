@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.contrib.auth.models import AbstractUser
 from django.contrib.auth.models import UserManager as DjangoUserManager
 from django.db import models
@@ -35,6 +36,14 @@ class UserManager(DjangoUserManager):
 class User(AbstractUser):
     username = None
     email = models.EmailField(_("e-mail"), unique=True)
+    majeur_certifie_le = models.DateTimeField(
+        _("majorité certifiée le"), null=True, blank=True, editable=False,
+        help_text=_("Case « Je certifie avoir 18 ans ou plus » cochée à l'inscription."),
+    )
+    langue = models.CharField(
+        _("langue des e-mails"), max_length=5, choices=settings.LANGUAGES,
+        default=settings.LANGUAGE_CODE,
+    )
 
     USERNAME_FIELD = "email"
     EMAIL_FIELD = "email"

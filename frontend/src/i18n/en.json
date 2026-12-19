@@ -6,7 +6,8 @@
   "entete": {
     "accueil": "Home",
     "connexion": "Log in",
-    "langue": "Language"
+    "langue": "Language",
+    "mon_compte": "My account"
   },
   "pied": {
     "confidentialite": "Privacy",
@@ -25,5 +26,44 @@
   "langues": {
     "fr": "Français",
     "en": "English"
+  },
+  "commun": {
+    "email": "Email address",
+    "code": "Code received by email",
+    "valider": "Confirm",
+    "code_invalide": "This code is not valid."
+  },
+  "inscription": {
+    "titre": "Create an account",
+    "intro": "Enter your email address: you will receive a code to confirm your sign-up. No password is needed.",
+    "majeur": "I certify that I am 18 or older",
+    "majeur_requis": "Meet and Roll is only open to adults (18 and over).",
+    "envoyer": "Create my account",
+    "deja_inscrit": "Already have an account? Log in",
+    "code_envoye": "A code has just been sent to {email}. Enter it to confirm your address."
+  },
+  "connexion": {
+    "titre": "Log in",
+    "intro": "Enter your email address: you will receive a login code. No password is needed.",
+    "recevoir_code": "Get a code",
+    "pas_de_compte": "No account yet? Sign up",
+    "code_envoye": "If an account exists for this address, a login code has just been sent to it.",
+    "nouveau_code": "Get a new code",
+    "code_expire": "This code has expired: please request a new one."
+  },
+  "verification": {
+    "titre": "Email address verification",
+    "intro": "Enter the verification code you received by email."
+  },
+  "compte": {
+    "titre": "My account",
+    "nouvel_email": "New email address",
+    "changer_email": "Change address",
+    "code_envoye": "A code has been sent to {email}. Enter it to confirm the new address.",
+    "email_modifie": "Your email address has been changed.",
+    "langue_emails": "Email language",
+    "langue_emails_aide": "Language of the emails you receive",
+    "session": "Session",
+    "deconnexion": "Log out"
   }
 }

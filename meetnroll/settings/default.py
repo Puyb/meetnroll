@@ -23,6 +23,9 @@ INSTALLED_APPS = [
     "channels",
     "ninja",
     "django_vite",
+    "allauth",
+    "allauth.account",
+    "allauth.headless",
     "comptes",
     "courses",
     "annonces",
@@ -41,6 +44,7 @@ MIDDLEWARE = [
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
+    "allauth.account.middleware.AccountMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
@@ -101,6 +105,10 @@ MEDIA_ROOT = BASE_DIR / "media"
 # Domaine et cookies : valeurs par defaut (meet.enduroller.fr, HTTPS), recalculees
 # depuis l'environnement dans docker.py.
 globals().update(reglages_domaine({}))
+HEADLESS_FRONTEND_URLS = {
+    "account_confirm_email": f"{SITE_URL}/compte/verification/{{key}}",  # noqa: F821
+    "account_signup": f"{SITE_URL}/inscription",  # noqa: F821
+}
 SESSION_COOKIE_HTTPONLY = True
 CSRF_COOKIE_HTTPONLY = False  # la SPA lit le jeton CSRF (0.2, 0.4)
 SESSION_COOKIE_SAMESITE = "Lax"
@@ -118,6 +126,24 @@ DJANGO_VITE = {
         "manifest_path": BASE_DIR / "frontend_dist" / "manifest.json",
     }
 }
+
+# Comptes (fiche 0.2) : allauth headless, connexion uniquement par code e-mail, sans mot de passe.
+AUTHENTICATION_BACKENDS = ["allauth.account.auth_backends.AuthenticationBackend"]
+HEADLESS_ONLY = True
+ACCOUNT_LOGIN_METHODS = {"email"}
+ACCOUNT_SIGNUP_FIELDS = ["email*"]  # aucun champ de mot de passe
+ACCOUNT_USER_MODEL_USERNAME_FIELD = None
+ACCOUNT_UNIQUE_EMAIL = True
+ACCOUNT_EMAIL_VERIFICATION = "mandatory"
+ACCOUNT_EMAIL_VERIFICATION_BY_CODE_ENABLED = True
+ACCOUNT_LOGIN_BY_CODE_ENABLED = True
+ACCOUNT_LOGIN_ON_EMAIL_CONFIRMATION = True
+ACCOUNT_CHANGE_EMAIL = True
+ACCOUNT_SIGNUP_FORM_CLASS = "comptes.forms.InscriptionForm"
+ACCOUNT_ADAPTER = "comptes.adapter.AccountAdapter"
+ACCOUNT_EMAIL_SUBJECT_PREFIX = ""
+# Les limites d'envoi et d'essais de codes d'allauth restent actives (valeurs par defaut) :
+# sans mot de passe, la securite du compte repose sur la boite mail.
 
 # API django-ninja (fiche 0.3)
 NINJA_PAGINATION_CLASS = "ninja.pagination.PageNumberPagination"

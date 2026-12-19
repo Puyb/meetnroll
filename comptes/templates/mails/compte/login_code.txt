@@ -1,0 +1,6 @@
+{% extends "mails/base.txt" %}{% load i18n %}{% block contenu %}{% translate "Voici votre code de connexion :" %}
+
+    {{ code }}
+
+{% translate "Saisissez-le sur la page de connexion. Il est valable quelques minutes." %}
+{% translate "Si vous n'avez pas demandé à vous connecter, ignorez simplement ce message." %}{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "mails/base.txt" %}{% load i18n %}{% block contenu %}{% translate "Voici votre code de vérification :" %}
+
+    {{ code }}
+
+{% translate "Saisissez-le sur Meet and Roll pour confirmer votre adresse e-mail." %}
+{% translate "Si vous n'êtes pas à l'origine de cette demande, ignorez simplement ce message." %}{% endblock %}

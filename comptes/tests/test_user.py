@@ -32,5 +32,7 @@ class UserTests(TestCase):
 
 class AdminTests(TestCase):
     def test_page_de_connexion_admin(self):
+        # Pas de formulaire de mot de passe : redirection vers la connexion par code (0.2)
         reponse = self.client.get("/admin/login/")
-        self.assertEqual(reponse.status_code, 200)
+        self.assertEqual(reponse.status_code, 302)
+        self.assertTrue(reponse["Location"].startswith("/connexion"))

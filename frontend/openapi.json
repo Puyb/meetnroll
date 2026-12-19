@@ -53,6 +53,42 @@
             "SessionAuth": []
           }
         ]
+      },
+      "patch": {
+        "operationId": "comptes_api_modifier_moi",
+        "summary": "Modifier Moi",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MoiOut"
+                }
+              }
+            }
+          }
+        },
+        "description": "Langue des e-mails du compte (selecteur de langue, page « Mon compte »).",
+        "tags": [
+          "comptes"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MoiIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
       }
     }
   },
@@ -103,6 +139,23 @@
           "est_admin"
         ],
         "title": "MoiOut",
+        "type": "object"
+      },
+      "MoiIn": {
+        "properties": {
+          "langue": {
+            "enum": [
+              "fr",
+              "en"
+            ],
+            "title": "Langue",
+            "type": "string"
+          }
+        },
+        "required": [
+          "langue"
+        ],
+        "title": "MoiIn",
         "type": "object"
       }
     },

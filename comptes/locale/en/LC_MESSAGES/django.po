@@ -1,0 +1,56 @@
+# Traductions anglaises de l'app comptes.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "Votre code de connexion Meet and Roll"
+msgstr "Your Meet and Roll login code"
+
+msgid "Voici votre code de connexion :"
+msgstr "Here is your login code:"
+
+msgid "Saisissez-le sur la page de connexion. Il est valable quelques minutes."
+msgstr "Enter it on the login page. It is valid for a few minutes."
+
+msgid "Si vous n'avez pas demandé à vous connecter, ignorez simplement ce message."
+msgstr "If you did not ask to log in, just ignore this message."
+
+msgid "Confirmez votre adresse e-mail"
+msgstr "Confirm your email address"
+
+msgid "Voici votre code de vérification :"
+msgstr "Here is your verification code:"
+
+msgid "Saisissez-le sur Meet and Roll pour confirmer votre adresse e-mail."
+msgstr "Enter it on Meet and Roll to confirm your email address."
+
+msgid "Si vous n'êtes pas à l'origine de cette demande, ignorez simplement ce message."
+msgstr "If you did not make this request, just ignore this message."
+
+msgid "Je certifie avoir 18 ans ou plus"
+msgstr "I certify that I am 18 or older"
+
+msgid "Meet and Roll est réservé aux personnes majeures."
+msgstr "Meet and Roll is only open to adults (18 and over)."
+
+msgid "L'adresse e-mail est obligatoire."
+msgstr "An email address is required."
+
+msgid "e-mail"
+msgstr "email"
+
+msgid "langue des e-mails"
+msgstr "email language"
+
+msgid "majorité certifiée le"
+msgstr "adulthood certified on"
+
+msgid "Case « Je certifie avoir 18 ans ou plus » cochée à l'inscription."
+msgstr "“I certify that I am 18 or older” box ticked at sign-up."
+
+msgid "utilisateur"
+msgstr "user"
+
+msgid "utilisateurs"
+msgstr "users"

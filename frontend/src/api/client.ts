@@ -27,8 +27,14 @@ export const entetesCommuns: Middleware = {
   },
 }
 
-// Les chemins du schema contiennent deja le prefixe /api/v1.
-export const api = createClient<paths>({ baseUrl: '', credentials: 'same-origin' })
+// Les chemins du schema contiennent deja le prefixe /api/v1. URL absolue : `new Request()`
+// refuse les URL relatives hors navigateur (tests).
+export const api = createClient<paths>({
+  baseUrl: typeof window === 'undefined' ? '' : window.location.origin,
+  credentials: 'same-origin',
+  // fetch resolu a chaque appel (et non capture a la creation) : remplacable dans les tests.
+  fetch: (requete) => globalThis.fetch(requete),
+})
 api.use(entetesCommuns)
 
 interface ErreurValidation {

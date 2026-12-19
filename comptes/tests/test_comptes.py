@@ -1,0 +1,140 @@
+"""Comptes sans mot de passe : inscription, verification et connexion par code (fiche 0.2)."""
+import re
+
+from allauth.account.models import EmailAddress
+from django.contrib.auth import get_user_model
+from django.core import mail
+from django.test import TestCase
+
+from comptes.factories import UserFactory
+from mails.models import MailLog
+
+API = "/_allauth/browser/v1"
+
+
+def code_dans(message):
+    return re.search(r"^\s{4}(\S+)\s*$", message.body, re.MULTILINE).group(1)
+
+
+class InscriptionTests(TestCase):
+    def post(self, chemin, donnees):
+        with self.captureOnCommitCallbacks(execute=True):
+            return self.client.post(f"{API}{chemin}", donnees, content_type="application/json")
+
+    def test_inscription_puis_code_sur_la_meme_page(self):
+        reponse = self.post("/auth/signup", {"email": "alice@example.com", "majeur": True,
+                                              "langue": "en"})
+        self.assertEqual(reponse.status_code, 401)
+        flux = {f["id"]: f for f in reponse.json()["data"]["flows"]}
+        self.assertTrue(flux["verify_email"]["is_pending"])
+
+        user = get_user_model().objects.get(email="alice@example.com")
+        self.assertFalse(user.has_usable_password())
+        self.assertIsNotNone(user.majeur_certifie_le)
+        self.assertEqual(user.langue, "en")
+
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertEqual(MailLog.objects.get().type, "compte")
+        self.assertEqual(mail.outbox[0].subject, "Confirm your email address")  # langue du compte
+
+        reponse = self.post("/auth/email/verify", {"key": code_dans(mail.outbox[0])})
+        self.assertEqual(reponse.status_code, 200, reponse.json())
+        self.assertTrue(reponse.json()["meta"]["is_authenticated"])
+        self.assertTrue(EmailAddress.objects.get(user=user).verified)
+        moi = self.client.get("/api/v1/moi").json()
+        self.assertTrue(moi["email_verifie"])
+
+    def test_inscription_sans_majorite_refusee(self):
+        reponse = self.post("/auth/signup", {"email": "bob@example.com", "majeur": False})
+        self.assertEqual(reponse.status_code, 400)
+        self.assertEqual(reponse.json()["errors"][0]["param"], "majeur")
+        self.assertIn("majeures", reponse.json()["errors"][0]["message"])
+        self.assertFalse(get_user_model().objects.exists())
+
+    def test_aucun_champ_mot_de_passe_exige(self):
+        reponse = self.post("/auth/signup", {"email": "carol@example.com", "majeur": True})
+        self.assertEqual(reponse.status_code, 401)  # inscrit, verification en attente
+
+
+class ConnexionParCodeTests(TestCase):
+    def setUp(self):
+        self.user = UserFactory(email="dan@example.com")
+        EmailAddress.objects.create(user=self.user, email=self.user.email, primary=True,
+                                    verified=True)
+
+    def post(self, chemin, donnees):
+        with self.captureOnCommitCallbacks(execute=True):
+            return self.client.post(f"{API}{chemin}", donnees, content_type="application/json")
+
+    def test_connexion_par_code(self):
+        reponse = self.post("/auth/code/request", {"email": "dan@example.com"})
+        self.assertEqual(reponse.status_code, 401)
+        flux = {f["id"]: f for f in reponse.json()["data"]["flows"]}
+        self.assertTrue(flux["login_by_code"]["is_pending"])
+        self.assertEqual(mail.outbox[0].subject, "Votre code de connexion Meet and Roll")
+
+        reponse = self.post("/auth/code/confirm", {"code": code_dans(mail.outbox[0])})
+        self.assertEqual(reponse.status_code, 200)
+        self.assertEqual(self.client.get("/api/v1/moi").json()["email"], "dan@example.com")
+
+    def test_mauvais_code(self):
+        self.post("/auth/code/request", {"email": "dan@example.com"})
+        reponse = self.post("/auth/code/confirm", {"code": "XXXXXX"})
+        self.assertEqual(reponse.status_code, 400)
+        self.assertEqual(self.client.get("/api/v1/moi").status_code, 401)
+
+    def test_session_et_deconnexion(self):
+        self.client.force_login(self.user)
+        self.assertEqual(self.client.get(f"{API}/auth/session").status_code, 200)
+        self.assertEqual(self.client.delete(f"{API}/auth/session").status_code, 401)
+        self.assertEqual(self.client.get("/api/v1/moi").status_code, 401)
+
+    def test_langue_des_emails(self):
+        self.client.force_login(self.user)
+        reponse = self.client.patch("/api/v1/moi", {"langue": "en"},
+                                    content_type="application/json")
+        self.assertEqual(reponse.status_code, 200)
+        self.user.refresh_from_db()
+        self.assertEqual(self.user.langue, "en")
+        reponse = self.client.patch("/api/v1/moi", {"langue": "xx"},
+                                    content_type="application/json")
+        self.assertEqual(reponse.status_code, 422)
+
+
+class AucunMotDePasseTests(TestCase):
+    def test_endpoints_mot_de_passe_404(self):
+        for client in ("browser", "app"):
+            for chemin in ("auth/login", "auth/reauthenticate", "auth/password/request",
+                           "auth/password/reset", "account/password/change"):
+                reponse = self.client.post(f"/_allauth/{client}/v1/{chemin}",
+                                           {"email": "a@example.com", "password": "x"},
+                                           content_type="application/json")
+                self.assertEqual(reponse.status_code, 404, f"{client} {chemin}")
+
+    def test_createsuperuser_sans_mot_de_passe(self):
+        from django.core.management import call_command
+
+        call_command("createsuperuser", email="admin@example.com", interactive=False,
+                     stdout=open("/dev/null", "w"))
+        user = get_user_model().objects.get(email="admin@example.com")
+        self.assertTrue(user.is_superuser)
+        self.assertFalse(user.has_usable_password())
+
+
+class AdminTests(TestCase):
+    def test_admin_redirige_vers_la_connexion_par_code(self):
+        reponse = self.client.get("/admin/")
+        self.assertEqual(reponse.status_code, 302)
+        reponse = self.client.get(reponse["Location"])
+        self.assertRedirects(reponse, "/connexion?next=%2Fadmin%2F", fetch_redirect_response=False)
+
+    def test_staff_connecte_par_code_accede_a_l_admin(self):
+        staff = UserFactory(is_staff=True, is_superuser=True)
+        self.client.force_login(staff)
+        self.assertEqual(self.client.get("/admin/").status_code, 200)
+        self.assertRedirects(self.client.get("/admin/login/?next=/admin/mails/"),
+                             "/admin/mails/", fetch_redirect_response=False)
+
+    def test_redirection_externe_refusee(self):
+        reponse = self.client.get("/admin/login/?next=https://pirate.example/")
+        self.assertEqual(reponse["Location"], "/connexion?next=%2Fadmin%2F")

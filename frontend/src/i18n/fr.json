@@ -6,7 +6,8 @@
   "entete": {
     "accueil": "Accueil",
     "connexion": "Connexion",
-    "langue": "Langue"
+    "langue": "Langue",
+    "mon_compte": "Mon compte"
   },
   "pied": {
     "confidentialite": "Confidentialité",
@@ -25,5 +26,44 @@
   "langues": {
     "fr": "Français",
     "en": "English"
+  },
+  "commun": {
+    "email": "Adresse e-mail",
+    "code": "Code reçu par e-mail",
+    "valider": "Valider",
+    "code_invalide": "Ce code n'est pas valide."
+  },
+  "inscription": {
+    "titre": "Créer un compte",
+    "intro": "Indiquez votre adresse e-mail : vous recevrez un code pour confirmer votre inscription. Aucun mot de passe n'est nécessaire.",
+    "majeur": "Je certifie avoir 18 ans ou plus",
+    "majeur_requis": "Meet and Roll est réservé aux personnes majeures.",
+    "envoyer": "Créer mon compte",
+    "deja_inscrit": "Déjà inscrit ? Se connecter",
+    "code_envoye": "Un code vient d'être envoyé à {email}. Saisissez-le pour confirmer votre adresse."
+  },
+  "connexion": {
+    "titre": "Connexion",
+    "intro": "Indiquez votre adresse e-mail : vous recevrez un code de connexion. Aucun mot de passe n'est nécessaire.",
+    "recevoir_code": "Recevoir un code",
+    "pas_de_compte": "Pas encore de compte ? S'inscrire",
+    "code_envoye": "Si un compte existe pour cette adresse, un code de connexion vient d'y être envoyé.",
+    "nouveau_code": "Recevoir un nouveau code",
+    "code_expire": "Ce code a expiré : demandez-en un nouveau."
+  },
+  "verification": {
+    "titre": "Vérification de l'adresse e-mail",
+    "intro": "Saisissez le code de vérification reçu par e-mail."
+  },
+  "compte": {
+    "titre": "Mon compte",
+    "nouvel_email": "Nouvelle adresse e-mail",
+    "changer_email": "Changer d'adresse",
+    "code_envoye": "Un code a été envoyé à {email}. Saisissez-le pour confirmer la nouvelle adresse.",
+    "email_modifie": "Votre adresse e-mail a été modifiée.",
+    "langue_emails": "Langue des e-mails",
+    "langue_emails_aide": "Langue des e-mails que vous recevez",
+    "session": "Session",
+    "deconnexion": "Se déconnecter"
   }
 }

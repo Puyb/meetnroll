@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
+import { useAuthStore } from '@/stores/auth'
 import SelecteurLangue from './SelecteurLangue.vue'
 
 const { t } = useI18n()
+const auth = useAuthStore()
 </script>
 
 <template>
@@ -13,7 +15,12 @@ const { t } = useI18n()
       </RouterLink>
       <nav class="mnr-navigation">
         <!-- Liens « Mes courses », « Mon espace », « Mes messages » ajoutés avec leurs tâches -->
-        <RouterLink to="/connexion" class="mnr-connexion">{{ t('entete.connexion') }}</RouterLink>
+        <RouterLink v-if="auth.connecte" to="/compte" class="mnr-connexion" data-test="mon-compte">
+          {{ t('entete.mon_compte') }}
+        </RouterLink>
+        <RouterLink v-else to="/connexion" class="mnr-connexion" data-test="connexion">
+          {{ t('entete.connexion') }}
+        </RouterLink>
         <SelecteurLangue />
       </nav>
     </div>

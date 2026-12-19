@@ -1,3 +1,5 @@
+from typing import Literal
+
 from ninja import Schema
 
 
@@ -13,3 +15,7 @@ class MoiOut(Schema):
     email_verifie: bool
     langue: str
     est_admin: bool
+
+
+class MoiIn(Schema):
+    langue: Literal["fr", "en"]

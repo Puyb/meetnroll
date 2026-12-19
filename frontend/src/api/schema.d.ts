@@ -35,7 +35,11 @@ export interface paths {
         delete?: never;
         options?: never;
         head?: never;
-        patch?: never;
+        /**
+         * Modifier Moi
+         * @description Langue des e-mails du compte (selecteur de langue, page « Mon compte »).
+         */
+        patch: operations["comptes_api_modifier_moi"];
         trace?: never;
     };
 }
@@ -62,6 +66,14 @@ export interface components {
             langue: string;
             /** Est Admin */
             est_admin: boolean;
+        };
+        /** MoiIn */
+        MoiIn: {
+            /**
+             * Langue
+             * @enum {string}
+             */
+            langue: "fr" | "en";
         };
     };
     responses: never;
@@ -100,6 +112,30 @@ export interface operations {
             cookie?: never;
         };
         requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MoiOut"];
+                };
+            };
+        };
+    };
+    comptes_api_modifier_moi: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MoiIn"];
+            };
+        };
         responses: {
             /** @description OK */
             200: {
