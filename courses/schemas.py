@@ -220,3 +220,25 @@ class CourseProprietaireOut(Schema):
     @staticmethod
     def resolve_etat_affiche(course):
         return etat_affiche(course)
+
+
+# --- Eligibilite individuelle (fiche 2.2) : jamais l'age calcule ---
+
+class EligibiliteIn(Schema):
+    date_naissance: datetime.date
+    sexe: Literal["H", "F"]
+    patins: Literal["en_ligne", "quad", "les_deux"]
+
+
+class RaisonOut(Schema):
+    code: Literal["age_min", "age_max", "sexe", "patins"]
+    valeur: int | str
+
+
+class EligibiliteCategorieOut(Schema):
+    categorie_id: int
+    code: str
+    nom: str
+    epreuve: str
+    eligible: bool
+    raisons: list[RaisonOut]

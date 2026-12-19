@@ -251,6 +251,99 @@
         ]
       }
     },
+    "/api/v1/courses/{uid}/eligibilite": {
+      "post": {
+        "operationId": "courses_api_eligibilite",
+        "summary": "Eligibilite",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "uid",
+            "schema": {
+              "title": "Uid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/EligibiliteCategorieOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "description": "Sans compte (candidature en une etape, fiche 2.9) : rien n'est enregistre.",
+        "tags": [
+          "courses"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EligibiliteIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "_Public": []
+          }
+        ]
+      }
+    },
+    "/api/v1/courses/{uid}/eligibilite/moi": {
+      "get": {
+        "operationId": "courses_api_eligibilite_moi",
+        "summary": "Eligibilite Moi",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "uid",
+            "schema": {
+              "title": "Uid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/EligibiliteCategorieOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "courses"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
     "/api/v1/mes-courses": {
       "get": {
         "operationId": "courses_api_mes_courses",
@@ -1557,6 +1650,111 @@
           }
         },
         "title": "CourseModifIn",
+        "type": "object"
+      },
+      "EligibiliteCategorieOut": {
+        "properties": {
+          "categorie_id": {
+            "title": "Categorie Id",
+            "type": "integer"
+          },
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "nom": {
+            "title": "Nom",
+            "type": "string"
+          },
+          "epreuve": {
+            "title": "Epreuve",
+            "type": "string"
+          },
+          "eligible": {
+            "title": "Eligible",
+            "type": "boolean"
+          },
+          "raisons": {
+            "items": {
+              "$ref": "#/components/schemas/RaisonOut"
+            },
+            "title": "Raisons",
+            "type": "array"
+          }
+        },
+        "required": [
+          "categorie_id",
+          "code",
+          "nom",
+          "epreuve",
+          "eligible",
+          "raisons"
+        ],
+        "title": "EligibiliteCategorieOut",
+        "type": "object"
+      },
+      "RaisonOut": {
+        "properties": {
+          "code": {
+            "enum": [
+              "age_min",
+              "age_max",
+              "sexe",
+              "patins"
+            ],
+            "title": "Code",
+            "type": "string"
+          },
+          "valeur": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Valeur"
+          }
+        },
+        "required": [
+          "code",
+          "valeur"
+        ],
+        "title": "RaisonOut",
+        "type": "object"
+      },
+      "EligibiliteIn": {
+        "properties": {
+          "date_naissance": {
+            "format": "date",
+            "title": "Date Naissance",
+            "type": "string"
+          },
+          "sexe": {
+            "enum": [
+              "H",
+              "F"
+            ],
+            "title": "Sexe",
+            "type": "string"
+          },
+          "patins": {
+            "enum": [
+              "en_ligne",
+              "quad",
+              "les_deux"
+            ],
+            "title": "Patins",
+            "type": "string"
+          }
+        },
+        "required": [
+          "date_naissance",
+          "sexe",
+          "patins"
+        ],
+        "title": "EligibiliteIn",
         "type": "object"
       },
       "DuplicationIn": {

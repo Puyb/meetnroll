@@ -4,6 +4,7 @@
   exige sur les methodes modifiantes, meme pour un visiteur anonyme.
 - ``session`` : membre connecte (cookie de session) ; CSRF exige sur les methodes modifiantes.
 - ``membre_verifie`` : decorateur qui refuse (403) un compte dont l'e-mail n'est pas verifie.
+- ``Conflit`` : 409 avec un code metier (``TransitionInterdite`` des annonces aussi) ;
 - ``erreur_champ`` : erreur de validation metier (422) rattachee a un champ du formulaire ;
   ``erreurs_validation`` convertit celles de ``full_clean()``.
 """
@@ -46,6 +47,17 @@ def membre_verifie(vue):
         return vue(request, *args, **kwargs)
 
     return wrapper
+
+
+class Conflit(Exception):
+    """409 avec un code metier : ``raise Conflit("profil_requis", "Profil requis", id=3)``.
+
+    Reponse : ``{"detail": message, "code": code, ...extra}``.
+    """
+
+    def __init__(self, code: str, message: str = "", **extra):
+        self.code, self.message, self.extra = code, message or code, extra
+        super().__init__(self.message)
 
 
 def erreur_champ(champ: str, message: str, type: str = "value_error") -> ValidationError:

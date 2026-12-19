@@ -3,9 +3,10 @@ from django.shortcuts import get_object_or_404
 from ninja import File, Router
 from ninja.files import UploadedFile
 
-from meetnroll.api_outils import erreurs_en_422, membre_verifie, session
+from meetnroll.api_outils import Conflit, erreurs_en_422, membre_verifie, session
 
 from . import services
+from .eligibilite import categories_avec_eligibilite
 from .models import Course
 from .permissions import categorie_du_proprietaire, course_du_proprietaire
 from .schemas import (
@@ -19,6 +20,8 @@ from .schemas import (
     CoursePublicOut,
     CourseTermineeOut,
     DuplicationIn,
+    EligibiliteCategorieOut,
+    EligibiliteIn,
     OrdreIn,
 )
 from .selecteurs import avec_compteurs, epreuves
@@ -44,6 +47,35 @@ def detail_course(request, uid: str):
         return 410, course
     course.epreuves = epreuves(course.categories.all())
     return 200, course
+
+
+# --- Eligibilite individuelle (fiche 2.2) ---
+
+def _eligibilites(course, **donnees):
+    return [
+        {"categorie_id": c.pk, "code": c.code, "nom": c.nom, "epreuve": c.epreuve,
+         "eligible": r.eligible, "raisons": [{"code": x.code, "valeur": x.valeur}
+                                             for x in r.raisons]}
+        for c, r in categories_avec_eligibilite(course, **donnees)
+    ]
+
+
+@router.post("/courses/{uid}/eligibilite", response=list[EligibiliteCategorieOut])
+def eligibilite(request, uid: str, donnees: EligibiliteIn):
+    """Sans compte (candidature en une etape, fiche 2.9) : rien n'est enregistre."""
+    course = get_object_or_404(Course.objects.visibles(), uid=uid)
+    return _eligibilites(course, **donnees.dict())
+
+
+@router.get("/courses/{uid}/eligibilite/moi", response=list[EligibiliteCategorieOut],
+            auth=session)
+def eligibilite_moi(request, uid: str):
+    course = get_object_or_404(Course.objects.visibles(), uid=uid)
+    profil = getattr(request.user, "profil_equipier", None)
+    if profil is None:
+        raise Conflit("profil_requis", "Profil d'équipier requis")
+    return _eligibilites(course, date_naissance=profil.date_naissance, sexe=profil.sexe,
+                         patins=profil.patins)
 
 
 # --- Gestion par le proprietaire : session, e-mail verifie, 404 si pas proprietaire ---

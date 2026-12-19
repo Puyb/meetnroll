@@ -84,6 +84,43 @@ export interface paths {
         patch: operations["courses_api_modifier_course"];
         trace?: never;
     };
+    "/api/v1/courses/{uid}/eligibilite": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Eligibilite
+         * @description Sans compte (candidature en une etape, fiche 2.9) : rien n'est enregistre.
+         */
+        post: operations["courses_api_eligibilite"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{uid}/eligibilite/moi": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Eligibilite Moi */
+        get: operations["courses_api_eligibilite_moi"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/mes-courses": {
         parameters: {
             query?: never;
@@ -561,6 +598,49 @@ export interface components {
             /** Date Age */
             date_age?: string | null;
         };
+        /** EligibiliteCategorieOut */
+        EligibiliteCategorieOut: {
+            /** Categorie Id */
+            categorie_id: number;
+            /** Code */
+            code: string;
+            /** Nom */
+            nom: string;
+            /** Epreuve */
+            epreuve: string;
+            /** Eligible */
+            eligible: boolean;
+            /** Raisons */
+            raisons: components["schemas"]["RaisonOut"][];
+        };
+        /** RaisonOut */
+        RaisonOut: {
+            /**
+             * Code
+             * @enum {string}
+             */
+            code: "age_min" | "age_max" | "sexe" | "patins";
+            /** Valeur */
+            valeur: number | string;
+        };
+        /** EligibiliteIn */
+        EligibiliteIn: {
+            /**
+             * Date Naissance
+             * Format: date
+             */
+            date_naissance: string;
+            /**
+             * Sexe
+             * @enum {string}
+             */
+            sexe: "H" | "F";
+            /**
+             * Patins
+             * @enum {string}
+             */
+            patins: "en_ligne" | "quad" | "les_deux";
+        };
         /** DuplicationIn */
         DuplicationIn: {
             /** Nom */
@@ -819,6 +899,54 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CourseProprietaireOut"];
+                };
+            };
+        };
+    };
+    courses_api_eligibilite: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                uid: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EligibiliteIn"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EligibiliteCategorieOut"][];
+                };
+            };
+        };
+    };
+    courses_api_eligibilite_moi: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                uid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EligibiliteCategorieOut"][];
                 };
             };
         };
