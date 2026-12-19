@@ -1,0 +1,70 @@
+"""Reglages lus dans l'environnement (fichier .env du compose). Voir .env.example."""
+import sys
+
+from .default import *  # noqa: F401,F403
+from .default import INSTALLED_APPS, MIDDLEWARE, TEMPLATES
+from .environnement import env, env_bool, env_list, reglages_domaine
+
+SECRET_KEY = env("SECRET_KEY")
+DEBUG = env_bool("DEBUG", False)
+TEMPLATES[0]["OPTIONS"]["debug"] = DEBUG
+
+globals().update(reglages_domaine())
+
+DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": env("DB_NAME", "meetnroll"),
+        "USER": env("DB_USER", "meetnroll"),
+        "PASSWORD": env("DB_PASSWORD"),
+        "HOST": env("DB_HOST", "db"),
+        "PORT": env("DB_PORT", "5432"),
+    }
+}
+
+CHANNEL_LAYERS = {
+    "default": {
+        "BACKEND": "channels_redis.core.RedisChannelLayer",
+        "CONFIG": {"hosts": [(env("REDIS_HOST", "redis"), int(env("REDIS_PORT", "6379")))]},
+    }
+}
+
+EMAIL_HOST = env("EMAIL_HOST")
+EMAIL_PORT = int(env("EMAIL_PORT", "587"))
+EMAIL_HOST_USER = env("EMAIL_HOST_USER")
+EMAIL_HOST_PASSWORD = env("EMAIL_HOST_PASSWORD")
+EMAIL_USE_TLS = env_bool("EMAIL_USE_TLS", True)
+if DEBUG and not EMAIL_HOST:
+    EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+SERVER_EMAIL = env("SERVER_EMAIL", DEFAULT_FROM_EMAIL)  # noqa: F405 (defini par reglages_domaine)
+ADMINS = [("", adresse) for adresse in env_list("ADMIN_EMAILS")]
+
+IMAP_HOST = env("IMAP_HOST")
+IMAP_PORT = int(env("IMAP_PORT", "993"))
+IMAP_USER = env("IMAP_USER")
+IMAP_PASSWORD = env("IMAP_PASSWORD")
+
+TURNSTILE_SITEKEY = env("TURNSTILE_SITEKEY")
+TURNSTILE_SECRET = env("TURNSTILE_SECRET")
+
+BANNISSEMENT_CLE = env("BANNISSEMENT_CLE")
+
+ENDUROLLER_URL = env("ENDUROLLER_URL")
+ENDUROLLER_SECRET = env("ENDUROLLER_SECRET")
+ENDUROLLER_API_KEY = env("ENDUROLLER_API_KEY")
+
+MEDIA_ROOT = env("MEDIA_ROOT", "/app/media")
+
+if env_bool("HTTPS", True):
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
+if DEBUG and sys.argv[1:2] != ["test"]:
+    # La barre de debug refuse de fonctionner pendant les tests.
+    try:
+        import debug_toolbar  # noqa: F401
+    except ImportError:
+        pass
+    else:
+        INSTALLED_APPS = [*INSTALLED_APPS, "debug_toolbar", "django_extensions"]
+        MIDDLEWARE = ["debug_toolbar.middleware.DebugToolbarMiddleware", *MIDDLEWARE]
+        INTERNAL_IPS = ["127.0.0.1"]

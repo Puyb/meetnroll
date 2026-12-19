@@ -1,0 +1,3 @@
+# Taches planifiees de Meet and Roll, executees par supercronic dans le service `cron`.
+# Format cron standard ; chaque ligne lance une commande manage.py depuis /app.
+# Les taches sont ajoutees par les fiches qui les definissent (2.8, 4.5, 5.3, 5.5...).

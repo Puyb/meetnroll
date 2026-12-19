@@ -1,0 +1,110 @@
+"""Reglages communs, independants de l'environnement.
+
+Ce qui depend du serveur est dans docker.py."""
+from pathlib import Path
+
+from django.utils.translation import gettext_lazy as _
+
+from .environnement import reglages_domaine
+
+BASE_DIR = Path(__file__).resolve().parent.parent.parent
+
+SECRET_KEY = "a-remplacer-par-la-variable-SECRET_KEY"
+DEBUG = False
+
+INSTALLED_APPS = [
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
+    "django.contrib.postgres",
+    "channels",
+    "comptes",
+    "courses",
+    "annonces",
+    "messagerie",
+    "matchmaking",
+    "moderation",
+    "mails",
+    "integration",
+]
+
+MIDDLEWARE = [
+    "django.middleware.security.SecurityMiddleware",
+    "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.middleware.locale.LocaleMiddleware",
+    "django.middleware.common.CommonMiddleware",
+    "django.middleware.csrf.CsrfViewMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.contrib.messages.middleware.MessageMiddleware",
+    "django.middleware.clickjacking.XFrameOptionsMiddleware",
+]
+
+ROOT_URLCONF = "meetnroll.urls"
+WSGI_APPLICATION = "meetnroll.wsgi.application"
+ASGI_APPLICATION = "meetnroll.routing.application"
+
+TEMPLATES = [
+    {
+        "BACKEND": "django.template.backends.django.DjangoTemplates",
+        "DIRS": [BASE_DIR / "meetnroll" / "templates"],
+        "APP_DIRS": True,
+        "OPTIONS": {
+            "context_processors": [
+                "django.template.context_processors.request",
+                "django.contrib.auth.context_processors.auth",
+                "django.contrib.messages.context_processors.messages",
+            ],
+        },
+    },
+]
+
+DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": "meetnroll",
+        "USER": "meetnroll",
+        "PASSWORD": "",
+        "HOST": "localhost",
+        "PORT": "5432",
+    }
+}
+
+CHANNEL_LAYERS = {
+    "default": {
+        "BACKEND": "channels_redis.core.RedisChannelLayer",
+        "CONFIG": {"hosts": [("localhost", 6379)]},
+    }
+}
+
+AUTH_USER_MODEL = "comptes.User"
+DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+LANGUAGE_CODE = "fr"
+LANGUAGES = [("fr", _("Français")), ("en", _("English"))]
+LOCALE_PATHS = [BASE_DIR / "locale"]
+TIME_ZONE = "Europe/Paris"
+USE_I18N = True
+USE_TZ = True
+
+STATIC_URL = "/static/"
+STATIC_ROOT = BASE_DIR / "_static"
+MEDIA_URL = "/media/"
+MEDIA_ROOT = BASE_DIR / "media"
+
+# Domaine et cookies : valeurs par defaut (meet.enduroller.fr, HTTPS), recalculees
+# depuis l'environnement dans docker.py.
+globals().update(reglages_domaine({}))
+SESSION_COOKIE_HTTPONLY = True
+CSRF_COOKIE_HTTPONLY = False  # la SPA lit le jeton CSRF (0.2, 0.4)
+SESSION_COOKIE_SAMESITE = "Lax"
+CSRF_COOKIE_SAMESITE = "Lax"
+LANGUAGE_COOKIE_SAMESITE = "Lax"
+# Le prefixe __Host- impose Path=/ : ne jamais modifier SESSION_COOKIE_PATH ni CSRF_COOKIE_PATH.
+
+# Integration enduroller (lot 7), vide par defaut
+ENDUROLLER_URL = ""
+ENDUROLLER_SECRET = ""
+ENDUROLLER_API_KEY = ""

@@ -1,0 +1,10 @@
+# Proche du tox.ini d'enduroller : longueur 100, complexite 10.
+line-length = 100
+target-version = "py312"
+extend-exclude = ["*/migrations/*", "frontend", "node_modules"]
+
+[lint]
+select = ["E", "F", "W", "C90", "I"]
+
+[lint.mccabe]
+max-complexity = 10

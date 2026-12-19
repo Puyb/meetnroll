@@ -1,0 +1,7 @@
+# Copier en local.py pour un environnement sans Docker (virtualenv).
+from .default import *  # noqa: F401,F403
+
+SECRET_KEY = "dev"
+DEBUG = True
+ALLOWED_HOSTS = ["localhost", "127.0.0.1"]
+EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"

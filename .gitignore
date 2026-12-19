@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env
+docker-compose.override.yml
+meetnroll/settings/local.py
+_static/
+media/
+frontend_dist/
+node_modules/
+.venv/

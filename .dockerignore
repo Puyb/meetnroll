@@ -1,0 +1,10 @@
+**/__pycache__
+**/*.pyc
+**/node_modules
+.git
+.env
+_static
+media
+frontend_dist
+docker-compose*.yml
+docs

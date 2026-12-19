@@ -1,0 +1,16 @@
+# Modele de surcharges locales : copier en docker-compose.override.yml (ignore par git).
+# Monte le code pour le developpement (rechargement automatique de runserver).
+services:
+  django:
+    volumes:
+      - ./:/app
+      - media:/app/media
+  worker:
+    volumes:
+      - ./:/app
+  cron:
+    volumes:
+      - ./:/app
+  test:
+    volumes:
+      - ./:/app
