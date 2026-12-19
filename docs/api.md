@@ -19,7 +19,7 @@ API REST django-ninja, montée sur `/api/v1/` (instance unique `meetnroll/api.py
 
 ## Erreurs, pagination, formats
 
-- Format standard `{"detail": …}`. Erreur de validation métier : 422 avec `{"detail": [{"loc": ["body", "<champ>"], "msg": "...", "type": "..."}]}`, produite par `raise erreur_champ(champ, message)`, pour que le frontend l'associe au champ.
+- Format standard `{"detail": …}`. Erreur de validation métier : 422 avec `{"detail": [{"loc": ["body", "<champ>"], "msg": "...", "type": "..."}]}`, produite par `raise erreur_champ(champ, message)`, pour que le frontend l'associe au champ. Les services métier valident par `full_clean()` et lèvent une `ValidationError` de Django ; la vue les appelle dans `with erreurs_en_422():`, qui produit le même format (`__all__` pour une erreur non rattachée à un champ).
 - Pagination `PageNumberPagination` (`page`, `page_size` ; 20 par défaut, 100 au maximum).
 - Dates en ISO 8601. Les datetimes sont en UTC dans l'API, affichées en `Europe/Paris` par le frontend.
 - Fichiers : `multipart/form-data`, par des endpoints dédiés (`POST …/logo`, `POST …/photo`).

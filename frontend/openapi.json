@@ -121,6 +121,41 @@
             "_Public": []
           }
         ]
+      },
+      "post": {
+        "operationId": "courses_api_creer_course",
+        "summary": "Creer Course",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CourseProprietaireOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "courses"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CourseIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
       }
     },
     "/api/v1/courses/{uid}": {
@@ -167,6 +202,506 @@
         "security": [
           {
             "_Public": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "courses_api_modifier_course",
+        "summary": "Modifier Course",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "uid",
+            "schema": {
+              "title": "Uid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CourseProprietaireOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "courses"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CourseModifIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/mes-courses": {
+      "get": {
+        "operationId": "courses_api_mes_courses",
+        "summary": "Mes Courses",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CourseProprietaireOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "courses"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/courses/{uid}/gestion": {
+      "get": {
+        "operationId": "courses_api_gestion_course",
+        "summary": "Gestion Course",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "uid",
+            "schema": {
+              "title": "Uid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CourseProprietaireOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "courses"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/courses/{uid}/logo": {
+      "post": {
+        "operationId": "courses_api_envoyer_logo",
+        "summary": "Envoyer Logo",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "uid",
+            "schema": {
+              "title": "Uid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CourseProprietaireOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "courses"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "properties": {
+                  "fichier": {
+                    "format": "binary",
+                    "title": "Fichier",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "fichier"
+                ],
+                "title": "FileParams",
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "courses_api_supprimer_logo",
+        "summary": "Supprimer Logo",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "uid",
+            "schema": {
+              "title": "Uid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CourseProprietaireOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "courses"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/courses/{uid}/publier": {
+      "post": {
+        "operationId": "courses_api_publier",
+        "summary": "Publier",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "uid",
+            "schema": {
+              "title": "Uid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CourseProprietaireOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "courses"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/courses/{uid}/depublier": {
+      "post": {
+        "operationId": "courses_api_depublier",
+        "summary": "Depublier",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "uid",
+            "schema": {
+              "title": "Uid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CourseProprietaireOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "courses"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/courses/{uid}/dupliquer": {
+      "post": {
+        "operationId": "courses_api_dupliquer",
+        "summary": "Dupliquer",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "uid",
+            "schema": {
+              "title": "Uid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CourseProprietaireOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "courses"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DuplicationIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/courses/{uid}/categories": {
+      "post": {
+        "operationId": "courses_api_creer_categorie",
+        "summary": "Creer Categorie",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "uid",
+            "schema": {
+              "title": "Uid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategorieOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "courses"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CategorieIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/courses/{uid}/categories/ordre": {
+      "post": {
+        "operationId": "courses_api_ordonner_categories",
+        "summary": "Ordonner Categories",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "uid",
+            "schema": {
+              "title": "Uid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CategorieOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "courses"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrdreIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/categories/{id}": {
+      "patch": {
+        "operationId": "courses_api_modifier_categorie",
+        "summary": "Modifier Categorie",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategorieOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "courses"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CategorieModifIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "courses_api_supprimer_categorie",
+        "summary": "Supprimer Categorie",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "tags": [
+          "courses"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
           }
         ]
       }
@@ -302,6 +837,357 @@
           "nb_equipes"
         ],
         "title": "CourseCarteOut",
+        "type": "object"
+      },
+      "CategorieOut": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "nom": {
+            "title": "Nom",
+            "type": "string"
+          },
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "epreuve": {
+            "title": "Epreuve",
+            "type": "string"
+          },
+          "ordre": {
+            "title": "Ordre",
+            "type": "integer"
+          },
+          "min_equipiers": {
+            "title": "Min Equipiers",
+            "type": "integer"
+          },
+          "max_equipiers": {
+            "title": "Max Equipiers",
+            "type": "integer"
+          },
+          "min_age": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Age"
+          },
+          "max_age": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Age"
+          },
+          "sexe": {
+            "enum": [
+              "",
+              "H",
+              "F",
+              "HX",
+              "FX",
+              "X"
+            ],
+            "title": "Sexe",
+            "type": "string"
+          },
+          "patins": {
+            "enum": [
+              "indifferent",
+              "en_ligne",
+              "quad"
+            ],
+            "title": "Patins",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "aucun_membre_eligible": {
+            "title": "Aucun Membre Eligible",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "nom",
+          "code",
+          "epreuve",
+          "ordre",
+          "min_equipiers",
+          "max_equipiers",
+          "min_age",
+          "max_age",
+          "sexe",
+          "patins",
+          "description",
+          "aucun_membre_eligible"
+        ],
+        "title": "CategorieOut",
+        "type": "object"
+      },
+      "CourseProprietaireOut": {
+        "properties": {
+          "nom": {
+            "title": "Nom",
+            "type": "string"
+          },
+          "uid": {
+            "title": "Uid",
+            "type": "string"
+          },
+          "organisateur": {
+            "title": "Organisateur",
+            "type": "string"
+          },
+          "ville": {
+            "title": "Ville",
+            "type": "string"
+          },
+          "pays": {
+            "title": "Pays",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          },
+          "url_inscription": {
+            "title": "Url Inscription",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "lien_organisation": {
+            "enum": [
+              "officiel",
+              "benevole",
+              "autre"
+            ],
+            "title": "Lien Organisation",
+            "type": "string"
+          },
+          "date_course": {
+            "format": "date",
+            "title": "Date Course",
+            "type": "string"
+          },
+          "date_fermeture_inscriptions": {
+            "format": "date",
+            "title": "Date Fermeture Inscriptions",
+            "type": "string"
+          },
+          "date_age": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date Age"
+          },
+          "logo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Logo"
+          },
+          "active": {
+            "title": "Active",
+            "type": "boolean"
+          },
+          "publiee": {
+            "title": "Publiee",
+            "type": "boolean"
+          },
+          "periode": {
+            "enum": [
+              "ouverte",
+              "close",
+              "terminee"
+            ],
+            "title": "Periode",
+            "type": "string"
+          },
+          "visible": {
+            "title": "Visible",
+            "type": "boolean"
+          },
+          "dupliquee_de": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CourseResumeOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "categories": {
+            "items": {
+              "$ref": "#/components/schemas/CategorieOut"
+            },
+            "title": "Categories",
+            "type": "array"
+          },
+          "etat_affiche": {
+            "enum": [
+              "en_attente_activation",
+              "activee_non_publiee",
+              "publiee",
+              "close",
+              "terminee"
+            ],
+            "title": "Etat Affiche",
+            "type": "string"
+          }
+        },
+        "required": [
+          "nom",
+          "uid",
+          "organisateur",
+          "ville",
+          "pays",
+          "url",
+          "url_inscription",
+          "description",
+          "lien_organisation",
+          "date_course",
+          "date_fermeture_inscriptions",
+          "date_age",
+          "logo",
+          "active",
+          "publiee",
+          "periode",
+          "visible",
+          "dupliquee_de",
+          "categories",
+          "etat_affiche"
+        ],
+        "title": "CourseProprietaireOut",
+        "type": "object"
+      },
+      "CourseResumeOut": {
+        "properties": {
+          "uid": {
+            "title": "Uid",
+            "type": "string"
+          },
+          "nom": {
+            "title": "Nom",
+            "type": "string"
+          }
+        },
+        "required": [
+          "uid",
+          "nom"
+        ],
+        "title": "CourseResumeOut",
+        "type": "object"
+      },
+      "CourseIn": {
+        "properties": {
+          "nom": {
+            "title": "Nom",
+            "type": "string"
+          },
+          "uid": {
+            "title": "Uid",
+            "type": "string"
+          },
+          "organisateur": {
+            "title": "Organisateur",
+            "type": "string"
+          },
+          "ville": {
+            "title": "Ville",
+            "type": "string"
+          },
+          "pays": {
+            "default": "FR",
+            "title": "Pays",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          },
+          "url_inscription": {
+            "default": "",
+            "title": "Url Inscription",
+            "type": "string"
+          },
+          "description": {
+            "default": "",
+            "title": "Description",
+            "type": "string"
+          },
+          "lien_organisation": {
+            "enum": [
+              "officiel",
+              "benevole",
+              "autre"
+            ],
+            "title": "Lien Organisation",
+            "type": "string"
+          },
+          "date_course": {
+            "format": "date",
+            "title": "Date Course",
+            "type": "string"
+          },
+          "date_fermeture_inscriptions": {
+            "format": "date",
+            "title": "Date Fermeture Inscriptions",
+            "type": "string"
+          },
+          "date_age": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date Age"
+          }
+        },
+        "required": [
+          "nom",
+          "uid",
+          "organisateur",
+          "ville",
+          "url",
+          "lien_organisation",
+          "date_course",
+          "date_fermeture_inscriptions"
+        ],
+        "title": "CourseIn",
         "type": "object"
       },
       "CategoriePublicOut": {
@@ -524,6 +1410,445 @@
           "periode"
         ],
         "title": "CourseTermineeOut",
+        "type": "object"
+      },
+      "CourseModifIn": {
+        "description": "Tous les champs sont facultatifs. ``active``, ``proprietaire``, ``modele``,\n``dupliquee_de`` et ``enduroller_key`` ne sont pas modifiables (ignores s'ils sont envoyes).",
+        "properties": {
+          "nom": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nom"
+          },
+          "uid": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Uid"
+          },
+          "organisateur": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Organisateur"
+          },
+          "ville": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ville"
+          },
+          "pays": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pays"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          },
+          "url_inscription": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url Inscription"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "lien_organisation": {
+            "anyOf": [
+              {
+                "enum": [
+                  "officiel",
+                  "benevole",
+                  "autre"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lien Organisation"
+          },
+          "date_course": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date Course"
+          },
+          "date_fermeture_inscriptions": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date Fermeture Inscriptions"
+          },
+          "date_age": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date Age"
+          }
+        },
+        "title": "CourseModifIn",
+        "type": "object"
+      },
+      "DuplicationIn": {
+        "properties": {
+          "nom": {
+            "title": "Nom",
+            "type": "string"
+          },
+          "uid": {
+            "title": "Uid",
+            "type": "string"
+          },
+          "date_course": {
+            "format": "date",
+            "title": "Date Course",
+            "type": "string"
+          },
+          "date_fermeture_inscriptions": {
+            "format": "date",
+            "title": "Date Fermeture Inscriptions",
+            "type": "string"
+          },
+          "date_age": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date Age"
+          }
+        },
+        "required": [
+          "nom",
+          "uid",
+          "date_course",
+          "date_fermeture_inscriptions"
+        ],
+        "title": "DuplicationIn",
+        "type": "object"
+      },
+      "CategorieIn": {
+        "properties": {
+          "nom": {
+            "title": "Nom",
+            "type": "string"
+          },
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "epreuve": {
+            "default": "",
+            "title": "Epreuve",
+            "type": "string"
+          },
+          "ordre": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ordre"
+          },
+          "min_equipiers": {
+            "title": "Min Equipiers",
+            "type": "integer"
+          },
+          "max_equipiers": {
+            "title": "Max Equipiers",
+            "type": "integer"
+          },
+          "min_age": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Age"
+          },
+          "max_age": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Age"
+          },
+          "sexe": {
+            "default": "",
+            "enum": [
+              "",
+              "H",
+              "F",
+              "HX",
+              "FX",
+              "X"
+            ],
+            "title": "Sexe",
+            "type": "string"
+          },
+          "patins": {
+            "default": "indifferent",
+            "enum": [
+              "indifferent",
+              "en_ligne",
+              "quad"
+            ],
+            "title": "Patins",
+            "type": "string"
+          },
+          "description": {
+            "default": "",
+            "title": "Description",
+            "type": "string"
+          }
+        },
+        "required": [
+          "nom",
+          "code",
+          "min_equipiers",
+          "max_equipiers"
+        ],
+        "title": "CategorieIn",
+        "type": "object"
+      },
+      "OrdreIn": {
+        "properties": {
+          "ids": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "ids"
+        ],
+        "title": "OrdreIn",
+        "type": "object"
+      },
+      "CategorieModifIn": {
+        "properties": {
+          "nom": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nom"
+          },
+          "code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Code"
+          },
+          "epreuve": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Epreuve"
+          },
+          "ordre": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ordre"
+          },
+          "min_equipiers": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Equipiers"
+          },
+          "max_equipiers": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Equipiers"
+          },
+          "min_age": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Age"
+          },
+          "max_age": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Age"
+          },
+          "sexe": {
+            "anyOf": [
+              {
+                "enum": [
+                  "",
+                  "H",
+                  "F",
+                  "HX",
+                  "FX",
+                  "X"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sexe"
+          },
+          "patins": {
+            "anyOf": [
+              {
+                "enum": [
+                  "indifferent",
+                  "en_ligne",
+                  "quad"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Patins"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          }
+        },
+        "title": "CategorieModifIn",
         "type": "object"
       }
     },

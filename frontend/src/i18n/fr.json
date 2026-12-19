@@ -7,7 +7,8 @@
     "accueil": "Accueil",
     "connexion": "Connexion",
     "langue": "Langue",
-    "mon_compte": "Mon compte"
+    "mon_compte": "Mon compte",
+    "mes_courses": "Mes courses"
   },
   "pied": {
     "confidentialite": "Confidentialité",
@@ -33,7 +34,10 @@
     "code": "Code reçu par e-mail",
     "valider": "Valider",
     "code_invalide": "Ce code n'est pas valide.",
-    "erreur_chargement": "Impossible de charger cette page. Réessayez dans quelques instants."
+    "erreur_chargement": "Impossible de charger cette page. Réessayez dans quelques instants.",
+    "annuler": "Annuler",
+    "enregistrer": "Enregistrer",
+    "retour_vers": "← {page}"
   },
   "inscription": {
     "titre": "Créer un compte",
@@ -96,11 +100,109 @@
     "sexe_X": "Mixte",
     "sexe_aucun": "Sans critère",
     "patins_quad": "Quad",
-    "patins_en_ligne": "Patins en ligne"
+    "patins_en_ligne": "Patins en ligne",
+    "patins_indifferent": "Patins indifférents"
   },
   "en_preparation": {
     "titre": "Bientôt disponible",
     "texte": "Cette page arrive très bientôt sur Meet and Roll.",
     "retour_course": "Retour à la course"
+  },
+  "gestion": {
+    "mes_courses": "Mes courses",
+    "creer": "Créer une course",
+    "aucune": "Vous n'avez pas encore créé de course.",
+    "le": "Le {date}",
+    "fermeture_le": "inscriptions closes le {date}",
+    "modifier": "Modifier",
+    "categories": "Catégories",
+    "dupliquer": "Dupliquer",
+    "voir": "Voir la page publique",
+    "depart": "Point de départ",
+    "depart_zero": "Partir de zéro",
+    "depart_copie": "À partir d'une de mes courses",
+    "choisir_source": "Choisir une course",
+    "publier": "Publier",
+    "depublier": "Dépublier",
+    "gerer_categories": "Catégories ({n})",
+    "logo": "Logo",
+    "ajouter_logo": "Ajouter un logo",
+    "changer_logo": "Changer le logo",
+    "supprimer_logo": "Supprimer le logo",
+    "logo_erreur": "Impossible d'envoyer ce fichier.",
+    "informations": "Informations",
+    "enregistrer": "Enregistrer",
+    "enregistre": "Modifications enregistrées.",
+    "etat": {
+      "en_attente_activation": "En attente d'activation",
+      "activee_non_publiee": "Activée, non publiée",
+      "publiee": "Publiée",
+      "close": "Inscriptions closes",
+      "terminee": "Terminée"
+    },
+    "bloc": {
+      "en_attente": "L'admin de Meet and Roll a été prévenu : il va vérifier puis activer votre course.",
+      "publiee_apres_activation": "Elle est déjà publiée : elle apparaîtra sur le site dès son activation.",
+      "activee_non_publiee": "Votre course est activée. Publiez-la quand elle est prête pour qu'elle apparaisse sur le site.",
+      "visible": "Votre course est visible sur le site.",
+      "terminee": "Cette course est terminée : elle n'apparaît plus sur le site. Dupliquez-la pour l'édition suivante."
+    },
+    "lien": {
+      "officiel": "Je fais partie de l'organisation officielle",
+      "benevole": "Je suis bénévole ou fan de la course",
+      "autre": "Autre"
+    },
+    "champ": {
+      "nom": "Nom de la course",
+      "uid": "Identifiant (adresse de la page)",
+      "organisateur": "Organisateur",
+      "lien_organisation": "Votre lien avec l'organisation",
+      "ville": "Ville",
+      "pays": "Pays",
+      "url": "Site web de la course",
+      "url_inscription": "Lien vers les inscriptions officielles (facultatif)",
+      "description": "Description",
+      "date_course": "Date de la course",
+      "date_fermeture": "Fermeture des inscriptions",
+      "date_age": "Date de calcul des âges (facultatif)"
+    },
+    "aide": {
+      "uid": "Adresse de la page : /courses/{uid}. Conseil : ajoutez l'année.",
+      "lien_organisation": "Aide l'admin à valider votre course.",
+      "date_fermeture": "Les inscriptions sont closes à partir de ce jour.",
+      "date_age": "Par défaut, la date de la course.",
+      "duplication": "Les informations, le logo et les catégories sont copiés. Les dates sont à saisir ; les annonces ne sont pas reprises.",
+      "activation": "La course sera vérifiée par l'admin de Meet and Roll avant d'apparaître sur le site."
+    }
+  },
+  "categories": {
+    "titre": "Catégories",
+    "ajouter": "Ajouter une catégorie",
+    "modifier": "Modifier la catégorie",
+    "supprimer": "Supprimer",
+    "aucune": "Aucune catégorie pour l'instant. Une course sans catégorie reste valide.",
+    "sans_epreuve": "Sans épreuve",
+    "monter": "Monter",
+    "descendre": "Descendre",
+    "confirmer_suppression": "Supprimer la catégorie « {nom} » ? Elle sera retirée des annonces qui la visent.",
+    "erreur_ordre": "L'ordre n'a pas pu être enregistré.",
+    "aucun_membre_eligible": "Aucun membre ne peut être éligible : Meet and Roll est réservé aux majeurs.",
+    "champ": {
+      "nom": "Nom",
+      "code": "Code",
+      "epreuve": "Épreuve",
+      "min_equipiers": "Équipiers minimum",
+      "max_equipiers": "Équipiers maximum",
+      "min_age": "Âge minimum",
+      "max_age": "Âge maximum",
+      "sexe": "Sexe",
+      "patins": "Patins",
+      "description": "Règles complémentaires"
+    },
+    "aide": {
+      "generale": "Glissez-déposez les catégories (ou utilisez les flèches) pour les réordonner dans une épreuve. Seules les règles simples (âge, sexe, patins) sont vérifiées par le site.",
+      "epreuve": "Regroupe les catégories, par exemple 24h, 12h ou 6h.",
+      "description": "Les règles plus fines (âge moyen, nombre de femmes, etc.) vont ici : elles sont affichées mais pas vérifiées."
+    }
   }
 }

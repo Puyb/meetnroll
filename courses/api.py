@@ -1,13 +1,32 @@
-"""API des courses : lecture publique (fiche 1.5)."""
+"""API des courses : lecture publique (fiche 1.5) et gestion par le proprietaire (fiche 1.3)."""
 from django.shortcuts import get_object_or_404
-from ninja import Router
+from ninja import File, Router
+from ninja.files import UploadedFile
 
+from meetnroll.api_outils import erreurs_en_422, membre_verifie, session
+
+from . import services
 from .models import Course
-from .schemas import CourseCarteOut, CoursePublicOut, CourseTermineeOut
+from .permissions import categorie_du_proprietaire, course_du_proprietaire
+from .schemas import (
+    CategorieIn,
+    CategorieModifIn,
+    CategorieOut,
+    CourseCarteOut,
+    CourseIn,
+    CourseModifIn,
+    CourseProprietaireOut,
+    CoursePublicOut,
+    CourseTermineeOut,
+    DuplicationIn,
+    OrdreIn,
+)
 from .selecteurs import avec_compteurs, epreuves
 
 router = Router(tags=["courses"])
 
+
+# --- Lecture publique ---
 
 @router.get("/courses", response=list[CourseCarteOut])
 def liste_courses(request):
@@ -25,3 +44,117 @@ def detail_course(request, uid: str):
         return 410, course
     course.epreuves = epreuves(course.categories.all())
     return 200, course
+
+
+# --- Gestion par le proprietaire : session, e-mail verifie, 404 si pas proprietaire ---
+
+def _recharger(request, course):
+    return course_du_proprietaire(request, course.uid)
+
+
+@router.get("/mes-courses", response=list[CourseProprietaireOut], auth=session)
+@membre_verifie
+def mes_courses(request):
+    return list(
+        Course.objects.de(request.user).select_related("dupliquee_de")
+        .prefetch_related("categories").order_by("-date_course", "nom")
+    )
+
+
+@router.post("/courses", response={201: CourseProprietaireOut}, auth=session)
+@membre_verifie
+def creer_course(request, donnees: CourseIn):
+    with erreurs_en_422():
+        course = services.creer_course(request.user, **donnees.dict())
+    return 201, _recharger(request, course)
+
+
+@router.get("/courses/{uid}/gestion", response=CourseProprietaireOut, auth=session)
+@membre_verifie
+def gestion_course(request, uid: str):
+    return course_du_proprietaire(request, uid)
+
+
+@router.patch("/courses/{uid}", response=CourseProprietaireOut, auth=session)
+@membre_verifie
+def modifier_course(request, uid: str, donnees: CourseModifIn):
+    course = course_du_proprietaire(request, uid)
+    with erreurs_en_422():
+        services.modifier_course(course, **donnees.dict(exclude_unset=True))
+    return _recharger(request, course)
+
+
+@router.post("/courses/{uid}/logo", response=CourseProprietaireOut, auth=session)
+@membre_verifie
+def envoyer_logo(request, uid: str, fichier: File[UploadedFile]):
+    course = course_du_proprietaire(request, uid)
+    with erreurs_en_422():
+        services.changer_logo(course, fichier)
+    return course
+
+
+@router.delete("/courses/{uid}/logo", response=CourseProprietaireOut, auth=session)
+@membre_verifie
+def supprimer_logo(request, uid: str):
+    return services.supprimer_logo(course_du_proprietaire(request, uid))
+
+
+def _publication(request, uid, publiee):
+    course = course_du_proprietaire(request, uid)
+    if course.publiee != publiee:
+        course.publiee = publiee
+        course.save(update_fields=["publiee", "modifie_le"])
+    return course
+
+
+@router.post("/courses/{uid}/publier", response=CourseProprietaireOut, auth=session)
+@membre_verifie
+def publier(request, uid: str):
+    return _publication(request, uid, True)
+
+
+@router.post("/courses/{uid}/depublier", response=CourseProprietaireOut, auth=session)
+@membre_verifie
+def depublier(request, uid: str):
+    return _publication(request, uid, False)
+
+
+@router.post("/courses/{uid}/dupliquer", response={201: CourseProprietaireOut}, auth=session)
+@membre_verifie
+def dupliquer(request, uid: str, donnees: DuplicationIn):
+    source = course_du_proprietaire(request, uid)
+    with erreurs_en_422():
+        course = services.dupliquer_course(source, request.user, **donnees.dict())
+    return 201, _recharger(request, course)
+
+
+@router.post("/courses/{uid}/categories", response={201: CategorieOut}, auth=session)
+@membre_verifie
+def creer_categorie(request, uid: str, donnees: CategorieIn):
+    course = course_du_proprietaire(request, uid)
+    with erreurs_en_422():
+        categorie = services.creer_categorie(course, **donnees.dict())
+    return 201, categorie
+
+
+@router.post("/courses/{uid}/categories/ordre", response=list[CategorieOut], auth=session)
+@membre_verifie
+def ordonner_categories(request, uid: str, donnees: OrdreIn):
+    course = course_du_proprietaire(request, uid)
+    with erreurs_en_422():
+        return services.ordonner_categories(course, donnees.ids)
+
+
+@router.patch("/categories/{id}", response=CategorieOut, auth=session)
+@membre_verifie
+def modifier_categorie(request, id: int, donnees: CategorieModifIn):
+    categorie = categorie_du_proprietaire(request, id)
+    with erreurs_en_422():
+        return services.modifier_categorie(categorie, **donnees.dict(exclude_unset=True))
+
+
+@router.delete("/categories/{id}", response={204: None}, auth=session)
+@membre_verifie
+def supprimer_categorie(request, id: int):
+    categorie_du_proprietaire(request, id).delete()
+    return 204, None

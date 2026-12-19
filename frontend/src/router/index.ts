@@ -51,6 +51,30 @@ export const routes: RouteRecordRaw[] = [
     meta: { titre: 'compte.titre', requiresAuth: true },
   },
   {
+    path: '/mes-courses',
+    name: 'mes-courses',
+    component: () => import('@/views/courses/MesCoursesVue.vue'),
+    meta: { titre: 'gestion.mes_courses', requiresVerifiedEmail: true },
+  },
+  {
+    path: '/mes-courses/nouvelle',
+    name: 'nouvelle-course',
+    component: () => import('@/views/courses/NouvelleCourseVue.vue'),
+    meta: { titre: 'gestion.creer', requiresVerifiedEmail: true },
+  },
+  {
+    path: '/mes-courses/:uid',
+    name: 'gestion-course',
+    component: () => import('@/views/courses/GestionCourseVue.vue'),
+    meta: { titre: 'gestion.mes_courses', requiresVerifiedEmail: true },
+  },
+  {
+    path: '/mes-courses/:uid/categories',
+    name: 'categories-course',
+    component: () => import('@/views/courses/CategoriesVue.vue'),
+    meta: { titre: 'categories.titre', requiresVerifiedEmail: true },
+  },
+  {
     path: '/courses/:uid',
     name: 'course',
     component: () => import('@/views/courses/CourseVue.vue'),

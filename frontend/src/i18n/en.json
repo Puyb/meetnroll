@@ -7,7 +7,8 @@
     "accueil": "Home",
     "connexion": "Log in",
     "langue": "Language",
-    "mon_compte": "My account"
+    "mon_compte": "My account",
+    "mes_courses": "My races"
   },
   "pied": {
     "confidentialite": "Privacy",
@@ -33,7 +34,10 @@
     "code": "Code received by email",
     "valider": "Confirm",
     "code_invalide": "This code is not valid.",
-    "erreur_chargement": "This page could not be loaded. Please try again in a moment."
+    "erreur_chargement": "This page could not be loaded. Please try again in a moment.",
+    "annuler": "Cancel",
+    "enregistrer": "Save",
+    "retour_vers": "← {page}"
   },
   "inscription": {
     "titre": "Create an account",
@@ -96,11 +100,109 @@
     "sexe_X": "Mixed",
     "sexe_aucun": "No restriction",
     "patins_quad": "Quad skates",
-    "patins_en_ligne": "Inline skates"
+    "patins_en_ligne": "Inline skates",
+    "patins_indifferent": "Any skates"
   },
   "en_preparation": {
     "titre": "Coming soon",
     "texte": "This page is coming to Meet and Roll very soon.",
     "retour_course": "Back to the race"
+  },
+  "gestion": {
+    "mes_courses": "My races",
+    "creer": "Create a race",
+    "aucune": "You have not created any race yet.",
+    "le": "On {date}",
+    "fermeture_le": "registrations close on {date}",
+    "modifier": "Edit",
+    "categories": "Categories",
+    "dupliquer": "Duplicate",
+    "voir": "View public page",
+    "depart": "Starting point",
+    "depart_zero": "Start from scratch",
+    "depart_copie": "From one of my races",
+    "choisir_source": "Choose a race",
+    "publier": "Publish",
+    "depublier": "Unpublish",
+    "gerer_categories": "Categories ({n})",
+    "logo": "Logo",
+    "ajouter_logo": "Add a logo",
+    "changer_logo": "Change the logo",
+    "supprimer_logo": "Remove the logo",
+    "logo_erreur": "This file could not be uploaded.",
+    "informations": "Details",
+    "enregistrer": "Save",
+    "enregistre": "Changes saved.",
+    "etat": {
+      "en_attente_activation": "Awaiting activation",
+      "activee_non_publiee": "Activated, not published",
+      "publiee": "Published",
+      "close": "Registrations closed",
+      "terminee": "Finished"
+    },
+    "bloc": {
+      "en_attente": "The Meet and Roll admin has been notified: they will check and activate your race.",
+      "publiee_apres_activation": "It is already published: it will appear on the site as soon as it is activated.",
+      "activee_non_publiee": "Your race is activated. Publish it when it is ready so that it appears on the site.",
+      "visible": "Your race is visible on the site.",
+      "terminee": "This race is over: it no longer appears on the site. Duplicate it for the next edition."
+    },
+    "lien": {
+      "officiel": "I am part of the official organisation",
+      "benevole": "I am a volunteer or fan of the race",
+      "autre": "Other"
+    },
+    "champ": {
+      "nom": "Race name",
+      "uid": "Identifier (page address)",
+      "organisateur": "Organiser",
+      "lien_organisation": "Your relationship with the organisation",
+      "ville": "City",
+      "pays": "Country",
+      "url": "Race website",
+      "url_inscription": "Link to official registrations (optional)",
+      "description": "Description",
+      "date_course": "Race date",
+      "date_fermeture": "Registration closing date",
+      "date_age": "Age reference date (optional)"
+    },
+    "aide": {
+      "uid": "Page address: /courses/{uid}. Tip: include the year.",
+      "lien_organisation": "Helps the admin validate your race.",
+      "date_fermeture": "Registrations are closed from this day on.",
+      "date_age": "Defaults to the race date.",
+      "duplication": "Details, logo and categories are copied. Enter the new dates; listings are not carried over.",
+      "activation": "The race will be checked by the Meet and Roll admin before it appears on the site."
+    }
+  },
+  "categories": {
+    "titre": "Categories",
+    "ajouter": "Add a category",
+    "modifier": "Edit the category",
+    "supprimer": "Delete",
+    "aucune": "No categories yet. A race without categories is still valid.",
+    "sans_epreuve": "No event",
+    "monter": "Move up",
+    "descendre": "Move down",
+    "confirmer_suppression": "Delete the category “{nom}”? It will be removed from the listings that target it.",
+    "erreur_ordre": "The order could not be saved.",
+    "aucun_membre_eligible": "No member can be eligible: Meet and Roll is for adults only.",
+    "champ": {
+      "nom": "Name",
+      "code": "Code",
+      "epreuve": "Event",
+      "min_equipiers": "Minimum skaters",
+      "max_equipiers": "Maximum skaters",
+      "min_age": "Minimum age",
+      "max_age": "Maximum age",
+      "sexe": "Sex",
+      "patins": "Skates",
+      "description": "Additional rules"
+    },
+    "aide": {
+      "generale": "Drag and drop the categories (or use the arrows) to reorder them within an event. Only simple rules (age, sex, skates) are checked by the site.",
+      "epreuve": "Groups categories, for example 24h, 12h or 6h.",
+      "description": "Finer rules (average age, number of women, etc.) go here: they are displayed but not checked."
+    }
   }
 }

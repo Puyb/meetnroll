@@ -104,6 +104,8 @@ STATICFILES_DIRS = [d for d in [BASE_DIR / "frontend_dist"] if d.is_dir()]
 ADMIN_EMAILS: list[str] = []
 
 MEDIA_URL = "/media/"
+# Taille maximale d'une image envoyee (logo de course, photo de profil). nginx : 10 Mo.
+TAILLE_MAX_IMAGE = 5 * 1024 * 1024
 MEDIA_ROOT = BASE_DIR / "media"
 
 # Domaine et cookies : valeurs par defaut (meet.enduroller.fr, HTTPS), recalculees

@@ -294,3 +294,18 @@ msgid "%(n)d équipe a des places"
 msgid_plural "%(n)d équipes ont des places"
 msgstr[0] "%(n)d team has open spots"
 msgstr[1] "%(n)d teams have open spots"
+
+msgid "Cet identifiant est déjà utilisé par une autre course."
+msgstr "This identifier is already used by another race."
+
+msgid "La date de la course est déjà passée."
+msgstr "The race date is already past."
+
+msgid "Image trop lourde (5 Mo au maximum)."
+msgstr "Image too large (5 MB maximum)."
+
+msgid "Ce code est déjà utilisé dans cette course."
+msgstr "This code is already used in this race."
+
+msgid "Liste de catégories invalide."
+msgstr "Invalid list of categories."

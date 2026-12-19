@@ -14,7 +14,15 @@ const auth = useAuthStore()
         Meet and Roll
       </RouterLink>
       <nav class="mnr-navigation">
-        <!-- Liens « Mes courses », « Mon espace », « Mes messages » ajoutés avec leurs tâches -->
+        <!-- Liens « Mon espace » et « Mes messages » ajoutés avec leurs tâches -->
+        <RouterLink
+          v-if="auth.connecte"
+          to="/mes-courses"
+          class="mnr-connexion"
+          data-test="mes-courses"
+        >
+          {{ t('entete.mes_courses') }}
+        </RouterLink>
         <RouterLink v-if="auth.connecte" to="/compte" class="mnr-connexion" data-test="mon-compte">
           {{ t('entete.mon_compte') }}
         </RouterLink>

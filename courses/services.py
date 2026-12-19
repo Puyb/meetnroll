@@ -1,0 +1,163 @@
+"""Creation, modification et duplication des courses par leur proprietaire (fiche 1.3).
+
+Les fonctions levent une ``django.core.exceptions.ValidationError`` par champ ; l'API la
+convertit en 422 (``erreurs_validation``).
+"""
+import os
+
+from django import forms
+from django.conf import settings
+from django.core.exceptions import ValidationError
+from django.core.files.base import ContentFile
+from django.db import transaction
+from django.db.models import Max
+from django.utils.translation import gettext as _
+
+from .models import Categorie, Course, aujourd_hui
+
+CHAMPS_COPIES = ("organisateur", "ville", "pays", "url", "url_inscription", "description",
+                 "lien_organisation")
+CHAMPS_CATEGORIE = ("nom", "code", "epreuve", "ordre", "min_equipiers", "max_equipiers",
+                    "min_age", "max_age", "sexe", "patins", "description")
+
+
+def _valider(objet, exclure=(), date_future=False):
+    """full_clean, plus a la creation une date de course non passee ; toutes les erreurs
+    sont remontees ensemble.
+
+    Contraintes de base non revalidees : clean() les couvre deja, avec des erreurs par champ.
+    """
+    erreurs = {}
+    try:
+        objet.full_clean(exclude=list(exclure), validate_constraints=False)
+    except ValidationError as erreur:
+        erreurs = erreur.update_error_dict(erreurs)
+    if date_future and objet.date_course and objet.date_course < aujourd_hui():
+        erreurs.setdefault("date_course", []).append(
+            _("La date de la course est déjà passée.")
+        )
+    if erreurs:
+        raise ValidationError(erreurs)
+
+
+@transaction.atomic
+def creer_course(proprietaire, **champs) -> Course:
+    """Nouvelle course, inactive et non publiee : l'admin est prevenu (fiche 1.2)."""
+    course = Course(proprietaire=proprietaire, active=False, publiee=False, **champs)
+    _valider(course, exclure=["logo"], date_future=True)
+    course.save()
+    return course
+
+
+@transaction.atomic
+def modifier_course(course, **champs) -> Course:
+    for champ, valeur in champs.items():
+        setattr(course, champ, valeur)
+    _valider(course, exclure=["logo"])
+    course.save()
+    return course
+
+
+def changer_logo(course, fichier) -> Course:
+    """Remplace le logo apres avoir verifie que le fichier est bien une image."""
+    if fichier.size > settings.TAILLE_MAX_IMAGE:
+        raise ValidationError({"fichier": _("Image trop lourde (5 Mo au maximum).")})
+    try:
+        forms.ImageField().clean(fichier)
+    except ValidationError as erreur:
+        raise ValidationError({"fichier": erreur.messages}) from erreur
+    fichier.seek(0)
+    ancien = course.logo.name if course.logo else None
+    course.logo.save(os.path.basename(fichier.name), fichier, save=False)
+    course.save(update_fields=["logo", "modifie_le"])
+    if ancien and ancien != course.logo.name:
+        course.logo.storage.delete(ancien)
+    return course
+
+
+def supprimer_logo(course) -> Course:
+    if course.logo:
+        course.logo.delete(save=False)
+        course.logo = None
+        course.save(update_fields=["logo", "modifie_le"])
+    return course
+
+
+@transaction.atomic
+def dupliquer_course(source, proprietaire, nom, uid, date_course, date_fermeture_inscriptions,
+                     date_age=None) -> Course:
+    """Copie la course et ses categories, sauf les dates, l'uid, l'etat et la cle enduroller.
+
+    Les annonces et les conversations ne sont jamais copiees. Le fichier du logo est copie :
+    supprimer le logo de l'une n'affecte pas l'autre.
+    """
+    course = Course(
+        proprietaire=proprietaire,
+        nom=nom,
+        uid=uid,
+        date_course=date_course,
+        date_fermeture_inscriptions=date_fermeture_inscriptions,
+        date_age=date_age,
+        active=False,
+        publiee=False,
+        modele=False,
+        dupliquee_de=source,
+        **{champ: getattr(source, champ) for champ in CHAMPS_COPIES},
+    )
+    _valider(course, exclure=["logo"], date_future=True)
+    if source.logo:
+        with source.logo.open("rb") as original:
+            contenu = ContentFile(original.read())
+        course.logo.save(os.path.basename(source.logo.name), contenu, save=False)
+    course.save()
+    Categorie.objects.bulk_create(
+        Categorie(course=course, **{champ: getattr(c, champ) for champ in CHAMPS_CATEGORIE})
+        for c in source.categories.order_by("ordre", "pk")
+    )
+    return course
+
+
+def _code_unique(categorie):
+    doublon = Categorie.objects.filter(course=categorie.course, code=categorie.code)
+    if categorie.pk:
+        doublon = doublon.exclude(pk=categorie.pk)
+    if doublon.exists():
+        raise ValidationError({"code": _("Ce code est déjà utilisé dans cette course.")})
+
+
+@transaction.atomic
+def creer_categorie(course, **champs) -> Categorie:
+    if champs.get("ordre") is None:
+        dernier = course.categories.aggregate(m=Max("ordre"))["m"]
+        champs["ordre"] = 0 if dernier is None else dernier + 1
+    categorie = Categorie(course=course, **champs)
+    _valider(categorie)
+    _code_unique(categorie)
+    categorie.save()
+    return categorie
+
+
+@transaction.atomic
+def modifier_categorie(categorie, **champs) -> Categorie:
+    for champ, valeur in champs.items():
+        setattr(categorie, champ, valeur)
+    _valider(categorie)
+    _code_unique(categorie)
+    categorie.save()
+    return categorie
+
+
+@transaction.atomic
+def ordonner_categories(course, ids: list[int]) -> list[Categorie]:
+    """Reecrit ``ordre`` selon la liste ; les categories absentes passent apres, dans leur ordre."""
+    categories = {c.pk: c for c in course.categories.select_for_update()}
+    inconnus = [i for i in ids if i not in categories]
+    if inconnus or len(set(ids)) != len(ids):
+        raise ValidationError({"ids": _("Liste de catégories invalide.")})
+    restantes = sorted((c for pk, c in categories.items() if pk not in ids),
+                       key=lambda c: (c.ordre, c.pk))
+    ordonnees = [categories[i] for i in ids] + restantes
+    for position, categorie in enumerate(ordonnees):
+        categorie.ordre = position
+    Categorie.objects.bulk_update(ordonnees, ["ordre"])
+    return ordonnees

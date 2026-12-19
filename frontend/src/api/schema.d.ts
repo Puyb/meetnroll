@@ -55,7 +55,8 @@ export interface paths {
          */
         get: operations["courses_api_liste_courses"];
         put?: never;
-        post?: never;
+        /** Creer Course */
+        post: operations["courses_api_creer_course"];
         delete?: never;
         options?: never;
         head?: never;
@@ -79,7 +80,163 @@ export interface paths {
         delete?: never;
         options?: never;
         head?: never;
+        /** Modifier Course */
+        patch: operations["courses_api_modifier_course"];
+        trace?: never;
+    };
+    "/api/v1/mes-courses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Mes Courses */
+        get: operations["courses_api_mes_courses"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{uid}/gestion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Gestion Course */
+        get: operations["courses_api_gestion_course"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{uid}/logo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Envoyer Logo */
+        post: operations["courses_api_envoyer_logo"];
+        /** Supprimer Logo */
+        delete: operations["courses_api_supprimer_logo"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{uid}/publier": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Publier */
+        post: operations["courses_api_publier"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{uid}/depublier": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Depublier */
+        post: operations["courses_api_depublier"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{uid}/dupliquer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Dupliquer */
+        post: operations["courses_api_dupliquer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{uid}/categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Creer Categorie */
+        post: operations["courses_api_creer_categorie"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{uid}/categories/ordre": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Ordonner Categories */
+        post: operations["courses_api_ordonner_categories"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/categories/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Supprimer Categorie */
+        delete: operations["courses_api_supprimer_categorie"];
+        options?: never;
+        head?: never;
+        /** Modifier Categorie */
+        patch: operations["courses_api_modifier_categorie"];
         trace?: never;
     };
 }
@@ -141,6 +298,150 @@ export interface components {
             nb_equipiers: number;
             /** Nb Equipes */
             nb_equipes: number;
+        };
+        /** CategorieOut */
+        CategorieOut: {
+            /** Id */
+            id: number;
+            /** Nom */
+            nom: string;
+            /** Code */
+            code: string;
+            /** Epreuve */
+            epreuve: string;
+            /** Ordre */
+            ordre: number;
+            /** Min Equipiers */
+            min_equipiers: number;
+            /** Max Equipiers */
+            max_equipiers: number;
+            /** Min Age */
+            min_age: number | null;
+            /** Max Age */
+            max_age: number | null;
+            /**
+             * Sexe
+             * @enum {string}
+             */
+            sexe: "" | "H" | "F" | "HX" | "FX" | "X";
+            /**
+             * Patins
+             * @enum {string}
+             */
+            patins: "indifferent" | "en_ligne" | "quad";
+            /** Description */
+            description: string;
+            /** Aucun Membre Eligible */
+            aucun_membre_eligible: boolean;
+        };
+        /** CourseProprietaireOut */
+        CourseProprietaireOut: {
+            /** Nom */
+            nom: string;
+            /** Uid */
+            uid: string;
+            /** Organisateur */
+            organisateur: string;
+            /** Ville */
+            ville: string;
+            /** Pays */
+            pays: string;
+            /** Url */
+            url: string;
+            /** Url Inscription */
+            url_inscription: string;
+            /** Description */
+            description: string;
+            /**
+             * Lien Organisation
+             * @enum {string}
+             */
+            lien_organisation: "officiel" | "benevole" | "autre";
+            /**
+             * Date Course
+             * Format: date
+             */
+            date_course: string;
+            /**
+             * Date Fermeture Inscriptions
+             * Format: date
+             */
+            date_fermeture_inscriptions: string;
+            /** Date Age */
+            date_age: string | null;
+            /** Logo */
+            logo: string | null;
+            /** Active */
+            active: boolean;
+            /** Publiee */
+            publiee: boolean;
+            /**
+             * Periode
+             * @enum {string}
+             */
+            periode: "ouverte" | "close" | "terminee";
+            /** Visible */
+            visible: boolean;
+            dupliquee_de: components["schemas"]["CourseResumeOut"] | null;
+            /** Categories */
+            categories: components["schemas"]["CategorieOut"][];
+            /**
+             * Etat Affiche
+             * @enum {string}
+             */
+            etat_affiche: "en_attente_activation" | "activee_non_publiee" | "publiee" | "close" | "terminee";
+        };
+        /** CourseResumeOut */
+        CourseResumeOut: {
+            /** Uid */
+            uid: string;
+            /** Nom */
+            nom: string;
+        };
+        /** CourseIn */
+        CourseIn: {
+            /** Nom */
+            nom: string;
+            /** Uid */
+            uid: string;
+            /** Organisateur */
+            organisateur: string;
+            /** Ville */
+            ville: string;
+            /**
+             * Pays
+             * @default FR
+             */
+            pays: string;
+            /** Url */
+            url: string;
+            /**
+             * Url Inscription
+             * @default
+             */
+            url_inscription: string;
+            /**
+             * Description
+             * @default
+             */
+            description: string;
+            /**
+             * Lien Organisation
+             * @enum {string}
+             */
+            lien_organisation: "officiel" | "benevole" | "autre";
+            /**
+             * Date Course
+             * Format: date
+             */
+            date_course: string;
+            /**
+             * Date Fermeture Inscriptions
+             * Format: date
+             */
+            date_fermeture_inscriptions: string;
+            /** Date Age */
+            date_age?: string | null;
         };
         /** CategoriePublicOut */
         CategoriePublicOut: {
@@ -228,6 +529,125 @@ export interface components {
              * @enum {string}
              */
             periode: "ouverte" | "close" | "terminee";
+        };
+        /**
+         * CourseModifIn
+         * @description Tous les champs sont facultatifs. ``active``, ``proprietaire``, ``modele``,
+         *     ``dupliquee_de`` et ``enduroller_key`` ne sont pas modifiables (ignores s'ils sont envoyes).
+         */
+        CourseModifIn: {
+            /** Nom */
+            nom?: string | null;
+            /** Uid */
+            uid?: string | null;
+            /** Organisateur */
+            organisateur?: string | null;
+            /** Ville */
+            ville?: string | null;
+            /** Pays */
+            pays?: string | null;
+            /** Url */
+            url?: string | null;
+            /** Url Inscription */
+            url_inscription?: string | null;
+            /** Description */
+            description?: string | null;
+            /** Lien Organisation */
+            lien_organisation?: ("officiel" | "benevole" | "autre") | null;
+            /** Date Course */
+            date_course?: string | null;
+            /** Date Fermeture Inscriptions */
+            date_fermeture_inscriptions?: string | null;
+            /** Date Age */
+            date_age?: string | null;
+        };
+        /** DuplicationIn */
+        DuplicationIn: {
+            /** Nom */
+            nom: string;
+            /** Uid */
+            uid: string;
+            /**
+             * Date Course
+             * Format: date
+             */
+            date_course: string;
+            /**
+             * Date Fermeture Inscriptions
+             * Format: date
+             */
+            date_fermeture_inscriptions: string;
+            /** Date Age */
+            date_age?: string | null;
+        };
+        /** CategorieIn */
+        CategorieIn: {
+            /** Nom */
+            nom: string;
+            /** Code */
+            code: string;
+            /**
+             * Epreuve
+             * @default
+             */
+            epreuve: string;
+            /** Ordre */
+            ordre?: number | null;
+            /** Min Equipiers */
+            min_equipiers: number;
+            /** Max Equipiers */
+            max_equipiers: number;
+            /** Min Age */
+            min_age?: number | null;
+            /** Max Age */
+            max_age?: number | null;
+            /**
+             * Sexe
+             * @default
+             * @enum {string}
+             */
+            sexe: "" | "H" | "F" | "HX" | "FX" | "X";
+            /**
+             * Patins
+             * @default indifferent
+             * @enum {string}
+             */
+            patins: "indifferent" | "en_ligne" | "quad";
+            /**
+             * Description
+             * @default
+             */
+            description: string;
+        };
+        /** OrdreIn */
+        OrdreIn: {
+            /** Ids */
+            ids: number[];
+        };
+        /** CategorieModifIn */
+        CategorieModifIn: {
+            /** Nom */
+            nom?: string | null;
+            /** Code */
+            code?: string | null;
+            /** Epreuve */
+            epreuve?: string | null;
+            /** Ordre */
+            ordre?: number | null;
+            /** Min Equipiers */
+            min_equipiers?: number | null;
+            /** Max Equipiers */
+            max_equipiers?: number | null;
+            /** Min Age */
+            min_age?: number | null;
+            /** Max Age */
+            max_age?: number | null;
+            /** Sexe */
+            sexe?: ("" | "H" | "F" | "HX" | "FX" | "X") | null;
+            /** Patins */
+            patins?: ("indifferent" | "en_ligne" | "quad") | null;
+            /** Description */
+            description?: string | null;
         };
     };
     responses: never;
@@ -322,6 +742,30 @@ export interface operations {
             };
         };
     };
+    courses_api_creer_course: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CourseIn"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseProprietaireOut"];
+                };
+            };
+        };
+    };
     courses_api_detail_course: {
         parameters: {
             query?: never;
@@ -349,6 +793,296 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CourseTermineeOut"];
+                };
+            };
+        };
+    };
+    courses_api_modifier_course: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                uid: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CourseModifIn"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseProprietaireOut"];
+                };
+            };
+        };
+    };
+    courses_api_mes_courses: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseProprietaireOut"][];
+                };
+            };
+        };
+    };
+    courses_api_gestion_course: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                uid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseProprietaireOut"];
+                };
+            };
+        };
+    };
+    courses_api_envoyer_logo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                uid: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /**
+                     * Fichier
+                     * Format: binary
+                     */
+                    fichier: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseProprietaireOut"];
+                };
+            };
+        };
+    };
+    courses_api_supprimer_logo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                uid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseProprietaireOut"];
+                };
+            };
+        };
+    };
+    courses_api_publier: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                uid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseProprietaireOut"];
+                };
+            };
+        };
+    };
+    courses_api_depublier: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                uid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseProprietaireOut"];
+                };
+            };
+        };
+    };
+    courses_api_dupliquer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                uid: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DuplicationIn"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseProprietaireOut"];
+                };
+            };
+        };
+    };
+    courses_api_creer_categorie: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                uid: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CategorieIn"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CategorieOut"];
+                };
+            };
+        };
+    };
+    courses_api_ordonner_categories: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                uid: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OrdreIn"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CategorieOut"][];
+                };
+            };
+        };
+    };
+    courses_api_supprimer_categorie: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    courses_api_modifier_categorie: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CategorieModifIn"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CategorieOut"];
                 };
             };
         };

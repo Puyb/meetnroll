@@ -36,7 +36,7 @@ Lint Python : `ruff check .` (config `ruff.toml`). La CI (`.github/workflows/ci.
 
 Le service `mail-in` (relève IMAP, fiche 3.4) n'est déclaré que sous le profil compose `mail-in`. Les tâches planifiées sont des commandes `manage.py` lancées par le service `cron` (supercronic + `deploy/crontab`).
 
-Pièges déjà rencontrés : `docker compose up --build` qui ne reconstruit pas toujours l'image avant de répondre (vérifier le code dans le conteneur en cas de comportement « ancien ») ; redis-py est épinglé en 5.2 (la v8 casse channels_redis) ; PrimeVue est épinglé en 4.5 (MIT ; la v5 est sous licence commerciale PrimeUI) ; TypeScript reste en 5.x (la v7 casse l'outillage) ; dans les tests Vitest, `fetch` est simulé via `vi.stubGlobal` (le client openapi-fetch le résout à chaque appel).
+Pièges déjà rencontrés : `docker compose up --build` qui ne reconstruit pas toujours l'image avant de répondre (vérifier le code dans le conteneur en cas de comportement « ancien ») ; redis-py est épinglé en 5.2 (la v8 casse channels_redis) ; PrimeVue est épinglé en 4.5 (MIT ; la v5 est sous licence commerciale PrimeUI) ; TypeScript reste en 5.x (la v7 casse l'outillage) ; dans les tests Vitest, `fetch` est simulé par `simulerFetch` (`tests/aides.ts`, via `vi.stubGlobal` : le client openapi-fetch le résout à chaque appel), et `tests/setup.ts` fournit `matchMedia` et `ResizeObserver`, absents de jsdom mais utilisés par PrimeVue ; le Select de PrimeVue traite la valeur `''` comme « aucune sélection » (passer par une valeur sentinelle).
 
 ## Pile et projet de référence
 

@@ -66,6 +66,7 @@ class Course(models.Model):
     nom = models.CharField(_("nom"), max_length=200)
     uid = models.SlugField(
         _("identifiant"), max_length=100, unique=True, validators=[valide_uid_course],
+        error_messages={"unique": _("Cet identifiant est déjà utilisé par une autre course.")},
         help_text=_("Utilisé dans l'adresse de la page, par exemple 24h-du-mans-2027."),
     )
     organisateur = models.CharField(_("organisateur"), max_length=200)

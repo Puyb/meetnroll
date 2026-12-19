@@ -4,11 +4,15 @@
   exige sur les methodes modifiantes, meme pour un visiteur anonyme.
 - ``session`` : membre connecte (cookie de session) ; CSRF exige sur les methodes modifiantes.
 - ``membre_verifie`` : decorateur qui refuse (403) un compte dont l'e-mail n'est pas verifie.
-- ``erreur_champ`` : erreur de validation metier (422) rattachee a un champ du formulaire.
+- ``erreur_champ`` : erreur de validation metier (422) rattachee a un champ du formulaire ;
+  ``erreurs_validation`` convertit celles de ``full_clean()``.
 """
+from contextlib import contextmanager
 from functools import wraps
 
 from django.conf import settings
+from django.core.exceptions import NON_FIELD_ERRORS
+from django.core.exceptions import ValidationError as DjangoValidationError
 from django.http import Http404
 from ninja.errors import HttpError, ValidationError
 from ninja.openapi.views import openapi_json
@@ -47,6 +51,24 @@ def membre_verifie(vue):
 def erreur_champ(champ: str, message: str, type: str = "value_error") -> ValidationError:
     """A lever dans une vue : ``raise erreur_champ("nom", "Ce nom est deja pris")``."""
     return ValidationError([{"loc": ["body", champ], "msg": message, "type": type}])
+
+
+def erreurs_validation(erreur) -> ValidationError:
+    """Convertit une ValidationError de Django (full_clean) en 422 par champ."""
+    details = []
+    for champ, messages in erreur.message_dict.items():
+        nom = "__all__" if champ == NON_FIELD_ERRORS else champ
+        details += [{"loc": ["body", nom], "msg": str(m), "type": "value_error"} for m in messages]
+    return ValidationError(details)
+
+
+@contextmanager
+def erreurs_en_422():
+    """``with erreurs_en_422(): service(...)`` : les erreurs de full_clean deviennent des 422."""
+    try:
+        yield
+    except DjangoValidationError as erreur:
+        raise erreurs_validation(erreur) from erreur
 
 
 def docs_seulement_en_debug(vue):

@@ -66,3 +66,157 @@ class CourseTermineeOut(Schema):
     nom: str
     date_course: datetime.date
     periode: Periode
+
+
+# --- Gestion par le proprietaire (fiche 1.3) ---
+
+LienOrganisation = Literal["officiel", "benevole", "autre"]
+Mixite = Literal["", "H", "F", "HX", "FX", "X"]
+Patins = Literal["indifferent", "en_ligne", "quad"]
+EtatAffiche = Literal["en_attente_activation", "activee_non_publiee", "publiee", "close",
+                      "terminee"]
+
+
+def etat_affiche(course) -> str:
+    if course.terminee:
+        return "terminee"
+    if not course.active:
+        return "en_attente_activation"
+    if not course.publiee:
+        return "activee_non_publiee"
+    if course.periode == course.Periode.CLOSE:
+        return "close"
+    return "publiee"
+
+
+class CategorieIn(Schema):
+    nom: str
+    code: str
+    epreuve: str = ""
+    ordre: int | None = None
+    min_equipiers: int
+    max_equipiers: int
+    min_age: int | None = None
+    max_age: int | None = None
+    sexe: Mixite = ""
+    patins: Patins = "indifferent"
+    description: str = ""
+
+
+class CategorieModifIn(Schema):
+    nom: str | None = None
+    code: str | None = None
+    epreuve: str | None = None
+    ordre: int | None = None
+    min_equipiers: int | None = None
+    max_equipiers: int | None = None
+    min_age: int | None = None
+    max_age: int | None = None
+    sexe: Mixite | None = None
+    patins: Patins | None = None
+    description: str | None = None
+
+
+class CategorieOut(Schema):
+    id: int
+    nom: str
+    code: str
+    epreuve: str
+    ordre: int
+    min_equipiers: int
+    max_equipiers: int
+    min_age: int | None
+    max_age: int | None
+    sexe: Mixite
+    patins: Patins
+    description: str
+    aucun_membre_eligible: bool
+
+
+class OrdreIn(Schema):
+    ids: list[int]
+
+
+class CourseIn(Schema):
+    nom: str
+    uid: str
+    organisateur: str
+    ville: str
+    pays: str = "FR"
+    url: str
+    url_inscription: str = ""
+    description: str = ""
+    lien_organisation: LienOrganisation
+    date_course: datetime.date
+    date_fermeture_inscriptions: datetime.date
+    date_age: datetime.date | None = None
+
+
+class CourseModifIn(Schema):
+    """Tous les champs sont facultatifs. ``active``, ``proprietaire``, ``modele``,
+    ``dupliquee_de`` et ``enduroller_key`` ne sont pas modifiables (ignores s'ils sont envoyes)."""
+
+    nom: str | None = None
+    uid: str | None = None
+    organisateur: str | None = None
+    ville: str | None = None
+    pays: str | None = None
+    url: str | None = None
+    url_inscription: str | None = None
+    description: str | None = None
+    lien_organisation: LienOrganisation | None = None
+    date_course: datetime.date | None = None
+    date_fermeture_inscriptions: datetime.date | None = None
+    date_age: datetime.date | None = None
+
+
+class DuplicationIn(Schema):
+    nom: str
+    uid: str
+    date_course: datetime.date
+    date_fermeture_inscriptions: datetime.date
+    date_age: datetime.date | None = None
+
+
+class CourseResumeOut(Schema):
+    uid: str
+    nom: str
+
+
+class CourseProprietaireOut(Schema):
+    nom: str
+    uid: str
+    organisateur: str
+    ville: str
+    pays: str
+    url: str
+    url_inscription: str
+    description: str
+    lien_organisation: LienOrganisation
+    date_course: datetime.date
+    date_fermeture_inscriptions: datetime.date
+    date_age: datetime.date | None
+    logo: str | None
+    active: bool
+    publiee: bool
+    periode: Periode
+    visible: bool
+    dupliquee_de: CourseResumeOut | None
+    categories: list[CategorieOut]
+    etat_affiche: EtatAffiche
+
+    @staticmethod
+    def resolve_logo(course):
+        return url_logo(course)
+
+    @staticmethod
+    def resolve_pays(course):
+        return course.pays.code or ""
+
+    @staticmethod
+    def resolve_categories(course):
+        return sorted(course.categories.all(), key=lambda c: (c.ordre, c.nom))
+
+    @staticmethod
+    def resolve_etat_affiche(course):
+        return etat_affiche(course)

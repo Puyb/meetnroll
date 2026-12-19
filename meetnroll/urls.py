@@ -31,6 +31,12 @@ urlpatterns = [
     path("api/v1/", api.urls),
 ]
 
+if settings.DEBUG:
+    # En developpement (runserver) ; en production, uwsgi sert /media (docker-start.sh).
+    from django.conf.urls.static import static
+
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
 if "debug_toolbar" in settings.INSTALLED_APPS:
     urlpatterns += [path("__debug__/", include("debug_toolbar.urls"))]
 
