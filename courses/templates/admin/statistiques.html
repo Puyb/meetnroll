@@ -1,0 +1,49 @@
+{% extends "admin/base_site.html" %}{% load i18n %}
+{% block breadcrumbs %}<div class="breadcrumbs"><a href="{% url 'admin:index' %}">{% translate "Accueil" %}</a> › {% translate "Statistiques" %}</div>{% endblock %}
+{% block content %}
+<div id="content-main">
+  <h2>{% translate "Comptes et profils" %}</h2>
+  <table>
+    <tr><th>{% translate "Comptes" %}</th><td>{{ stats.comptes }}</td><td>{% blocktranslate with n=stats.comptes_verifies %}dont {{ n }} vérifiés{% endblocktranslate %}</td><td>{% blocktranslate with n=stats.comptes_30j %}{{ n }} créés en 30 jours{% endblocktranslate %}</td></tr>
+    <tr><th>{% translate "Profils d'équipiers" %}</th><td>{{ stats.profils_equipiers }}</td><th>{% translate "Profils d'équipes" %}</th><td>{{ stats.profils_equipes }}</td></tr>
+  </table>
+  <h2>{% translate "Courses" %}</h2>
+  <table>
+    <tr><th>{% translate "En attente d'activation" %}</th><th>{% translate "Activées non publiées" %}</th><th>{% translate "Ouvertes" %}</th><th>{% translate "Closes" %}</th><th>{% translate "Terminées" %}</th></tr>
+    <tr><td>{{ stats.courses.en_attente }}</td><td>{{ stats.courses.activee_non_publiee }}</td><td>{{ stats.courses.ouverte }}</td><td>{{ stats.courses.close }}</td><td>{{ stats.courses.terminee }}</td></tr>
+  </table>
+  <h2>{% translate "Annonces actives" %}</h2>
+  <table>
+    <tr><th></th><th>{% translate "Publiques" %}</th><th>{% translate "Privées" %}</th></tr>
+    <tr><th>{% translate "Équipiers" %}</th><td>{{ stats.equipiers_publics }}</td><td>{{ stats.equipiers_prives }}</td></tr>
+    <tr><th>{% translate "Équipes" %}</th><td>{{ stats.equipes_publiques }}</td><td>{{ stats.equipes_privees }}</td></tr>
+    <tr><th>{% translate "Places offertes" %}</th><td colspan="2">{{ stats.places }}</td></tr>
+  </table>
+  <h2>{% translate "Conversations" %}</h2>
+  <table>
+    <tr><th>{% translate "Créées en 30 jours" %}</th><td>{{ stats.conversations_30j }}</td></tr>
+    <tr><th>{% translate "Ouvertes" %}</th><td>{{ stats.conversations.ouverte }}</td></tr>
+    <tr><th>{% translate "Conclues" %}</th><td>{{ stats.conclues }} ({% blocktranslate with n=stats.conclues_30j %}{{ n }} en 30 jours{% endblocktranslate %})</td></tr>
+    <tr><th>{% translate "Refusées" %}</th><td>{{ stats.conversations.refusee }}</td></tr>
+  </table>
+  <h2>{% translate "Modération et e-mails" %}</h2>
+  <table>
+    <tr><th>{% translate "Signalements en attente" %}</th><td>{{ stats.signalements_en_attente }}</td></tr>
+    <tr><th>{% translate "Annonces suspendues" %}</th><td>{{ stats.annonces_suspendues }}</td></tr>
+    <tr><th>{% translate "Comptes bannis" %}</th><td>{{ stats.comptes_bannis }}</td></tr>
+    <tr><th>{% translate "E-mails envoyés en 30 jours" %}</th><td>{{ stats.mails_envoyes_30j }}</td></tr>
+    <tr><th>{% translate "E-mails en échec (dont bounces)" %}</th><td>{{ stats.mails_echec_30j }}</td></tr>
+    <tr><th>{% translate "Réponses reçues par e-mail en 30 jours" %}</th><td>{{ stats.reponses_email_30j }}</td></tr>
+  </table>
+  <h2>{% translate "Par course" %}</h2>
+  <table>
+    <thead><tr><th>{% translate "Course" %}</th><th>{% translate "Propriétaire" %}</th><th>{% translate "Date" %}</th><th>{% translate "État" %}</th><th>{% translate "Équipiers" %}</th><th>{% translate "Équipes" %}</th><th>{% translate "Places" %}</th><th>{% translate "Conversations" %}</th><th>{% translate "Conclues" %}</th><th></th></tr></thead>
+    <tbody>{% for l in courses %}
+      <tr><td><a href="{% url 'admin:courses_course_change' l.course.pk %}">{{ l.course.nom }}</a></td>
+        <td>{% if l.course.proprietaire %}<a href="{% url 'admin:comptes_user_change' l.course.proprietaire_id %}">{{ l.course.proprietaire.email }}</a>{% else %}—{% endif %}</td>
+        <td>{{ l.course.date_course|date:"d/m/Y" }}</td><td>{{ l.etat }}</td><td>{{ l.equipiers }}</td><td>{{ l.equipes }}</td><td>{{ l.places }}</td><td>{{ l.conversations }}</td><td>{{ l.conclues }}</td>
+        <td><a href="/mes-courses/{{ l.course.uid }}/statistiques">{% translate "Tableau de bord" %}</a></td></tr>
+    {% empty %}<tr><td colspan="10">{% translate "Aucune course." %}</td></tr>{% endfor %}</tbody>
+  </table>
+</div>
+{% endblock %}

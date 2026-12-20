@@ -5,6 +5,7 @@ from collections import Counter, OrderedDict
 
 from django.db.models import Count, Sum
 from django.db.models.functions import TruncWeek
+from django.utils.translation import gettext_lazy as _
 
 from annonces.choix import StatutAnnonce
 from courses.eligibilite import date_reference, eligibilite
@@ -130,3 +131,103 @@ def en_csv(donnees) -> str:
         ecrire([s["semaine"].isoformat(), s["annonces_equipiers"], s["annonces_equipes"],
                 s["conversations"], s["conclues"]])
     return sortie.getvalue()
+
+
+# --- Statistiques globales de l'admin (fiche 8.5) ---
+
+LIBELLES_ETATS = {
+    "en_attente": _("En attente d'activation"), "activee_non_publiee": _("Activée non publiée"),
+    "ouverte": _("Ouverte"), "close": _("Close"), "terminee": _("Terminée"),
+}
+
+
+def etat_course(course, aujourd):
+    if not course.active:
+        return "en_attente"
+    if course.date_course < aujourd:
+        return "terminee"
+    if not course.publiee:
+        return "activee_non_publiee"
+    return "ouverte" if course.inscriptions_ouvertes else "close"
+
+
+def statistiques_globales() -> dict:
+    import datetime as dt
+
+    from allauth.account.models import EmailAddress
+    from django.utils import timezone
+
+    from annonces.models import AnnonceEquipe, AnnonceEquipier, ProfilEquipe, ProfilEquipier
+    from comptes.models import User
+    from mails.models import MailLog
+    from messagerie.models import Conversation, Message, Source, StatutConversation
+    from moderation.models import Signalement, Suspension
+
+    from .models import Course, aujourd_hui
+
+    depuis = timezone.now() - dt.timedelta(days=30)
+    aujourd = aujourd_hui()
+    etats = Counter(etat_course(c, aujourd) for c in Course.objects.all())
+    equipiers = AnnonceEquipier.objects.filter(statut=StatutAnnonce.ACTIVE)
+    equipes = AnnonceEquipe.objects.filter(statut=StatutAnnonce.ACTIVE)
+    conversations = Conversation.objects.all()
+    return {
+        "comptes": User.objects.count(),
+        "comptes_verifies": EmailAddress.objects.filter(verified=True)
+        .values("user").distinct().count(),
+        "comptes_30j": User.objects.filter(date_joined__gte=depuis).count(),
+        "profils_equipiers": ProfilEquipier.objects.count(),
+        "profils_equipes": ProfilEquipe.objects.count(),
+        "courses": {e: etats.get(e, 0) for e in (
+            "en_attente", "activee_non_publiee", "ouverte", "close", "terminee")},
+        "equipiers_publics": equipiers.filter(publique=True).count(),
+        "equipiers_prives": equipiers.filter(publique=False).count(),
+        "equipes_publiques": equipes.filter(publique=True).count(),
+        "equipes_privees": equipes.filter(publique=False).count(),
+        "places": equipes.aggregate(t=Sum("places"))["t"] or 0,
+        "conversations_30j": conversations.filter(creee_le__gte=depuis).count(),
+        "conversations": {s: conversations.filter(statut=s).count()
+                          for s in StatutConversation.values},
+        "conclues": conversations.filter(statut=StatutConversation.CONCLUE).count(),
+        "conclues_30j": conversations.filter(conclue_le__gte=depuis).count(),
+        "signalements_en_attente": Signalement.objects.filter(
+            statut__in=Signalement.ACTIFS).count(),
+        "annonces_suspendues": Suspension.objects.actives().count(),
+        "comptes_bannis": User.objects.filter(banni_le__isnull=False).count(),
+        "mails_envoyes_30j": MailLog.objects.filter(
+            cree_le__gte=depuis, statut=MailLog.Statut.ENVOYE).count(),
+        "mails_echec_30j": MailLog.objects.filter(
+            cree_le__gte=depuis, statut__in=[MailLog.Statut.ERREUR, MailLog.Statut.BOUNCE]
+        ).count(),
+        "reponses_email_30j": Message.objects.filter(
+            cree_le__gte=depuis, source=Source.EMAIL).count(),
+    }
+
+
+def tableau_courses() -> list:
+    """Courses visibles ou terminees depuis moins de 12 mois, avec leurs agregats."""
+    import datetime as dt
+
+    from annonces.models import AnnonceEquipe, AnnonceEquipier
+    from messagerie.models import Conversation, StatutConversation
+
+    from .models import Course, aujourd_hui
+
+    aujourd = aujourd_hui()
+    courses = (Course.objects.filter(active=True, publiee=True,
+                                     date_course__gte=aujourd - dt.timedelta(days=365))
+               .select_related("proprietaire").order_by("date_course"))
+    lignes = []
+    for course in courses:
+        equipes = AnnonceEquipe.objects.filter(course=course, statut=StatutAnnonce.ACTIVE)
+        conversations = Conversation.objects.filter(course=course)
+        lignes.append({
+            "course": course, "etat": LIBELLES_ETATS[etat_course(course, aujourd)],
+            "equipiers": AnnonceEquipier.objects.filter(
+                course=course, statut=StatutAnnonce.ACTIVE).count(),
+            "equipes": equipes.count(),
+            "places": equipes.aggregate(t=Sum("places"))["t"] or 0,
+            "conversations": conversations.count(),
+            "conclues": conversations.filter(statut=StatutConversation.CONCLUE).count(),
+        })
+    return lignes

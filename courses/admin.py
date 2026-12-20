@@ -137,3 +137,32 @@ class InvitationProprietaireAdmin(admin.ModelAdmin):
 
     def has_add_permission(self, request):
         return False
+
+
+# --- Statistiques globales (fiche 8.5) : vue de l'admin, superutilisateurs seulement ---
+
+def vue_statistiques(request):
+    from django.core.exceptions import PermissionDenied
+    from django.template.response import TemplateResponse
+
+    from .statistiques import statistiques_globales, tableau_courses
+
+    if not request.user.is_superuser:
+        raise PermissionDenied
+    return TemplateResponse(request, "admin/statistiques.html", {
+        **admin.site.each_context(request), "title": _("Statistiques"),
+        "stats": statistiques_globales(), "courses": tableau_courses()})
+
+
+_urls_admin = admin.site.get_urls
+
+
+def _get_urls():
+    from django.urls import path
+
+    return [path("statistiques/", admin.site.admin_view(vue_statistiques),
+                 name="statistiques")] + _urls_admin()
+
+
+admin.site.get_urls = _get_urls
+admin.site.index_template = "admin/index_meetnroll.html"
