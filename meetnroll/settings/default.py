@@ -1,6 +1,7 @@
 """Reglages communs, independants de l'environnement.
 
 Ce qui depend du serveur est dans docker.py."""
+import datetime
 from pathlib import Path
 
 from django.utils.translation import gettext_lazy as _
@@ -98,8 +99,10 @@ LANGUES_PROPOSEES = [
     "ar", "ca", "cs", "da", "el", "eu", "fi", "hr", "hu", "ja", "ko", "lb", "no", "pl",
     "ro", "ru", "sk", "sl", "sr", "sv", "tr", "uk", "zh",
 ]
-# Messagerie (fiche 3.1)
+# Messagerie (fiches 3.1 et 3.3)
 MESSAGE_LONGUEUR_MAX = 10_000
+NOTIFICATION_DELAI_REGROUPEMENT = datetime.timedelta(minutes=10)
+NOTIFICATION_HISTORIQUE = 5
 
 # Taches planifiees des annonces (fiche 2.8)
 RAPPEL_ACTUALITE_JOURS = 21

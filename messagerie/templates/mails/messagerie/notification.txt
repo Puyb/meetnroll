@@ -1,0 +1,16 @@
+{% extends "mails/base.txt" %}{% load i18n %}{% block contenu %}{% blocktranslate with nom=nom_autre course=course.nom %}{{ nom }} vous a écrit à propos de « {{ course }} » :{% endblocktranslate %}
+{% for m in nouveaux %}
+--- {% if m.auteur_id %}{{ nom_autre }}{% else %}{% translate "membre supprimé" %}{% endif %}, {{ m.cree_le|date:"d/m/Y H:i" }} ---
+{{ m.corps }}{% if m.piece_jointe_ignoree %}
+{% translate "(pièce jointe non transmise)" %}{% endif %}
+{% endfor %}
+{{ ligne_coupure }}
+{% if historique %}
+{% translate "Historique récent :" %}{% for m in historique %}
+--- {% if m.role_auteur == mon_role %}{% translate "Vous" %}{% else %}{{ nom_autre }}{% endif %}, {{ m.cree_le|date:"d/m/Y H:i" }} ---
+{{ m.corps }}
+{% endfor %}{% endif %}
+{% translate "Voir la conversation" %} : {{ lien }}
+
+{% translate "Vous pouvez répondre directement à cet e-mail : votre réponse sera transmise sans dévoiler votre adresse. Attention, votre signature (téléphone, adresse…) sera transmise telle quelle." %}
+{% translate "Ne transférez pas cet e-mail : il contient une adresse de réponse personnelle." %}{% endblock %}

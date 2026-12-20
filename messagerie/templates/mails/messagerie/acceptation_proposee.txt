@@ -1,0 +1,7 @@
+{% extends "mails/base.txt" %}{% load i18n %}{% block contenu %}{% if role_acceptant == "equipe" %}{% blocktranslate with nom=nom_autre course=course.nom %}{{ nom }} vous propose de rejoindre l'équipe pour « {{ course }} ».{% endblocktranslate %}
+
+{% translate "Si vous acceptez aussi, vous faites équipe : l'équipe aura une place de moins et votre annonce sera retirée." %}{% else %}{% blocktranslate with nom=nom_autre course=course.nom %}{{ nom }} souhaite rejoindre votre équipe pour « {{ course }} ».{% endblocktranslate %}
+
+{% translate "Si vous acceptez aussi, vous faites équipe : votre annonce aura une place de moins (retirée s'il n'en reste plus) et l'annonce de l'équipier sera retirée." %}{% endif %}
+
+{% translate "Voir la conversation et répondre" %} : {{ lien }}{% endblock %}

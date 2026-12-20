@@ -1,0 +1,3 @@
+{% extends "mails/base.txt" %}{% load i18n %}{% block contenu %}{% if motif == "equipier_engage" %}{% blocktranslate with nom=nom_parti %}{{ nom }} a rejoint une autre équipe : sa proposition est retirée.{% endblocktranslate %}{% else %}{% blocktranslate with nom=nom_parti %}{{ nom }} est au complet : sa proposition est retirée.{% endblocktranslate %}{% endif %}
+
+{% translate "La conversation reste ouverte." %} {{ lien }}{% endblock %}

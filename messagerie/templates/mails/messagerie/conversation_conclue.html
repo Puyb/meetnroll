@@ -1,0 +1,4 @@
+{% extends "mails/base.html" %}{% load i18n %}{% block contenu %}<p><strong>{% blocktranslate with nom=nom_autre course=course.nom %}Vous faites équipe avec {{ nom }} pour « {{ course }} » !{% endblocktranslate %}</strong></p>
+<p>{% if mon_role == "equipe" %}{% translate "Votre annonce a une place de moins (elle est retirée s'il n'en reste plus)." %}{% else %}{% translate "Votre annonce d'équipier est retirée de la liste." %}{% endif %}</p>
+<p style="color:#616e7c;">{% translate "En cas d'erreur, corrigez depuis « Mon espace » (places, réactivation de l'annonce)." %} <a href="{{ lien_espace }}">{% translate "Mon espace" %}</a></p>
+<p><a href="{{ lien }}" style="display:inline-block;padding:10px 18px;background:#0f766e;color:#ffffff;border-radius:6px;text-decoration:none;">{% translate "Voir la conversation" %}</a></p>{% endblock %}

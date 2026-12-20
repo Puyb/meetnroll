@@ -64,3 +64,90 @@ msgstr "Your email address is confirmed, but the message you wrote for %(course)
 
 msgid "Voir la course"
 msgstr "View the race"
+
+msgid "membre supprimé"
+msgstr "deleted member"
+
+msgid "%(nom)s via Meet and Roll"
+msgstr "%(nom)s via Meet and Roll"
+
+msgid "%(nom)s vous propose de rejoindre l'équipe"
+msgstr "%(nom)s invites you to join the team"
+
+msgid "%(nom)s souhaite rejoindre %(equipe)s"
+msgstr "%(nom)s wants to join %(equipe)s"
+
+msgid "Vous faites équipe ! · %(course)s"
+msgstr "You're a team! · %(course)s"
+
+msgid "Conversation close · %(course)s"
+msgstr "Conversation closed · %(course)s"
+
+msgid "Proposition retirée · %(course)s"
+msgstr "Offer withdrawn · %(course)s"
+
+msgid "%(nom)s vous a écrit à propos de « %(course)s » :"
+msgstr "%(nom)s wrote to you about “%(course)s”:"
+
+msgid "(pièce jointe non transmise)"
+msgstr "(attachment not forwarded)"
+
+msgid "Historique récent :"
+msgstr "Recent history:"
+
+msgid "Vous"
+msgstr "You"
+
+msgid "Voir la conversation"
+msgstr "View the conversation"
+
+msgid "Vous pouvez répondre directement à cet e-mail : votre réponse sera transmise sans dévoiler votre adresse. Attention, votre signature (téléphone, adresse…) sera transmise telle quelle."
+msgstr "You can reply directly to this email: your reply will be forwarded without revealing your address. Note that your signature (phone, address…) will be forwarded as is."
+
+msgid "Ne transférez pas cet e-mail : il contient une adresse de réponse personnelle."
+msgstr "Do not forward this email: it contains a personal reply address."
+
+msgid "%(nom)s vous propose de rejoindre l'équipe pour « %(course)s »."
+msgstr "%(nom)s invites you to join the team for “%(course)s”."
+
+msgid "Si vous acceptez aussi, vous faites équipe : l'équipe aura une place de moins et votre annonce sera retirée."
+msgstr "If you accept too, you're a team: the team will have one spot less and your listing will be withdrawn."
+
+msgid "%(nom)s souhaite rejoindre votre équipe pour « %(course)s »."
+msgstr "%(nom)s wants to join your team for “%(course)s”."
+
+msgid "Si vous acceptez aussi, vous faites équipe : votre annonce aura une place de moins (retirée s'il n'en reste plus) et l'annonce de l'équipier sera retirée."
+msgstr "If you accept too, you're a team: your listing will have one spot less (withdrawn if none remain) and the skater's listing will be withdrawn."
+
+msgid "Voir la conversation et répondre"
+msgstr "View the conversation and reply"
+
+msgid "Vous faites équipe avec %(nom)s pour « %(course)s » !"
+msgstr "You're a team with %(nom)s for “%(course)s”!"
+
+msgid "Votre annonce a une place de moins (elle est retirée s'il n'en reste plus)."
+msgstr "Your listing has one spot less (it is withdrawn if none remain)."
+
+msgid "Votre annonce d'équipier est retirée de la liste."
+msgstr "Your skater listing has been withdrawn from the list."
+
+msgid "En cas d'erreur, corrigez depuis « Mon espace » (places, réactivation de l'annonce)."
+msgstr "If this is a mistake, fix it from “My space” (spots, reactivating the listing)."
+
+msgid "Mon espace"
+msgstr "My space"
+
+msgid "Votre conversation avec %(nom)s pour « %(course)s » est close."
+msgstr "Your conversation with %(nom)s for “%(course)s” is closed."
+
+msgid "D'autres équipes et équipiers cherchent encore : jetez un œil à la course."
+msgstr "Other teams and skaters are still looking: have a look at the race."
+
+msgid "%(nom)s a rejoint une autre équipe : sa proposition est retirée."
+msgstr "%(nom)s has joined another team: their offer is withdrawn."
+
+msgid "%(nom)s est au complet : sa proposition est retirée."
+msgstr "%(nom)s is full: their offer is withdrawn."
+
+msgid "La conversation reste ouverte."
+msgstr "The conversation stays open."

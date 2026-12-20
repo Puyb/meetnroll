@@ -1,0 +1,10 @@
+{% extends "mails/base.html" %}{% load i18n %}{% block contenu %}<p>{% blocktranslate with nom=nom_autre course=course.nom %}{{ nom }} vous a écrit à propos de « {{ course }} » :{% endblocktranslate %}</p>
+{% for m in nouveaux %}<div style="margin:12px 0;padding:10px 12px;background:#f1f3f5;border-radius:8px;">
+<p style="margin:0 0 6px;color:#616e7c;font-size:13px;">{% if m.auteur_id %}{{ nom_autre }}{% else %}{% translate "membre supprimé" %}{% endif %}, {{ m.cree_le|date:"d/m/Y H:i" }}</p>
+<p style="margin:0;">{{ m.corps|linebreaksbr }}</p>{% if m.piece_jointe_ignoree %}
+<p style="margin:6px 0 0;color:#616e7c;">{% translate "(pièce jointe non transmise)" %}</p>{% endif %}</div>{% endfor %}
+<p style="color:#9aa5b1;">{{ ligne_coupure }}</p>
+{% if historique %}<p style="color:#616e7c;margin-bottom:4px;">{% translate "Historique récent :" %}</p>{% for m in historique %}
+<p style="margin:0 0 8px;color:#616e7c;font-size:13px;"><strong>{% if m.role_auteur == mon_role %}{% translate "Vous" %}{% else %}{{ nom_autre }}{% endif %}</strong>, {{ m.cree_le|date:"d/m/Y H:i" }}<br>{{ m.corps|linebreaksbr }}</p>{% endfor %}{% endif %}
+<p><a href="{{ lien }}" style="display:inline-block;padding:10px 18px;background:#0f766e;color:#ffffff;border-radius:6px;text-decoration:none;">{% translate "Voir la conversation" %}</a></p>
+<p style="color:#616e7c;font-size:13px;">{% translate "Vous pouvez répondre directement à cet e-mail : votre réponse sera transmise sans dévoiler votre adresse. Attention, votre signature (téléphone, adresse…) sera transmise telle quelle." %}<br>{% translate "Ne transférez pas cet e-mail : il contient une adresse de réponse personnelle." %}</p>{% endblock %}
