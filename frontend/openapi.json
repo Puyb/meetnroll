@@ -4238,6 +4238,64 @@
           }
         ]
       }
+    },
+    "/api/v1/integration/courses/{enduroller_key}": {
+      "put": {
+        "operationId": "integration_api_synchroniser_course",
+        "summary": "Synchroniser Course",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "enduroller_key",
+            "schema": {
+              "title": "Enduroller Key",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CourseEndurollerOut"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CourseEndurollerOut"
+                }
+              }
+            }
+          }
+        },
+        "description": "Creation ou mise a jour idempotente d'une course d'enduroller (fiche 7.2).",
+        "tags": [
+          "integration"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CourseEndurollerIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "CleIntegration": []
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -4681,6 +4739,11 @@
             "default": 0,
             "title": "Moderation A Traiter",
             "type": "integer"
+          },
+          "origine_enduroller": {
+            "default": false,
+            "title": "Origine Enduroller",
+            "type": "boolean"
           }
         },
         "required": [
@@ -9189,6 +9252,171 @@
           "nb_langue_principale"
         ],
         "title": "CompteurGroupeOut",
+        "type": "object"
+      },
+      "CourseEndurollerOut": {
+        "properties": {
+          "url": {
+            "title": "Url",
+            "type": "string"
+          },
+          "statut": {
+            "title": "Statut",
+            "type": "string"
+          },
+          "categories_orphelines": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Categories Orphelines",
+            "type": "array"
+          }
+        },
+        "required": [
+          "url",
+          "statut",
+          "categories_orphelines"
+        ],
+        "title": "CourseEndurollerOut",
+        "type": "object"
+      },
+      "CategorieEndurollerIn": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "nom": {
+            "title": "Nom",
+            "type": "string"
+          },
+          "description": {
+            "default": "",
+            "title": "Description",
+            "type": "string"
+          },
+          "min_equipiers": {
+            "title": "Min Equipiers",
+            "type": "integer"
+          },
+          "max_equipiers": {
+            "title": "Max Equipiers",
+            "type": "integer"
+          },
+          "min_age": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Age"
+          },
+          "sexe": {
+            "default": "",
+            "title": "Sexe",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "nom",
+          "min_equipiers",
+          "max_equipiers"
+        ],
+        "title": "CategorieEndurollerIn",
+        "type": "object"
+      },
+      "CourseEndurollerIn": {
+        "properties": {
+          "nom": {
+            "title": "Nom",
+            "type": "string"
+          },
+          "organisateur": {
+            "title": "Organisateur",
+            "type": "string"
+          },
+          "ville": {
+            "title": "Ville",
+            "type": "string"
+          },
+          "pays": {
+            "default": "",
+            "title": "Pays",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          },
+          "url_inscription": {
+            "default": "",
+            "title": "Url Inscription",
+            "type": "string"
+          },
+          "logo_url": {
+            "default": "",
+            "title": "Logo Url",
+            "type": "string"
+          },
+          "description": {
+            "default": "",
+            "title": "Description",
+            "type": "string"
+          },
+          "date_course": {
+            "format": "date",
+            "title": "Date Course",
+            "type": "string"
+          },
+          "date_fermeture_inscriptions": {
+            "format": "date",
+            "title": "Date Fermeture Inscriptions",
+            "type": "string"
+          },
+          "date_age": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date Age"
+          },
+          "enduroller_active": {
+            "default": false,
+            "title": "Enduroller Active",
+            "type": "boolean"
+          },
+          "email_invitation": {
+            "title": "Email Invitation",
+            "type": "string"
+          },
+          "categories": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/CategorieEndurollerIn"
+            },
+            "title": "Categories",
+            "type": "array"
+          }
+        },
+        "required": [
+          "nom",
+          "organisateur",
+          "ville",
+          "url",
+          "date_course",
+          "date_fermeture_inscriptions",
+          "email_invitation"
+        ],
+        "title": "CourseEndurollerIn",
         "type": "object"
       }
     },

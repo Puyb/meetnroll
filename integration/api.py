@@ -11,6 +11,7 @@ from ninja import Router
 from ninja.security import HttpBearer
 
 from .actif import integration_active
+from .schemas import CourseEndurollerIn, CourseEndurollerOut
 
 
 class ErreurIntegration(Exception):
@@ -58,3 +59,19 @@ router = Router(tags=["integration"], auth=CleIntegration())
 def ping(request):
     """Verification de la configuration depuis enduroller."""
     return {"ok": True}
+
+
+@router.put("/integration/courses/{path:enduroller_key}",
+            response={200: CourseEndurollerOut, 201: CourseEndurollerOut})
+def synchroniser_course(request, enduroller_key: str, donnees: CourseEndurollerIn):
+    """Creation ou mise a jour idempotente d'une course d'enduroller (fiche 7.2)."""
+    from django.core.exceptions import ValidationError
+
+    from .courses import synchroniser
+
+    noter_identifiant(request, enduroller_key)
+    try:
+        _course, creee, corps = synchroniser(enduroller_key, donnees.dict())
+    except ValidationError as erreur:
+        raise ErreurIntegration("validation", erreur.message_dict, 400) from erreur
+    return (201 if creee else 200), corps

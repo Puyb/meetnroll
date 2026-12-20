@@ -170,7 +170,8 @@
       "date_age": "Par défaut, la date de la course.",
       "duplication": "Les informations, le logo et les catégories sont copiés. Les dates sont à saisir ; les annonces ne sont pas reprises. Si la course d'origine est activée, la copie l'est aussi d'office : vous n'aurez plus qu'à la publier.",
       "activation": "La course sera vérifiée par l'admin de Meet and Roll avant d'apparaître sur le site."
-    }
+    },
+    "origine_enduroller": "Course créée depuis enduroller : ses informations et ses catégories y sont mises à jour. Complétez ici l'épreuve, l'âge maximum et les patins des catégories."
   },
   "categories": {
     "titre": "Catégories",

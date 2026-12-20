@@ -1,0 +1,6 @@
+{% extends "mails/base.txt" %}{% load i18n %}{% block contenu %}{% blocktranslate with nom=course.nom %}Une bourse aux équipiers a été ouverte sur Meet and Roll pour {{ nom }}, depuis enduroller.{% endblocktranslate %}
+
+{% translate "Créez votre compte avec cette adresse pour en devenir le propriétaire (sans mot de passe : un code vous sera envoyé) :" %}
+{{ lien_inscription }}
+
+{% blocktranslate with date=invitation.expire_le|date:"d/m/Y" %}Cette invitation est valable jusqu'au {{ date }}.{% endblocktranslate %}{% endblock %}

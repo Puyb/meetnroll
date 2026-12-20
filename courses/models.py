@@ -99,6 +99,9 @@ class Course(models.Model):
     )
     modele = models.BooleanField(_("proposée comme modèle"), default=False)
     enduroller_key = models.CharField(_("clé enduroller"), max_length=200, blank=True)
+    # Fiche 7.2 : l'admin a desactive une course activee d'office depuis enduroller ; une mise a
+    # jour venue d'enduroller ne la reactive plus.
+    activation_office_refusee = models.BooleanField(default=False, editable=False)
     cree_le = models.DateTimeField(_("créée le"), auto_now_add=True)
     modifie_le = models.DateTimeField(_("modifiée le"), auto_now=True)
 
@@ -138,7 +141,12 @@ class Course(models.Model):
             active_avant = (
                 type(self).objects.filter(pk=self.pk).values_list("active", flat=True).first()
             )
+        if active_avant and not self.active and self.enduroller_key:
+            self.activation_office_refusee = True
+            if kwargs.get("update_fields") is not None:
+                kwargs["update_fields"] = {*kwargs["update_fields"], "activation_office_refusee"}
         super().save(*args, **kwargs)
+        activation_enduroller = getattr(self, "_activation_enduroller", False)
         if creation:
             if not self.active:
                 notifications.course_nouvelle(self)
@@ -146,12 +154,19 @@ class Course(models.Model):
                 # Activation d'office (fiche 1.4) : pas d'e-mail « course activee » au
                 # proprietaire, puisqu'il n'y a pas de passage de False a True.
                 notifications.course_activee_office(self)
+            elif activation_enduroller:
+                notifications.course_activee_enduroller(self)  # fiche 7.2
         elif active_avant is False and self.active:
-            notifications.course_activee(self)
+            if activation_enduroller:
+                notifications.course_activee_enduroller(self)
+            else:
+                notifications.course_activee(self)
 
     def clean(self):
         super().clean()
-        if self._state.adding and not self.proprietaire_id:
+        # Seule exception : course creee depuis enduroller en attente d'invitation (fiche 7.2)
+        if (self._state.adding and not self.proprietaire_id
+                and not getattr(self, "_sans_proprietaire", False)):
             raise ValidationError({"proprietaire": _("Une course doit avoir un propriétaire.")})
         if (self.date_course and self.date_fermeture_inscriptions
                 and self.date_fermeture_inscriptions > self.date_course):
@@ -248,3 +263,22 @@ class Categorie(models.Model):
     def aucun_membre_eligible(self):
         """Vrai si l'age maximum exclut tous les membres, reserves aux majeurs (§9.2)."""
         return self.max_age is not None and self.max_age < AGE_MAJORITE
+
+
+class InvitationProprietaire(models.Model):
+    """Course creee depuis enduroller pour une adresse sans compte (fiche 7.2) : elle reste sans
+    proprietaire (et non publiee) jusqu'a la creation du compte avec cette adresse."""
+
+    email = models.EmailField(_("e-mail"))
+    course = models.OneToOneField(Course, on_delete=models.CASCADE,
+                                  related_name="invitation_proprietaire")
+    cree_le = models.DateTimeField(auto_now_add=True)
+    expire_le = models.DateTimeField(_("expire le"))
+    acceptee_le = models.DateTimeField(_("acceptée le"), null=True, blank=True)
+
+    class Meta:
+        verbose_name = _("invitation de propriétaire")
+        verbose_name_plural = _("invitations de propriétaires")
+
+    def __str__(self):
+        return f"{self.email} → {self.course}"

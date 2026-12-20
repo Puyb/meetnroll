@@ -327,3 +327,42 @@ msgstr "Without owner"
 
 msgid "Avec propriétaire"
 msgstr "With owner"
+
+msgid "La course %(nom)s a été activée d'office : elle a été créée depuis enduroller, où elle est déjà activée."
+msgstr "The race %(nom)s was activated automatically: it was created from enduroller, where it is already active."
+
+msgid "Votre course %(nom)s a été créée depuis enduroller"
+msgstr "Your race %(nom)s was created from enduroller"
+
+msgid "Votre course %(nom)s a été créée sur Meet and Roll depuis enduroller."
+msgstr "Your race %(nom)s was created on Meet and Roll from enduroller."
+
+msgid "Vérifiez les catégories (épreuve, âge maximum, patins ne viennent pas d'enduroller), puis publiez la course quand elle est prête :"
+msgstr "Check the categories (event, maximum age and skates do not come from enduroller), then publish the race when it is ready:"
+
+msgid "Votre course %(nom)s vous attend sur Meet and Roll"
+msgstr "Your race %(nom)s is waiting for you on Meet and Roll"
+
+msgid "Une bourse aux équipiers a été ouverte sur Meet and Roll pour %(nom)s, depuis enduroller."
+msgstr "A teammate board has been opened on Meet and Roll for %(nom)s, from enduroller."
+
+msgid "Créez votre compte avec cette adresse pour en devenir le propriétaire (sans mot de passe : un code vous sera envoyé) :"
+msgstr "Create your account with this address to become its owner (no password: a code will be sent to you):"
+
+msgid "Cette invitation est valable jusqu'au %(date)s."
+msgstr "This invitation is valid until %(date)s."
+
+msgid "invitation de propriétaire"
+msgstr "owner invitation"
+
+msgid "invitations de propriétaires"
+msgstr "owner invitations"
+
+msgid "expire le"
+msgstr "expires on"
+
+msgid "acceptée le"
+msgstr "accepted on"
+
+msgid "e-mail"
+msgstr "e-mail"

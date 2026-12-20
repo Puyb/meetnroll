@@ -1,0 +1,15 @@
+# Traductions anglaises de l'app integration.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "identifiant métier"
+msgstr "business identifier"
+
+msgid "appel d'intégration"
+msgstr "integration call"
+
+msgid "appels d'intégration"
+msgstr "integration calls"

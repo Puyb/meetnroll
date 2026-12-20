@@ -206,6 +206,12 @@ class CourseProprietaireOut(Schema):
     categories: list[CategorieOut]
     etat_affiche: EtatAffiche
     moderation_a_traiter: int = 0
+    origine_enduroller: bool = False
+
+    @staticmethod
+    def resolve_origine_enduroller(course):
+        """Course creee depuis enduroller (fiche 7.2) : ses champs y sont mis a jour."""
+        return bool(course.enduroller_key)
 
     @staticmethod
     def resolve_moderation_a_traiter(course):

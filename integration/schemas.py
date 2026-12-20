@@ -1,0 +1,37 @@
+"""Schemas de l'API d'integration (fiche 7.2)."""
+import datetime
+
+from ninja import Schema
+
+
+class CategorieEndurollerIn(Schema):
+    code: str
+    nom: str
+    description: str = ""
+    min_equipiers: int
+    max_equipiers: int
+    min_age: int | None = None
+    sexe: str = ""
+
+
+class CourseEndurollerIn(Schema):
+    nom: str
+    organisateur: str
+    ville: str
+    pays: str = ""
+    url: str
+    url_inscription: str = ""
+    logo_url: str = ""
+    description: str = ""
+    date_course: datetime.date
+    date_fermeture_inscriptions: datetime.date
+    date_age: datetime.date | None = None
+    enduroller_active: bool = False
+    email_invitation: str
+    categories: list[CategorieEndurollerIn] = []
+
+
+class CourseEndurollerOut(Schema):
+    url: str
+    statut: str  # invitation_envoyee, proprietaire_existant ou mise_a_jour
+    categories_orphelines: list[str]

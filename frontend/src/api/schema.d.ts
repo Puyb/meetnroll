@@ -1434,6 +1434,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/integration/courses/{enduroller_key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Synchroniser Course
+         * @description Creation ou mise a jour idempotente d'une course d'enduroller (fiche 7.2).
+         */
+        put: operations["integration_api_synchroniser_course"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1628,6 +1648,11 @@ export interface components {
              * @default 0
              */
             moderation_a_traiter: number;
+            /**
+             * Origine Enduroller
+             * @default false
+             */
+            origine_enduroller: boolean;
         };
         /** CourseResumeOut */
         CourseResumeOut: {
@@ -3404,6 +3429,93 @@ export interface components {
             langue_principale: string | null;
             /** Nb Langue Principale */
             nb_langue_principale: number;
+        };
+        /** CourseEndurollerOut */
+        CourseEndurollerOut: {
+            /** Url */
+            url: string;
+            /** Statut */
+            statut: string;
+            /** Categories Orphelines */
+            categories_orphelines: string[];
+        };
+        /** CategorieEndurollerIn */
+        CategorieEndurollerIn: {
+            /** Code */
+            code: string;
+            /** Nom */
+            nom: string;
+            /**
+             * Description
+             * @default
+             */
+            description: string;
+            /** Min Equipiers */
+            min_equipiers: number;
+            /** Max Equipiers */
+            max_equipiers: number;
+            /** Min Age */
+            min_age?: number | null;
+            /**
+             * Sexe
+             * @default
+             */
+            sexe: string;
+        };
+        /** CourseEndurollerIn */
+        CourseEndurollerIn: {
+            /** Nom */
+            nom: string;
+            /** Organisateur */
+            organisateur: string;
+            /** Ville */
+            ville: string;
+            /**
+             * Pays
+             * @default
+             */
+            pays: string;
+            /** Url */
+            url: string;
+            /**
+             * Url Inscription
+             * @default
+             */
+            url_inscription: string;
+            /**
+             * Logo Url
+             * @default
+             */
+            logo_url: string;
+            /**
+             * Description
+             * @default
+             */
+            description: string;
+            /**
+             * Date Course
+             * Format: date
+             */
+            date_course: string;
+            /**
+             * Date Fermeture Inscriptions
+             * Format: date
+             */
+            date_fermeture_inscriptions: string;
+            /** Date Age */
+            date_age?: string | null;
+            /**
+             * Enduroller Active
+             * @default false
+             */
+            enduroller_active: boolean;
+            /** Email Invitation */
+            email_invitation: string;
+            /**
+             * Categories
+             * @default []
+             */
+            categories: components["schemas"]["CategorieEndurollerIn"][];
         };
     };
     responses: never;
@@ -5833,6 +5945,41 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    integration_api_synchroniser_course: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                enduroller_key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CourseEndurollerIn"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseEndurollerOut"];
+                };
+            };
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseEndurollerOut"];
+                };
             };
         };
     };

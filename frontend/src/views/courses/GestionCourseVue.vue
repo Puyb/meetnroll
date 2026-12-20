@@ -111,6 +111,9 @@ async function supprimerLogo() {
       }}</RouterLink>
     </p>
     <h1>{{ course.nom }}</h1>
+    <Message v-if="course.origine_enduroller" severity="info" data-test="origine-enduroller">
+      {{ t('gestion.origine_enduroller') }}
+    </Message>
 
     <div class="mnr-bloc" data-test="bloc-etat">
       <BadgeEtat :etat="course.etat_affiche" />

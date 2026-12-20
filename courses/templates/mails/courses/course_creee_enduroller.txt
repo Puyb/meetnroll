@@ -1,0 +1,4 @@
+{% extends "mails/base.txt" %}{% load i18n %}{% block contenu %}{% blocktranslate with nom=course.nom %}Votre course {{ nom }} a été créée sur Meet and Roll depuis enduroller.{% endblocktranslate %}
+
+{% translate "Vérifiez les catégories (épreuve, âge maximum, patins ne viennent pas d'enduroller), puis publiez la course quand elle est prête :" %}
+{{ lien_gestion }}{% endblock %}

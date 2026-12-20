@@ -42,6 +42,34 @@ def course_activee_office(course):
     _aux_admins(course, "courses/course_activee_office", "course_activee_office")
 
 
+def course_activee_enduroller(course):
+    """Course activee d'office parce qu'elle l'est deja dans enduroller (fiche 7.2)."""
+    _aux_admins(course, "courses/course_activee_enduroller", "course_activee_office")
+
+
+def course_creee_enduroller(course):
+    """Le proprietaire existant est prevenu de la creation depuis enduroller (fiche 7.2)."""
+    proprietaire = course.proprietaire
+    mails.envoyer(
+        destinataire=proprietaire.email, sujet=f"Meet and Roll : {course.nom}",
+        gabarit="courses/course_creee_enduroller", contexte=_contexte(course),
+        type="course_creee_enduroller", langue=proprietaire.langue, utilisateur=proprietaire)
+
+
+def invitation_proprietaire(invitation):
+    """Pas encore de compte : invitation a le creer, e-mail prerempli (fiche 7.2)."""
+    from urllib.parse import quote
+
+    course = invitation.course
+    mails.envoyer(
+        destinataire=invitation.email, sujet=f"Meet and Roll : {course.nom}",
+        gabarit="courses/invitation_proprietaire",
+        contexte={**_contexte(course), "invitation": invitation,
+                  "lien_inscription": f"{settings.SITE_URL}/inscription?email="
+                                      f"{quote(invitation.email)}&next=/mes-courses/{course.uid}"},
+        type="invitation_proprietaire", langue=settings.LANGUAGE_CODE)
+
+
 def course_activee(course):
     """Le proprietaire est prevenu de l'activation de sa course, dans sa langue."""
     proprietaire = course.proprietaire

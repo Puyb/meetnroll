@@ -170,7 +170,8 @@
       "date_age": "Defaults to the race date.",
       "duplication": "Details, logo and categories are copied. Enter the new dates; listings are not carried over. If the original race is activated, the copy is activated automatically: you will only need to publish it.",
       "activation": "The race will be checked by the Meet and Roll admin before it appears on the site."
-    }
+    },
+    "origine_enduroller": "Race created from enduroller: its details and categories are updated there. Complete the event, maximum age and skates of the categories here."
   },
   "categories": {
     "titre": "Categories",

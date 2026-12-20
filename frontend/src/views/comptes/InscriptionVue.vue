@@ -16,7 +16,8 @@ const auth = useAuthStore()
 const route = useRoute()
 const routeur = useRouter()
 
-const email = ref('')
+// Invitation d'un organisateur (fiche 7.2) : adresse preremplie
+const email = ref(typeof route.query.email === 'string' ? route.query.email : '')
 const majeur = ref(false)
 const accepteCgu = ref(false)
 const code = ref('')

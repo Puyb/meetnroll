@@ -3,7 +3,7 @@ from django.contrib import admin, messages
 from django.utils.translation import gettext_lazy as _
 from django.utils.translation import ngettext
 
-from .models import Categorie, Course, aujourd_hui
+from .models import Categorie, Course, InvitationProprietaire, aujourd_hui
 
 
 class PeriodeFilter(admin.SimpleListFilter):
@@ -103,3 +103,15 @@ class CategorieAdmin(admin.ModelAdmin):
     list_filter = (("course", admin.RelatedOnlyFieldListFilter),)
     search_fields = ("nom", "code", "course__nom", "course__uid")
     list_select_related = ("course",)
+
+
+@admin.register(InvitationProprietaire)
+class InvitationProprietaireAdmin(admin.ModelAdmin):
+    """Invitations envoyees depuis enduroller (fiche 7.2)."""
+
+    list_display = ("email", "course", "cree_le", "expire_le", "acceptee_le")
+    search_fields = ("email", "course__nom")
+    readonly_fields = ("email", "course", "cree_le", "expire_le", "acceptee_le")
+
+    def has_add_permission(self, request):
+        return False
