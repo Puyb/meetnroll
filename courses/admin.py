@@ -3,7 +3,7 @@ from django.contrib import admin, messages
 from django.utils.translation import gettext_lazy as _
 from django.utils.translation import ngettext
 
-from .models import Categorie, Course, InvitationProprietaire, aujourd_hui
+from .models import AliasCourse, Categorie, Course, InvitationProprietaire, aujourd_hui
 
 
 class PeriodeFilter(admin.SimpleListFilter):
@@ -63,7 +63,7 @@ class CourseAdmin(admin.ModelAdmin):
     # tracee par le journal de l'admin (LogEntry).
     autocomplete_fields = ["proprietaire"]
     inlines = [CategorieInline]
-    actions = ["activer", "desactiver"]
+    actions = ["activer", "desactiver", "marquer_modele", "retirer_modele"]
     fieldsets = (
         (None, {"fields": ("nom", "uid", "proprietaire", "active", "publiee", "modele")}),
         (_("Organisation"), {"fields": ("organisateur", "lien_organisation", "ville", "pays",
@@ -95,6 +95,28 @@ class CourseAdmin(admin.ModelAdmin):
             request, ngettext("%d course désactivée.", "%d courses désactivées.", n) % n,
             messages.SUCCESS,
         )
+
+
+    @admin.action(description=_("Marquer comme modèle"))
+    def marquer_modele(self, request, queryset):
+        n = queryset.update(modele=True)
+        self.message_user(request, ngettext("%d course proposée comme modèle.",
+                                            "%d courses proposées comme modèles.", n) % n,
+                          messages.SUCCESS)
+
+    @admin.action(description=_("Retirer des modèles"))
+    def retirer_modele(self, request, queryset):
+        n = queryset.update(modele=False)
+        self.message_user(request, ngettext("%d course retirée des modèles.",
+                                            "%d courses retirées des modèles.", n) % n,
+                          messages.SUCCESS)
+
+
+@admin.register(AliasCourse)
+class AliasCourseAdmin(admin.ModelAdmin):
+    list_display = ("slug", "course", "cree_le")
+    search_fields = ("slug", "course__nom")
+    autocomplete_fields = ["course"]
 
 
 @admin.register(Categorie)

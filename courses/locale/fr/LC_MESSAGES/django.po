@@ -25,3 +25,15 @@ msgid "%d course désactivée."
 msgid_plural "%d courses désactivées."
 msgstr[0] "%d course désactivée."
 msgstr[1] "%d courses désactivées."
+
+#, python-format
+msgid "%d course proposée comme modèle."
+msgid_plural "%d courses proposées comme modèles."
+msgstr[0] "%d course proposée comme modèle."
+msgstr[1] "%d courses proposées comme modèles."
+
+#, python-format
+msgid "%d course retirée des modèles."
+msgid_plural "%d courses retirées des modèles."
+msgstr[0] "%d course retirée des modèles."
+msgstr[1] "%d courses retirées des modèles."

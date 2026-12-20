@@ -41,12 +41,46 @@ def _valider(objet, exclure=(), date_future=False):
 
 
 @transaction.atomic
-def creer_course(proprietaire, **champs) -> Course:
-    """Nouvelle course, inactive et non publiee : l'admin est prevenu (fiche 1.2)."""
+@transaction.atomic
+def creer_course(proprietaire, depuis_modele=None, **champs) -> Course:
+    """Nouvelle course, inactive et non publiee : l'admin est prevenu (fiche 1.2).
+
+    ``depuis_modele`` (fiche 8.3) : les categories d'une course modele sont copiees ; la course
+    ouvre sa propre lignee (pas de dupliquee_de), sans les champs d'identite de l'organisation
+    source (saisis dans le formulaire) ni activation d'office."""
+    modele = None
+    if depuis_modele:
+        modele = Course.objects.filter(uid=depuis_modele, modele=True).first()
+        if modele is None:
+            raise ValidationError({"depuis_modele": _("Ce modèle n'existe pas.")})
     course = Course(proprietaire=proprietaire, active=False, publiee=False, **champs)
     _valider(course, exclure=["logo"], date_future=True)
     course.save()
+    if modele is not None:
+        Categorie.objects.bulk_create(
+            Categorie(course=course, **{champ: getattr(c, champ) for champ in CHAMPS_CATEGORIE})
+            for c in modele.categories.order_by("ordre", "pk"))
     return course
+
+
+def definir_alias(course, slug):
+    """Cree ou modifie l'alias de la lignee de la course (un seul par lignee, fiche 8.3)."""
+    from .lignees import alias_de_la_lignee
+    from .models import AliasCourse
+
+    alias = alias_de_la_lignee(course) or AliasCourse(course=course)
+    alias.slug, alias.course = (slug or "").strip().lower(), course
+    alias.full_clean()
+    alias.save()
+    return alias
+
+
+def supprimer_alias(course):
+    from .lignees import alias_de_la_lignee
+
+    alias = alias_de_la_lignee(course)
+    if alias is not None:
+        alias.delete()
 
 
 @transaction.atomic

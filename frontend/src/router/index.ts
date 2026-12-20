@@ -232,6 +232,13 @@ export const routes: RouteRecordRaw[] = [
     },
   })),
   {
+    // Adresse courte sans edition visible (fiche 8.3)
+    path: '/edition-a-venir/:slug',
+    name: 'edition-a-venir',
+    component: () => import('@/views/courses/EditionAVenirVue.vue'),
+    meta: { titre: 'alias.a_venir_titre' },
+  },
+  {
     // Lien d'enduroller apres l'inscription d'une equipe (fiche 7.3)
     path: '/integration/enduroller/equipe',
     name: 'prefill-equipe',

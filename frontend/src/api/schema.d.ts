@@ -198,6 +198,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/courses/modeles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Modeles
+         * @description Courses proposees comme modeles par l'admin (fiche 8.3).
+         */
+        get: operations["courses_api_modeles"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/alias/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Resoudre Alias
+         * @description Page « prochaine edition pas encore annoncee » (fiche 8.3).
+         */
+        get: operations["courses_api_resoudre_alias"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/courses/{uid}": {
         parameters: {
             query?: never;
@@ -440,6 +480,25 @@ export interface paths {
         put?: never;
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{uid}/alias": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lire Alias */
+        get: operations["courses_api_lire_alias"];
+        /** Definir Alias */
+        put: operations["courses_api_definir_alias"];
+        post?: never;
+        /** Supprimer Alias */
+        delete: operations["courses_api_supprimer_alias"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1834,6 +1893,35 @@ export interface components {
             date_fermeture_inscriptions: string;
             /** Date Age */
             date_age?: string | null;
+            /**
+             * Depuis Modele
+             * @default
+             */
+            depuis_modele: string;
+        };
+        /** ModeleOut */
+        ModeleOut: {
+            /** Uid */
+            uid: string;
+            /** Nom */
+            nom: string;
+            /** Description */
+            description: string;
+            /** Ville */
+            ville: string;
+            /** Pays */
+            pays: string;
+            /** Epreuves */
+            epreuves: string[];
+            /** Nb Categories */
+            nb_categories: number;
+        };
+        /** ResolutionAliasOut */
+        ResolutionAliasOut: {
+            /** Uid */
+            uid: string | null;
+            /** Derniere */
+            derniere: string;
         };
         /** CategoriePublicOut */
         CategoriePublicOut: {
@@ -2151,6 +2239,18 @@ export interface components {
             publiques: number;
             /** Privees */
             privees: number;
+        };
+        /** AliasOut */
+        AliasOut: {
+            /** Slug */
+            slug: string | null;
+            /** Url */
+            url: string | null;
+        };
+        /** AliasIn */
+        AliasIn: {
+            /** Slug */
+            slug: string;
         };
         /** ChoixOut */
         ChoixOut: {
@@ -4142,6 +4242,48 @@ export interface operations {
             };
         };
     };
+    courses_api_modeles: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModeleOut"][];
+                };
+            };
+        };
+    };
+    courses_api_resoudre_alias: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResolutionAliasOut"];
+                };
+            };
+        };
+    };
     courses_api_detail_course: {
         parameters: {
             query?: never;
@@ -4546,6 +4688,74 @@ export interface operations {
         responses: {
             /** @description OK */
             200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    courses_api_lire_alias: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                uid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AliasOut"];
+                };
+            };
+        };
+    };
+    courses_api_definir_alias: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                uid: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AliasIn"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AliasOut"];
+                };
+            };
+        };
+    };
+    courses_api_supprimer_alias: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                uid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
                 headers: {
                     [name: string]: unknown;
                 };

@@ -678,5 +678,22 @@
       "conversations": "Conversations",
       "conclues": "Concluded"
     }
+  },
+  "modeles": {
+    "depart": "From a template",
+    "categories": "{n} category | {n} categories",
+    "aide": "The template's categories are copied; fill in your organisation. The race is then activated by the admin."
+  },
+  "alias": {
+    "titre": "Short address",
+    "aide": "An address that stays the same from year to year: it always leads to the next edition of your race.",
+    "exemple": "24h-du-mans",
+    "enregistrer": "Save",
+    "supprimer": "Delete",
+    "enregistre": "Address saved.",
+    "erreur": "This address is not available.",
+    "a_venir_titre": "Next edition coming soon",
+    "a_venir": "The next edition of {course} has not been announced on Meet and Roll yet.",
+    "voir_courses": "See the races"
   }
 }

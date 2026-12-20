@@ -5,7 +5,7 @@ from django.urls import include, path, re_path
 from comptes.views import connexion_admin, refus_mot_de_passe
 
 from .api import api
-from .views import spa
+from .views import alias_ou_spa, spa
 
 # Aucun mot de passe (fiche 0.2) : ces points d'entree d'allauth repondent 404.
 # Ils sont declares AVANT l'include d'allauth ; le test des 404 sert de garde-fou
@@ -44,5 +44,7 @@ if "debug_toolbar" in settings.INSTALLED_APPS:
 # avec les uid de course interdits, fiche 1.1).
 PREFIXES_RESERVES = ("api", "_allauth", "admin", "static", "media", "__debug__")
 urlpatterns += [
+    # Adresse courte d'une lignee de courses (fiche 8.3), avant la route generique
+    re_path(r"^(?P<slug>[a-z0-9]+(?:-[a-z0-9]+)*)/?$", alias_ou_spa, name="alias"),
     re_path(r"^(?!(?:%s)(?:/|$)).*$" % "|".join(PREFIXES_RESERVES), spa, name="spa"),
 ]

@@ -678,5 +678,22 @@
       "conversations": "Conversazioni",
       "conclues": "Concluse"
     }
+  },
+  "modeles": {
+    "depart": "Da un modello",
+    "categories": "{n} categoria | {n} categorie",
+    "aide": "Le categorie del modello vengono riprese; indica la tua organizzazione. La gara viene poi attivata dall'amministratore."
+  },
+  "alias": {
+    "titre": "Indirizzo breve",
+    "aide": "Un indirizzo che non cambia da un anno all'altro: porta sempre alla prossima edizione della tua gara.",
+    "exemple": "24h-du-mans",
+    "enregistrer": "Salva",
+    "supprimer": "Elimina",
+    "enregistre": "Indirizzo salvato.",
+    "erreur": "Questo indirizzo non è disponibile.",
+    "a_venir_titre": "Prossima edizione in arrivo",
+    "a_venir": "La prossima edizione di {course} non è ancora annunciata su Meet and Roll.",
+    "voir_courses": "Vedi le gare"
   }
 }

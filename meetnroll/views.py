@@ -40,3 +40,19 @@ def spa(request, *args, **kwargs):
         reponse["X-Robots-Tag"] = meta.robots  # les robots ne lisent pas toujours la balise
     return reponse
 
+
+def alias_ou_spa(request, slug):
+    """/<slug> (fiche 8.3) : adresse courte d'une lignee de courses, sinon la SPA. Redirection
+    302, la cible change chaque annee ; sans edition visible, page « a venir »."""
+    from django.shortcuts import redirect
+
+    from courses.lignees import resoudre
+    from courses.models import AliasCourse
+
+    alias = AliasCourse.objects.select_related("course").filter(slug=slug).first()
+    if alias is None:
+        return spa(request)
+    prochaine, _derniere = resoudre(alias)
+    if prochaine is not None:
+        return redirect(f"/courses/{prochaine.uid}")
+    return redirect(f"/edition-a-venir/{slug}")

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import Button from 'primevue/button'
 import Message from 'primevue/message'
+import BlocAlias from '@/components/courses/BlocAlias.vue'
 import ProgressSpinner from 'primevue/progressspinner'
 import { ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -193,6 +194,7 @@ async function supprimerLogo() {
       </Message>
       <Button type="submit" :label="t('gestion.enregistrer')" :loading="envoi" />
     </form>
+    <BlocAlias :uid="course.uid" />
   </section>
 </template>
 

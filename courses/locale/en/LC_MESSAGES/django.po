@@ -366,3 +366,42 @@ msgstr "accepted on"
 
 msgid "e-mail"
 msgstr "e-mail"
+
+msgid "Cet identifiant est déjà utilisé par une adresse courte."
+msgstr "This identifier is already used by a short address."
+
+msgid "Lettres minuscules, chiffres et tirets uniquement (par exemple 24h-du-mans)."
+msgstr "Lowercase letters, digits and hyphens only (for example 24h-du-mans)."
+
+msgid "Cette adresse est réservée."
+msgstr "This address is reserved."
+
+msgid "Cette adresse est déjà l'identifiant d'une course."
+msgstr "This address is already a race identifier."
+
+msgid "adresse courte"
+msgstr "short address"
+
+msgid "adresses courtes"
+msgstr "short addresses"
+
+msgid "Ce modèle n'existe pas."
+msgstr "This template does not exist."
+
+msgid "Marquer comme modèle"
+msgstr "Mark as template"
+
+msgid "Retirer des modèles"
+msgstr "Remove from templates"
+
+#, python-format
+msgid "%d course proposée comme modèle."
+msgid_plural "%d courses proposées comme modèles."
+msgstr[0] "%d race offered as a template."
+msgstr[1] "%d races offered as templates."
+
+#, python-format
+msgid "%d course retirée des modèles."
+msgid_plural "%d courses retirées des modèles."
+msgstr[0] "%d race removed from templates."
+msgstr[1] "%d races removed from templates."

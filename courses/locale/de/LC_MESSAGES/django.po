@@ -366,3 +366,42 @@ msgstr "angenommen am"
 
 msgid "e-mail"
 msgstr "E-Mail"
+
+msgid "Cet identifiant est déjà utilisé par une adresse courte."
+msgstr "Diese Kennung wird bereits von einer Kurzadresse verwendet."
+
+msgid "Lettres minuscules, chiffres et tirets uniquement (par exemple 24h-du-mans)."
+msgstr "Nur Kleinbuchstaben, Ziffern und Bindestriche (zum Beispiel 24h-du-mans)."
+
+msgid "Cette adresse est réservée."
+msgstr "Diese Adresse ist reserviert."
+
+msgid "Cette adresse est déjà l'identifiant d'une course."
+msgstr "Diese Adresse ist bereits die Kennung eines Rennens."
+
+msgid "adresse courte"
+msgstr "Kurzadresse"
+
+msgid "adresses courtes"
+msgstr "Kurzadressen"
+
+msgid "Ce modèle n'existe pas."
+msgstr "Diese Vorlage existiert nicht."
+
+msgid "Marquer comme modèle"
+msgstr "Als Vorlage markieren"
+
+msgid "Retirer des modèles"
+msgstr "Aus den Vorlagen entfernen"
+
+#, python-format
+msgid "%d course proposée comme modèle."
+msgid_plural "%d courses proposées comme modèles."
+msgstr[0] "%d Rennen als Vorlage angeboten."
+msgstr[1] "%d Rennen als Vorlagen angeboten."
+
+#, python-format
+msgid "%d course retirée des modèles."
+msgid_plural "%d courses retirées des modèles."
+msgstr[0] "%d Rennen aus den Vorlagen entfernt."
+msgstr[1] "%d Rennen aus den Vorlagen entfernt."

@@ -151,6 +151,7 @@ class CourseIn(Schema):
     date_course: datetime.date
     date_fermeture_inscriptions: datetime.date
     date_age: datetime.date | None = None
+    depuis_modele: str = ""  # uid d'une course modele (fiche 8.3)
 
 
 class CourseModifIn(Schema):
@@ -297,3 +298,29 @@ class StatistiquesOut(Schema):
     statuts_equipiers: dict[str, int]
     statuts_equipes: dict[str, int]
     evolution: list[StatSemaineOut]
+
+
+# --- Modeles et adresses courtes (fiche 8.3) ---
+
+class ModeleOut(Schema):
+    uid: str
+    nom: str
+    description: str
+    ville: str
+    pays: str
+    epreuves: list[str]
+    nb_categories: int
+
+
+class AliasIn(Schema):
+    slug: str
+
+
+class AliasOut(Schema):
+    slug: str | None
+    url: str | None
+
+
+class ResolutionAliasOut(Schema):
+    uid: str | None
+    derniere: str

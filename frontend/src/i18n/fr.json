@@ -678,5 +678,22 @@
       "conversations": "Conversations",
       "conclues": "Conclues"
     }
+  },
+  "modeles": {
+    "depart": "À partir d'un modèle",
+    "categories": "{n} catégorie | {n} catégories",
+    "aide": "Les catégories du modèle sont reprises ; renseignez votre organisation. La course est ensuite activée par l'admin."
+  },
+  "alias": {
+    "titre": "Adresse courte",
+    "aide": "Une adresse qui ne change pas d'une année sur l'autre : elle mène toujours à la prochaine édition de votre course.",
+    "exemple": "24h-du-mans",
+    "enregistrer": "Enregistrer",
+    "supprimer": "Supprimer",
+    "enregistre": "Adresse enregistrée.",
+    "erreur": "Cette adresse n'est pas disponible.",
+    "a_venir_titre": "Prochaine édition à venir",
+    "a_venir": "La prochaine édition de {course} n'est pas encore annoncée sur Meet and Roll.",
+    "voir_courses": "Voir les courses"
   }
 }

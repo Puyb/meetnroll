@@ -428,6 +428,76 @@
         ]
       }
     },
+    "/api/v1/courses/modeles": {
+      "get": {
+        "operationId": "courses_api_modeles",
+        "summary": "Modeles",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ModeleOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "description": "Courses proposees comme modeles par l'admin (fiche 8.3).",
+        "tags": [
+          "courses"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/alias/{slug}": {
+      "get": {
+        "operationId": "courses_api_resoudre_alias",
+        "summary": "Resoudre Alias",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "slug",
+            "schema": {
+              "title": "Slug",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResolutionAliasOut"
+                }
+              }
+            }
+          }
+        },
+        "description": "Page « prochaine edition pas encore annoncee » (fiche 8.3).",
+        "tags": [
+          "courses"
+        ],
+        "security": [
+          {
+            "_Public": []
+          }
+        ]
+      }
+    },
     "/api/v1/courses/{uid}": {
       "get": {
         "operationId": "courses_api_detail_course",
@@ -1124,6 +1194,116 @@
         "responses": {
           "200": {
             "description": "OK"
+          }
+        },
+        "tags": [
+          "courses"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/courses/{uid}/alias": {
+      "get": {
+        "operationId": "courses_api_lire_alias",
+        "summary": "Lire Alias",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "uid",
+            "schema": {
+              "title": "Uid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AliasOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "courses"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      },
+      "put": {
+        "operationId": "courses_api_definir_alias",
+        "summary": "Definir Alias",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "uid",
+            "schema": {
+              "title": "Uid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AliasOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "courses"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AliasIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "courses_api_supprimer_alias",
+        "summary": "Supprimer Alias",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "uid",
+            "schema": {
+              "title": "Uid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
           }
         },
         "tags": [
@@ -5172,6 +5352,11 @@
               }
             ],
             "title": "Date Age"
+          },
+          "depuis_modele": {
+            "default": "",
+            "title": "Depuis Modele",
+            "type": "string"
           }
         },
         "required": [
@@ -5185,6 +5370,77 @@
           "date_fermeture_inscriptions"
         ],
         "title": "CourseIn",
+        "type": "object"
+      },
+      "ModeleOut": {
+        "properties": {
+          "uid": {
+            "title": "Uid",
+            "type": "string"
+          },
+          "nom": {
+            "title": "Nom",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "ville": {
+            "title": "Ville",
+            "type": "string"
+          },
+          "pays": {
+            "title": "Pays",
+            "type": "string"
+          },
+          "epreuves": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Epreuves",
+            "type": "array"
+          },
+          "nb_categories": {
+            "title": "Nb Categories",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "uid",
+          "nom",
+          "description",
+          "ville",
+          "pays",
+          "epreuves",
+          "nb_categories"
+        ],
+        "title": "ModeleOut",
+        "type": "object"
+      },
+      "ResolutionAliasOut": {
+        "properties": {
+          "uid": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Uid"
+          },
+          "derniere": {
+            "title": "Derniere",
+            "type": "string"
+          }
+        },
+        "required": [
+          "uid",
+          "derniere"
+        ],
+        "title": "ResolutionAliasOut",
         "type": "object"
       },
       "CategoriePublicOut": {
@@ -6120,6 +6376,51 @@
           "privees"
         ],
         "title": "VisibiliteOut",
+        "type": "object"
+      },
+      "AliasOut": {
+        "properties": {
+          "slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Slug"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          }
+        },
+        "required": [
+          "slug",
+          "url"
+        ],
+        "title": "AliasOut",
+        "type": "object"
+      },
+      "AliasIn": {
+        "properties": {
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug"
+        ],
+        "title": "AliasIn",
         "type": "object"
       },
       "ChoixOut": {

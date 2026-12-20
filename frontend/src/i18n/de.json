@@ -678,5 +678,22 @@
       "conversations": "Unterhaltungen",
       "conclues": "Abgeschlossen"
     }
+  },
+  "modeles": {
+    "depart": "Aus einer Vorlage",
+    "categories": "{n} Kategorie | {n} Kategorien",
+    "aide": "Die Kategorien der Vorlage werden übernommen; geben Sie Ihre Organisation an. Das Rennen wird anschließend vom Admin aktiviert."
+  },
+  "alias": {
+    "titre": "Kurzadresse",
+    "aide": "Eine Adresse, die von Jahr zu Jahr gleich bleibt: Sie führt immer zur nächsten Ausgabe Ihres Rennens.",
+    "exemple": "24h-du-mans",
+    "enregistrer": "Speichern",
+    "supprimer": "Löschen",
+    "enregistre": "Adresse gespeichert.",
+    "erreur": "Diese Adresse ist nicht verfügbar.",
+    "a_venir_titre": "Nächste Ausgabe folgt",
+    "a_venir": "Die nächste Ausgabe von {course} ist auf Meet and Roll noch nicht angekündigt.",
+    "voir_courses": "Rennen ansehen"
   }
 }

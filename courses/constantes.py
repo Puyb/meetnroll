@@ -38,3 +38,9 @@ UID_RESERVES = frozenset({
     "api", "admin", "static", "media", "_allauth", "compte", "connexion", "inscription",
     "mes-courses", "mon-espace", "messages", "nouvelle",
 })
+# Les alias sont a la racine du site (fiche 8.3) : ils ne peuvent reprendre aucune route de la
+# SPA (frontend/src/router/index.ts).
+ALIAS_RESERVES = UID_RESERVES | frozenset({
+    "moi", "courses", "annonces", "desinscription", "integration", "cgu", "confidentialite",
+    "mentions-legales", "edition-a-venir", "__debug__",
+})

@@ -9,30 +9,49 @@ import { useRoute, useRouter } from 'vue-router'
 import { api, erreursDeChamps } from '@/api/client'
 import ChampsCourse from '@/components/courses/ChampsCourse.vue'
 import { anneeSuivante, formulaireVide, versApi } from '@/courses/outils'
+import type { components } from '@/api/schema'
 import type { CourseProprietaire } from '@/courses/types'
+
+type Modele = components['schemas']['ModeleOut']
 
 const { t } = useI18n()
 const route = useRoute()
 const routeur = useRouter()
 
 const mesCourses = ref<CourseProprietaire[]>([])
-const depart = ref<'zero' | 'copie'>(route.query.source ? 'copie' : 'zero')
+const modeles = ref<Modele[]>([])
+const modeleUid = ref<string | null>(null)
+const depart = ref<'zero' | 'copie' | 'modele'>(route.query.source ? 'copie' : 'zero')
 const sourceUid = ref<string | null>((route.query.source as string | undefined) ?? null)
 const formulaire = ref(formulaireVide())
 const erreurs = ref<Record<string, string>>({})
 const envoi = ref(false)
 
 const source = computed(() => mesCourses.value.find((c) => c.uid === sourceUid.value) ?? null)
+const modele = computed(() => modeles.value.find((m) => m.uid === modeleUid.value) ?? null)
 
 onMounted(async () => {
-  const { data } = await api.GET('/api/v1/mes-courses')
+  const [{ data }, reponseModeles] = await Promise.all([
+    api.GET('/api/v1/mes-courses'),
+    api.GET('/api/v1/courses/modeles'),
+  ])
   mesCourses.value = data ?? []
+  modeles.value = reponseModeles.data ?? []
   if (sourceUid.value && !source.value) sourceUid.value = null
   preremplir()
 })
 
 /** Duplication : nom et identifiant de la source, annee suivante ; dates a saisir. */
 function preremplir() {
+  if (depart.value === 'modele' && modele.value) {
+    // Modele (fiche 8.3) : ni organisateur, ni site, ni logo de l'organisation source
+    formulaire.value = {
+      ...formulaireVide(),
+      description: modele.value.description,
+      pays: modele.value.pays || 'FR',
+    }
+    return
+  }
   if (depart.value !== 'copie' || !source.value) return
   formulaire.value = {
     ...formulaireVide(),
@@ -40,7 +59,7 @@ function preremplir() {
     uid: anneeSuivante(source.value.uid),
   }
 }
-watch([depart, sourceUid], preremplir)
+watch([depart, sourceUid, modeleUid], preremplir)
 
 async function enregistrer() {
   erreurs.value = {}
@@ -59,7 +78,12 @@ async function enregistrer() {
               date_age: corps.date_age,
             },
           })
-        : await api.POST('/api/v1/courses', { body: corps })
+        : await api.POST('/api/v1/courses', {
+            body: {
+              ...corps,
+              depuis_modele: depart.value === 'modele' && modele.value ? modele.value.uid : '',
+            },
+          })
     if (data) await routeur.push(`/mes-courses/${data.uid}`)
     else erreurs.value = erreursDeChamps(error)
   } finally {
@@ -71,15 +95,19 @@ async function enregistrer() {
 <template>
   <section class="mnr-formulaire-course">
     <h1>{{ t('gestion.creer') }}</h1>
-    <fieldset v-if="mesCourses.length" class="mnr-depart">
+    <fieldset v-if="mesCourses.length || modeles.length" class="mnr-depart">
       <legend>{{ t('gestion.depart') }}</legend>
       <label class="mnr-choix">
         <RadioButton v-model="depart" value="zero" data-test="depart-zero" />
         {{ t('gestion.depart_zero') }}
       </label>
-      <label class="mnr-choix">
+      <label v-if="mesCourses.length" class="mnr-choix">
         <RadioButton v-model="depart" value="copie" data-test="depart-copie" />
         {{ t('gestion.depart_copie') }}
+      </label>
+      <label v-if="modeles.length" class="mnr-choix">
+        <RadioButton v-model="depart" value="modele" data-test="depart-modele" />
+        {{ t('modeles.depart') }}
       </label>
       <Select
         v-if="depart === 'copie'"
@@ -91,9 +119,38 @@ async function enregistrer() {
         data-test="source"
       />
       <small v-if="depart === 'copie'" class="mnr-aide">{{ t('gestion.aide.duplication') }}</small>
+      <template v-if="depart === 'modele'">
+        <label
+          v-for="m in modeles"
+          :key="m.uid"
+          class="mnr-choix mnr-modele"
+          :data-test="`modele-${m.uid}`"
+        >
+          <RadioButton v-model="modeleUid" :value="m.uid" />
+          <span>
+            <strong>{{ m.nom }}</strong>
+            <small class="mnr-aide">
+              {{
+                [
+                  m.epreuves.join(', '),
+                  t('modeles.categories', { n: m.nb_categories }, m.nb_categories),
+                ]
+                  .filter(Boolean)
+                  .join(' · ')
+              }}
+            </small>
+            <small v-if="m.description" class="mnr-aide">{{ m.description }}</small>
+          </span>
+        </label>
+        <small class="mnr-aide">{{ t('modeles.aide') }}</small>
+      </template>
     </fieldset>
 
-    <form v-if="depart === 'zero' || source" novalidate @submit.prevent="enregistrer">
+    <form
+      v-if="depart === 'zero' || (depart === 'copie' && source) || (depart === 'modele' && modele)"
+      novalidate
+      @submit.prevent="enregistrer"
+    >
       <ChampsCourse
         v-model="formulaire"
         :erreurs="erreurs"
@@ -136,5 +193,13 @@ async function enregistrer() {
 }
 .mnr-aide {
   color: var(--mnr-texte-doux);
+}
+.mnr-modele {
+  align-items: flex-start;
+}
+.mnr-modele span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 </style>

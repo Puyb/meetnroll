@@ -76,6 +76,7 @@ describe('création et duplication', () => {
   it('preremplit nom et identifiant avec l annee suivante', async () => {
     const appels = simulerFetch({
       'GET /api/v1/mes-courses': [{ status: 200, body: [COURSE] }],
+      'GET /api/v1/courses/modeles': [{ status: 200, body: [] }],
       'POST /api/v1/courses/roller-2027/dupliquer': [
         {
           status: 422,
@@ -101,13 +102,58 @@ describe('création et duplication', () => {
   })
 
   it('propose l identifiant a partir du nom pour une course vierge', async () => {
-    simulerFetch({ 'GET /api/v1/mes-courses': [{ status: 200, body: [] }] })
+    simulerFetch({
+      'GET /api/v1/mes-courses': [{ status: 200, body: [] }],
+      'GET /api/v1/courses/modeles': [{ status: 200, body: [] }],
+    })
     const { wrapper } = await monterApp('/mes-courses/nouvelle')
     await flushPromises()
     await wrapper.find('[data-test="nom"]').setValue('6h de Paris 2027')
     expect((wrapper.find('[data-test="uid"]').element as HTMLInputElement).value).toBe(
       '6h-de-paris-2027',
     )
+  })
+})
+
+describe('création depuis un modèle (fiche 8.3)', () => {
+  beforeEach(() => appliquerLangue('fr'))
+  afterEach(() => vi.unstubAllGlobals())
+
+  it('reprend la description du modele et envoie depuis_modele', async () => {
+    const appels = simulerFetch({
+      'GET /api/v1/mes-courses': [{ status: 200, body: [] }],
+      'GET /api/v1/courses/modeles': [
+        {
+          status: 200,
+          body: [
+            {
+              uid: 'modele-24h',
+              nom: '24h en équipe',
+              description: 'Course de 24 heures',
+              ville: 'Le Mans',
+              pays: 'FR',
+              epreuves: ['24h'],
+              nb_categories: 7,
+            },
+          ],
+        },
+      ],
+      'POST /api/v1/courses': [{ status: 422, body: { detail: [] } }],
+    })
+    const { wrapper } = await monterApp('/mes-courses/nouvelle')
+    await flushPromises()
+    await wrapper.find('[data-test="depart-modele"] input').setValue(true)
+    expect(wrapper.find('[data-test="modele-modele-24h"]').text()).toContain('7 catégories')
+    await wrapper.find('[data-test="modele-modele-24h"] input').setValue(true)
+    await flushPromises()
+    await wrapper.find('form').trigger('submit')
+    await flushPromises()
+    const appel = appels.find((a) => a.cle === 'POST /api/v1/courses')!
+    expect(appel.corps).toMatchObject({
+      depuis_modele: 'modele-24h',
+      description: 'Course de 24 heures',
+      organisateur: '',
+    })
   })
 })
 

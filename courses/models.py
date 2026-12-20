@@ -29,6 +29,23 @@ def valide_uid_course(valeur):
         )
     if valeur in UID_RESERVES:
         raise ValidationError(_("Cet identifiant est réservé."), code="reserve")
+    if AliasCourse.objects.filter(slug=valeur).exists():  # espace de noms partage (8.3)
+        raise ValidationError(_("Cet identifiant est déjà utilisé par une adresse courte."),
+                              code="alias")
+
+
+def valide_alias(valeur):
+    from .constantes import ALIAS_RESERVES
+
+    if not FORMAT_UID.match(valeur or ""):
+        raise ValidationError(
+            _("Lettres minuscules, chiffres et tirets uniquement (par exemple 24h-du-mans)."),
+            code="format")
+    if valeur in ALIAS_RESERVES:
+        raise ValidationError(_("Cette adresse est réservée."), code="reserve")
+    if Course.objects.filter(uid=valeur).exists():
+        raise ValidationError(_("Cette adresse est déjà l'identifiant d'une course."),
+                              code="uid")
 
 
 def aujourd_hui():
@@ -282,3 +299,19 @@ class InvitationProprietaire(models.Model):
 
     def __str__(self):
         return f"{self.email} → {self.course}"
+
+
+class AliasCourse(models.Model):
+    """Adresse stable a la racine (par exemple /24h-du-mans) vers la prochaine course de la
+    lignee (fiche 8.3). Un seul alias par lignee."""
+
+    slug = models.SlugField(_("adresse courte"), unique=True, validators=[valide_alias])
+    course = models.ForeignKey(Course, on_delete=models.CASCADE, related_name="alias")
+    cree_le = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = _("adresse courte")
+        verbose_name_plural = _("adresses courtes")
+
+    def __str__(self):
+        return f"/{self.slug}"

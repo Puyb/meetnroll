@@ -10,6 +10,8 @@ from .eligibilite import categories_avec_eligibilite
 from .models import Course
 from .permissions import categorie_du_proprietaire, course_du_proprietaire
 from .schemas import (
+    AliasIn,
+    AliasOut,
     CategorieIn,
     CategorieModifIn,
     CategorieOut,
@@ -22,7 +24,9 @@ from .schemas import (
     DuplicationIn,
     EligibiliteCategorieOut,
     EligibiliteIn,
+    ModeleOut,
     OrdreIn,
+    ResolutionAliasOut,
     StatistiquesOut,
 )
 from .selecteurs import avec_compteurs, epreuves
@@ -36,6 +40,31 @@ router = Router(tags=["courses"])
 def liste_courses(request):
     """Courses visibles (activees, publiees, non terminees), par date croissante."""
     return list(avec_compteurs(Course.objects.visibles()))
+
+
+@router.get("/courses/modeles", response=list[ModeleOut], auth=session)
+def modeles(request):
+    """Courses proposees comme modeles par l'admin (fiche 8.3)."""
+    resultat = []
+    for course in Course.objects.filter(modele=True).prefetch_related("categories"):
+        categories = list(course.categories.all())
+        resultat.append({
+            "uid": course.uid, "nom": course.nom, "description": course.description,
+            "ville": course.ville, "pays": course.pays.code or "",
+            "epreuves": sorted({c.epreuve for c in categories if c.epreuve}),
+            "nb_categories": len(categories)})
+    return resultat
+
+
+@router.get("/alias/{slug}", response=ResolutionAliasOut)
+def resoudre_alias(request, slug: str):
+    """Page « prochaine edition pas encore annoncee » (fiche 8.3)."""
+    from .lignees import resoudre
+    from .models import AliasCourse
+
+    alias = get_object_or_404(AliasCourse.objects.select_related("course"), slug=slug)
+    prochaine, derniere = resoudre(alias)
+    return {"uid": prochaine.uid if prochaine else None, "derniere": derniere.nom}
 
 
 @router.get("/courses/{uid}", response={200: CoursePublicOut, 410: CourseTermineeOut})
@@ -221,3 +250,37 @@ def statistiques_course_csv(request, uid: str):
     reponse = HttpResponse(en_csv(statistiques(course)), content_type="text/csv; charset=utf-8")
     reponse["Content-Disposition"] = f'attachment; filename="statistiques-{course.uid}.csv"'
     return reponse
+
+
+# --- Adresse courte de la lignee (fiche 8.3) ---
+
+def _alias_out(alias):
+    from django.conf import settings
+
+    if alias is None:
+        return {"slug": None, "url": None}
+    return {"slug": alias.slug, "url": f"{settings.SITE_URL}/{alias.slug}"}
+
+
+@router.get("/courses/{uid}/alias", response=AliasOut, auth=session)
+@membre_verifie
+def lire_alias(request, uid: str):
+    from .lignees import alias_de_la_lignee
+
+    return _alias_out(alias_de_la_lignee(course_du_proprietaire(request, uid)))
+
+
+@router.put("/courses/{uid}/alias", response=AliasOut, auth=session)
+@membre_verifie
+def definir_alias(request, uid: str, donnees: AliasIn):
+    course = course_du_proprietaire(request, uid)
+    with erreurs_en_422():
+        alias = services.definir_alias(course, donnees.slug)
+    return _alias_out(alias)
+
+
+@router.delete("/courses/{uid}/alias", response={204: None}, auth=session)
+@membre_verifie
+def supprimer_alias(request, uid: str):
+    services.supprimer_alias(course_du_proprietaire(request, uid))
+    return 204, None
