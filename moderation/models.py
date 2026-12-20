@@ -127,3 +127,18 @@ class Suspension(models.Model):
     def a_examiner(self):
         return (self.origine == self.Origine.AUTO and self.levee_le is None
                 and self.maintenue_le is None)
+
+
+class AdresseBannie(models.Model):
+    """Empreinte HMAC d'une adresse bannie (jamais l'adresse en clair), fiche 4.3. Conservee
+    apres la suppression du compte : un banni ne peut pas se reinscrire."""
+
+    empreinte = models.CharField(max_length=64, unique=True)
+    cree_le = models.DateTimeField(auto_now_add=True)
+    banni_par = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL,
+                                  null=True, blank=True, related_name="+")
+    motif = models.TextField(blank=True)
+
+    class Meta:
+        verbose_name = _("adresse bannie")
+        verbose_name_plural = _("adresses bannies")

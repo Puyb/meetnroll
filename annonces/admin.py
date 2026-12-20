@@ -1,5 +1,7 @@
 from django.contrib import admin
 
+from moderation.admin_actions import action_suspendre
+
 from .models import AnnonceEquipe, AnnonceEquipier, ProfilEquipe, ProfilEquipier
 
 
@@ -21,6 +23,7 @@ class ProfilEquipeAdmin(admin.ModelAdmin):
 
 
 class AnnonceAdmin(admin.ModelAdmin):
+    actions = [action_suspendre]
     list_filter = ("statut", "publique", ("course", admin.RelatedOnlyFieldListFilter))
     list_select_related = ("profil", "course")
     raw_id_fields = ("profil",)

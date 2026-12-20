@@ -109,3 +109,53 @@ describe('Mes annonces', () => {
     expect(appels.filter((a) => a.cle.startsWith('DELETE'))).toHaveLength(0)
   })
 })
+
+describe('modération de ma course', () => {
+  beforeEach(() => appliquerLangue('fr'))
+  afterEach(() => vi.unstubAllGlobals())
+
+  it('liste signalees et a examiner sans donnee des signaleurs', async () => {
+    const element = (type: string, extra = {}) => ({
+      type,
+      annonce_equipier: { id: 7, profil: { pseudo: 'Zoé' } },
+      statut: 'active',
+      signalements_actifs: 2,
+      motifs: { spam: 2 },
+      suspension: null,
+      historique: [],
+      ...extra,
+    })
+    simulerFetch({
+      'GET /api/v1/courses/roller/moderation': [
+        {
+          status: 200,
+          body: {
+            a_traiter: 2,
+            signalees: [element('equipier')],
+            a_examiner: [
+              element('equipier', {
+                statut: 'suspendue',
+                suspension: {
+                  origine: 'auto_signalements',
+                  motif: '',
+                  par_moi: false,
+                  cree_le: '',
+                  levee_le: null,
+                  maintenue_le: null,
+                  a_examiner: true,
+                  peut_reviser: true,
+                },
+              }),
+            ],
+            suspendues: [],
+          },
+        },
+      ],
+    })
+    const { wrapper } = await monterApp('/mes-courses/roller/moderation')
+    await flushPromises()
+    expect(wrapper.find('[data-test="signalee"]').text()).toContain('Spam × 2')
+    expect(wrapper.find('[data-test="signalee"] [data-test="suspendre"]').exists()).toBe(true)
+    expect(wrapper.find('[data-test="a-examiner"] [data-test="lever"]').exists()).toBe(true)
+  })
+})

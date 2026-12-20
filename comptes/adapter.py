@@ -19,8 +19,19 @@ class AccountAdapter(DefaultAccountAdapter):
         return user
 
     def clean_email(self, email):
-        # Point d'accroche du refus des adresses bannies (fiche 4.3).
-        return super().clean_email(email).strip()
+        """Inscription et changement d'adresse : une adresse bannie (fiche 4.3) est refusee avec
+        un message generique, sans mentionner le bannissement."""
+        from django import forms
+        from django.utils.translation import gettext as _
+
+        from moderation.bannissement import est_bannie
+
+        email = super().clean_email(email).strip()
+        if est_bannie(email):
+            raise forms.ValidationError(_(
+                "Cette adresse e-mail ne peut pas être utilisée sur Meet and Roll. "
+                "Contactez-nous si vous pensez qu'il s'agit d'une erreur."))
+        return email
 
     def _langue(self, email, contexte):
         user = contexte.get("user")

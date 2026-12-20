@@ -295,6 +295,8 @@ class PageAnnoncesEquipiers(Schema):
 
 class _Fiche(Schema):
     est_auteur: bool = False
+    # Proprietaire de la course : peut suspendre l'annonce (fiche 4.3).
+    est_proprietaire_course: bool = False
     # Pour l'auteur : faux si l'annonce n'apparait pas dans les listes (privee, desactivee,
     # suspendue, compte non verifie) -> bandeau d'apercu.
     listee: bool = True

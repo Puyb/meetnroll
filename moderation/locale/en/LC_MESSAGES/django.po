@@ -118,3 +118,48 @@ msgstr "A listing on your race %(course)s was automatically suspended after seve
 
 msgid "On ne signale pas son propre contenu."
 msgstr "You cannot report your own content."
+
+msgid "adresse bannie"
+msgstr "banned address"
+
+msgid "adresses bannies"
+msgstr "banned addresses"
+
+msgid "Votre compte Meet and Roll a été fermé"
+msgstr "Your Meet and Roll account has been closed"
+
+msgid "Votre compte Meet and Roll a été fermé par l'équipe de modération."
+msgstr "Your Meet and Roll account has been closed by the moderation team."
+
+msgid "Pour contester cette décision, écrivez à %(contact)s."
+msgstr "To contest this decision, write to %(contact)s."
+
+msgid "Votre annonce sur %(course)s est rétablie"
+msgstr "Your listing on %(course)s is restored"
+
+msgid "Après examen, la suspension de votre annonce sur %(course)s est levée."
+msgstr "After review, the suspension of your listing on %(course)s has been lifted."
+
+msgid "Les inscriptions de la course étant closes, l'annonce est expirée."
+msgstr "As registrations for the race are closed, the listing has expired."
+
+msgid "Elle apparaît de nouveau dans les listes."
+msgstr "It appears in the lists again."
+
+msgid "Votre annonce sur %(course)s reste suspendue"
+msgstr "Your listing on %(course)s remains suspended"
+
+msgid "Après examen, la suspension de votre annonce sur %(course)s est maintenue."
+msgstr "After review, the suspension of your listing on %(course)s is upheld."
+
+msgid "Suspension revue par le propriétaire de %(course)s"
+msgstr "Suspension reviewed by the owner of %(course)s"
+
+msgid "Le propriétaire de %(course)s a revu une suspension."
+msgstr "The owner of %(course)s has reviewed a suspension."
+
+msgid "Décision : suspension levée."
+msgstr "Decision: suspension lifted."
+
+msgid "Décision : suspension maintenue."
+msgstr "Decision: suspension upheld."

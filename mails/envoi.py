@@ -27,7 +27,7 @@ CANAL = "mail"
 
 # E-mails demandes par l'utilisateur pour prouver son adresse : partent meme si elle est
 # suspendue (c'est la seule facon d'en sortir).
-TYPES_AUTHENTIFICATION = {"compte", "reactivation_adresse"}
+TYPES_AUTHENTIFICATION = {"compte", "reactivation_adresse", "bannissement"}
 
 
 def adresse_bounce(maillog_id) -> str:
@@ -70,7 +70,10 @@ def envoyer(*, destinataire: str, sujet: str, gabarit: str, contexte: dict, type
 
     from .models import AdresseSuspendue
 
-    suspendue = type not in TYPES_AUTHENTIFICATION and AdresseSuspendue.est_suspendue(destinataire)
+    suspendue = type not in TYPES_AUTHENTIFICATION and (
+        AdresseSuspendue.est_suspendue(destinataire)
+        # Compte banni (fiche 4.3) : plus aucun e-mail, sauf celui qui l'en informe.
+        or (utilisateur is not None and getattr(utilisateur, "banni_le", None) is not None))
     maillog = MailLog.objects.create(
         destinataire=destinataire,
         utilisateur=utilisateur,

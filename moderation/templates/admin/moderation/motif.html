@@ -1,0 +1,12 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<form method="post">{% csrf_token %}
+  <p>Éléments concernés :</p>
+  <ul>{% for objet in objets %}<li>{{ objet }}<input type="hidden" name="{{ action_checkbox_name }}" value="{{ objet.pk }}"></li>{% endfor %}</ul>
+  <p><label for="id_{{ champ }}">{% if champ == "motif" %}Motif{% else %}Note{% endif %}{% if obligatoire %} (obligatoire){% endif %} :</label><br>
+  <textarea id="id_{{ champ }}" name="{{ champ }}" rows="4" cols="70" maxlength="500"{% if obligatoire %} required{% endif %}></textarea></p>
+  <input type="hidden" name="action" value="{{ action }}">
+  <input type="hidden" name="confirmer" value="1">
+  <input type="submit" value="Confirmer">
+</form>
+{% endblock %}

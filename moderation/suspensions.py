@@ -50,3 +50,56 @@ def suspendre_annonce(annonce, origine, auteur=None, motif="", notifier=True) ->
         _a_l_auteur(annonce, suspension, "annonce_suspendue", "annonce_suspendue")
         aux_admins(annonce, suspension, "suspension_admin", "suspension_admin")
     return suspension
+
+
+def peut_reviser(user, suspension) -> bool:
+    """Admin : toujours ; proprietaire de la course : sauf une suspension d'origine admin."""
+    if user.is_superuser:
+        return True
+    return (suspension.origine != Suspension.Origine.ADMIN
+            and suspension.course.proprietaire_id == user.pk)
+
+
+def suspension_active(annonce):
+    return Suspension.objects.de(annonce).actives().first()
+
+
+@transaction.atomic
+def lever_suspension(annonce, par, note="") -> Suspension:
+    """L'annonce redevient active, ou expiree si les inscriptions ont ferme entre-temps."""
+    from django.utils import timezone
+
+    from annonces.choix import StatutAnnonce
+
+    suspension = suspension_active(annonce)
+    annonce = type(annonce).objects.select_for_update().select_related("course").get(
+        pk=annonce.pk)
+    annonce.lever_suspension()
+    if not annonce.course.inscriptions_ouvertes:
+        type(annonce).objects.filter(pk=annonce.pk).update(statut=StatutAnnonce.EXPIREE)
+        annonce.statut = StatutAnnonce.EXPIREE
+    if suspension is not None:
+        suspension.levee_le = timezone.now()
+        suspension.levee_par = par
+        suspension.note_levee = note
+        suspension.save(update_fields=["levee_le", "levee_par", "note_levee"])
+        _a_l_auteur(annonce, suspension, "suspension_levee", "suspension_levee")
+        if not par.is_superuser:
+            aux_admins(annonce, suspension, "revision_admin", "suspension_levee_admin")
+    return suspension
+
+
+@transaction.atomic
+def maintenir_suspension(annonce, par, note) -> Suspension:
+    """La suspension sort de « a examiner » ; la note interne n'est pas transmise."""
+    from django.utils import timezone
+
+    suspension = suspension_active(annonce)
+    suspension.maintenue_le = timezone.now()
+    suspension.maintenue_par = par
+    suspension.note_maintien = note
+    suspension.save(update_fields=["maintenue_le", "maintenue_par", "note_maintien"])
+    _a_l_auteur(annonce, suspension, "suspension_maintenue", "suspension_maintenue")
+    if not par.is_superuser:
+        aux_admins(annonce, suspension, "revision_admin", "suspension_maintenue_admin")
+    return suspension

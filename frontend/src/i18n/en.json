@@ -495,5 +495,27 @@
       "mineur": "Minor",
       "autre": "Other"
     }
+  },
+  "moderation_course": {
+    "titre": "My race moderation",
+    "lien": "Moderation",
+    "intro": "Reported or suspended listings on your race. The identity of reporters, their comments and messages are never shown.",
+    "signalees": "Reported listings",
+    "a_examiner": "To review",
+    "suspendues": "Suspended",
+    "rien": "Nothing for now.",
+    "suspendre": "Suspend this listing",
+    "suspendre_aide": "The listing's author and the Meet and Roll admin will be notified. Your name is not passed on to the author.",
+    "suspendre_erreur": "The suspension could not be saved.",
+    "lever": "Lift the suspension",
+    "maintenir": "Uphold",
+    "note_maintien": "Internal note (not passed on to the author):",
+    "signalements": "No reports | {n} report | {n} reports",
+    "active": "Suspension active",
+    "levee": "Suspension lifted",
+    "par_auto": "automatic",
+    "par_vous": "by you",
+    "par_admin": "by the admin",
+    "tout_va_bien": "Nothing to handle."
   }
 }

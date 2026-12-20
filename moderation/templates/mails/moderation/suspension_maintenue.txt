@@ -1,0 +1,2 @@
+{% extends "mails/base.txt" %}{% load i18n %}{% block contenu %}{% blocktranslate with course=course.nom %}Après examen, la suspension de votre annonce sur {{ course }} est maintenue.{% endblocktranslate %}
+{% if contact %}{% blocktranslate %}Pour contester, écrivez à {{ contact }}.{% endblocktranslate %}{% endif %}{% endblock %}

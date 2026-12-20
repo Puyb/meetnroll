@@ -66,3 +66,18 @@ msgstr "Enter it on Meet and Roll: we will start sending you notifications again
 
 msgid "Vérification anti-robot échouée, réessayez."
 msgstr "Anti-robot check failed, please try again."
+
+msgid "banni le"
+msgstr "banned on"
+
+msgid "motif du bannissement"
+msgstr "ban reason"
+
+msgid "banni par"
+msgstr "banned by"
+
+msgid "Bannissement"
+msgstr "Ban"
+
+msgid "Cette adresse e-mail ne peut pas être utilisée sur Meet and Roll. Contactez-nous si vous pensez qu'il s'agit d'une erreur."
+msgstr "This email address cannot be used on Meet and Roll. Contact us if you think this is a mistake."

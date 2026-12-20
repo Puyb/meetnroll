@@ -45,6 +45,12 @@ class User(AbstractUser):
         default=settings.LANGUAGE_CODE,
     )
 
+    # Bannissement par l'admin (fiche 4.3)
+    banni_le = models.DateTimeField(_("banni le"), null=True, blank=True)
+    motif_bannissement = models.TextField(_("motif du bannissement"), blank=True)
+    banni_par = models.ForeignKey("self", verbose_name=_("banni par"), null=True, blank=True,
+                                  on_delete=models.SET_NULL, related_name="+")
+
     USERNAME_FIELD = "email"
     EMAIL_FIELD = "email"
     REQUIRED_FIELDS = []

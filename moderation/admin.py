@@ -10,7 +10,10 @@ from django.urls import path, reverse
 from django.utils import timezone
 from django.utils.html import format_html
 
-from .models import Signalement, Suspension
+from .admin_actions import demander_texte
+from .bannissement import est_bannie
+from .models import AdresseBannie, Signalement, Suspension
+from .suspensions import lever_suspension, maintenir_suspension
 
 
 @admin.register(Signalement)
@@ -99,12 +102,70 @@ class SignalementAdmin(admin.ModelAdmin):
         })
 
 
+class AExaminerFilter(admin.SimpleListFilter):
+    title = "à examiner"
+    parameter_name = "a_examiner"
+
+    def lookups(self, request, model_admin):
+        return [("oui", "À examiner"), ("actives", "Actives")]
+
+    def queryset(self, request, queryset):
+        if self.value() == "oui":
+            return queryset.a_examiner()
+        if self.value() == "actives":
+            return queryset.actives()
+        return queryset
+
+
 @admin.register(Suspension)
 class SuspensionAdmin(admin.ModelAdmin):
-    list_display = ("cree_le", "course", "annonce_type", "annonce_id", "origine", "auteur",
-                    "levee_le", "maintenue_le")
-    list_filter = ("origine", ("course", admin.RelatedOnlyFieldListFilter))
+    list_display = ("cree_le", "course", "annonce", "origine", "auteur", "levee_le",
+                    "maintenue_le")
+    list_filter = (AExaminerFilter, "origine", ("course", admin.RelatedOnlyFieldListFilter))
     readonly_fields = [f.name for f in Suspension._meta.fields]
+    actions = ["lever", "maintenir"]
 
     def has_add_permission(self, request):
         return False
+
+    @admin.action(description="Lever la suspension")
+    def lever(self, request, queryset):
+        note = demander_texte(self, request, queryset, "lever", "Lever les suspensions",
+                              champ="note", obligatoire=False)
+        if not isinstance(note, str):
+            return note
+        for suspension in queryset.actives():
+            lever_suspension(suspension.annonce, request.user, note)
+        self.message_user(request, "Suspension(s) levée(s).")
+
+    @admin.action(description="Maintenir la suspension")
+    def maintenir(self, request, queryset):
+        note = demander_texte(self, request, queryset, "maintenir", "Maintenir les suspensions",
+                              champ="note")
+        if not isinstance(note, str):
+            return note
+        for suspension in queryset.actives():
+            maintenir_suspension(suspension.annonce, request.user, note)
+        self.message_user(request, "Suspension(s) maintenue(s).")
+
+
+@admin.register(AdresseBannie)
+class AdresseBannieAdmin(admin.ModelAdmin):
+    """Empreintes seulement. « Vérifier une adresse » calcule l'empreinte sans rien stocker."""
+
+    list_display = ("cree_le", "motif", "banni_par")
+    readonly_fields = ("empreinte", "cree_le", "banni_par", "motif")
+    change_list_template = "admin/moderation/adressebannie_liste.html"
+
+    def has_add_permission(self, request):
+        return False
+
+    def changelist_view(self, request, extra_context=None):
+        extra_context = extra_context or {}
+        # Retire le parametre avant la liste (sinon l'admin le prend pour un filtre inconnu).
+        request.GET = request.GET.copy()
+        adresse = (request.GET.pop("verifier", [""])[0] or "").strip()
+        if adresse:
+            extra_context["verification"] = {"adresse": adresse,
+                                             "bannie": est_bannie(adresse)}
+        return super().changelist_view(request, extra_context)

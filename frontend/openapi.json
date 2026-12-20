@@ -3512,6 +3512,218 @@
           }
         ]
       }
+    },
+    "/api/v1/courses/{uid}/moderation": {
+      "get": {
+        "operationId": "moderation_api_moderation_course",
+        "summary": "Moderation Course",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "uid",
+            "schema": {
+              "title": "Uid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModerationCourseOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "moderation"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/courses/{uid}/annonces/{type}/{id}/suspendre": {
+      "post": {
+        "operationId": "moderation_api_suspendre",
+        "summary": "Suspendre",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "uid",
+            "schema": {
+              "title": "Uid",
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "in": "path",
+            "name": "type",
+            "schema": {
+              "title": "Type",
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "description": "A tout moment, avec ou sans signalement ; l'admin et l'auteur sont prevenus.",
+        "tags": [
+          "moderation"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MotifIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/courses/{uid}/annonces/{type}/{id}/lever": {
+      "post": {
+        "operationId": "moderation_api_lever",
+        "summary": "Lever",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "uid",
+            "schema": {
+              "title": "Uid",
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "in": "path",
+            "name": "type",
+            "schema": {
+              "title": "Type",
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "tags": [
+          "moderation"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NoteIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/courses/{uid}/annonces/{type}/{id}/maintenir": {
+      "post": {
+        "operationId": "moderation_api_maintenir",
+        "summary": "Maintenir",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "uid",
+            "schema": {
+              "title": "Uid",
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "in": "path",
+            "name": "type",
+            "schema": {
+              "title": "Type",
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "tags": [
+          "moderation"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NoteIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -3901,6 +4113,11 @@
             ],
             "title": "Etat Affiche",
             "type": "string"
+          },
+          "moderation_a_traiter": {
+            "default": 0,
+            "title": "Moderation A Traiter",
+            "type": "integer"
           }
         },
         "required": [
@@ -5777,6 +5994,11 @@
             "title": "Est Auteur",
             "type": "boolean"
           },
+          "est_proprietaire_course": {
+            "default": false,
+            "title": "Est Proprietaire Course",
+            "type": "boolean"
+          },
           "listee": {
             "default": true,
             "title": "Listee",
@@ -6366,6 +6588,11 @@
           "est_auteur": {
             "default": false,
             "title": "Est Auteur",
+            "type": "boolean"
+          },
+          "est_proprietaire_course": {
+            "default": false,
+            "title": "Est Proprietaire Course",
             "type": "boolean"
           },
           "listee": {
@@ -7629,6 +7856,202 @@
           "motif"
         ],
         "title": "SignalementIn",
+        "type": "object"
+      },
+      "ElementModeration": {
+        "properties": {
+          "type": {
+            "title": "Type",
+            "type": "string"
+          },
+          "annonce_equipier": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Annonce Equipier"
+          },
+          "annonce_equipe": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Annonce Equipe"
+          },
+          "statut": {
+            "title": "Statut",
+            "type": "string"
+          },
+          "signalements_actifs": {
+            "title": "Signalements Actifs",
+            "type": "integer"
+          },
+          "motifs": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Motifs",
+            "type": "object"
+          },
+          "suspension": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SuspensionResume"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "historique": {
+            "items": {
+              "$ref": "#/components/schemas/SuspensionResume"
+            },
+            "title": "Historique",
+            "type": "array"
+          }
+        },
+        "required": [
+          "type",
+          "statut",
+          "signalements_actifs",
+          "motifs",
+          "historique"
+        ],
+        "title": "ElementModeration",
+        "type": "object"
+      },
+      "ModerationCourseOut": {
+        "properties": {
+          "a_traiter": {
+            "title": "A Traiter",
+            "type": "integer"
+          },
+          "signalees": {
+            "items": {
+              "$ref": "#/components/schemas/ElementModeration"
+            },
+            "title": "Signalees",
+            "type": "array"
+          },
+          "a_examiner": {
+            "items": {
+              "$ref": "#/components/schemas/ElementModeration"
+            },
+            "title": "A Examiner",
+            "type": "array"
+          },
+          "suspendues": {
+            "items": {
+              "$ref": "#/components/schemas/ElementModeration"
+            },
+            "title": "Suspendues",
+            "type": "array"
+          }
+        },
+        "required": [
+          "a_traiter",
+          "signalees",
+          "a_examiner",
+          "suspendues"
+        ],
+        "title": "ModerationCourseOut",
+        "type": "object"
+      },
+      "SuspensionResume": {
+        "properties": {
+          "origine": {
+            "title": "Origine",
+            "type": "string"
+          },
+          "motif": {
+            "title": "Motif",
+            "type": "string"
+          },
+          "par_moi": {
+            "title": "Par Moi",
+            "type": "boolean"
+          },
+          "cree_le": {
+            "title": "Cree Le",
+            "type": "string"
+          },
+          "levee_le": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Levee Le"
+          },
+          "maintenue_le": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maintenue Le"
+          },
+          "a_examiner": {
+            "title": "A Examiner",
+            "type": "boolean"
+          },
+          "peut_reviser": {
+            "title": "Peut Reviser",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "origine",
+          "motif",
+          "par_moi",
+          "cree_le",
+          "levee_le",
+          "maintenue_le",
+          "a_examiner",
+          "peut_reviser"
+        ],
+        "title": "SuspensionResume",
+        "type": "object"
+      },
+      "MotifIn": {
+        "properties": {
+          "motif": {
+            "title": "Motif",
+            "type": "string"
+          }
+        },
+        "required": [
+          "motif"
+        ],
+        "title": "MotifIn",
+        "type": "object"
+      },
+      "NoteIn": {
+        "properties": {
+          "note": {
+            "default": "",
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "title": "NoteIn",
         "type": "object"
       }
     },

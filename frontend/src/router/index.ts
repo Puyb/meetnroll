@@ -132,6 +132,12 @@ export const routes: RouteRecordRaw[] = [
         meta: { titre: 'gestion.mes_courses' },
       },
       {
+        path: '/mes-courses/:uid/moderation',
+        name: 'moderation-course',
+        component: () => import('@/views/courses/ModerationCourseVue.vue'),
+        meta: { titre: 'moderation_course.titre' },
+      },
+      {
         path: '/mes-courses/:uid/categories',
         name: 'categories-course',
         component: () => import('@/views/courses/CategoriesVue.vue'),

@@ -1138,6 +1138,77 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/courses/{uid}/moderation": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Moderation Course */
+        get: operations["moderation_api_moderation_course"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{uid}/annonces/{type}/{id}/suspendre": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Suspendre
+         * @description A tout moment, avec ou sans signalement ; l'admin et l'auteur sont prevenus.
+         */
+        post: operations["moderation_api_suspendre"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{uid}/annonces/{type}/{id}/lever": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Lever */
+        post: operations["moderation_api_lever"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{uid}/annonces/{type}/{id}/maintenir": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Maintenir */
+        post: operations["moderation_api_maintenir"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1304,6 +1375,11 @@ export interface components {
              * @enum {string}
              */
             etat_affiche: "en_attente_activation" | "activee_non_publiee" | "publiee" | "close" | "terminee";
+            /**
+             * Moderation A Traiter
+             * @default 0
+             */
+            moderation_a_traiter: number;
         };
         /** CourseResumeOut */
         CourseResumeOut: {
@@ -2017,6 +2093,11 @@ export interface components {
              */
             est_auteur: boolean;
             /**
+             * Est Proprietaire Course
+             * @default false
+             */
+            est_proprietaire_course: boolean;
+            /**
              * Listee
              * @default true
              */
@@ -2286,6 +2367,11 @@ export interface components {
              * @default false
              */
             est_auteur: boolean;
+            /**
+             * Est Proprietaire Course
+             * @default false
+             */
+            est_proprietaire_course: boolean;
             /**
              * Listee
              * @default true
@@ -2756,6 +2842,73 @@ export interface components {
              * @default
              */
             commentaire: string;
+        };
+        /** ElementModeration */
+        ElementModeration: {
+            /** Type */
+            type: string;
+            /** Annonce Equipier */
+            annonce_equipier?: {
+                [key: string]: unknown;
+            } | null;
+            /** Annonce Equipe */
+            annonce_equipe?: {
+                [key: string]: unknown;
+            } | null;
+            /** Statut */
+            statut: string;
+            /** Signalements Actifs */
+            signalements_actifs: number;
+            /** Motifs */
+            motifs: {
+                [key: string]: number;
+            };
+            suspension?: components["schemas"]["SuspensionResume"] | null;
+            /** Historique */
+            historique: components["schemas"]["SuspensionResume"][];
+        };
+        /** ModerationCourseOut */
+        ModerationCourseOut: {
+            /** A Traiter */
+            a_traiter: number;
+            /** Signalees */
+            signalees: components["schemas"]["ElementModeration"][];
+            /** A Examiner */
+            a_examiner: components["schemas"]["ElementModeration"][];
+            /** Suspendues */
+            suspendues: components["schemas"]["ElementModeration"][];
+        };
+        /** SuspensionResume */
+        SuspensionResume: {
+            /** Origine */
+            origine: string;
+            /** Motif */
+            motif: string;
+            /** Par Moi */
+            par_moi: boolean;
+            /** Cree Le */
+            cree_le: string;
+            /** Levee Le */
+            levee_le: string | null;
+            /** Maintenue Le */
+            maintenue_le: string | null;
+            /** A Examiner */
+            a_examiner: boolean;
+            /** Peut Reviser */
+            peut_reviser: boolean;
+        };
+        /** MotifIn */
+        MotifIn: {
+            /** Motif */
+            motif: string;
+        };
+        /** NoteIn */
+        NoteIn: {
+            /**
+             * Note
+             * @default
+             */
+            note: string;
         };
     };
     responses: never;
@@ -4747,6 +4900,106 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["SignalementOut"];
                 };
+            };
+        };
+    };
+    moderation_api_moderation_course: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                uid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModerationCourseOut"];
+                };
+            };
+        };
+    };
+    moderation_api_suspendre: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                uid: string;
+                type: string;
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MotifIn"];
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    moderation_api_lever: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                uid: string;
+                type: string;
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NoteIn"];
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    moderation_api_maintenir: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                uid: string;
+                type: string;
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NoteIn"];
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

@@ -1,0 +1,1 @@
+{% load i18n %}{% blocktranslate with course=course.nom %}Suspension revue par le propriétaire de {{ course }}{% endblocktranslate %}

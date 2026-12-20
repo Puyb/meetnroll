@@ -11,6 +11,7 @@ import { api } from '@/api/client'
 import type { components } from '@/api/schema'
 import LogoCourse from '@/components/courses/LogoCourse.vue'
 import BoutonSignaler from '@/components/moderation/BoutonSignaler.vue'
+import DialogueSuspendre from '@/components/moderation/DialogueSuspendre.vue'
 import { nomPays } from '@/courses/format'
 import type { CoursePublic } from '@/courses/types'
 import { useReferentielsStore } from '@/stores/referentiels'
@@ -114,6 +115,13 @@ function langues(codes: string[]) {
     </header>
 
     <div class="mnr-actions-fiche" data-test="actions">
+      <DialogueSuspendre
+        v-if="annonce.est_proprietaire_course && !annonce.est_auteur"
+        :id="annonce.id"
+        :uid="annonce.course_uid"
+        :type="type"
+        @suspendue="charger"
+      />
       <Button
         v-if="annonce.est_auteur"
         as="router-link"

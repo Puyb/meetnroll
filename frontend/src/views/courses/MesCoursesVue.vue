@@ -64,6 +64,12 @@ onMounted(async () => {
             >
               {{ t('gestion.dupliquer') }}
             </RouterLink>
+            <RouterLink :to="`/mes-courses/${course.uid}/moderation`" data-test="moderation">
+              {{ t('moderation_course.lien') }}
+              <span v-if="course.moderation_a_traiter" class="mnr-a-traiter">{{
+                course.moderation_a_traiter
+              }}</span>
+            </RouterLink>
             <RouterLink v-if="course.visible" :to="`/courses/${course.uid}`">
               {{ t('gestion.voir') }}
             </RouterLink>
@@ -113,6 +119,16 @@ onMounted(async () => {
   display: flex;
   flex-wrap: wrap;
   gap: 6px 16px;
+}
+.mnr-a-traiter {
+  display: inline-block;
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: #d92d20;
+  color: #fff;
+  font-size: 0.75rem;
+  text-align: center;
 }
 .mnr-chargement {
   display: block;

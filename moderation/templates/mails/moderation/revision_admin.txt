@@ -1,0 +1,4 @@
+{% extends "mails/base.txt" %}{% load i18n %}{% block contenu %}{% blocktranslate with course=course.nom %}Le propriétaire de {{ course }} a revu une suspension.{% endblocktranslate %}
+{% if suspension.levee_le %}{% translate "Décision : suspension levée." %} {{ suspension.note_levee }}{% else %}{% translate "Décision : suspension maintenue." %} {{ suspension.note_maintien }}{% endif %}
+
+{{ lien_admin }}{% endblock %}

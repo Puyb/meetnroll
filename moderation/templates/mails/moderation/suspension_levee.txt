@@ -1,0 +1,3 @@
+{% extends "mails/base.txt" %}{% load i18n %}{% block contenu %}{% blocktranslate with course=course.nom %}Après examen, la suspension de votre annonce sur {{ course }} est levée.{% endblocktranslate %}
+{% if annonce.statut == "expiree" %}{% translate "Les inscriptions de la course étant closes, l'annonce est expirée." %}{% else %}{% translate "Elle apparaît de nouveau dans les listes." %}{% endif %}
+{% translate "Mon espace" %} : {{ lien_espace }}{% endblock %}

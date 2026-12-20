@@ -1,0 +1,3 @@
+{% extends "mails/base.txt" %}{% load i18n %}{% block contenu %}{% translate "Votre compte Meet and Roll a été fermé par l'équipe de modération." %}
+{% translate "Motif" %} : {{ motif }}
+{% if contact %}{% blocktranslate %}Pour contester cette décision, écrivez à {{ contact }}.{% endblocktranslate %}{% endif %}{% endblock %}

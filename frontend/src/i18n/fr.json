@@ -495,5 +495,27 @@
       "mineur": "Personne mineure",
       "autre": "Autre"
     }
+  },
+  "moderation_course": {
+    "titre": "Modération de ma course",
+    "lien": "Modération",
+    "intro": "Les annonces signalées ou suspendues de votre course. L'identité des personnes qui signalent, leurs commentaires et les messages ne sont jamais montrés.",
+    "signalees": "Annonces signalées",
+    "a_examiner": "À examiner",
+    "suspendues": "Suspendues",
+    "rien": "Rien pour l'instant.",
+    "suspendre": "Suspendre cette annonce",
+    "suspendre_aide": "L'auteur de l'annonce et l'admin de Meet and Roll seront prévenus. Votre nom n'est pas transmis à l'auteur.",
+    "suspendre_erreur": "La suspension n'a pas pu être enregistrée.",
+    "lever": "Lever la suspension",
+    "maintenir": "Maintenir",
+    "note_maintien": "Note interne (non transmise à l'auteur) :",
+    "signalements": "Aucun signalement | {n} signalement | {n} signalements",
+    "active": "Suspension active",
+    "levee": "Suspension levée",
+    "par_auto": "automatique",
+    "par_vous": "par vous",
+    "par_admin": "par l'admin",
+    "tout_va_bien": "Aucun élément à traiter."
   }
 }

@@ -205,6 +205,16 @@ class CourseProprietaireOut(Schema):
     dupliquee_de: CourseResumeOut | None
     categories: list[CategorieOut]
     etat_affiche: EtatAffiche
+    moderation_a_traiter: int = 0
+
+    @staticmethod
+    def resolve_moderation_a_traiter(course):
+        """Annonces signalees ou suspensions a examiner (fiche 4.3)."""
+        from moderation.models import Signalement, Suspension
+
+        signalees = (Signalement.objects.filter(course=course, statut__in=Signalement.ACTIFS)
+                     .values("cible_type", "cible_id").distinct().count())
+        return signalees + Suspension.objects.filter(course=course).a_examiner().count()
 
     @staticmethod
     def resolve_logo(course):

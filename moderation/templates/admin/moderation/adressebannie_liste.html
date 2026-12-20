@@ -1,0 +1,10 @@
+{% extends "admin/change_list.html" %}
+{% block content %}
+<form method="get" style="margin-bottom:16px">
+  <label for="verifier">Vérifier une adresse :</label>
+  <input id="verifier" name="verifier" type="email" size="40">
+  <input type="submit" value="Vérifier">
+  {% if verification %}<p><strong>{{ verification.adresse }}</strong> : {% if verification.bannie %}bannie{% else %}non bannie{% endif %} (rien n'est enregistré).</p>{% endif %}
+</form>
+{{ block.super }}
+{% endblock %}

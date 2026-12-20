@@ -302,6 +302,8 @@ def _fiche(request, modele, id):
         raise Http404
     annonce.est_auteur = est_auteur(request.user, annonce)
     annonce.listee = modele.objects.listables().filter(pk=annonce.pk).exists()
+    annonce.est_proprietaire_course = (request.user.is_authenticated
+                                       and annonce.course.proprietaire_id == request.user.pk)
     return annonce
 
 
