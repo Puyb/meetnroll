@@ -4329,6 +4329,163 @@
           "required": true
         }
       }
+    },
+    "/api/v1/integration/transferts/{reference}": {
+      "get": {
+        "operationId": "integration_api_lire_transfert",
+        "summary": "Lire Transfert",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "reference",
+            "schema": {
+              "title": "Reference",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DonneesTransfertOut"
+                }
+              }
+            }
+          }
+        },
+        "description": "Lecture par enduroller, a usage unique : 404 inconnu, 410 expire, revoque ou consomme.",
+        "tags": [
+          "integration"
+        ],
+        "security": [
+          {
+            "CleIntegration": []
+          }
+        ]
+      }
+    },
+    "/api/v1/integration/conversations/{id}/transfert": {
+      "get": {
+        "operationId": "integration_api_etat_transfert",
+        "summary": "Etat Transfert",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EtatTransfertOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "integration"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "integration_api_transmettre",
+        "summary": "Transmettre",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EtatTransfertOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "integration"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TransfertIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/integration/conversations/{id}/transfert/revoquer": {
+      "post": {
+        "operationId": "integration_api_revoquer_transfert",
+        "summary": "Revoquer Transfert",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EtatTransfertOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "integration"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -9566,6 +9723,119 @@
           "profils_existants"
         ],
         "title": "PrefillEquipeOut",
+        "type": "object"
+      },
+      "DonneesTransfertOut": {
+        "properties": {
+          "nom": {
+            "title": "Nom",
+            "type": "string"
+          },
+          "prenom": {
+            "title": "Prenom",
+            "type": "string"
+          },
+          "sexe": {
+            "title": "Sexe",
+            "type": "string"
+          },
+          "date_de_naissance": {
+            "format": "date",
+            "title": "Date De Naissance",
+            "type": "string"
+          },
+          "course": {
+            "title": "Course",
+            "type": "string"
+          }
+        },
+        "required": [
+          "nom",
+          "prenom",
+          "sexe",
+          "date_de_naissance",
+          "course"
+        ],
+        "title": "DonneesTransfertOut",
+        "type": "object"
+      },
+      "EtatTransfertOut": {
+        "properties": {
+          "possible": {
+            "title": "Possible",
+            "type": "boolean"
+          },
+          "equipe": {
+            "title": "Equipe",
+            "type": "string"
+          },
+          "course": {
+            "title": "Course",
+            "type": "string"
+          },
+          "transfert": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TransfertResumeOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "possible",
+          "equipe",
+          "course"
+        ],
+        "title": "EtatTransfertOut",
+        "type": "object"
+      },
+      "TransfertResumeOut": {
+        "properties": {
+          "etat": {
+            "title": "Etat",
+            "type": "string"
+          },
+          "consentement_le": {
+            "format": "date-time",
+            "title": "Consentement Le",
+            "type": "string"
+          },
+          "expire_le": {
+            "format": "date-time",
+            "title": "Expire Le",
+            "type": "string"
+          }
+        },
+        "required": [
+          "etat",
+          "consentement_le",
+          "expire_le"
+        ],
+        "title": "TransfertResumeOut",
+        "type": "object"
+      },
+      "TransfertIn": {
+        "properties": {
+          "nom": {
+            "default": "",
+            "title": "Nom",
+            "type": "string"
+          },
+          "prenom": {
+            "default": "",
+            "title": "Prenom",
+            "type": "string"
+          },
+          "consentement": {
+            "default": false,
+            "title": "Consentement",
+            "type": "boolean"
+          }
+        },
+        "title": "TransfertIn",
         "type": "object"
       }
     },

@@ -10,6 +10,7 @@ import { api } from '@/api/client'
 import type { components } from '@/api/schema'
 import LogoCourse from '@/components/courses/LogoCourse.vue'
 import BoutonSignaler from '@/components/moderation/BoutonSignaler.vue'
+import BlocTransfert from '@/components/messagerie/BlocTransfert.vue'
 import { libelleCode, segments } from '@/messagerie/textes'
 import { useMessagerieStore } from '@/stores/messagerie'
 import { useReferentielsStore } from '@/stores/referentiels'
@@ -243,6 +244,11 @@ function heure(iso: string) {
         {{ t('messagerie.conclue') }}
         <small>{{ t('messagerie.aide_correction') }}</small>
       </Message>
+      <BlocTransfert
+        v-if="detail.statut === 'conclue' && detail.mon_role === 'equipier'"
+        :conversation="detail.id"
+        @transmis="chargerMessages(true)"
+      />
       <Message v-else-if="detail.statut === 'refusee'" severity="secondary" data-test="refusee">
         {{ t('messagerie.refusee') }}
       </Message>

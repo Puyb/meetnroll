@@ -139,6 +139,9 @@ MEETNROLL_RETENTION = {
     "delai_apres_avertissement": 30,
     "journaux_mails": 365,
     "mails_entrants": 30,
+    # Fiche 7.5 : nom et prenom transmis a enduroller, effaces apres l'expiration du lien
+    "transferts_apres_expiration": 30,
+    "journal_integration": 365,
 }
 
 # Taches planifiees des annonces (fiche 2.8)

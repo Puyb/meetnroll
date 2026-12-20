@@ -30,6 +30,7 @@ class StatutConversation(models.TextChoices):
 class Source(models.TextChoices):
     WEB = "web", _("Site")
     EMAIL = "email", _("E-mail")
+    AUTO = "auto", _("Message automatique")  # transfert vers enduroller (fiche 7.5)
 
 
 def nouveau_jeton():

@@ -18,3 +18,43 @@ class AppelIntegration(models.Model):
 
     def __str__(self):
         return f"{self.methode} {self.route} {self.statut}"
+
+
+def nouvelle_reference():
+    import secrets
+
+    return secrets.token_hex(16)  # 128 bits
+
+
+class TransfertEquipier(models.Model):
+    """Informations transmises par un equipier pour son inscription sur enduroller (fiche
+    7.5), avec son consentement. Nom et prenom ne sont collectes que pour ce transfert ; le sexe
+    et la date de naissance sont lus dans le profil au moment de la lecture."""
+
+    conversation = models.ForeignKey("messagerie.Conversation", on_delete=models.CASCADE,
+                                     related_name="transferts")
+    profil_equipier = models.ForeignKey("annonces.ProfilEquipier", on_delete=models.CASCADE,
+                                        related_name="transferts")
+    nom = models.CharField(_("nom"), max_length=100)
+    prenom = models.CharField(_("prénom"), max_length=100)
+    reference = models.CharField(max_length=32, unique=True, default=nouvelle_reference)
+    consentement_le = models.DateTimeField()
+    expire_le = models.DateTimeField()
+    consomme_le = models.DateTimeField(null=True, blank=True)
+    revoque_le = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        verbose_name = _("transfert d'équipier")
+        verbose_name_plural = _("transferts d'équipiers")
+
+    @property
+    def etat(self):
+        from django.utils import timezone
+
+        if self.consomme_le:
+            return "consomme"
+        if self.revoque_le:
+            return "revoque"
+        if self.expire_le <= timezone.now():
+            return "expire"
+        return "actif"

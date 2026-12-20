@@ -638,5 +638,18 @@
     "accueil": "See the races",
     "course_fermee": "Registrations for {course} are closed on Meet and Roll.",
     "voir_course": "See the race"
+  },
+  "transfert": {
+    "ouvrir": "Send my details to the team for registration",
+    "rappel": "{equipe} will receive, for your registration on enduroller for {course}: your last name, first name, sex and date of birth. Your names are not saved in your profile.",
+    "prenom": "First name",
+    "nom": "Last name",
+    "consentement": "I agree to send these details to {equipe} for registration.",
+    "transmettre": "Send",
+    "nom_requis": "First and last names are required.",
+    "erreur": "Sending failed. Please try again later.",
+    "actif": "Your details have been sent to {equipe} (link valid until {date}).",
+    "revoquer": "Cancel sending",
+    "consomme": "{equipe} has retrieved your details for registration."
   }
 }

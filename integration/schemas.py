@@ -58,3 +58,30 @@ class PrefillEquipeOut(Schema):
     composition_h: int | None
     composition_f: int | None
     profils_existants: list[int]
+
+
+class TransfertIn(Schema):
+    nom: str = ""
+    prenom: str = ""
+    consentement: bool = False
+
+
+class TransfertResumeOut(Schema):
+    etat: str
+    consentement_le: datetime.datetime
+    expire_le: datetime.datetime
+
+
+class EtatTransfertOut(Schema):
+    possible: bool
+    equipe: str
+    course: str
+    transfert: TransfertResumeOut | None = None
+
+
+class DonneesTransfertOut(Schema):
+    nom: str
+    prenom: str
+    sexe: str
+    date_de_naissance: datetime.date
+    course: str

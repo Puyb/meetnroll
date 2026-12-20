@@ -75,6 +75,8 @@ async function monter(
     'GET /api/v1/messagerie/conversations/5/messages': [{ status: 200, body: MESSAGES }],
     'POST /api/v1/messagerie/conversations/5/lu': [{ status: 204, body: null }],
     'GET /api/v1/messagerie/non-lus': [{ status: 200, body: { total: 0 } }],
+    // Integration enduroller non configuree (fiche 7.5) : bloc de transfert masque
+    'GET /api/v1/integration/conversations/5/transfert': [{ status: 404, body: {} }],
     ...extra,
   })
   const { wrapper } = await monterApp('/moi/messages/5')
@@ -175,5 +177,44 @@ describe('signalement', () => {
     await flushPromises()
     expect(document.body.textContent).toContain('Signaler un contenu')
     expect(appels.filter((a) => a.cle.includes('signalements'))).toHaveLength(0)
+  })
+})
+
+describe('transfert vers enduroller', () => {
+  beforeEach(() => appliquerLangue('fr'))
+  afterEach(() => {
+    vi.unstubAllGlobals()
+    vi.restoreAllMocks()
+  })
+
+  it('exige le consentement puis transmet', async () => {
+    const etat = { possible: true, equipe: 'Les Rouleurs', course: 'Roller 24h', transfert: null }
+    const { wrapper, appels } = await monter(detail({ statut: 'conclue', mon_role: 'equipier' }), {
+      'GET /api/v1/integration/conversations/5/transfert': [{ status: 200, body: etat }],
+      'POST /api/v1/integration/conversations/5/transfert': [
+        {
+          status: 200,
+          body: {
+            ...etat,
+            transfert: {
+              etat: 'actif',
+              consentement_le: '2026-12-20T10:00:00Z',
+              expire_le: '2027-01-03T10:00:00Z',
+            },
+          },
+        },
+      ],
+    })
+    await wrapper.find('[data-test="ouvrir-transfert"]').trigger('click')
+    expect(wrapper.find('[data-test="form-transfert"]').text()).toContain('Les Rouleurs')
+    expect(wrapper.find('[data-test="transmettre"]').attributes('disabled')).toBeDefined()
+    await wrapper.find('#tr-prenom').setValue('Zoé')
+    await wrapper.find('#tr-nom').setValue('Durand')
+    await wrapper.find('[data-test="consentement"] input').setValue(true)
+    await wrapper.find('[data-test="form-transfert"]').trigger('submit')
+    await flushPromises()
+    const corps = appels.find((a) => a.cle.startsWith('POST /api/v1/integration'))?.corps
+    expect(corps).toEqual({ nom: 'Durand', prenom: 'Zoé', consentement: true })
+    expect(wrapper.find('[data-test="transfert-actif"]').text()).toContain('3 janvier 2027')
   })
 })

@@ -10,8 +10,18 @@ from django.utils import timezone
 from ninja import Router
 from ninja.security import HttpBearer
 
+from meetnroll.api_outils import session
+
 from .actif import integration_active
-from .schemas import CourseEndurollerIn, CourseEndurollerOut, JetonIn, PrefillEquipeOut
+from .schemas import (
+    CourseEndurollerIn,
+    CourseEndurollerOut,
+    DonneesTransfertOut,
+    EtatTransfertOut,
+    JetonIn,
+    PrefillEquipeOut,
+    TransfertIn,
+)
 
 
 class ErreurIntegration(Exception):
@@ -93,3 +103,74 @@ def prefill_equipe(request, donnees: JetonIn):
         raise ErreurIntegration(erreur.code, "", 400) from erreur
     except Course.DoesNotExist as erreur:
         raise ErreurIntegration("course_introuvable", "", 404) from erreur
+
+
+# --- Transfert d'un equipier (fiche 7.5) ---
+
+@router.get("/integration/transferts/{reference}", response={200: DonneesTransfertOut})
+def lire_transfert(request, reference: str):
+    """Lecture par enduroller, a usage unique : 404 inconnu, 410 expire, revoque ou consomme."""
+    from .transferts import consommer
+
+    noter_identifiant(request, reference[:8])
+    statut, donnees = consommer(reference)
+    if statut == 404:
+        raise ErreurIntegration("transfert_inconnu", "", 404)
+    if statut == 410:
+        raise ErreurIntegration("transfert_indisponible", "Expire, revoque ou deja lu.", 410)
+    return donnees
+
+
+def _ma_conversation(request, id):
+    from messagerie.models import Conversation
+
+    if not integration_active():
+        raise Http404
+    conversation = (Conversation.objects.select_related(
+        "course", "profil_equipe", "profil_equipier", "annonce_equipe")
+        .filter(pk=id, participants__user=request.user).first())
+    if conversation is None:
+        raise Http404
+    return conversation
+
+
+def _etat(request, conversation):
+    from .transferts import transfert_en_cours, transfert_possible
+
+    role = conversation.participants.get(user=request.user).role
+    transfert = transfert_en_cours(conversation) or conversation.transferts.order_by(
+        "-pk").first()
+    return {
+        "possible": transfert_possible(conversation, role),
+        "equipe": conversation.profil_equipe.nom if conversation.profil_equipe else "",
+        "course": conversation.course.nom,
+        "transfert": transfert if role == "equipier" else None,
+    }
+
+
+
+
+@router.get("/integration/conversations/{id}/transfert", response=EtatTransfertOut,
+            auth=session)
+def etat_transfert(request, id: int):
+    return _etat(request, _ma_conversation(request, id))
+
+
+@router.post("/integration/conversations/{id}/transfert", response=EtatTransfertOut,
+             auth=session)
+def transmettre(request, id: int, donnees: TransfertIn):
+    from .transferts import creer
+
+    conversation = _ma_conversation(request, id)
+    creer(request.user, conversation, donnees.nom, donnees.prenom, donnees.consentement)
+    return _etat(request, conversation)
+
+
+@router.post("/integration/conversations/{id}/transfert/revoquer", response=EtatTransfertOut,
+             auth=session)
+def revoquer_transfert(request, id: int):
+    from .transferts import revoquer
+
+    conversation = _ma_conversation(request, id)
+    revoquer(request.user, conversation)
+    return _etat(request, conversation)

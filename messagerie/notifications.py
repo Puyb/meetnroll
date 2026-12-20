@@ -166,8 +166,12 @@ def conversation_conclue(conversation):
         with translation.override(participant.user.langue):
             sujet = translation.gettext("Vous faites équipe ! · %(course)s") % {
                 "course": conversation.course.nom}
+        from integration.transferts import transfert_possible
+
         _envoyer(participant, conversation, "messagerie/conversation_conclue",
-                 "conversation_conclue", sujet, {}, None)
+                 "conversation_conclue", sujet,
+                 {"transfert_possible": transfert_possible(conversation, participant.role)},
+                 None)
 
 
 def conversation_refusee(conversation, par):

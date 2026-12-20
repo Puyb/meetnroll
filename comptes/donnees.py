@@ -106,6 +106,13 @@ def exporter(user) -> dict:
                               if user.dernier_digest_le else None),
     }
     donnees["suggestions"] = _suggestions(user)
+    from integration.models import TransfertEquipier
+
+    donnees["transferts_enduroller"] = [
+        {"course": t.conversation.course.nom, "nom": t.nom, "prenom": t.prenom,
+         "consentement_le": t.consentement_le.isoformat(), "etat": t.etat}
+        for t in TransfertEquipier.objects.filter(profil_equipier__user=user)
+        .select_related("conversation__course")]
     return donnees
 
 

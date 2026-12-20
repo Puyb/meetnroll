@@ -13,3 +13,33 @@ msgstr "integration call"
 
 msgid "appels d'intégration"
 msgstr "integration calls"
+
+msgid "nom"
+msgstr "last name"
+
+msgid "prénom"
+msgstr "first name"
+
+msgid "transfert d'équipier"
+msgstr "skater transfer"
+
+msgid "transferts d'équipiers"
+msgstr "skater transfers"
+
+msgid "Le transfert n'est pas possible ici."
+msgstr "Transfer is not possible here."
+
+msgid "Votre accord est nécessaire."
+msgstr "Your consent is required."
+
+msgid "Le nom et le prénom sont obligatoires."
+msgstr "First and last names are required."
+
+msgid "Un transfert est déjà en cours."
+msgstr "A transfer is already in progress."
+
+msgid "Aucun transfert en cours."
+msgstr "No transfer in progress."
+
+msgid "%(pseudo)s a transmis ses informations : ajoutez %(pseudo)s à votre équipe sur enduroller : %(lien)s"
+msgstr "%(pseudo)s has sent their details: add %(pseudo)s to your team on enduroller: %(lien)s"

@@ -181,3 +181,9 @@ msgstr "This conversation with %(nom)s is closed: your message was not forwarded
 
 msgid "Votre message à %(nom)s n'a pas pu être transmis."
 msgstr "Your message to %(nom)s could not be forwarded."
+
+msgid "Message automatique"
+msgstr "Automatic message"
+
+msgid "Pour l'inscription sur enduroller, vous pouvez transmettre vos informations à l'équipe depuis la conversation."
+msgstr "For the registration on enduroller, you can send your details to the team from the conversation."

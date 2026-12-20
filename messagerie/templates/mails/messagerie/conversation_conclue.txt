@@ -3,4 +3,6 @@
 {% if mon_role == "equipe" %}{% translate "Votre annonce a une place de moins (elle est retirée s'il n'en reste plus)." %}{% else %}{% translate "Votre annonce d'équipier est retirée de la liste." %}{% endif %}
 {% translate "En cas d'erreur, corrigez depuis « Mon espace » (places, réactivation de l'annonce)." %} {{ lien_espace }}
 
-{% translate "Voir la conversation" %} : {{ lien }}{% endblock %}
+{% if transfert_possible %}{% translate "Pour l'inscription sur enduroller, vous pouvez transmettre vos informations à l'équipe depuis la conversation." %}
+
+{% endif %}{% translate "Voir la conversation" %} : {{ lien }}{% endblock %}

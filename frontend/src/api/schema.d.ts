@@ -1474,6 +1474,61 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/integration/transferts/{reference}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lire Transfert
+         * @description Lecture par enduroller, a usage unique : 404 inconnu, 410 expire, revoque ou consomme.
+         */
+        get: operations["integration_api_lire_transfert"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/integration/conversations/{id}/transfert": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Etat Transfert */
+        get: operations["integration_api_etat_transfert"];
+        put?: never;
+        /** Transmettre */
+        post: operations["integration_api_transmettre"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/integration/conversations/{id}/transfert/revoquer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Revoquer Transfert */
+        post: operations["integration_api_revoquer_transfert"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -3572,6 +3627,65 @@ export interface components {
             composition_f: number | null;
             /** Profils Existants */
             profils_existants: number[];
+        };
+        /** DonneesTransfertOut */
+        DonneesTransfertOut: {
+            /** Nom */
+            nom: string;
+            /** Prenom */
+            prenom: string;
+            /** Sexe */
+            sexe: string;
+            /**
+             * Date De Naissance
+             * Format: date
+             */
+            date_de_naissance: string;
+            /** Course */
+            course: string;
+        };
+        /** EtatTransfertOut */
+        EtatTransfertOut: {
+            /** Possible */
+            possible: boolean;
+            /** Equipe */
+            equipe: string;
+            /** Course */
+            course: string;
+            transfert?: components["schemas"]["TransfertResumeOut"] | null;
+        };
+        /** TransfertResumeOut */
+        TransfertResumeOut: {
+            /** Etat */
+            etat: string;
+            /**
+             * Consentement Le
+             * Format: date-time
+             */
+            consentement_le: string;
+            /**
+             * Expire Le
+             * Format: date-time
+             */
+            expire_le: string;
+        };
+        /** TransfertIn */
+        TransfertIn: {
+            /**
+             * Nom
+             * @default
+             */
+            nom: string;
+            /**
+             * Prenom
+             * @default
+             */
+            prenom: string;
+            /**
+             * Consentement
+             * @default false
+             */
+            consentement: boolean;
         };
     };
     responses: never;
@@ -6059,6 +6173,98 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PrefillEquipeOut"];
+                };
+            };
+        };
+    };
+    integration_api_lire_transfert: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                reference: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DonneesTransfertOut"];
+                };
+            };
+        };
+    };
+    integration_api_etat_transfert: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EtatTransfertOut"];
+                };
+            };
+        };
+    };
+    integration_api_transmettre: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TransfertIn"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EtatTransfertOut"];
+                };
+            };
+        };
+    };
+    integration_api_revoquer_transfert: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EtatTransfertOut"];
                 };
             };
         };

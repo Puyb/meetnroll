@@ -24,6 +24,7 @@ class Command(BaseCommand):
         self._courses_passees(r["annonces_conversations_apres_course"])
         self._inactifs(r["compte_inactif"], r["delai_apres_avertissement"])
         self._journaux(r["journaux_mails"], r["mails_entrants"])
+        self._integration(r["transferts_apres_expiration"], r["journal_integration"])
 
     def _rapport(self, texte):
         self.stdout.write(("[simulation] " if self.simulation else "") + texte)
@@ -95,6 +96,21 @@ class Command(BaseCommand):
             logs.delete()
             entrants.delete()
         self._dossiers_imap(jours_entrants)
+
+    def _integration(self, jours_transferts, jours_journal):
+        """Transferts vers enduroller (nom, prenom) et journal des appels (fiches 7.1, 7.5)."""
+        from integration.models import AppelIntegration, TransfertEquipier
+
+        maintenant = timezone.now()
+        transferts = TransfertEquipier.objects.filter(
+            expire_le__lt=maintenant - datetime.timedelta(days=jours_transferts))
+        appels = AppelIntegration.objects.filter(
+            cree_le__lt=maintenant - datetime.timedelta(days=jours_journal))
+        self._rapport(f"transferts vers enduroller : {transferts.count()} ; "
+                      f"appels d'integration : {appels.count()}")
+        if not self.simulation:
+            transferts.delete()
+            appels.delete()
 
     def _dossiers_imap(self, jours):
         """Dossiers traites et rejetes de la boite de reception (fiche 3.4)."""

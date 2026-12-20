@@ -638,5 +638,18 @@
     "accueil": "Voir les courses",
     "course_fermee": "Les inscriptions de {course} sont closes sur Meet and Roll.",
     "voir_course": "Voir la course"
+  },
+  "transfert": {
+    "ouvrir": "Transmettre mes informations à l'équipe pour l'inscription",
+    "rappel": "Seront transmis à {equipe}, pour votre inscription sur enduroller à {course} : votre nom, votre prénom, votre sexe et votre date de naissance. Le nom et le prénom ne sont pas enregistrés dans votre profil.",
+    "prenom": "Prénom",
+    "nom": "Nom",
+    "consentement": "J'accepte de transmettre ces informations à {equipe} pour l'inscription.",
+    "transmettre": "Transmettre",
+    "nom_requis": "Le nom et le prénom sont obligatoires.",
+    "erreur": "La transmission n'a pas abouti. Réessayez plus tard.",
+    "actif": "Vos informations sont transmises à {equipe} (lien valable jusqu'au {date}).",
+    "revoquer": "Annuler la transmission",
+    "consomme": "{equipe} a récupéré vos informations pour l'inscription."
   }
 }
