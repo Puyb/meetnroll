@@ -121,6 +121,13 @@ TURNSTILE_SECRET = ""
 # allauth limite deja par IP et par adresse les demandes de code, inscriptions et verifications
 # (ACCOUNT_RATE_LIMITS par defaut, verifie pour la fiche 4.1) : pas de surcharge.
 
+# Matchmaking (fiche 5.1) : points par ecart entre valeurs ordinales ; score ramene sur 100
+MATCHMAKING_BAREME = {
+    "objectif": [50, 25, 0],
+    "niveau": [35, 15, 0, 0],
+    "experience": [15, 7, 0],
+}
+
 # Moderation (fiche 4.2) : auteurs distincts de signalements avant suspension automatique
 MODERATION_SEUIL_SUSPENSION_AUTO = 3
 
