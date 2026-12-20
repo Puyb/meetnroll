@@ -524,5 +524,17 @@
     "accepter": "I accept",
     "nouvelle_version": "Our {cgu} and our {confidentialite} have changed. Please accept them.",
     "politique": "privacy policy"
+  },
+  "donnees": {
+    "titre": "My data",
+    "telecharger": "Download my data (JSON)",
+    "supprimer_titre": "Delete my account",
+    "supprimer_aide": "Your profile, teams and listings will be deleted. Your messages will remain visible to the people you talked with, signed “deleted member”.",
+    "supprimer": "Delete my account",
+    "saisir": "Type SUPPRIMER to confirm",
+    "supprimer_definitivement": "Delete permanently",
+    "code_envoye": "For security, a code has just been sent to you by email.",
+    "erreur": "The deletion could not be completed.",
+    "course_non_terminee": "You own a race that is not over yet. Ask the admin to reassign it to another account, then you will be able to delete yours:"
   }
 }

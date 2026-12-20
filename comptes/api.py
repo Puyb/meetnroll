@@ -4,7 +4,7 @@ from mails.models import AdresseSuspendue
 from meetnroll.api_outils import session
 
 from . import reactivation
-from .schemas import CodeIn, MoiIn, MoiOut, OkOut, SanteOut
+from .schemas import CodeIn, ConfirmationIn, MoiIn, MoiOut, OkOut, SanteOut
 from .verification import email_verifie
 
 router = Router(tags=["comptes"])
@@ -58,3 +58,40 @@ def accepter_cgu(request):
     """Nouvelle version des CGU (fiche 4.4) : acceptee depuis le bandeau."""
     request.user.accepter_cgu()
     return _moi(request.user)
+
+
+@router.get("/moi/export", auth=session)
+def exporter_mes_donnees(request):
+    """Export JSON de toutes mes donnees (fiche 4.5), en piece jointe."""
+    import json
+
+    from django.http import HttpResponse
+    from django.utils import timezone
+
+    from .donnees import exporter
+
+    reponse = HttpResponse(json.dumps(exporter(request.user), ensure_ascii=False, indent=2),
+                           content_type="application/json; charset=utf-8")
+    nom = f"meetnroll-export-{timezone.localdate().isoformat()}.json"
+    reponse["Content-Disposition"] = f'attachment; filename="{nom}"'
+    return reponse
+
+
+@router.post("/moi/supprimer", response={204: None, 401: OkOut}, auth=session)
+def supprimer_mon_compte(request, donnees: ConfirmationIn):
+    """Exige une reauthentification recente par code (aucun mot de passe) et « SUPPRIMER »."""
+    from allauth.account.internal.flows.reauthentication import did_recently_reauthenticate
+    from django.contrib.auth import logout
+
+    from meetnroll.api_outils import erreur_champ
+
+    from .donnees import supprimer_compte
+
+    if donnees.confirmation.strip().upper() != "SUPPRIMER":
+        raise erreur_champ("confirmation", "Saisissez SUPPRIMER pour confirmer.")
+    if not did_recently_reauthenticate(request):
+        return 401, {"ok": False}
+    user = request.user
+    logout(request)
+    supprimer_compte(user, motif="demande")
+    return 204, None

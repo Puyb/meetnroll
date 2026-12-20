@@ -90,3 +90,30 @@ msgstr "terms accepted on"
 
 msgid "Acceptez les CGU et la politique de confidentialité pour créer un compte."
 msgstr "Accept the terms of use and the privacy policy to create an account."
+
+msgid "dernière activité"
+msgstr "last activity"
+
+msgid "averti d'inactivité le"
+msgstr "warned of inactivity on"
+
+msgid "Votre compte Meet and Roll est supprimé"
+msgstr "Your Meet and Roll account has been deleted"
+
+msgid "Votre compte Meet and Roll, inactif depuis longtemps, a été supprimé comme annoncé."
+msgstr "Your Meet and Roll account, inactive for a long time, has been deleted as announced."
+
+msgid "Votre compte Meet and Roll a été supprimé, ainsi que votre profil et vos annonces."
+msgstr "Your Meet and Roll account has been deleted, together with your profile and listings."
+
+msgid "Vos messages restent visibles chez vos interlocuteurs, signés « membre supprimé »."
+msgstr "Your messages remain visible to the people you talked with, signed “deleted member”."
+
+msgid "Votre compte Meet and Roll va être supprimé"
+msgstr "Your Meet and Roll account is going to be deleted"
+
+msgid "Votre compte Meet and Roll n'a pas été utilisé depuis longtemps : il sera supprimé le %(date)s."
+msgstr "Your Meet and Roll account has not been used for a long time: it will be deleted on %(date)s."
+
+msgid "Pour le conserver, connectez-vous simplement :"
+msgstr "To keep it, simply log in:"

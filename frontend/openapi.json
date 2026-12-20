@@ -194,6 +194,68 @@
         ]
       }
     },
+    "/api/v1/moi/export": {
+      "get": {
+        "operationId": "comptes_api_exporter_mes_donnees",
+        "summary": "Exporter Mes Donnees",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "description": "Export JSON de toutes mes donnees (fiche 4.5), en piece jointe.",
+        "tags": [
+          "comptes"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/moi/supprimer": {
+      "post": {
+        "operationId": "comptes_api_supprimer_mon_compte",
+        "summary": "Supprimer Mon Compte",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkOut"
+                }
+              }
+            }
+          }
+        },
+        "description": "Exige une reauthentification recente par code (aucun mot de passe) et « SUPPRIMER ».",
+        "tags": [
+          "comptes"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConfirmationIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
     "/api/v1/courses": {
       "get": {
         "operationId": "courses_api_liste_courses",
@@ -3854,6 +3916,19 @@
           "code"
         ],
         "title": "CodeIn",
+        "type": "object"
+      },
+      "ConfirmationIn": {
+        "properties": {
+          "confirmation": {
+            "title": "Confirmation",
+            "type": "string"
+          }
+        },
+        "required": [
+          "confirmation"
+        ],
+        "title": "ConfirmationIn",
         "type": "object"
       },
       "CourseCarteOut": {

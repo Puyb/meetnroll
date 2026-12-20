@@ -29,3 +29,7 @@ class CodeIn(Schema):
 
 class OkOut(Schema):
     ok: bool
+
+
+class ConfirmationIn(Schema):
+    confirmation: str

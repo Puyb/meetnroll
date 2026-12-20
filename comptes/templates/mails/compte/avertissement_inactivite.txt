@@ -1,0 +1,2 @@
+{% extends "mails/base.txt" %}{% load i18n %}{% block contenu %}{% blocktranslate with date=date_suppression|date:"d/m/Y" %}Votre compte Meet and Roll n'a pas été utilisé depuis longtemps : il sera supprimé le {{ date }}.{% endblocktranslate %}
+{% translate "Pour le conserver, connectez-vous simplement :" %} {{ SITE_URL }}/connexion{% endblock %}

@@ -49,6 +49,11 @@ class User(AbstractUser):
     cgu_version = models.CharField(_("version des CGU acceptée"), max_length=20, blank=True)
     cgu_acceptees_le = models.DateTimeField(_("CGU acceptées le"), null=True, blank=True)
 
+    # Activite (fiche 4.5) : purge des comptes inactifs apres avertissement
+    derniere_activite_le = models.DateTimeField(_("dernière activité"), null=True, blank=True)
+    avertissement_inactivite_le = models.DateTimeField(_("averti d'inactivité le"), null=True,
+                                                       blank=True)
+
     # Bannissement par l'admin (fiche 4.3)
     banni_le = models.DateTimeField(_("banni le"), null=True, blank=True)
     motif_bannissement = models.TextField(_("motif du bannissement"), blank=True)

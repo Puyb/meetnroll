@@ -7,6 +7,7 @@ from django.utils import timezone
 
 from annonces.choix import StatutAnnonce
 from annonces.models import AnnonceEquipe, AnnonceEquipier
+from comptes.activite import noter as noter_activite
 from comptes.verification import email_verifie, est_banni
 from moderation import limites
 
@@ -203,6 +204,7 @@ def envoyer_message(auteur, conversation, corps, source=Source.WEB, message_id_e
     participant.save(update_fields=["lu_jusqua"])
     conversation.participants.exclude(pk=participant.pk).update(archivee=False)
     transaction.on_commit(lambda: signals.message_cree.send(sender=Message, message=message))
+    noter_activite(auteur)
     return message
 
 

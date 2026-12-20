@@ -1,0 +1,2 @@
+{% extends "mails/base.txt" %}{% load i18n %}{% block contenu %}{% if motif == "inactivite" %}{% translate "Votre compte Meet and Roll, inactif depuis longtemps, a été supprimé comme annoncé." %}{% else %}{% translate "Votre compte Meet and Roll a été supprimé, ainsi que votre profil et vos annonces." %}{% endif %}
+{% translate "Vos messages restent visibles chez vos interlocuteurs, signés « membre supprimé »." %}{% endblock %}

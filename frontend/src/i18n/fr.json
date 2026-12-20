@@ -524,5 +524,17 @@
     "accepter": "J'accepte",
     "nouvelle_version": "Nos {cgu} et notre {confidentialite} ont changé. Merci de les accepter.",
     "politique": "politique de confidentialité"
+  },
+  "donnees": {
+    "titre": "Mes données",
+    "telecharger": "Télécharger mes données (JSON)",
+    "supprimer_titre": "Supprimer mon compte",
+    "supprimer_aide": "Votre profil, vos équipes et vos annonces seront supprimés. Vos messages resteront visibles chez vos interlocuteurs, signés « membre supprimé ».",
+    "supprimer": "Supprimer mon compte",
+    "saisir": "Saisissez SUPPRIMER pour confirmer",
+    "supprimer_definitivement": "Supprimer définitivement",
+    "code_envoye": "Par sécurité, un code vient de vous être envoyé par e-mail.",
+    "erreur": "La suppression n'a pas pu être faite.",
+    "course_non_terminee": "Vous êtes propriétaire d'une course qui n'est pas encore terminée. Demandez à l'admin de la réaffecter à un autre compte, puis vous pourrez supprimer le vôtre :"
   }
 }

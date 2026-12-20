@@ -99,6 +99,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/moi/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Exporter Mes Donnees
+         * @description Export JSON de toutes mes donnees (fiche 4.5), en piece jointe.
+         */
+        get: operations["comptes_api_exporter_mes_donnees"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/moi/supprimer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Supprimer Mon Compte
+         * @description Exige une reauthentification recente par code (aucun mot de passe) et « SUPPRIMER ».
+         */
+        post: operations["comptes_api_supprimer_mon_compte"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/courses": {
         parameters: {
             query?: never;
@@ -1281,6 +1321,11 @@ export interface components {
         CodeIn: {
             /** Code */
             code: string;
+        };
+        /** ConfirmationIn */
+        ConfirmationIn: {
+            /** Confirmation */
+            confirmation: string;
         };
         /** CourseCarteOut */
         CourseCarteOut: {
@@ -3082,6 +3127,55 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MoiOut"];
+                };
+            };
+        };
+    };
+    comptes_api_exporter_mes_donnees: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    comptes_api_supprimer_mon_compte: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConfirmationIn"];
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OkOut"];
                 };
             };
         };

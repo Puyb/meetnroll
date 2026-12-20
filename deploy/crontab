@@ -9,3 +9,6 @@
 
 # Fiche 3.3 : notifications groupees des messages
 * * * * *   cd /app && ./manage.py envoie_notifications_messages
+
+# Fiche 4.5 : purge des donnees (durees de conservation)
+45 3 * * *  cd /app && ./manage.py purge_donnees

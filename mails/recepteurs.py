@@ -16,3 +16,6 @@ def _connexion(sender, request=None, user=None, **kwargs):
     # Connexion par code : le code a ete recu, donc l'adresse fonctionne.
     if user is not None:
         AdresseSuspendue.lever(user.email)
+        from comptes.activite import noter
+
+        noter(user)  # derniere activite (fiche 4.5)

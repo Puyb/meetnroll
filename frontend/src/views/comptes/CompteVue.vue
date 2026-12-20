@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import MesDonnees from '@/components/comptes/MesDonnees.vue'
 import Button from 'primevue/button'
 import InputText from 'primevue/inputtext'
 import { computed, ref } from 'vue'
@@ -99,5 +100,6 @@ async function deconnecter() {
       data-test="deconnexion"
       @click="deconnecter"
     />
+    <MesDonnees />
   </section>
 </template>

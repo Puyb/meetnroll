@@ -103,11 +103,14 @@ def _verifier_creation(course, modele, profil, user=None):
 
 
 def _enregistrer_annonce(annonce, categories, champs):
+    from comptes.activite import noter
+
     for nom, valeur in champs.items():
         setattr(annonce, nom, valeur)
     annonce.full_clean(exclude=["categories"])
     annonce.save()
     annonce.categories.set(categories)
+    noter(annonce.auteur)
     return annonce
 
 

@@ -108,6 +108,7 @@ MESSAGE_LONGUEUR_MAX = 10_000
 NOTIFICATION_DELAI_REGROUPEMENT = datetime.timedelta(minutes=10)
 NOTIFICATION_HISTORIQUE = 5
 MAIL_IN_TAILLE_MAX = 5 * 1024 * 1024  # fiche 3.4
+MAIL_IN_HOST = ""  # lu dans .env par docker.py (MAIL_IN_*)
 
 # Limites de debit par compte (fiche 4.1, §9.1)
 MEETNROLL_LIMITES = {
@@ -122,6 +123,15 @@ TURNSTILE_SECRET = ""
 
 # Moderation (fiche 4.2) : auteurs distincts de signalements avant suspension automatique
 MODERATION_SEUIL_SUSPENSION_AUTO = 3
+
+# Durees de conservation (fiche 4.5, §9.3), en jours
+MEETNROLL_RETENTION = {
+    "annonces_conversations_apres_course": 365,
+    "compte_inactif": 3 * 365,
+    "delai_apres_avertissement": 30,
+    "journaux_mails": 365,
+    "mails_entrants": 30,
+}
 
 # Taches planifiees des annonces (fiche 2.8)
 RAPPEL_ACTUALITE_JOURS = 21

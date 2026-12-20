@@ -61,7 +61,10 @@ def lire_jeton(valeur):
 
 def executer(annonce, action):
     if action == "confirmer":
+        from comptes.activite import noter
+
         annonce.confirmer_actualite()
+        noter(annonce.auteur)
     elif action == "desactiver":
         annonce.desactiver(par="auteur")
     else:
