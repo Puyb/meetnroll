@@ -28,6 +28,8 @@ const props = defineProps<{
   integre?: boolean
   envoi?: boolean
   libelleEnvoi?: string
+  /** Lancement d'une equipe en formation (fiche 6.2) : composition deduite, non affichee. */
+  lancement?: boolean
 }>()
 const formulaire = defineModel<FormulaireAnnonce>({ required: true })
 const emit = defineEmits<{ envoyer: [] }>()
@@ -97,7 +99,7 @@ const aDesCategories = computed(() => props.course.epreuves.some((e) => e.catego
           />
           <small v-if="erreurs.places" class="mnr-erreur">{{ erreurs.places }}</small>
         </div>
-        <div class="mnr-champ">
+        <div v-if="!lancement" class="mnr-champ">
           <label for="an-sexe">{{ t('annonce.champ.sexe_recherche') }}</label>
           <Select
             v-model="formulaire.sexe_recherche"
@@ -108,7 +110,7 @@ const aDesCategories = computed(() => props.course.epreuves.some((e) => e.catego
           />
         </div>
       </div>
-      <div v-if="type === 'equipe'" class="mnr-ligne" data-test="composition">
+      <div v-if="type === 'equipe' && !lancement" class="mnr-ligne" data-test="composition">
         <div class="mnr-champ">
           <label for="an-composition-h">{{ t('annonce.champ.composition_h') }}</label>
           <InputNumber
@@ -164,6 +166,18 @@ const aDesCategories = computed(() => props.course.epreuves.some((e) => e.catego
         <label for="an-message">{{ t('annonce.champ.message') }}</label>
         <Textarea id="an-message" v-model="formulaire.message" rows="4" auto-resize />
       </div>
+      <label v-if="type === 'equipe' && !lancement" class="mnr-publier">
+        <Checkbox
+          v-model="formulaire.en_formation"
+          binary
+          input-id="an-en-formation"
+          data-test="en-formation"
+        />
+        <span>
+          {{ t('annonce.champ.en_formation') }}
+          <small class="mnr-aide">{{ t('formation.aide') }}</small>
+        </span>
+      </label>
       <label class="mnr-publier">
         <Checkbox
           v-model="formulaire.publique"

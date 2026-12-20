@@ -19,6 +19,7 @@ export interface FormulaireAnnonce {
   sexe_recherche: string
   composition_h: number | null
   composition_f: number | null
+  en_formation: boolean
 }
 
 export function annonceVide(): FormulaireAnnonce {
@@ -33,6 +34,7 @@ export function annonceVide(): FormulaireAnnonce {
     sexe_recherche: 'indifferent',
     composition_h: null,
     composition_f: null,
+    en_formation: false,
   }
 }
 
@@ -69,10 +71,11 @@ export function annonceDepuis(
     sexe_recherche: 'sexe_recherche' in a ? a.sexe_recherche : 'indifferent',
     composition_h: 'composition_h' in a ? (a.composition_h ?? null) : null,
     composition_f: 'composition_f' in a ? (a.composition_f ?? null) : null,
+    en_formation: 'en_formation' in a ? a.en_formation : false,
   }
 }
 
-/** Corps commun ; ``places`` et ``sexe_recherche`` ne concernent que l'equipe. */
+/** Corps commun ; places, sexe recherche, composition et formation : equipe seulement. */
 export function corpsAnnonce(f: FormulaireAnnonce, type: TypeAnnonce) {
   const commun = {
     categories: f.categories,
@@ -83,7 +86,14 @@ export function corpsAnnonce(f: FormulaireAnnonce, type: TypeAnnonce) {
     publique: f.publique,
   }
   return type === 'equipe'
-    ? { ...commun, places: f.places, sexe_recherche: f.sexe_recherche }
+    ? {
+        ...commun,
+        places: f.places,
+        sexe_recherche: f.sexe_recherche,
+        composition_h: f.composition_h,
+        composition_f: f.composition_f,
+        en_formation: f.en_formation,
+      }
     : commun
 }
 

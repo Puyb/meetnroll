@@ -182,6 +182,12 @@ onBeforeUnmount(() => {
                 <RouterLink :to="lienFiche(s)">{{ s.cible.equipe.profil.nom }}</RouterLink>
               </h2>
               <p>{{ t('liste.places', { n: s.cible.equipe.places }, s.cible.equipe.places) }}</p>
+              <Tag
+                v-if="s.cible.equipe.en_formation"
+                :value="t('formation.badge')"
+                severity="warn"
+                data-test="badge-formation"
+              />
             </div>
           </template>
           <template v-else-if="s.cible.equipier">

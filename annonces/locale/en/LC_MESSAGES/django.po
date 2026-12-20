@@ -374,6 +374,18 @@ msgstr "Zero or a positive number."
 msgid "Avec votre composition, cette catégorie accepte au plus %(n)s places."
 msgstr "With your current members, this category accepts at most %(n)s spots."
 
+msgid "équipe en formation"
+msgstr "team in the making"
+
+msgid "Seule une annonce active peut lancer une équipe."
+msgstr "Only an active listing can start a team."
+
+msgid "Vous avez déjà une annonce d'équipe pour cette course."
+msgstr "You already have a team listing for this race."
+
+msgid "Choisissez des catégories où vous êtes éligible."
+msgstr "Choose categories you are eligible for."
+
 msgid "%(nom)s cherche %(n)d équipier · %(course)s"
 msgid_plural "%(nom)s cherche %(n)d équipiers · %(course)s"
 msgstr[0] "%(nom)s is looking for %(n)d skater · %(course)s"

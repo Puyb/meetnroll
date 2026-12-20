@@ -597,6 +597,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/annonces-equipiers/{id}/lancer-equipe": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Preremplir Lancer Equipe */
+        get: operations["annonces_api_preremplir_lancer_equipe"];
+        put?: never;
+        /** Lancer Equipe */
+        post: operations["annonces_api_lancer_equipe"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/courses/{uid}/annonces-equipes/preremplissage": {
         parameters: {
             query?: never;
@@ -2336,6 +2354,115 @@ export interface components {
             /** Objectif */
             objectif: string;
         };
+        /**
+         * LancerEquipeIn
+         * @description Formulaire de lancement d'une equipe en formation (fiche 6.2), en une etape.
+         */
+        LancerEquipeIn: {
+            /**
+             * Nom
+             * @default
+             */
+            nom: string;
+            /**
+             * Nom Capitaine Public
+             * @default
+             */
+            nom_capitaine_public: string;
+            /**
+             * Pays
+             * @default
+             */
+            pays: string;
+            /**
+             * Ville
+             * @default
+             */
+            ville: string;
+            /**
+             * Region
+             * @default
+             */
+            region: string;
+            /**
+             * Site Web
+             * @default
+             */
+            site_web: string;
+            /**
+             * Presentation
+             * @default
+             */
+            presentation: string;
+            /**
+             * Langues Acceptees
+             * @default []
+             */
+            langues_acceptees: string[];
+            /**
+             * Niveau
+             * @default
+             */
+            niveau: string;
+            /**
+             * Pratiques
+             * @default []
+             */
+            pratiques: string[];
+            /**
+             * Experience Endurance
+             * @default
+             */
+            experience_endurance: string;
+            /**
+             * Courses Passees
+             * @default
+             */
+            courses_passees: string;
+            /**
+             * Categories
+             * @default []
+             */
+            categories: number[];
+            /** Places */
+            places?: number | null;
+            /**
+             * Objectif
+             * @default
+             */
+            objectif: string;
+            /**
+             * Participations Course
+             * @default
+             */
+            participations_course: string;
+            /**
+             * Meilleur Temps
+             * @default
+             */
+            meilleur_temps: string;
+            /**
+             * Message
+             * @default
+             */
+            message: string;
+            /**
+             * Publique
+             * @default true
+             */
+            publique: boolean;
+        };
+        /**
+         * LancerEquipeOut
+         * @description Valeurs preremplies du formulaire et categories proposees (ou le membre est eligible).
+         */
+        LancerEquipeOut: {
+            valeurs: components["schemas"]["LancerEquipeIn"];
+            /** Categories Possibles */
+            categories_possibles: components["schemas"]["CategorieResume"][];
+            /** Annonce Equipe Existante */
+            annonce_equipe_existante?: number | null;
+        };
         /** AnnonceEquipeProprietaire */
         AnnonceEquipeProprietaire: {
             /** Publique */
@@ -2382,6 +2509,11 @@ export interface components {
             composition_h?: number | null;
             /** Femmes Déjà Dans L'Équipe */
             composition_f?: number | null;
+            /**
+             * Équipe En Formation
+             * @default false
+             */
+            en_formation: boolean;
         };
         /** EquipePublic */
         EquipePublic: {
@@ -2456,6 +2588,11 @@ export interface components {
             composition_h?: number | null;
             /** Composition F */
             composition_f?: number | null;
+            /**
+             * En Formation
+             * @default false
+             */
+            en_formation: boolean;
             /** Profil Equipe Id */
             profil_equipe_id: number;
         };
@@ -2532,6 +2669,11 @@ export interface components {
             composition_h?: number | null;
             /** Femmes Déjà Dans L'Équipe */
             composition_f?: number | null;
+            /**
+             * Équipe En Formation
+             * @default false
+             */
+            en_formation: boolean;
             profil: components["schemas"]["EquipePublic"];
             /** Course Uid */
             course_uid: string;
@@ -2589,6 +2731,11 @@ export interface components {
             composition_h?: number | null;
             /** Composition F */
             composition_f?: number | null;
+            /**
+             * En Formation
+             * @default false
+             */
+            en_formation: boolean;
         };
         /** AnnonceEquipeFiche */
         AnnonceEquipeFiche: {
@@ -2635,6 +2782,11 @@ export interface components {
             composition_h?: number | null;
             /** Femmes Déjà Dans L'Équipe */
             composition_f?: number | null;
+            /**
+             * Équipe En Formation
+             * @default false
+             */
+            en_formation: boolean;
         };
         /** CourseDeMesAnnonces */
         CourseDeMesAnnonces: {
@@ -4385,6 +4537,56 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    annonces_api_preremplir_lancer_equipe: {
+        parameters: {
+            query?: {
+                categorie?: number | null;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LancerEquipeOut"];
+                };
+            };
+        };
+    };
+    annonces_api_lancer_equipe: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LancerEquipeIn"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnnonceEquipeProprietaire"];
+                };
             };
         };
     };

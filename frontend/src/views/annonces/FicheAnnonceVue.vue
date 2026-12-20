@@ -95,6 +95,10 @@ function langues(codes: string[]) {
         <LogoCourse :nom="equipe.profil.nom" :logo="equipe.profil.logo_url" :taille="96" />
         <div>
           <h1>{{ equipe.profil.nom }}</h1>
+          <p v-if="equipe.en_formation" data-test="badge-formation">
+            <Tag :value="t('formation.badge')" severity="warn" />
+            <small class="mnr-doux"> {{ t('formation.aide') }}</small>
+          </p>
           <p>
             {{
               [equipe.profil.ville, equipe.profil.region, nomPays(equipe.profil.pays, locale)]

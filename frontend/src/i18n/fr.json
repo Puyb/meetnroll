@@ -270,7 +270,8 @@
       "meilleur_temps": "Meilleur temps ou résultat",
       "message": "Message",
       "composition_h": "Hommes déjà dans l'équipe",
-      "composition_f": "Femmes déjà dans l'équipe"
+      "composition_f": "Femmes déjà dans l'équipe",
+      "en_formation": "Équipe en formation"
     },
     "aide_meilleur_temps": "Temps au tour, distance parcourue, classement… sur cette course.",
     "publier_equipier": "Publier mon annonce",
@@ -607,5 +608,17 @@
       "es": "hispanophones",
       "pt": "lusophones"
     }
+  },
+  "formation": {
+    "badge": "Équipe en formation",
+    "aide": "Cette équipe vient d'être lancée par un équipier sans équipe. Elle cherche ses premiers coéquipiers.",
+    "titre": "Lancer une équipe en formation",
+    "intro": "Vous cherchez une équipe sur {course} ? Lancez la vôtre : elle sera proposée aux équipiers compatibles. Votre annonce d'équipier passera « pourvue ».",
+    "lancer": "Lancer mon équipe",
+    "lien": "Lancer une équipe en formation",
+    "lancee": "Votre équipe est en ligne. Les équipiers compatibles la verront dans leurs suggestions.",
+    "existante": "Vous avez déjà une annonce d'équipe pour cette course.",
+    "modifier_existante": "Modifier cette annonce",
+    "non_active": "Seule une annonce active peut lancer une équipe."
   }
 }

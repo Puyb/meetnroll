@@ -73,6 +73,12 @@ export const routes: RouteRecordRaw[] = [
         meta: { titre: 'espace.annonces' },
       },
       {
+        path: 'annonces/equipier/:id(\\d+)/lancer-equipe',
+        name: 'lancer-equipe',
+        component: () => import('@/views/annonces/LancerEquipeVue.vue'),
+        meta: { titre: 'formation.titre' },
+      },
+      {
         path: 'annonces/:type(equipier|equipe)/:id(\\d+)',
         name: 'modifier-annonce',
         component: () => import('@/views/annonces/ModifierAnnonceVue.vue'),

@@ -7,6 +7,7 @@ import ProgressSpinner from 'primevue/progressspinner'
 import Tag from 'primevue/tag'
 import { onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useRoute } from 'vue-router'
 import { A_CONFIRMER, actionsDisponibles, type Action } from '@/annonces/actions'
 import { api, erreursDeChamps } from '@/api/client'
 import type { components } from '@/api/schema'
@@ -22,8 +23,12 @@ type Ligne = {
 }
 
 const { t, locale } = useI18n()
+const route = useRoute()
 const groupes = ref<Groupe[] | null>(null)
-const message = ref<{ severite: 'success' | 'error'; texte: string } | null>(null)
+// Retour du lancement d'une equipe en formation (fiche 6.2)
+const message = ref<{ severite: 'success' | 'error'; texte: string } | null>(
+  route.query.lancee ? { severite: 'success', texte: t('formation.lancee') } : null,
+)
 const rouvrirEquipe = ref<AnnonceEquipe | null>(null)
 const places = ref<number | null>(1)
 
@@ -175,6 +180,11 @@ function terminer(reponse: { error?: unknown; response: Response }, action: Acti
             :value="ligne.annonce.publique ? t('espace.publique') : t('espace.privee')"
             severity="info"
           />
+          <Tag
+            v-if="ligne.type === 'equipe' && (ligne.annonce as AnnonceEquipe).en_formation"
+            :value="t('formation.badge')"
+            severity="warn"
+          />
           <span v-if="ligne.type === 'equipe'" class="mnr-doux">
             {{
               t(
@@ -216,6 +226,17 @@ function terminer(reponse: { error?: unknown; response: Response }, action: Acti
               @click="agir(action, ligne)"
             />
           </template>
+          <RouterLink
+            v-if="
+              ligne.type === 'equipier' &&
+              ligne.annonce.statut === 'active' &&
+              groupe.course.periode === 'ouverte'
+            "
+            :to="`/moi/annonces/equipier/${ligne.annonce.id}/lancer-equipe`"
+            data-test="lancer-equipe"
+          >
+            {{ t('formation.lien') }}
+          </RouterLink>
           <RouterLink
             v-if="groupe.course.visible"
             :to="`/courses/${groupe.course.uid}/${ligne.type === 'equipier' ? 'equipiers' : 'equipes'}/${ligne.annonce.id}`"

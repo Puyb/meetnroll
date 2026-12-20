@@ -1926,6 +1926,104 @@
         ]
       }
     },
+    "/api/v1/annonces-equipiers/{id}/lancer-equipe": {
+      "get": {
+        "operationId": "annonces_api_preremplir_lancer_equipe",
+        "summary": "Preremplir Lancer Equipe",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            },
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "categorie",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Categorie"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LancerEquipeOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "annonces"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "annonces_api_lancer_equipe",
+        "summary": "Lancer Equipe",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnnonceEquipeProprietaire"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "annonces"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LancerEquipeIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
     "/api/v1/courses/{uid}/annonces-equipes/preremplissage": {
       "get": {
         "operationId": "annonces_api_preremplissage_equipe",
@@ -6540,6 +6638,155 @@
         "title": "AnnonceEquipierFiche",
         "type": "object"
       },
+      "LancerEquipeIn": {
+        "description": "Formulaire de lancement d'une equipe en formation (fiche 6.2), en une etape.",
+        "properties": {
+          "nom": {
+            "default": "",
+            "title": "Nom",
+            "type": "string"
+          },
+          "nom_capitaine_public": {
+            "default": "",
+            "title": "Nom Capitaine Public",
+            "type": "string"
+          },
+          "pays": {
+            "default": "",
+            "title": "Pays",
+            "type": "string"
+          },
+          "ville": {
+            "default": "",
+            "title": "Ville",
+            "type": "string"
+          },
+          "region": {
+            "default": "",
+            "title": "Region",
+            "type": "string"
+          },
+          "site_web": {
+            "default": "",
+            "title": "Site Web",
+            "type": "string"
+          },
+          "presentation": {
+            "default": "",
+            "title": "Presentation",
+            "type": "string"
+          },
+          "langues_acceptees": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Langues Acceptees",
+            "type": "array"
+          },
+          "niveau": {
+            "default": "",
+            "title": "Niveau",
+            "type": "string"
+          },
+          "pratiques": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Pratiques",
+            "type": "array"
+          },
+          "experience_endurance": {
+            "default": "",
+            "title": "Experience Endurance",
+            "type": "string"
+          },
+          "courses_passees": {
+            "default": "",
+            "title": "Courses Passees",
+            "type": "string"
+          },
+          "categories": {
+            "default": [],
+            "items": {
+              "type": "integer"
+            },
+            "title": "Categories",
+            "type": "array"
+          },
+          "places": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Places"
+          },
+          "objectif": {
+            "default": "",
+            "title": "Objectif",
+            "type": "string"
+          },
+          "participations_course": {
+            "default": "",
+            "title": "Participations Course",
+            "type": "string"
+          },
+          "meilleur_temps": {
+            "default": "",
+            "title": "Meilleur Temps",
+            "type": "string"
+          },
+          "message": {
+            "default": "",
+            "title": "Message",
+            "type": "string"
+          },
+          "publique": {
+            "default": true,
+            "title": "Publique",
+            "type": "boolean"
+          }
+        },
+        "title": "LancerEquipeIn",
+        "type": "object"
+      },
+      "LancerEquipeOut": {
+        "description": "Valeurs preremplies du formulaire et categories proposees (ou le membre est eligible).",
+        "properties": {
+          "valeurs": {
+            "$ref": "#/components/schemas/LancerEquipeIn"
+          },
+          "categories_possibles": {
+            "items": {
+              "$ref": "#/components/schemas/CategorieResume"
+            },
+            "title": "Categories Possibles",
+            "type": "array"
+          },
+          "annonce_equipe_existante": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Annonce Equipe Existante"
+          }
+        },
+        "required": [
+          "valeurs",
+          "categories_possibles"
+        ],
+        "title": "LancerEquipeOut",
+        "type": "object"
+      },
       "AnnonceEquipeProprietaire": {
         "properties": {
           "publique": {
@@ -6642,6 +6889,11 @@
               }
             ],
             "title": "Femmes Déjà Dans L'Équipe"
+          },
+          "en_formation": {
+            "default": false,
+            "title": "Équipe En Formation",
+            "type": "boolean"
           }
         },
         "required": [
@@ -6840,6 +7092,11 @@
             ],
             "title": "Composition F"
           },
+          "en_formation": {
+            "default": false,
+            "title": "En Formation",
+            "type": "boolean"
+          },
           "profil_equipe_id": {
             "title": "Profil Equipe Id",
             "type": "integer"
@@ -6991,6 +7248,11 @@
             ],
             "title": "Femmes Déjà Dans L'Équipe"
           },
+          "en_formation": {
+            "default": false,
+            "title": "Équipe En Formation",
+            "type": "boolean"
+          },
           "profil": {
             "$ref": "#/components/schemas/EquipePublic"
           },
@@ -7129,6 +7391,11 @@
               }
             ],
             "title": "Composition F"
+          },
+          "en_formation": {
+            "default": false,
+            "title": "En Formation",
+            "type": "boolean"
           }
         },
         "required": [
@@ -7232,6 +7499,11 @@
               }
             ],
             "title": "Femmes Déjà Dans L'Équipe"
+          },
+          "en_formation": {
+            "default": false,
+            "title": "Équipe En Formation",
+            "type": "boolean"
           }
         },
         "required": [

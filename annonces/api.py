@@ -56,6 +56,8 @@ from .schemas import (
     FiltresEquipes,
     FiltresEquipiers,
     JetonIn,
+    LancerEquipeIn,
+    LancerEquipeOut,
     MesAnnoncesParCourse,
     PageAnnoncesEquipes,
     PageAnnoncesEquipiers,
@@ -240,6 +242,30 @@ def modifier_annonce_equipier(request, id: int, donnees: AnnonceIn):
     with erreurs_en_422():
         services.modifier_annonce(annonce, **_champs(donnees))
     return _avec_relations(AnnonceEquipier, annonce.pk)
+
+
+# --- Equipe en formation (fiche 6.2) ---
+
+@router.get("/annonces-equipiers/{id}/lancer-equipe", response=LancerEquipeOut, auth=session)
+@membre_verifie
+def preremplir_lancer_equipe(request, id: int, categorie: int | None = None):
+    from . import formation
+
+    annonce = get_object_or_404(AnnonceEquipier.objects.select_related("course", "profil"),
+                                pk=id, profil__user=request.user)
+    return formation.preremplissage(annonce, categorie)
+
+
+@router.post("/annonces-equipiers/{id}/lancer-equipe", response={201: AnnonceEquipeProprietaire},
+             auth=session)
+@membre_verifie
+def lancer_equipe(request, id: int, donnees: LancerEquipeIn):
+    from . import formation
+
+    annonce = get_object_or_404(AnnonceEquipier, pk=id, profil__user=request.user)
+    with erreurs_en_422():
+        equipe = formation.lancer_equipe(request.user, annonce, **donnees.dict())
+    return 201, _avec_relations(AnnonceEquipe, equipe.pk)
 
 
 @router.get("/courses/{uid}/annonces-equipes/preremplissage", response=PreremplissageOut,

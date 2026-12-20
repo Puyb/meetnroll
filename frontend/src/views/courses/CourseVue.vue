@@ -2,7 +2,7 @@
 import Button from 'primevue/button'
 import Message from 'primevue/message'
 import ProgressSpinner from 'primevue/progressspinner'
-import { ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 import { api } from '@/api/client'
@@ -11,9 +11,26 @@ import LogoCourse from '@/components/courses/LogoCourse.vue'
 import PageIntrouvable from '@/views/PageIntrouvable.vue'
 import { conditionsCategorie, formaterDate, lieu } from '@/courses/format'
 import type { CoursePublic, CourseTerminee } from '@/courses/types'
+import { useAuthStore } from '@/stores/auth'
 
 const { t, locale } = useI18n()
 const route = useRoute()
+const auth = useAuthStore()
+/** Annonce d'equipier active du visiteur sur cette course (lien de la fiche 6.2). */
+const monAnnonceEquipier = ref<number | null>(null)
+
+async function chargerMonAnnonce(uid: string) {
+  monAnnonceEquipier.value = null
+  if (!auth.connecte) return
+  const { data } = await api.GET('/api/v1/moi/annonces')
+  const groupe = (data ?? []).find((g) => g.course.uid === uid)
+  monAnnonceEquipier.value = groupe?.equipiers.find((a) => a.statut === 'active')?.id ?? null
+}
+const lienLancer = computed(() =>
+  monAnnonceEquipier.value
+    ? `/moi/annonces/equipier/${monAnnonceEquipier.value}/lancer-equipe`
+    : '',
+)
 
 type Etat =
   | { type: 'chargement' }
@@ -46,7 +63,11 @@ async function charger(uid: string) {
 
 watch(
   () => route.params.uid as string,
-  (uid) => uid && charger(uid),
+  (uid) => {
+    if (!uid) return
+    void charger(uid)
+    void chargerMonAnnonce(uid)
+  },
   { immediate: true },
 )
 </script>
@@ -130,7 +151,11 @@ watch(
       </p>
     </section>
 
-    <BlocGroupes v-if="etat.course.periode === 'ouverte'" :uid="etat.course.uid" />
+    <BlocGroupes v-if="etat.course.periode === 'ouverte'" :uid="etat.course.uid">
+      <RouterLink v-if="lienLancer" :to="lienLancer" data-test="lancer-equipe">
+        {{ t('formation.lien') }}
+      </RouterLink>
+    </BlocGroupes>
 
     <section v-if="etat.course.epreuves.length" data-test="categories">
       <h2>{{ t('course.categories') }}</h2>

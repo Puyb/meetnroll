@@ -23,6 +23,12 @@ const referentiels = useReferentielsStore()
             {{ annonce.profil.nom }}
           </RouterLink>
         </h2>
+        <Tag
+          v-if="annonce.en_formation"
+          :value="t('formation.badge')"
+          severity="warn"
+          data-test="badge-formation"
+        />
         <p class="mnr-places" data-test="places">
           {{ t('liste.places', { n: annonce.places }, annonce.places) }}
         </p>

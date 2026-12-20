@@ -332,6 +332,8 @@ class AnnonceEquipe(AnnonceBase):
                                                      blank=True)
     composition_f = models.PositiveSmallIntegerField(_("femmes déjà dans l'équipe"), null=True,
                                                      blank=True)
+    # Lancee par un equipier sans equipe (fiche 6.2)
+    en_formation = models.BooleanField(_("équipe en formation"), default=False)
 
     CHEMIN_UTILISATEUR = "profil__responsable"
 

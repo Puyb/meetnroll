@@ -165,7 +165,7 @@ class AnnonceEquipePublic(_AnnonceCommun, ModelSchema):
     class Meta:
         model = AnnonceEquipe
         fields = CHAMPS_ANNONCE + ["places", "sexe_recherche", "composition_h",
-                                   "composition_f"]
+                                   "composition_f", "en_formation"]
 
 
 class AnnonceEquipeProprietaire(AnnonceEquipePublic, _SuiviProprietaire):
@@ -247,10 +247,43 @@ class AnnonceEquipeIn(AnnonceIn):
     sexe_recherche: str = "indifferent"
     composition_h: int | None = None
     composition_f: int | None = None
+    en_formation: bool = False
 
 
 class AnnonceEquipeCreationIn(AnnonceEquipeIn):
     profil_equipe_id: int
+
+
+class LancerEquipeIn(Schema):
+    """Formulaire de lancement d'une equipe en formation (fiche 6.2), en une etape."""
+
+    nom: str = ""
+    nom_capitaine_public: str = ""
+    pays: str = ""
+    ville: str = ""
+    region: str = ""
+    site_web: str = ""
+    presentation: str = ""
+    langues_acceptees: list[str] = []
+    niveau: str = ""
+    pratiques: list[str] = []
+    experience_endurance: str = ""
+    courses_passees: str = ""
+    categories: list[int] = []
+    places: int | None = None
+    objectif: str = ""
+    participations_course: str = ""
+    meilleur_temps: str = ""
+    message: str = ""
+    publique: bool = True
+
+
+class LancerEquipeOut(Schema):
+    """Valeurs preremplies du formulaire et categories proposees (ou le membre est eligible)."""
+
+    valeurs: LancerEquipeIn
+    categories_possibles: list[CategorieResume]
+    annonce_equipe_existante: int | None = None
 
 
 class PreremplissageOut(Schema):

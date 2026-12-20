@@ -270,7 +270,8 @@
       "meilleur_temps": "Best time or result",
       "message": "Message",
       "composition_h": "Men already in the team",
-      "composition_f": "Women already in the team"
+      "composition_f": "Women already in the team",
+      "en_formation": "Team in the making"
     },
     "aide_meilleur_temps": "Lap time, distance covered, ranking… in this race.",
     "publier_equipier": "Publish my listing",
@@ -607,5 +608,17 @@
       "es": "speak Spanish",
       "pt": "speak Portuguese"
     }
+  },
+  "formation": {
+    "badge": "Team in the making",
+    "aide": "This team was just started by a skater without a team. It is looking for its first teammates.",
+    "titre": "Start a team in the making",
+    "intro": "Looking for a team for {course}? Start your own: it will be suggested to compatible skaters. Your skater listing will be marked as filled.",
+    "lancer": "Start my team",
+    "lien": "Start a team in the making",
+    "lancee": "Your team is online. Compatible skaters will see it in their suggestions.",
+    "existante": "You already have a team listing for this race.",
+    "modifier_existante": "Edit this listing",
+    "non_active": "Only an active listing can start a team."
   }
 }
