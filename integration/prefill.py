@@ -34,15 +34,18 @@ def lire(jeton, user=None) -> dict:
     }
 
 
-def equipe_enduroller(jeton, course) -> str:
-    """Numero d'equipe enduroller a memoriser sur l'annonce, si le jeton vaut pour la course ;
-    un jeton invalide est ignore (l'annonce se cree normalement)."""
+def equipe_enduroller(jeton, course) -> dict:
+    """Champs du lien avec l'equipe enduroller a memoriser sur l'annonce (numero, et nombre
+    d'equipiers pour 7.6), si le jeton vaut pour la course ; un jeton invalide est ignore
+    (l'annonce se cree normalement)."""
     if not integration_active():
-        return ""
+        return {}
     try:
         donnees = verifier("prefill-equipe", jeton)
     except JetonInvalide:
-        return ""
+        return {}
     if donnees.get("course") != course.enduroller_key:
-        return ""
-    return str(donnees.get("equipe", ""))[:50]
+        return {}
+    nombre = donnees.get("nombre")
+    return {"enduroller_equipe": str(donnees.get("equipe", ""))[:50],
+            "enduroller_nombre_au_lien": nombre if isinstance(nombre, int) else None}

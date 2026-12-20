@@ -17,6 +17,8 @@ from .schemas import (
     CourseEndurollerIn,
     CourseEndurollerOut,
     DonneesTransfertOut,
+    EquipeEndurollerIn,
+    EquipeEndurollerOut,
     EtatTransfertOut,
     JetonIn,
     PrefillEquipeOut,
@@ -174,3 +176,22 @@ def revoquer_transfert(request, id: int):
     conversation = _ma_conversation(request, id)
     revoquer(request.user, conversation)
     return _etat(request, conversation)
+
+
+# --- Places mises a jour depuis enduroller (fiche 7.6) ---
+
+@router.post("/integration/equipes/{path:enduroller_key}/{numero}",
+             response={200: EquipeEndurollerOut})
+def equipe_modifiee(request, enduroller_key: str, numero: str, donnees: EquipeEndurollerIn):
+    """Annonce liee introuvable : 404 silencieux, sans effet."""
+    from .equipes import mettre_a_jour
+
+    noter_identifiant(request, f"{enduroller_key}#{numero}")
+    if min(donnees.nombre, donnees.composition_h, donnees.composition_f) < 0:
+        raise ErreurIntegration("validation", "Valeurs positives attendues.", 400)
+    annonce = mettre_a_jour(enduroller_key, numero, donnees.nombre, donnees.composition_h,
+                            donnees.composition_f)
+    if annonce is None:
+        raise ErreurIntegration("annonce_introuvable", "", 404)
+    return {"places": annonce.places if annonce.statut != "pourvue" else 0,
+            "statut": annonce.statut}

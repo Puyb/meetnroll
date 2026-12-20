@@ -286,7 +286,9 @@ def creer_annonce_equipe(request, uid: str, donnees: AnnonceEquipeCreationIn):
     if donnees.jeton_enduroller:
         from integration.prefill import equipe_enduroller
 
-        champs["enduroller_equipe"] = equipe_enduroller(donnees.jeton_enduroller, course)
+        lien = equipe_enduroller(donnees.jeton_enduroller, course)
+        if lien:
+            champs.update(lien, enduroller_places_au_lien=champs.get("places"))
     with erreurs_en_422():
         annonce = services.creer_annonce_equipe(request.user, course, **champs)
     return 201, _avec_relations(AnnonceEquipe, annonce.pk)

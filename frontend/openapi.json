@@ -4486,6 +4486,63 @@
           }
         ]
       }
+    },
+    "/api/v1/integration/equipes/{enduroller_key}/{numero}": {
+      "post": {
+        "operationId": "integration_api_equipe_modifiee",
+        "summary": "Equipe Modifiee",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "enduroller_key",
+            "schema": {
+              "title": "Enduroller Key",
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "in": "path",
+            "name": "numero",
+            "schema": {
+              "title": "Numero",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EquipeEndurollerOut"
+                }
+              }
+            }
+          }
+        },
+        "description": "Annonce liee introuvable : 404 silencieux, sans effet.",
+        "tags": [
+          "integration"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EquipeEndurollerIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "CleIntegration": []
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -9836,6 +9893,52 @@
           }
         },
         "title": "TransfertIn",
+        "type": "object"
+      },
+      "EquipeEndurollerOut": {
+        "properties": {
+          "places": {
+            "title": "Places",
+            "type": "integer"
+          },
+          "statut": {
+            "title": "Statut",
+            "type": "string"
+          }
+        },
+        "required": [
+          "places",
+          "statut"
+        ],
+        "title": "EquipeEndurollerOut",
+        "type": "object"
+      },
+      "EquipeEndurollerIn": {
+        "properties": {
+          "nombre": {
+            "title": "Nombre",
+            "type": "integer"
+          },
+          "composition_h": {
+            "title": "Composition H",
+            "type": "integer"
+          },
+          "composition_f": {
+            "title": "Composition F",
+            "type": "integer"
+          },
+          "categorie": {
+            "default": "",
+            "title": "Categorie",
+            "type": "string"
+          }
+        },
+        "required": [
+          "nombre",
+          "composition_h",
+          "composition_f"
+        ],
+        "title": "EquipeEndurollerIn",
         "type": "object"
       }
     },

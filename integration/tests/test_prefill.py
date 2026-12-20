@@ -70,7 +70,9 @@ class PrefillTests(TestCase):
         reponse = self.client.post("/api/v1/courses/6h-paris/annonces-equipes", corps,
                                    content_type="application/json")
         self.assertEqual(reponse.status_code, 201, reponse.content)
-        self.assertEqual(AnnonceEquipe.objects.get().enduroller_equipe, "17")
+        annonce = AnnonceEquipe.objects.get()
+        self.assertEqual((annonce.enduroller_equipe, annonce.enduroller_nombre_au_lien,
+                          annonce.enduroller_places_au_lien), ("17", 3, 3))
 
     def test_jeton_d_une_autre_course_ignore(self):
         autre = CourseFactory(uid="autre", enduroller_key="autre/2027")

@@ -43,3 +43,12 @@ msgstr "No transfer in progress."
 
 msgid "%(pseudo)s a transmis ses informations : ajoutez %(pseudo)s à votre équipe sur enduroller : %(lien)s"
 msgstr "%(pseudo)s has sent their details: add %(pseudo)s to your team on enduroller: %(lien)s"
+
+msgid "%(nom)s est au complet pour %(course)s"
+msgstr "%(nom)s is full for %(course)s"
+
+msgid "D'après votre inscription sur enduroller, %(nom)s n'a plus de place libre pour %(course)s : son annonce sur Meet and Roll est passée « pourvue » et ne figure plus dans la liste."
+msgstr "According to your registration on enduroller, %(nom)s has no free spot left for %(course)s: its listing on Meet and Roll is now marked as filled and no longer appears in the list."
+
+msgid "Si c'est une erreur, vous pouvez la rouvrir depuis « Mon espace » :"
+msgstr "If this is a mistake, you can reopen it from “My space”:"

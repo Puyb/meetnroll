@@ -1529,6 +1529,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/integration/equipes/{enduroller_key}/{numero}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Equipe Modifiee
+         * @description Annonce liee introuvable : 404 silencieux, sans effet.
+         */
+        post: operations["integration_api_equipe_modifiee"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -3686,6 +3706,27 @@ export interface components {
              * @default false
              */
             consentement: boolean;
+        };
+        /** EquipeEndurollerOut */
+        EquipeEndurollerOut: {
+            /** Places */
+            places: number;
+            /** Statut */
+            statut: string;
+        };
+        /** EquipeEndurollerIn */
+        EquipeEndurollerIn: {
+            /** Nombre */
+            nombre: number;
+            /** Composition H */
+            composition_h: number;
+            /** Composition F */
+            composition_f: number;
+            /**
+             * Categorie
+             * @default
+             */
+            categorie: string;
         };
     };
     responses: never;
@@ -6265,6 +6306,33 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["EtatTransfertOut"];
+                };
+            };
+        };
+    };
+    integration_api_equipe_modifiee: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                enduroller_key: string;
+                numero: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EquipeEndurollerIn"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EquipeEndurollerOut"];
                 };
             };
         };

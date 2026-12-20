@@ -1,0 +1,4 @@
+{% extends "mails/base.txt" %}{% load i18n %}{% block contenu %}{% blocktranslate with nom=annonce.profil.nom course=course.nom %}D'après votre inscription sur enduroller, {{ nom }} n'a plus de place libre pour {{ course }} : son annonce sur Meet and Roll est passée « pourvue » et ne figure plus dans la liste.{% endblocktranslate %}
+
+{% translate "Si c'est une erreur, vous pouvez la rouvrir depuis « Mon espace » :" %}
+{{ lien_espace }}{% endblock %}

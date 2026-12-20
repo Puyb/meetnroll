@@ -336,6 +336,11 @@ class AnnonceEquipe(AnnonceBase):
     en_formation = models.BooleanField(_("équipe en formation"), default=False)
     # Numero de l'equipe inscrite sur enduroller (fiche 7.3), pour 7.5 et 7.6
     enduroller_equipe = models.CharField(max_length=50, blank=True, editable=False)
+    # Fiche 7.6 : nombre d'equipiers enduroller et places au moment du lien
+    enduroller_nombre_au_lien = models.PositiveSmallIntegerField(null=True, blank=True,
+                                                                 editable=False)
+    enduroller_places_au_lien = models.PositiveSmallIntegerField(null=True, blank=True,
+                                                                 editable=False)
 
     CHEMIN_UTILISATEUR = "profil__responsable"
 

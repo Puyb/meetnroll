@@ -85,3 +85,15 @@ class DonneesTransfertOut(Schema):
     sexe: str
     date_de_naissance: datetime.date
     course: str
+
+
+class EquipeEndurollerIn(Schema):
+    nombre: int
+    composition_h: int
+    composition_f: int
+    categorie: str = ""
+
+
+class EquipeEndurollerOut(Schema):
+    places: int
+    statut: str
