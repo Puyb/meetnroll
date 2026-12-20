@@ -156,7 +156,8 @@ def synchroniser(cle, donnees) -> tuple[Course, bool, dict]:
         raise ValidationError(_erreurs(erreur)) from erreur
     course.save()
     orphelines = _synchroniser_categories(course, donnees.get("categories", []))
-    corps = {"url": course_url(course), "categories_orphelines": orphelines}
+    corps = {"uid": course.uid, "url": course_url(course),
+             "categories_orphelines": orphelines}
     if creee:
         corps["statut"] = _proprietaire(course, donnees["email_invitation"])
         transaction.on_commit(lambda: telecharger_logo(course, donnees.get("logo_url", "")))

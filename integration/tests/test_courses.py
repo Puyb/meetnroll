@@ -95,6 +95,7 @@ class SynchronisationTests(TestCase):
         reponse = self.put(corps)
         self.assertEqual(reponse.status_code, 200)
         self.assertEqual(reponse.json()["categories_orphelines"], ["FEM"])
+        self.assertEqual(reponse.json()["uid"], "ma-course")
         self.assertEqual(Course.objects.count(), 1)
         course.refresh_from_db()
         self.assertEqual((course.uid, course.nom, course.publiee),

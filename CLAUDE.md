@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Meet and Roll v2 : un site qui met en relation des équipiers sans équipe et des équipes de roller (courses d'endurance) qui ont des places à pourvoir. Le projet est porté par l'organisateur des 24h du Mans, et les 24h du Mans sont la course cible du MVP.
 
-Livré : les lots 0 à 8 (une branche `tache/lot-<n>-…` par lot, un commit par tâche). Le lot 7 n'est fait que côté Meet and Roll : 7.0 et 7.4, ainsi que les parties enduroller de 7.1 à 7.6 (client HTTP, boutons, page d'arrivée, envoi des places), restent à faire dans le dépôt enduroller. Les traductions DE et IT (8.2) sont des brouillons à faire relire ; les pages légales (4.4) sont des brouillons avec des champs entre crochets à compléter par le porteur. La conception :
+Livré : les lots 0 à 8 (une branche `tache/lot-<n>-…` par lot, un commit par tâche). Le lot 7 n'est fait que côté Meet and Roll : 7.0 et 7.4, ainsi que les parties enduroller de 7.1 à 7.6 (page d'arrivée, liens signés, envoi des places), restent à faire dans le dépôt enduroller, sauf la 7.2 et le client HTTP de la 7.1 (branche enduroller `feature/meetnroll-course`, `inscriptions/meetnroll.py`). Les traductions DE et IT (8.2) sont des brouillons à faire relire ; les pages légales (4.4) sont des brouillons avec des champs entre crochets à compléter par le porteur. La conception :
 
 La conception :
 

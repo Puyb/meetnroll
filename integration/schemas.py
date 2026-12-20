@@ -32,6 +32,7 @@ class CourseEndurollerIn(Schema):
 
 
 class CourseEndurollerOut(Schema):
+    uid: str
     url: str
     statut: str  # invitation_envoyee, proprietaire_existant ou mise_a_jour
     categories_orphelines: list[str]

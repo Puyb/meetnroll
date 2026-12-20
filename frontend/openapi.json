@@ -10081,6 +10081,10 @@
       },
       "CourseEndurollerOut": {
         "properties": {
+          "uid": {
+            "title": "Uid",
+            "type": "string"
+          },
           "url": {
             "title": "Url",
             "type": "string"
@@ -10098,6 +10102,7 @@
           }
         },
         "required": [
+          "uid",
           "url",
           "statut",
           "categories_orphelines"

@@ -3734,6 +3734,8 @@ export interface components {
         };
         /** CourseEndurollerOut */
         CourseEndurollerOut: {
+            /** Uid */
+            uid: string;
             /** Url */
             url: string;
             /** Statut */
