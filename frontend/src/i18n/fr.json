@@ -321,5 +321,16 @@
     "candidater": "Candidater",
     "contacter": "Contacter",
     "voir_fiche": "Voir la fiche"
+  },
+  "fiche": {
+    "apercu": "Aperçu : votre annonce n'apparaît pas dans les listes (privée, désactivée, suspendue, ou adresse e-mail non vérifiée). Seules les personnes avec qui vous échangez la voient.",
+    "capitaine": "Capitaine : {nom}",
+    "site_web": "Site web de l'équipe",
+    "pour_course": "Pour {course}",
+    "annonce": "Annonce",
+    "categories_possibles": "Catégories possibles",
+    "aucune": "Aucune",
+    "profil_sportif": "Profil sportif",
+    "l_equipe": "L'équipe"
   }
 }

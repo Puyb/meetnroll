@@ -321,5 +321,16 @@
     "candidater": "Apply",
     "contacter": "Contact",
     "voir_fiche": "View details"
+  },
+  "fiche": {
+    "apercu": "Preview: your listing does not appear in the lists (private, deactivated, suspended, or email address not verified). Only the people you are talking with can see it.",
+    "capitaine": "Captain: {nom}",
+    "site_web": "Team website",
+    "pour_course": "For {course}",
+    "annonce": "Listing",
+    "categories_possibles": "Eligible categories",
+    "aucune": "None",
+    "profil_sportif": "Sporting profile",
+    "l_equipe": "The team"
   }
 }

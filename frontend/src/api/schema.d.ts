@@ -450,7 +450,8 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /** Fiche Annonce Equipier */
+        get: operations["annonces_api_fiche_annonce_equipier"];
         /** Modifier Annonce Equipier */
         put: operations["annonces_api_modifier_annonce_equipier"];
         post?: never;
@@ -519,7 +520,8 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /** Fiche Annonce Equipe */
+        get: operations["annonces_api_fiche_annonce_equipe"];
         /** Modifier Annonce Equipe */
         put: operations["annonces_api_modifier_annonce_equipe"];
         post?: never;
@@ -1385,6 +1387,38 @@ export interface components {
             /** Page */
             page: number;
         };
+        /** AnnonceEquipierFiche */
+        AnnonceEquipierFiche: {
+            /**
+             * Est Auteur
+             * @default false
+             */
+            est_auteur: boolean;
+            /**
+             * Listee
+             * @default true
+             */
+            listee: boolean;
+            /** Course Uid */
+            course_uid: string;
+            /** Categories */
+            categories: components["schemas"]["CategorieResume"][];
+            /** Id */
+            id: number;
+            /** Participations Course */
+            participations_course: string;
+            /** Meilleur Temps */
+            meilleur_temps: string;
+            /** Message */
+            message: string;
+            /** Publiee Le */
+            publiee_le: string | null;
+            /** Categories Possibles */
+            categories_possibles: components["schemas"]["CategorieResume"][];
+            profil: components["schemas"]["EquipierPublic"];
+            /** Objectif */
+            objectif: string;
+        };
         /** AnnonceEquipeProprietaire */
         AnnonceEquipeProprietaire: {
             /** Publique */
@@ -1619,6 +1653,43 @@ export interface components {
             places?: number | null;
             /**
              * Sexe Recherche
+             * @default indifferent
+             */
+            sexe_recherche: string;
+        };
+        /** AnnonceEquipeFiche */
+        AnnonceEquipeFiche: {
+            /**
+             * Est Auteur
+             * @default false
+             */
+            est_auteur: boolean;
+            /**
+             * Listee
+             * @default true
+             */
+            listee: boolean;
+            /** Course Uid */
+            course_uid: string;
+            /** Categories */
+            categories: components["schemas"]["CategorieResume"][];
+            /** Id */
+            id: number;
+            /** Participations Course */
+            participations_course: string;
+            /** Meilleur Temps */
+            meilleur_temps: string;
+            /** Message */
+            message: string;
+            /** Publiee Le */
+            publiee_le: string | null;
+            profil: components["schemas"]["EquipePublic"];
+            /** Objectif */
+            objectif: string;
+            /** Places À Pourvoir */
+            places: number;
+            /**
+             * Sexe Recherché
              * @default indifferent
              */
             sexe_recherche: string;
@@ -2513,6 +2584,28 @@ export interface operations {
             };
         };
     };
+    annonces_api_fiche_annonce_equipier: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnnonceEquipierFiche"];
+                };
+            };
+        };
+    };
     annonces_api_modifier_annonce_equipier: {
         parameters: {
             query?: never;
@@ -2639,6 +2732,28 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AnnonceEquipeProprietaire"];
+                };
+            };
+        };
+    };
+    annonces_api_fiche_annonce_equipe: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnnonceEquipeFiche"];
                 };
             };
         };

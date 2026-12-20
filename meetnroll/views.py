@@ -24,4 +24,7 @@ def spa(request, *args, **kwargs):
         "meta_url": f"{settings.SITE_URL}{request.path}",
         "config_spa": {"csrfCookieName": settings.CSRF_COOKIE_NAME, "langue": langue},
     }
-    return render(request, "spa.html", contexte)
+    reponse = render(request, "spa.html", contexte)
+    if meta.robots:
+        reponse["X-Robots-Tag"] = meta.robots  # les robots ne lisent pas toujours la balise
+    return reponse

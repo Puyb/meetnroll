@@ -313,3 +313,14 @@ msgstr "Edit the listing"
 
 msgid "Mon espace"
 msgstr "My space"
+
+msgid "sans préférence de catégorie"
+msgstr "no category preference"
+
+msgid "Un équipier cherche une équipe · %(course)s"
+msgstr "A skater is looking for a team · %(course)s"
+
+msgid "%(nom)s cherche %(n)d équipier · %(course)s"
+msgid_plural "%(nom)s cherche %(n)d équipiers · %(course)s"
+msgstr[0] "%(nom)s is looking for %(n)d skater · %(course)s"
+msgstr[1] "%(nom)s is looking for %(n)d skaters · %(course)s"

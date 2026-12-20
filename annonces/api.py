@@ -1,5 +1,6 @@
 """API des profils (fiche 2.3) et des annonces (2.4 et suivantes)."""
 from django.conf import settings
+from django.http import Http404
 from django.shortcuts import get_object_or_404
 from ninja import File, Query, Router
 from ninja.files import UploadedFile
@@ -9,6 +10,7 @@ from meetnroll.api_outils import erreurs_en_422, membre_verifie, session
 from meetnroll.images import remplacer_image, supprimer_image
 
 from . import listes, services
+from .acces import est_auteur, peut_voir_annonce
 from .choix import (
     ExperienceEndurance,
     Niveau,
@@ -22,8 +24,10 @@ from .choix import (
 from .models import AnnonceEquipe, AnnonceEquipier, ProfilEquipe, ProfilEquipier
 from .schemas import (
     AnnonceEquipeCreationIn,
+    AnnonceEquipeFiche,
     AnnonceEquipeIn,
     AnnonceEquipeProprietaire,
+    AnnonceEquipierFiche,
     AnnonceEquipierProprietaire,
     AnnonceIn,
     EquipeProprietaire,
@@ -259,3 +263,27 @@ def liste_annonces_equipes(request, uid: str, filtres: Query[FiltresEquipes]):
 def liste_annonces_equipiers(request, uid: str, filtres: Query[FiltresEquipiers]):
     course = _course_visible(uid)
     return listes.page(listes.filtrer(AnnonceEquipier, course, filtres), filtres.page)
+
+
+# --- Fiches (fiche 2.6) : 404 si l'annonce n'est pas lisible par le demandeur ---
+
+def _fiche(request, modele, id):
+    try:
+        annonce = _avec_relations(modele, id)
+    except modele.DoesNotExist as erreur:
+        raise Http404 from erreur
+    if not peut_voir_annonce(request.user, annonce):
+        raise Http404
+    annonce.est_auteur = est_auteur(request.user, annonce)
+    annonce.listee = modele.objects.listables().filter(pk=annonce.pk).exists()
+    return annonce
+
+
+@router.get("/annonces-equipiers/{id}", response=AnnonceEquipierFiche)
+def fiche_annonce_equipier(request, id: int):
+    return _fiche(request, AnnonceEquipier, id)
+
+
+@router.get("/annonces-equipes/{id}", response=AnnonceEquipeFiche)
+def fiche_annonce_equipe(request, id: int):
+    return _fiche(request, AnnonceEquipe, id)

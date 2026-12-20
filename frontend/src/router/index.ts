@@ -12,6 +12,8 @@ declare module 'vue-router' {
     requiresVerifiedEmail?: boolean
     /** Listes d'une course (fiche 2.5). */
     typeListe?: 'equipes' | 'equipiers'
+    /** Fiche d'annonce (fiche 2.6). */
+    typeFiche?: 'equipier' | 'equipe'
   }
 }
 
@@ -135,13 +137,20 @@ export const routes: RouteRecordRaw[] = [
     component: () => import('@/views/annonces/ListeAnnoncesVue.vue'),
     meta: { titre: 'liste.onglet_equipiers', typeListe: 'equipiers' },
   },
-  // Fiches (2.6) et candidature (2.9) : page d'attente en attendant leur livraison.
-  ...[
-    'equipes/:id(\\d+)',
-    'equipiers/:id(\\d+)',
-    'equipes/:id(\\d+)/candidater',
-    'equipiers/:id(\\d+)/contacter',
-  ].map((suite) => ({
+  {
+    path: '/courses/:uid/equipiers/:id(\\d+)',
+    name: 'fiche-equipier',
+    component: () => import('@/views/annonces/FicheAnnonceVue.vue'),
+    meta: { typeFiche: 'equipier' },
+  },
+  {
+    path: '/courses/:uid/equipes/:id(\\d+)',
+    name: 'fiche-equipe',
+    component: () => import('@/views/annonces/FicheAnnonceVue.vue'),
+    meta: { typeFiche: 'equipe' },
+  },
+  // Candidature (2.9) : page d'attente en attendant sa livraison.
+  ...['equipes/:id(\\d+)/candidater', 'equipiers/:id(\\d+)/contacter'].map((suite) => ({
     path: `/courses/:uid/${suite}`,
     component: () => import('@/views/EnPreparationVue.vue'),
     meta: { titre: 'en_preparation.titre' },

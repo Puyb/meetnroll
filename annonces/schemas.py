@@ -288,3 +288,20 @@ class PageAnnoncesEquipiers(Schema):
     items: list[AnnonceEquipierPublic]
     total: int
     page: int
+
+
+# --- Fiches (fiche 2.6) ---
+
+class _Fiche(Schema):
+    est_auteur: bool = False
+    # Pour l'auteur : faux si l'annonce n'apparait pas dans les listes (privee, desactivee,
+    # suspendue, compte non verifie) -> bandeau d'apercu.
+    listee: bool = True
+
+
+class AnnonceEquipierFiche(AnnonceEquipierPublic, _Fiche):
+    pass
+
+
+class AnnonceEquipeFiche(AnnonceEquipePublic, _Fiche):
+    pass
