@@ -116,8 +116,11 @@ def preferences(request):
 
 @router.patch("/comptes/preferences", response=PreferencesOut, auth=session)
 def modifier_preferences(request, donnees: PreferencesIn):
-    request.user.frequence_suggestions = donnees.frequence_suggestions
-    request.user.save(update_fields=["frequence_suggestions"])
+    champs = donnees.dict(exclude_none=True)
+    for champ, valeur in champs.items():
+        setattr(request.user, champ, valeur)
+    if champs:
+        request.user.save(update_fields=list(champs))
     return request.user
 
 

@@ -119,6 +119,8 @@ class Course(models.Model):
     # Fiche 7.2 : l'admin a desactive une course activee d'office depuis enduroller ; une mise a
     # jour venue d'enduroller ne la reactive plus.
     activation_office_refusee = models.BooleanField(default=False, editable=False)
+    # Fiche 8.4 : participants de l'edition precedente prevenus (une seule fois)
+    anciens_prevenus_le = models.DateTimeField(null=True, blank=True, editable=False)
     cree_le = models.DateTimeField(_("créée le"), auto_now_add=True)
     modifie_le = models.DateTimeField(_("modifiée le"), auto_now=True)
 
@@ -178,6 +180,23 @@ class Course(models.Model):
                 notifications.course_activee_enduroller(self)
             else:
                 notifications.course_activee(self)
+        self._prevenir_anciens()
+
+    def _prevenir_anciens(self):
+        """Premiere fois visible (activee, publiee, inscriptions ouvertes) : les participants de
+        l'edition precedente sont prevenus apres le commit (fiche 8.4), une seule fois."""
+        if (self.anciens_prevenus_le or not self.dupliquee_de_id or not self.visible
+                or not self.inscriptions_ouvertes):
+            return
+        from django.db import transaction
+        from django.utils import timezone
+
+        self.anciens_prevenus_le = timezone.now()
+        type(self).objects.filter(pk=self.pk).update(anciens_prevenus_le=self.anciens_prevenus_le)
+        from .anciens import prevenir
+
+        course = self
+        transaction.on_commit(lambda: prevenir(course))
 
     def clean(self):
         super().clean()

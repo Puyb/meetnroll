@@ -1704,14 +1704,15 @@ export interface components {
         PreferencesOut: {
             /** Frequence Suggestions */
             frequence_suggestions: string;
+            /** Emails Retour Course */
+            emails_retour_course: boolean;
         };
         /** PreferencesIn */
         PreferencesIn: {
-            /**
-             * Frequence Suggestions
-             * @enum {string}
-             */
-            frequence_suggestions: "jamais" | "hebdomadaire" | "quotidienne";
+            /** Frequence Suggestions */
+            frequence_suggestions?: ("jamais" | "hebdomadaire" | "quotidienne") | null;
+            /** Emails Retour Course */
+            emails_retour_course?: boolean | null;
         };
         /** CourseCarteOut */
         CourseCarteOut: {

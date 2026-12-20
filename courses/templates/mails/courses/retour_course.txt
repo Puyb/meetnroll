@@ -1,0 +1,9 @@
+{% extends "mails/base.txt" %}{% load i18n %}{% block contenu %}{% blocktranslate with nom=course.nom %}{{ nom }} est en ligne sur Meet and Roll : vous aviez participé à la bourse aux équipiers de l'édition précédente.{% endblocktranslate %}
+
+{% translate "Date de la course" %} : {{ course.date_course|date:"d/m/Y" }}
+{% translate "Fermeture des inscriptions" %} : {{ course.date_fermeture_inscriptions|date:"d/m/Y" }}
+{% for b in boutons %}
+{% if b.equipe %}{% blocktranslate with equipe=b.equipe %}Publier l'annonce de {{ equipe }}{% endblocktranslate %}{% else %}{% translate "Publier mon annonce" %}{% endif %} : {{ b.lien }}{% endfor %}{% endblock %}{% block desinscription %}
+
+{% translate "Changer mes préférences d'e-mail" %} : {{ lien_preferences }}
+{% translate "Ne plus recevoir ces e-mails" %} : {{ lien_desinscription }}{% endblock %}

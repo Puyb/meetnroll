@@ -70,6 +70,9 @@ class User(AbstractUser):
         _("fréquence des suggestions par e-mail"), max_length=12, choices=Frequence.choices,
         default=Frequence.HEBDOMADAIRE)
     dernier_digest_le = models.DateTimeField(_("dernier digest le"), null=True, blank=True)
+    # Fiche 8.4 : « la nouvelle edition de votre course est en ligne »
+    emails_retour_course = models.BooleanField(_("e-mails de retour d'une course"),
+                                               default=True)
 
     USERNAME_FIELD = "email"
     EMAIL_FIELD = "email"

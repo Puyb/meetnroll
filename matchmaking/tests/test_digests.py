@@ -127,7 +127,7 @@ class DesinscriptionTests(TestCase):
 
         self.client.force_login(UserFactory())
         self.assertEqual(self.client.get("/api/v1/comptes/preferences").json(),
-                         {"frequence_suggestions": "hebdomadaire"})
+                         {"frequence_suggestions": "hebdomadaire", "emails_retour_course": True})
         r = self.client.patch("/api/v1/comptes/preferences",
                               {"frequence_suggestions": "quotidienne"},
                               content_type="application/json")

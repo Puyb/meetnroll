@@ -405,3 +405,21 @@ msgid "%d course retirée des modèles."
 msgid_plural "%d courses retirées des modèles."
 msgstr[0] "%d race removed from templates."
 msgstr[1] "%d races removed from templates."
+
+msgid "%(course)s est en ligne sur Meet and Roll"
+msgstr "%(course)s is online on Meet and Roll"
+
+msgid "%(nom)s est en ligne sur Meet and Roll : vous aviez participé à la bourse aux équipiers de l'édition précédente."
+msgstr "%(nom)s is online on Meet and Roll: you took part in the teammate board of the previous edition."
+
+msgid "Publier l'annonce de %(equipe)s"
+msgstr "Publish the listing of %(equipe)s"
+
+msgid "Publier mon annonce"
+msgstr "Publish my listing"
+
+msgid "Changer mes préférences d'e-mail"
+msgstr "Change my e-mail preferences"
+
+msgid "Ne plus recevoir ces e-mails"
+msgstr "Stop receiving these e-mails"

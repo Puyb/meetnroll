@@ -133,3 +133,6 @@ msgstr "Häufigkeit der Vorschläge per E-Mail"
 
 msgid "dernier digest le"
 msgstr "letzte Zusammenfassung am"
+
+msgid "e-mails de retour d'une course"
+msgstr "E-Mails zur Rückkehr eines Rennens"

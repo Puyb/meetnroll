@@ -132,3 +132,6 @@ msgstr "suggestion e-mail frequency"
 
 msgid "dernier digest le"
 msgstr "last digest on"
+
+msgid "e-mails de retour d'une course"
+msgstr "race return e-mails"

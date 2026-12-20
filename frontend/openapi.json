@@ -4914,10 +4914,15 @@
           "frequence_suggestions": {
             "title": "Frequence Suggestions",
             "type": "string"
+          },
+          "emails_retour_course": {
+            "title": "Emails Retour Course",
+            "type": "boolean"
           }
         },
         "required": [
-          "frequence_suggestions"
+          "frequence_suggestions",
+          "emails_retour_course"
         ],
         "title": "PreferencesOut",
         "type": "object"
@@ -4925,18 +4930,33 @@
       "PreferencesIn": {
         "properties": {
           "frequence_suggestions": {
-            "enum": [
-              "jamais",
-              "hebdomadaire",
-              "quotidienne"
+            "anyOf": [
+              {
+                "enum": [
+                  "jamais",
+                  "hebdomadaire",
+                  "quotidienne"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
             ],
-            "title": "Frequence Suggestions",
-            "type": "string"
+            "title": "Frequence Suggestions"
+          },
+          "emails_retour_course": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Emails Retour Course"
           }
         },
-        "required": [
-          "frequence_suggestions"
-        ],
         "title": "PreferencesIn",
         "type": "object"
       },

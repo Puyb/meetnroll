@@ -582,11 +582,12 @@
     "hebdomadaire": "Ogni settimana",
     "jamais": "Mai",
     "aide": "Ti scriviamo solo quando ci sono nuovi suggerimenti.",
-    "enregistre": "Preferenza salvata."
+    "enregistre": "Preferenza salvata.",
+    "retour_course": "Avvisami quando la nuova edizione di una gara a cui ho partecipato è online"
   },
   "desinscription": {
-    "titre": "Non ricevere più i suggerimenti",
-    "explication": "Non riceverai più le e-mail con i suggerimenti. I messaggi delle tue conversazioni continueranno ad arrivare.",
+    "titre": "Non ricevere più queste e-mail",
+    "explication": "Non riceverai più questo tipo di e-mail. I messaggi delle tue conversazioni continueranno ad arrivare.",
     "confirmer": "Conferma la disiscrizione",
     "ok": "Fatto: non riceverai più queste e-mail. Puoi cambiare idea dal tuo account.",
     "invalide": "Link non valido, gestisci le tue preferenze dal tuo account.",

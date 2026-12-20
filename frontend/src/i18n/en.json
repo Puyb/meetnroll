@@ -582,11 +582,12 @@
     "hebdomadaire": "Every week",
     "jamais": "Never",
     "aide": "We only write to you when there are new suggestions.",
-    "enregistre": "Preference saved."
+    "enregistre": "Preference saved.",
+    "retour_course": "Let me know when the new edition of a race I took part in is online"
   },
   "desinscription": {
-    "titre": "Stop receiving suggestions",
-    "explication": "You will no longer receive suggestion e-mails. Messages from your conversations will still arrive.",
+    "titre": "Stop receiving these e-mails",
+    "explication": "You will no longer receive this kind of e-mail. Messages from your conversations will still arrive.",
     "confirmer": "Confirm unsubscribe",
     "ok": "Done: you will no longer receive these e-mails. You can change your mind from your account.",
     "invalide": "Invalid link, manage your preferences from your account.",

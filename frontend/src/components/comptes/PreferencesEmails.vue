@@ -1,20 +1,39 @@
 <script setup lang="ts">
+import Checkbox from 'primevue/checkbox'
 import RadioButton from 'primevue/radiobutton'
 import { onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { api } from '@/api/client'
 
-/** Section « E-mails » du compte (fiche 5.5) : frequence des suggestions par e-mail. */
+/**
+ * Section « E-mails » du compte : frequence des suggestions (fiche 5.5) et e-mail « la nouvelle
+ * edition est en ligne » (fiche 8.4).
+ */
 type Frequence = 'jamais' | 'hebdomadaire' | 'quotidienne'
 
 const { t } = useI18n()
 const frequence = ref<Frequence | null>(null)
+const retourCourse = ref(true)
 const enregistre = ref(false)
 
 onMounted(async () => {
   const { data } = await api.GET('/api/v1/comptes/preferences')
-  if (data) frequence.value = data.frequence_suggestions as Frequence
+  if (data) {
+    frequence.value = data.frequence_suggestions as Frequence
+    retourCourse.value = data.emails_retour_course
+  }
 })
+
+async function basculerRetour(valeur: boolean) {
+  enregistre.value = false
+  const { data } = await api.PATCH('/api/v1/comptes/preferences', {
+    body: { emails_retour_course: valeur },
+  })
+  if (data) {
+    retourCourse.value = data.emails_retour_course
+    enregistre.value = true
+  }
+}
 
 async function choisir(valeur: Frequence) {
   enregistre.value = false
@@ -54,6 +73,16 @@ const libelles = (f: Frequence) =>
       </div>
     </fieldset>
     <small class="mnr-aide">{{ t('preferences.aide') }}</small>
+    <label class="mnr-option mnr-retour">
+      <Checkbox
+        :model-value="retourCourse"
+        binary
+        input-id="pref-retour"
+        data-test="retour-course"
+        @update:model-value="basculerRetour"
+      />
+      <span>{{ t('preferences.retour_course') }}</span>
+    </label>
     <p v-if="enregistre" role="status" class="mnr-ok" data-test="preferences-enregistrees">
       {{ t('preferences.enregistre') }}
     </p>
@@ -82,6 +111,9 @@ legend {
   display: block;
   margin-top: 8px;
   color: var(--mnr-texte-doux);
+}
+.mnr-retour {
+  margin-top: 16px;
 }
 .mnr-ok {
   color: var(--p-green-700);

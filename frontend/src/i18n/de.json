@@ -582,11 +582,12 @@
     "hebdomadaire": "Wöchentlich",
     "jamais": "Nie",
     "aide": "Wir schreiben Ihnen nur, wenn es neue Vorschläge gibt.",
-    "enregistre": "Einstellung gespeichert."
+    "enregistre": "Einstellung gespeichert.",
+    "retour_course": "Mich benachrichtigen, wenn die neue Ausgabe eines Rennens, an dem ich teilgenommen habe, online ist"
   },
   "desinscription": {
-    "titre": "Keine Vorschläge mehr erhalten",
-    "explication": "Sie erhalten keine Vorschlags-E-Mails mehr. Nachrichten aus Ihren Unterhaltungen kommen weiterhin an.",
+    "titre": "Diese E-Mails nicht mehr erhalten",
+    "explication": "Sie erhalten diese Art von E-Mails nicht mehr. Nachrichten aus Ihren Unterhaltungen kommen weiterhin an.",
     "confirmer": "Abmeldung bestätigen",
     "ok": "Erledigt: Sie erhalten diese E-Mails nicht mehr. Sie können Ihre Meinung in Ihrem Konto jederzeit ändern.",
     "invalide": "Ungültiger Link. Verwalten Sie Ihre Einstellungen in Ihrem Konto.",

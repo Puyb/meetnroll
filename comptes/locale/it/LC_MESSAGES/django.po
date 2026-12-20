@@ -133,3 +133,6 @@ msgstr "frequenza dei suggerimenti via e-mail"
 
 msgid "dernier digest le"
 msgstr "ultimo riepilogo il"
+
+msgid "e-mails de retour d'une course"
+msgstr "e-mail sul ritorno di una gara"

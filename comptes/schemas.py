@@ -21,10 +21,12 @@ class MoiOut(Schema):
 
 class PreferencesOut(Schema):
     frequence_suggestions: str
+    emails_retour_course: bool
 
 
 class PreferencesIn(Schema):
-    frequence_suggestions: Literal["jamais", "hebdomadaire", "quotidienne"]
+    frequence_suggestions: Literal["jamais", "hebdomadaire", "quotidienne"] | None = None
+    emails_retour_course: bool | None = None
 
 
 class MoiIn(Schema):
