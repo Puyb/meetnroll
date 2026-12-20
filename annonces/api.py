@@ -16,7 +16,7 @@ from meetnroll.api_outils import (
 )
 from meetnroll.images import remplacer_image, supprimer_image
 
-from . import actualite, listes, services
+from . import actualite, candidature, listes, services
 from .acces import est_auteur, peut_voir_annonce
 from .choix import (
     ExperienceEndurance,
@@ -45,8 +45,13 @@ from .schemas import (
     AnnonceEquipierFiche,
     AnnonceEquipierProprietaire,
     AnnonceIn,
+    CandidatureIn,
+    CandidatureOut,
+    CodeIn,
+    CodeOut,
     EquipeProprietaire,
     EquipierProprietaire,
+    EtatCandidatureOut,
     FiltresEquipes,
     FiltresEquipiers,
     JetonIn,
@@ -449,3 +454,57 @@ def executer_lien_actualite(request, donnees: JetonIn):
         raise
     annonce.refresh_from_db()
     return _etat(annonce, action)
+
+
+# --- Candidature en une etape (fiche 2.9) ---
+
+def _cible(annonce_equipe, annonce_equipier):
+    try:
+        if annonce_equipe is not None:
+            return candidature.cible("annonce_equipe", annonce_equipe)
+        return candidature.cible("annonce_equipier", annonce_equipier)
+    except candidature.Refus as erreur:
+        raise Http404 from erreur
+
+
+def _resume_cible(annonce):
+    equipe = isinstance(annonce, AnnonceEquipe)
+    return {
+        "type": "annonce_equipe" if equipe else "annonce_equipier", "id": annonce.pk,
+        "course_uid": annonce.course.uid, "course_nom": annonce.course.nom,
+        "nom": annonce.profil.nom if equipe else annonce.profil.pseudo,
+        "places": annonce.places if equipe else None,
+        "categories": [c.nom for c in annonce.categories.order_by("ordre", "nom")],
+    }
+
+
+@router.get("/candidatures/etat", response=EtatCandidatureOut)
+def etat_candidature(request, annonce_equipe: int | None = None,
+                     annonce_equipier: int | None = None, profil_equipe: int | None = None):
+    """Champs a afficher selon le visiteur ; fonctionne sans session (etat « anonyme »)."""
+    annonce = _cible(annonce_equipe, annonce_equipier)
+    resultat = candidature.etat(request.user, annonce, profil_equipe)
+    return {**resultat, "cote": candidature.cote(annonce), "cible": _resume_cible(annonce)}
+
+
+@router.post("/candidatures", response={201: CandidatureOut, 202: CandidatureOut})
+def candidater(request, donnees: CandidatureIn):
+    annonce = _cible(*((donnees.cible.id, None) if donnees.cible.type == "annonce_equipe"
+                       else (None, donnees.cible.id)))
+    with erreurs_en_422():
+        resultat = candidature.traiter(request, annonce, donnees.model_dump(mode="json"))
+    if resultat["statut"] == 201:
+        return 201, {"conversation_id": resultat["conversation_id"]}
+    return 202, {"verification_requise": True}
+
+
+@router.post("/candidatures/code", response={200: CodeOut, 400: CodeOut})
+def confirmer_code(request, donnees: CodeIn):
+    """Meme reponse pour un nouveau compte et pour une adresse deja inscrite."""
+    ok = candidature.confirmer_code(request, donnees.code.strip())
+    return (200 if ok else 400), {"ok": ok}
+
+
+@router.post("/candidatures/code/renvoyer", response=CodeOut)
+def renvoyer_code(request):
+    return {"ok": candidature.renvoyer_code(request)}

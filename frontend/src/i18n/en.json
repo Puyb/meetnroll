@@ -37,7 +37,8 @@
     "erreur_chargement": "This page could not be loaded. Please try again in a moment.",
     "annuler": "Cancel",
     "enregistrer": "Save",
-    "retour_vers": "← {page}"
+    "retour_vers": "← {page}",
+    "retour_course": "Back to the race"
   },
   "inscription": {
     "titre": "Create an account",
@@ -102,11 +103,6 @@
     "patins_quad": "Quad skates",
     "patins_en_ligne": "Inline skates",
     "patins_indifferent": "Any skates"
-  },
-  "en_preparation": {
-    "titre": "Coming soon",
-    "texte": "This page is coming to Meet and Roll very soon.",
-    "retour_course": "Back to the race"
   },
   "gestion": {
     "mes_courses": "My races",
@@ -390,5 +386,26 @@
     "fait_confirmer": "Thank you, your listing stays online.",
     "fait_desactiver": "Your listing is deactivated. You can reactivate it from your space.",
     "fait_reactiver": "Your listing is active again."
+  },
+  "candidature": {
+    "titre_equipier": "Apply to a team",
+    "titre_equipe": "Offer a spot to a skater",
+    "email_jamais_montre": "Your email address will never be shown.",
+    "votre_compte": "Your account",
+    "message": "Your message",
+    "envoyer": "Send my message",
+    "code_envoye": "A code has just been sent to {email}. Enter it to send your message: it is only sent after this check.",
+    "code_renvoye": "A new code has been sent.",
+    "modifier_adresse": "Change my address",
+    "envoye": "Your message has been sent to {nom}.",
+    "voir_conversation": "View the conversation",
+    "deja_en_contact": "You are already in touch: your message will be added to the conversation.",
+    "refus": {
+      "course_fermee": "Registrations for this race are closed: contact is no longer possible.",
+      "meme_compte": "This is your own listing.",
+      "conversation_refusee": "This conversation has been closed: you can no longer write.",
+      "limite": "You have reached today's limit of new contacts. Try again tomorrow.",
+      "impossible": "Contact is not possible."
+    }
   }
 }

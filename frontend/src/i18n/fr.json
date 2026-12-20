@@ -37,7 +37,8 @@
     "erreur_chargement": "Impossible de charger cette page. Réessayez dans quelques instants.",
     "annuler": "Annuler",
     "enregistrer": "Enregistrer",
-    "retour_vers": "← {page}"
+    "retour_vers": "← {page}",
+    "retour_course": "Retour à la course"
   },
   "inscription": {
     "titre": "Créer un compte",
@@ -102,11 +103,6 @@
     "patins_quad": "Quad",
     "patins_en_ligne": "Patins en ligne",
     "patins_indifferent": "Patins indifférents"
-  },
-  "en_preparation": {
-    "titre": "Bientôt disponible",
-    "texte": "Cette page arrive très bientôt sur Meet and Roll.",
-    "retour_course": "Retour à la course"
   },
   "gestion": {
     "mes_courses": "Mes courses",
@@ -390,5 +386,26 @@
     "fait_confirmer": "Merci, votre annonce reste en ligne.",
     "fait_desactiver": "Votre annonce est désactivée. Vous pourrez la réactiver depuis votre espace.",
     "fait_reactiver": "Votre annonce est de nouveau active."
+  },
+  "candidature": {
+    "titre_equipier": "Candidater auprès d'une équipe",
+    "titre_equipe": "Proposer une place à un équipier",
+    "email_jamais_montre": "Votre adresse e-mail ne sera jamais montrée.",
+    "votre_compte": "Votre compte",
+    "message": "Votre message",
+    "envoyer": "Envoyer mon message",
+    "code_envoye": "Un code vient d'être envoyé à {email}. Saisissez-le pour envoyer votre message : il ne part qu'après cette vérification.",
+    "code_renvoye": "Un nouveau code a été envoyé.",
+    "modifier_adresse": "Modifier mon adresse",
+    "envoye": "Votre message est parti à {nom}.",
+    "voir_conversation": "Voir la conversation",
+    "deja_en_contact": "Vous êtes déjà en contact : votre message sera ajouté à la conversation.",
+    "refus": {
+      "course_fermee": "Les inscriptions de cette course sont closes : il n'est plus possible de prendre contact.",
+      "meme_compte": "C'est votre propre annonce.",
+      "conversation_refusee": "Cette conversation a été close : il n'est plus possible d'écrire.",
+      "limite": "Vous avez atteint la limite de nouveaux contacts pour aujourd'hui. Réessayez demain.",
+      "impossible": "Le contact n'est pas possible."
+    }
   }
 }

@@ -4,6 +4,7 @@ from ninja import NinjaAPI
 from ninja.errors import ValidationError
 
 from annonces.models import TransitionInterdite
+from messagerie.services import ContactRefuse
 
 from .api_outils import Conflit, ErreurMetier, docs_seulement_en_debug, public
 
@@ -26,6 +27,14 @@ def _conflit(request, erreur):
         request, {"detail": erreur.message, "code": erreur.code, **erreur.extra},
         status=erreur.statut,
     )
+
+
+@api.exception_handler(ContactRefuse)
+def _contact_refuse(request, erreur):
+    """Refus de la messagerie : code stable traduit par le frontend (429 pour une limite)."""
+    statut = 429 if erreur.code == "limite_atteinte" else 409
+    return api.create_response(request, {"detail": erreur.code, "code": erreur.code},
+                               status=statut)
 
 
 @api.exception_handler(TransitionInterdite)

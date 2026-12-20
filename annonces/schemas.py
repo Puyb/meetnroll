@@ -11,6 +11,7 @@ Seuls l'age (et la date de naissance) et l'e-mail d'un equipier sont masques : l
 tous les champs sportifs sont publics (Q14). Le responsable d'une equipe n'est jamais expose.
 """
 import datetime
+from typing import Literal
 
 from ninja import ModelSchema, Schema
 
@@ -342,3 +343,70 @@ class ActualiteOut(Schema):
     statut: str
     publique: bool
     inscriptions_ouvertes: bool
+
+
+# --- Candidature en une etape (fiche 2.9) ---
+
+class CibleIn(Schema):
+    type: Literal["annonce_equipe", "annonce_equipier"]
+    id: int
+
+
+class CompteIn(Schema):
+    email: str = ""
+    certifie_majeur: bool = False
+
+
+class AnnonceCandidatureIn(Schema):
+    categories: list[int] = []
+    objectif: str = ""
+    participations_course: str = ""
+    meilleur_temps: str = ""
+    message: str = ""
+    publique: bool = False  # decochee par defaut dans ce parcours
+    places: int | None = None
+    sexe_recherche: str = "indifferent"
+
+
+class CandidatureIn(Schema):
+    cible: CibleIn
+    compte: CompteIn | None = None
+    profil_equipier: ProfilEquipierIn | None = None
+    profil_equipe: ProfilEquipeIn | None = None
+    profil_equipe_id: int | None = None
+    annonce: AnnonceCandidatureIn | None = None
+    message: str = ""
+    turnstile_token: str | None = None  # fiche 4.1
+
+
+class CibleOut(Schema):
+    type: str
+    id: int
+    course_uid: str
+    course_nom: str
+    nom: str
+    places: int | None = None
+    categories: list[str]
+
+
+class EtatCandidatureOut(Schema):
+    etat: Literal["anonyme", "sans_profil", "sans_annonce", "pret"]
+    cote: Literal["equipier", "equipe"]
+    conversation_id: int | None = None
+    raison_refus: str | None = None
+    preremplissage: PreremplissageOut
+    profils_equipe: list[EquipeProprietaire]
+    cible: CibleOut
+
+
+class CandidatureOut(Schema):
+    conversation_id: int | None = None
+    verification_requise: bool = False
+
+
+class CodeIn(Schema):
+    code: str
+
+
+class CodeOut(Schema):
+    ok: bool

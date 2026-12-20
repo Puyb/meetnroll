@@ -778,6 +778,80 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/candidatures/etat": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Etat Candidature
+         * @description Champs a afficher selon le visiteur ; fonctionne sans session (etat « anonyme »).
+         */
+        get: operations["annonces_api_etat_candidature"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/candidatures": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Candidater */
+        post: operations["annonces_api_candidater"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/candidatures/code": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Confirmer Code
+         * @description Meme reponse pour un nouveau compte et pour une adresse deja inscrite.
+         */
+        post: operations["annonces_api_confirmer_code"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/candidatures/code/renvoyer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Renvoyer Code */
+        post: operations["annonces_api_renvoyer_code"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1993,6 +2067,144 @@ export interface components {
         JetonIn: {
             /** Jeton */
             jeton: string;
+        };
+        /** CibleOut */
+        CibleOut: {
+            /** Type */
+            type: string;
+            /** Id */
+            id: number;
+            /** Course Uid */
+            course_uid: string;
+            /** Course Nom */
+            course_nom: string;
+            /** Nom */
+            nom: string;
+            /** Places */
+            places?: number | null;
+            /** Categories */
+            categories: string[];
+        };
+        /** EtatCandidatureOut */
+        EtatCandidatureOut: {
+            /**
+             * Etat
+             * @enum {string}
+             */
+            etat: "anonyme" | "sans_profil" | "sans_annonce" | "pret";
+            /**
+             * Cote
+             * @enum {string}
+             */
+            cote: "equipier" | "equipe";
+            /** Conversation Id */
+            conversation_id?: number | null;
+            /** Raison Refus */
+            raison_refus?: string | null;
+            preremplissage: components["schemas"]["PreremplissageOut"];
+            /** Profils Equipe */
+            profils_equipe: components["schemas"]["EquipeProprietaire"][];
+            cible: components["schemas"]["CibleOut"];
+        };
+        /** CandidatureOut */
+        CandidatureOut: {
+            /** Conversation Id */
+            conversation_id?: number | null;
+            /**
+             * Verification Requise
+             * @default false
+             */
+            verification_requise: boolean;
+        };
+        /** AnnonceCandidatureIn */
+        AnnonceCandidatureIn: {
+            /**
+             * Categories
+             * @default []
+             */
+            categories: number[];
+            /**
+             * Objectif
+             * @default
+             */
+            objectif: string;
+            /**
+             * Participations Course
+             * @default
+             */
+            participations_course: string;
+            /**
+             * Meilleur Temps
+             * @default
+             */
+            meilleur_temps: string;
+            /**
+             * Message
+             * @default
+             */
+            message: string;
+            /**
+             * Publique
+             * @default false
+             */
+            publique: boolean;
+            /** Places */
+            places?: number | null;
+            /**
+             * Sexe Recherche
+             * @default indifferent
+             */
+            sexe_recherche: string;
+        };
+        /** CandidatureIn */
+        CandidatureIn: {
+            cible: components["schemas"]["CibleIn"];
+            compte?: components["schemas"]["CompteIn"] | null;
+            profil_equipier?: components["schemas"]["ProfilEquipierIn"] | null;
+            profil_equipe?: components["schemas"]["ProfilEquipeIn"] | null;
+            /** Profil Equipe Id */
+            profil_equipe_id?: number | null;
+            annonce?: components["schemas"]["AnnonceCandidatureIn"] | null;
+            /**
+             * Message
+             * @default
+             */
+            message: string;
+            /** Turnstile Token */
+            turnstile_token?: string | null;
+        };
+        /** CibleIn */
+        CibleIn: {
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "annonce_equipe" | "annonce_equipier";
+            /** Id */
+            id: number;
+        };
+        /** CompteIn */
+        CompteIn: {
+            /**
+             * Email
+             * @default
+             */
+            email: string;
+            /**
+             * Certifie Majeur
+             * @default false
+             */
+            certifie_majeur: boolean;
+        };
+        /** CodeOut */
+        CodeOut: {
+            /** Ok */
+            ok: boolean;
+        };
+        /** CodeIn */
+        CodeIn: {
+            /** Code */
+            code: string;
         };
     };
     responses: never;
@@ -3454,6 +3666,116 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ActualiteOut"];
+                };
+            };
+        };
+    };
+    annonces_api_etat_candidature: {
+        parameters: {
+            query?: {
+                annonce_equipe?: number | null;
+                annonce_equipier?: number | null;
+                profil_equipe?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EtatCandidatureOut"];
+                };
+            };
+        };
+    };
+    annonces_api_candidater: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CandidatureIn"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CandidatureOut"];
+                };
+            };
+            /** @description Accepted */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CandidatureOut"];
+                };
+            };
+        };
+    };
+    annonces_api_confirmer_code: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CodeIn"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CodeOut"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CodeOut"];
+                };
+            };
+        };
+    };
+    annonces_api_renvoyer_code: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CodeOut"];
                 };
             };
         };

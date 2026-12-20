@@ -1,6 +1,7 @@
 """Services de la messagerie (fiche 3.1). Toute regle metier passe par ici : l'API, la reception
 des e-mails (3.4) et la candidature en une etape (2.9) n'ecrivent jamais les modeles."""
 from django.conf import settings
+from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.utils import timezone
 
@@ -135,20 +136,33 @@ def creer_message_en_attente(expediteur, course, profil_equipe, profil_equipier,
         profil_equipier=profil_equipier, sens=sens, corps=corps)
 
 
-def convertir_messages_en_attente(user) -> list:
-    """A la verification de l'e-mail : chaque message en attente ouvre sa conversation. Un echec
-    (inscriptions fermees entre-temps...) supprime l'attente et previent l'expediteur."""
+def convertir_messages_en_attente(user, ids=None) -> list:
+    """A la verification de l'adresse : chaque message en attente ouvre sa conversation.
+
+    Sans ``ids`` : seulement les attentes d'un compte cree par la candidature (``donnees``
+    vide). Avec ``ids`` (connexion par code ouverte par la candidature, dans la meme session) :
+    ces attentes-la, profil et annonce etant crees au besoin a partir du formulaire garde.
+    Un echec (inscriptions fermees entre-temps...) supprime l'attente et previent l'expediteur.
+    """
+    from annonces.candidature import materialiser
+
     from . import notifications
 
+    attentes = MessageEnAttente.objects.filter(expediteur=user)
+    attentes = attentes.filter(pk__in=ids) if ids is not None else attentes.filter(
+        donnees__isnull=True)
     conversations = []
-    for attente in MessageEnAttente.objects.filter(expediteur=user).select_related(
-            "course", "profil_equipe__responsable", "profil_equipier__user"):
+    for attente in attentes.select_related("course"):
         try:
-            conversations.append(ouvrir_conversation(
-                user, attente.course, attente.profil_equipe, attente.profil_equipier,
-                attente.sens, attente.corps))
-        except ContactRefuse as refus:
-            notifications.message_en_attente_non_envoye(attente, refus.code)
+            with transaction.atomic():
+                if attente.donnees is not None:
+                    materialiser(attente)
+                conversations.append(ouvrir_conversation(
+                    user, attente.course, attente.profil_equipe, attente.profil_equipier,
+                    attente.sens, attente.corps))
+        except (ContactRefuse, ValidationError) as refus:
+            notifications.message_en_attente_non_envoye(
+                attente, getattr(refus, "code", "donnees_invalides"))
         attente.delete()
     return conversations
 

@@ -12,7 +12,7 @@ const { t } = useI18n()
       {{ publique ? t('annonce.creee_publique') : t('annonce.creee_privee') }}
     </Message>
     <p class="mnr-liens">
-      <RouterLink :to="`/courses/${uid}`">{{ t('en_preparation.retour_course') }}</RouterLink>
+      <RouterLink :to="`/courses/${uid}`">{{ t('commun.retour_course') }}</RouterLink>
       <RouterLink :to="`/moi/annonces/${type}/${id}`">{{ t('annonce.modifier') }}</RouterLink>
     </p>
   </div>

@@ -14,6 +14,8 @@ declare module 'vue-router' {
     typeListe?: 'equipes' | 'equipiers'
     /** Fiche d'annonce (fiche 2.6). */
     typeFiche?: 'equipier' | 'equipe'
+    /** Candidature en une etape (fiche 2.9). */
+    typeCandidature?: 'annonce_equipe' | 'annonce_equipier'
   }
 }
 
@@ -165,12 +167,18 @@ export const routes: RouteRecordRaw[] = [
     component: () => import('@/views/annonces/FicheAnnonceVue.vue'),
     meta: { typeFiche: 'equipe' },
   },
-  // Candidature (2.9) : page d'attente en attendant sa livraison.
-  ...['equipes/:id(\\d+)/candidater', 'equipiers/:id(\\d+)/contacter'].map((suite) => ({
-    path: `/courses/:uid/${suite}`,
-    component: () => import('@/views/EnPreparationVue.vue'),
-    meta: { titre: 'en_preparation.titre' },
-  })),
+  {
+    path: '/courses/:uid/equipes/:id(\\d+)/candidater',
+    name: 'candidater',
+    component: () => import('@/views/annonces/CandidatureVue.vue'),
+    meta: { titre: 'liste.candidater', typeCandidature: 'annonce_equipe' },
+  },
+  {
+    path: '/courses/:uid/equipiers/:id(\\d+)/contacter',
+    name: 'contacter',
+    component: () => import('@/views/annonces/CandidatureVue.vue'),
+    meta: { titre: 'liste.contacter', typeCandidature: 'annonce_equipier' },
+  },
   {
     // Lien d'un e-mail de rappel (fiche 2.8) : utilisable sans etre connecte.
     path: '/annonces/actualite/:jeton',

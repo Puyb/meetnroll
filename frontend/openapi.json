@@ -2600,6 +2600,205 @@
           }
         ]
       }
+    },
+    "/api/v1/candidatures/etat": {
+      "get": {
+        "operationId": "annonces_api_etat_candidature",
+        "summary": "Etat Candidature",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "annonce_equipe",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Annonce Equipe"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "annonce_equipier",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Annonce Equipier"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "profil_equipe",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Profil Equipe"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EtatCandidatureOut"
+                }
+              }
+            }
+          }
+        },
+        "description": "Champs a afficher selon le visiteur ; fonctionne sans session (etat « anonyme »).",
+        "tags": [
+          "annonces"
+        ],
+        "security": [
+          {
+            "_Public": []
+          }
+        ]
+      }
+    },
+    "/api/v1/candidatures": {
+      "post": {
+        "operationId": "annonces_api_candidater",
+        "summary": "Candidater",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CandidatureOut"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CandidatureOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "annonces"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CandidatureIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "_Public": []
+          }
+        ]
+      }
+    },
+    "/api/v1/candidatures/code": {
+      "post": {
+        "operationId": "annonces_api_confirmer_code",
+        "summary": "Confirmer Code",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CodeOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CodeOut"
+                }
+              }
+            }
+          }
+        },
+        "description": "Meme reponse pour un nouveau compte et pour une adresse deja inscrite.",
+        "tags": [
+          "annonces"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CodeIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "_Public": []
+          }
+        ]
+      }
+    },
+    "/api/v1/candidatures/code/renvoyer": {
+      "post": {
+        "operationId": "annonces_api_renvoyer_code",
+        "summary": "Renvoyer Code",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CodeOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "annonces"
+        ],
+        "security": [
+          {
+            "_Public": []
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -5637,6 +5836,344 @@
           "jeton"
         ],
         "title": "JetonIn",
+        "type": "object"
+      },
+      "CibleOut": {
+        "properties": {
+          "type": {
+            "title": "Type",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "course_uid": {
+            "title": "Course Uid",
+            "type": "string"
+          },
+          "course_nom": {
+            "title": "Course Nom",
+            "type": "string"
+          },
+          "nom": {
+            "title": "Nom",
+            "type": "string"
+          },
+          "places": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Places"
+          },
+          "categories": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Categories",
+            "type": "array"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "course_uid",
+          "course_nom",
+          "nom",
+          "categories"
+        ],
+        "title": "CibleOut",
+        "type": "object"
+      },
+      "EtatCandidatureOut": {
+        "properties": {
+          "etat": {
+            "enum": [
+              "anonyme",
+              "sans_profil",
+              "sans_annonce",
+              "pret"
+            ],
+            "title": "Etat",
+            "type": "string"
+          },
+          "cote": {
+            "enum": [
+              "equipier",
+              "equipe"
+            ],
+            "title": "Cote",
+            "type": "string"
+          },
+          "conversation_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Conversation Id"
+          },
+          "raison_refus": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Raison Refus"
+          },
+          "preremplissage": {
+            "$ref": "#/components/schemas/PreremplissageOut"
+          },
+          "profils_equipe": {
+            "items": {
+              "$ref": "#/components/schemas/EquipeProprietaire"
+            },
+            "title": "Profils Equipe",
+            "type": "array"
+          },
+          "cible": {
+            "$ref": "#/components/schemas/CibleOut"
+          }
+        },
+        "required": [
+          "etat",
+          "cote",
+          "preremplissage",
+          "profils_equipe",
+          "cible"
+        ],
+        "title": "EtatCandidatureOut",
+        "type": "object"
+      },
+      "CandidatureOut": {
+        "properties": {
+          "conversation_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Conversation Id"
+          },
+          "verification_requise": {
+            "default": false,
+            "title": "Verification Requise",
+            "type": "boolean"
+          }
+        },
+        "title": "CandidatureOut",
+        "type": "object"
+      },
+      "AnnonceCandidatureIn": {
+        "properties": {
+          "categories": {
+            "default": [],
+            "items": {
+              "type": "integer"
+            },
+            "title": "Categories",
+            "type": "array"
+          },
+          "objectif": {
+            "default": "",
+            "title": "Objectif",
+            "type": "string"
+          },
+          "participations_course": {
+            "default": "",
+            "title": "Participations Course",
+            "type": "string"
+          },
+          "meilleur_temps": {
+            "default": "",
+            "title": "Meilleur Temps",
+            "type": "string"
+          },
+          "message": {
+            "default": "",
+            "title": "Message",
+            "type": "string"
+          },
+          "publique": {
+            "default": false,
+            "title": "Publique",
+            "type": "boolean"
+          },
+          "places": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Places"
+          },
+          "sexe_recherche": {
+            "default": "indifferent",
+            "title": "Sexe Recherche",
+            "type": "string"
+          }
+        },
+        "title": "AnnonceCandidatureIn",
+        "type": "object"
+      },
+      "CandidatureIn": {
+        "properties": {
+          "cible": {
+            "$ref": "#/components/schemas/CibleIn"
+          },
+          "compte": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CompteIn"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "profil_equipier": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProfilEquipierIn"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "profil_equipe": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProfilEquipeIn"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "profil_equipe_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Profil Equipe Id"
+          },
+          "annonce": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AnnonceCandidatureIn"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "message": {
+            "default": "",
+            "title": "Message",
+            "type": "string"
+          },
+          "turnstile_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Turnstile Token"
+          }
+        },
+        "required": [
+          "cible"
+        ],
+        "title": "CandidatureIn",
+        "type": "object"
+      },
+      "CibleIn": {
+        "properties": {
+          "type": {
+            "enum": [
+              "annonce_equipe",
+              "annonce_equipier"
+            ],
+            "title": "Type",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "title": "CibleIn",
+        "type": "object"
+      },
+      "CompteIn": {
+        "properties": {
+          "email": {
+            "default": "",
+            "title": "Email",
+            "type": "string"
+          },
+          "certifie_majeur": {
+            "default": false,
+            "title": "Certifie Majeur",
+            "type": "boolean"
+          }
+        },
+        "title": "CompteIn",
+        "type": "object"
+      },
+      "CodeOut": {
+        "properties": {
+          "ok": {
+            "title": "Ok",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "title": "CodeOut",
+        "type": "object"
+      },
+      "CodeIn": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "title": "CodeIn",
         "type": "object"
       }
     },

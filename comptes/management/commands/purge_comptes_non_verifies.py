@@ -28,8 +28,16 @@ class Command(BaseCommand):
     def handle(self, *args, dry_run=False, **options):
         comptes = comptes_a_purger()
         nombre = comptes.count()
+        # Candidatures pour une adresse deja inscrite, jamais confirmees par le code (2.9).
+        from messagerie.models import MessageEnAttente
+
+        attentes = MessageEnAttente.objects.filter(
+            donnees__isnull=False, cree_le__lt=timezone.now() - datetime.timedelta(days=1))
+        nombre_attentes = attentes.count()
         if not dry_run:
             for compte in comptes:
                 compte.delete()  # cascade : profil, annonces, messages en attente
-        self.stdout.write(f"Comptes non verifies {'a supprimer' if dry_run else 'supprimes'} : "
-                          f"{nombre}")
+            attentes.delete()
+        verbe = "a supprimer" if dry_run else "supprimes"
+        self.stdout.write(f"Comptes non verifies {verbe} : {nombre}")
+        self.stdout.write(f"Candidatures non confirmees {verbe} : {nombre_attentes}")

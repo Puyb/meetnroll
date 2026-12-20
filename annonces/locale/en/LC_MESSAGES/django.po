@@ -356,6 +356,15 @@ msgstr "Still looking? Reactivate it in one click"
 msgid "Réactiver en un clic"
 msgstr "Reactivate in one click"
 
+msgid "Vous êtes déjà connecté."
+msgstr "You are already logged in."
+
+msgid "Indiquez votre adresse e-mail."
+msgstr "Enter your email address."
+
+msgid "Équipe inconnue."
+msgstr "Unknown team."
+
 msgid "%(nom)s cherche %(n)d équipier · %(course)s"
 msgid_plural "%(nom)s cherche %(n)d équipiers · %(course)s"
 msgstr[0] "%(nom)s is looking for %(n)d skater · %(course)s"

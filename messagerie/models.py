@@ -174,17 +174,26 @@ class Message(models.Model):
 
 
 class MessageEnAttente(models.Model):
-    """Premier message d'un compte dont l'e-mail n'est pas encore verifie (fiche 2.9)."""
+    """Premier message en attente de la verification de l'adresse (fiche 2.9).
+
+    Deux cas :
+    - compte cree par la candidature (adresse jamais verifiee) : profils deja crees, ``donnees``
+      vide ; converti a la verification ;
+    - adresse deja inscrite : rien n'est cree, le formulaire est garde dans ``donnees`` ; converti
+      seulement a la connexion par code ouverte dans la meme session (jamais a une connexion
+      ulterieure : sinon un tiers ferait partir un message au nom du titulaire).
+    """
 
     expediteur = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
                                    related_name="messages_en_attente")
     course = models.ForeignKey("courses.Course", on_delete=models.CASCADE, related_name="+")
     profil_equipe = models.ForeignKey("annonces.ProfilEquipe", on_delete=models.CASCADE,
-                                      related_name="+")
+                                      null=True, related_name="+")
     profil_equipier = models.ForeignKey("annonces.ProfilEquipier", on_delete=models.CASCADE,
-                                        related_name="+")
+                                        null=True, related_name="+")
     sens = models.CharField(max_length=20, choices=Sens.choices)
     corps = models.TextField()
+    donnees = models.JSONField(null=True, blank=True)
     cree_le = models.DateTimeField(auto_now_add=True)
 
     class Meta:
