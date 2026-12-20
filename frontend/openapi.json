@@ -4676,7 +4676,9 @@
           "langue": {
             "enum": [
               "fr",
-              "en"
+              "en",
+              "de",
+              "it"
             ],
             "title": "Langue",
             "type": "string"

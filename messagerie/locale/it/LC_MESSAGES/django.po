@@ -1,0 +1,189 @@
+# Traductions italiennes de l'app messagerie (brouillon à relire).
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: it\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Proposition d'une équipe"
+msgstr "Proposta di una squadra"
+
+msgid "Candidature d'un équipier"
+msgstr "Candidatura di un pattinatore"
+
+msgid "Équipe"
+msgstr "Squadra"
+
+msgid "Équipier"
+msgstr "Pattinatore"
+
+msgid "Ouverte"
+msgstr "Aperta"
+
+msgid "Conclue"
+msgstr "Conclusa"
+
+msgid "Refusée"
+msgstr "Rifiutata"
+
+msgid "Site"
+msgstr "Sito"
+
+msgid "E-mail"
+msgstr "E-mail"
+
+msgid "conversation"
+msgstr "conversazione"
+
+msgid "conversations"
+msgstr "conversazioni"
+
+msgid "L'annonce doit être celle de la course."
+msgstr "L'annuncio deve essere quello della gara."
+
+msgid "participant"
+msgstr "partecipante"
+
+msgid "message"
+msgstr "messaggio"
+
+msgid "message en attente"
+msgstr "messaggio in attesa"
+
+msgid "messages en attente"
+msgstr "messaggi in attesa"
+
+msgid "blocage"
+msgstr "blocco"
+
+msgid "Votre message n'a pas pu être envoyé"
+msgstr "Non è stato possibile inviare il tuo messaggio"
+
+msgid "Votre adresse e-mail est confirmée, mais le message que vous aviez écrit pour %(course)s n'a pas pu être envoyé : le contact n'est plus possible (inscriptions closes ou annonce retirée, par exemple)."
+msgstr "Il tuo indirizzo e-mail è confermato, ma il messaggio che avevi scritto per %(course)s non è stato inviato: il contatto non è più possibile (ad esempio iscrizioni chiuse o annuncio ritirato)."
+
+msgid "Voir la course"
+msgstr "Vedi la gara"
+
+msgid "membre supprimé"
+msgstr "membro eliminato"
+
+msgid "%(nom)s via Meet and Roll"
+msgstr "%(nom)s tramite Meet and Roll"
+
+msgid "%(nom)s vous propose de rejoindre l'équipe"
+msgstr "%(nom)s ti propone di entrare nella squadra"
+
+msgid "%(nom)s souhaite rejoindre %(equipe)s"
+msgstr "%(nom)s vuole entrare in %(equipe)s"
+
+msgid "Vous faites équipe ! · %(course)s"
+msgstr "Siete in squadra insieme! · %(course)s"
+
+msgid "Conversation close · %(course)s"
+msgstr "Conversazione chiusa · %(course)s"
+
+msgid "Proposition retirée · %(course)s"
+msgstr "Proposta ritirata · %(course)s"
+
+msgid "%(nom)s vous a écrit à propos de « %(course)s » :"
+msgstr "%(nom)s ti ha scritto a proposito di «%(course)s»:"
+
+msgid "(pièce jointe non transmise)"
+msgstr "(allegato non inoltrato)"
+
+msgid "Historique récent :"
+msgstr "Cronologia recente:"
+
+msgid "Vous"
+msgstr "Tu"
+
+msgid "Voir la conversation"
+msgstr "Vedi la conversazione"
+
+msgid "Vous pouvez répondre directement à cet e-mail : votre réponse sera transmise sans dévoiler votre adresse. Attention, votre signature (téléphone, adresse…) sera transmise telle quelle."
+msgstr "Puoi rispondere direttamente a questa e-mail: la tua risposta sarà inoltrata senza rivelare il tuo indirizzo. Attenzione: la tua firma (telefono, indirizzo…) sarà inoltrata così com'è."
+
+msgid "Ne transférez pas cet e-mail : il contient une adresse de réponse personnelle."
+msgstr "Non inoltrare questa e-mail: contiene un indirizzo di risposta personale."
+
+msgid "%(nom)s vous propose de rejoindre l'équipe pour « %(course)s »."
+msgstr "%(nom)s ti propone di entrare nella squadra per «%(course)s»."
+
+msgid "Si vous acceptez aussi, vous faites équipe : l'équipe aura une place de moins et votre annonce sera retirée."
+msgstr "Se accetti anche tu, sarete in squadra insieme: la squadra avrà un posto in meno e il tuo annuncio sarà ritirato."
+
+msgid "%(nom)s souhaite rejoindre votre équipe pour « %(course)s »."
+msgstr "%(nom)s vuole entrare nella tua squadra per «%(course)s»."
+
+msgid "Si vous acceptez aussi, vous faites équipe : votre annonce aura une place de moins (retirée s'il n'en reste plus) et l'annonce de l'équipier sera retirée."
+msgstr "Se accetti anche tu, sarete in squadra insieme: il tuo annuncio avrà un posto in meno (sarà ritirato se non ne restano più) e l'annuncio del pattinatore sarà ritirato."
+
+msgid "Voir la conversation et répondre"
+msgstr "Vedi la conversazione e rispondi"
+
+msgid "Vous faites équipe avec %(nom)s pour « %(course)s » !"
+msgstr "Sei in squadra con %(nom)s per «%(course)s»!"
+
+msgid "Votre annonce a une place de moins (elle est retirée s'il n'en reste plus)."
+msgstr "Il tuo annuncio ha un posto in meno (viene ritirato se non ne restano più)."
+
+msgid "Votre annonce d'équipier est retirée de la liste."
+msgstr "Il tuo annuncio da pattinatore è stato ritirato dall'elenco."
+
+msgid "En cas d'erreur, corrigez depuis « Mon espace » (places, réactivation de l'annonce)."
+msgstr "In caso di errore, correggi da «La mia area» (posti, riattivazione dell'annuncio)."
+
+msgid "Mon espace"
+msgstr "La mia area"
+
+msgid "Votre conversation avec %(nom)s pour « %(course)s » est close."
+msgstr "La tua conversazione con %(nom)s per «%(course)s» è chiusa."
+
+msgid "D'autres équipes et équipiers cherchent encore : jetez un œil à la course."
+msgstr "Altre squadre e altri pattinatori stanno ancora cercando: dai un'occhiata alla gara."
+
+msgid "%(nom)s a rejoint une autre équipe : sa proposition est retirée."
+msgstr "%(nom)s fa ora parte di un'altra squadra: la sua proposta è stata ritirata."
+
+msgid "%(nom)s est au complet : sa proposition est retirée."
+msgstr "%(nom)s è al completo: la sua proposta è stata ritirata."
+
+msgid "La conversation reste ouverte."
+msgstr "La conversazione resta aperta."
+
+msgid "Accepté"
+msgstr "Accettato"
+
+msgid "Ignoré"
+msgstr "Ignorato"
+
+msgid "Rejeté"
+msgstr "Rifiutato"
+
+msgid "Erreur"
+msgstr "Errore"
+
+msgid "e-mail reçu"
+msgstr "e-mail ricevuta"
+
+msgid "e-mails reçus"
+msgstr "e-mail ricevute"
+
+msgid "Votre réponse n'a pas été transmise"
+msgstr "La tua risposta non è stata inoltrata"
+
+msgid "Une réponse à votre conversation avec %(nom)s a été reçue depuis une autre adresse et n'a pas été transmise. Répondez depuis %(adresse_masquee)s ou depuis le site."
+msgstr "Una risposta alla tua conversazione con %(nom)s è arrivata da un altro indirizzo e non è stata inoltrata. Rispondi da %(adresse_masquee)s o dal sito."
+
+msgid "Cette conversation avec %(nom)s est close : votre message n'a pas été transmis."
+msgstr "Questa conversazione con %(nom)s è chiusa: il tuo messaggio non è stato inoltrato."
+
+msgid "Votre message à %(nom)s n'a pas pu être transmis."
+msgstr "Non è stato possibile inoltrare il tuo messaggio a %(nom)s."
+
+msgid "Message automatique"
+msgstr "Messaggio automatico"
+
+msgid "Pour l'inscription sur enduroller, vous pouvez transmettre vos informations à l'équipe depuis la conversation."
+msgstr "Per l'iscrizione su enduroller, puoi trasmettere i tuoi dati alla squadra dalla conversazione."

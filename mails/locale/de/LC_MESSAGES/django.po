@@ -1,0 +1,70 @@
+# Traductions allemandes de l'app mails (brouillon à relire).
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Meet and Roll, la bourse aux équipiers des courses de roller"
+msgstr "Meet and Roll, die Teammitglieder-Börse für Roller-Teamrennen"
+
+msgid "Proposé par les 24h Rollers"
+msgstr "Ein Angebot der 24h Rollers"
+
+#, python-format
+msgid "Bonjour %(prenom)s !"
+msgstr "Hallo %(prenom)s!"
+
+msgid "Sujet du gabarit"
+msgstr "Betreff der Vorlage"
+
+msgid "En attente"
+msgstr "Ausstehend"
+
+msgid "Envoyé"
+msgstr "Gesendet"
+
+msgid "Erreur"
+msgstr "Fehler"
+
+msgid "Bounce"
+msgstr "Bounce"
+
+msgid "Non envoyé (adresse suspendue)"
+msgstr "Nicht gesendet (Adresse ausgesetzt)"
+
+msgid "Définitif"
+msgstr "Dauerhaft"
+
+msgid "Temporaire"
+msgstr "Vorübergehend"
+
+msgid "type de bounce"
+msgstr "Bounce-Typ"
+
+msgid "diagnostic"
+msgstr "Diagnose"
+
+msgid "Bounce définitif"
+msgstr "Dauerhafter Bounce"
+
+msgid "Bounces temporaires répétés"
+msgstr "Wiederholte vorübergehende Bounces"
+
+msgid "adresse (normalisée)"
+msgstr "Adresse (normalisiert)"
+
+msgid "raison"
+msgstr "Grund"
+
+msgid "depuis"
+msgstr "seit"
+
+msgid "adresse suspendue"
+msgstr "ausgesetzte Adresse"
+
+msgid "adresses suspendues"
+msgstr "ausgesetzte Adressen"
+
+msgid "Confidentialité"
+msgstr "Datenschutz"

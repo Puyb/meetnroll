@@ -1,0 +1,70 @@
+# Traductions italiennes de l'app mails (brouillon à relire).
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: it\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Meet and Roll, la bourse aux équipiers des courses de roller"
+msgstr "Meet and Roll, la bacheca dei compagni di squadra per le gare di pattinaggio"
+
+msgid "Proposé par les 24h Rollers"
+msgstr "Proposto dai 24h Rollers"
+
+#, python-format
+msgid "Bonjour %(prenom)s !"
+msgstr "Ciao %(prenom)s!"
+
+msgid "Sujet du gabarit"
+msgstr "Oggetto del modello"
+
+msgid "En attente"
+msgstr "In attesa"
+
+msgid "Envoyé"
+msgstr "Inviato"
+
+msgid "Erreur"
+msgstr "Errore"
+
+msgid "Bounce"
+msgstr "Bounce"
+
+msgid "Non envoyé (adresse suspendue)"
+msgstr "Non inviato (indirizzo sospeso)"
+
+msgid "Définitif"
+msgstr "Definitivo"
+
+msgid "Temporaire"
+msgstr "Temporaneo"
+
+msgid "type de bounce"
+msgstr "tipo di bounce"
+
+msgid "diagnostic"
+msgstr "diagnostica"
+
+msgid "Bounce définitif"
+msgstr "Bounce definitivo"
+
+msgid "Bounces temporaires répétés"
+msgstr "Bounce temporanei ripetuti"
+
+msgid "adresse (normalisée)"
+msgstr "indirizzo (normalizzato)"
+
+msgid "raison"
+msgstr "motivo"
+
+msgid "depuis"
+msgstr "dal"
+
+msgid "adresse suspendue"
+msgstr "indirizzo sospeso"
+
+msgid "adresses suspendues"
+msgstr "indirizzi sospesi"
+
+msgid "Confidentialité"
+msgstr "Privacy"

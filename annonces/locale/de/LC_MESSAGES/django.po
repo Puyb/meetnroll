@@ -1,0 +1,397 @@
+# Traductions allemandes de l'app annonces (brouillon à relire).
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Homme"
+msgstr "Mann"
+
+msgid "Femme"
+msgstr "Frau"
+
+msgid "Loisir / randonnée"
+msgstr "Freizeit / Touren"
+
+msgid "Course loisir"
+msgstr "Freizeitrennen"
+
+msgid "Vitesse"
+msgstr "Speed"
+
+msgid "Endurance"
+msgstr "Langstrecke"
+
+msgid "Autre"
+msgstr "Sonstiges"
+
+msgid "Débutant"
+msgstr "Anfänger"
+
+msgid "Intermédiaire"
+msgstr "Fortgeschritten"
+
+msgid "Confirmé"
+msgstr "Erfahren"
+
+msgid "Compétition"
+msgstr "Wettkampf"
+
+msgid "Roller en ligne"
+msgstr "Inline-Skates"
+
+msgid "Quad"
+msgstr "Quads"
+
+msgid "Les deux"
+msgstr "Beides"
+
+msgid "Aucune"
+msgstr "Keine"
+
+msgid "1 à 2 courses"
+msgstr "1 bis 2 Rennen"
+
+msgid "Plusieurs"
+msgstr "Mehrere"
+
+msgid "Le fun sans recherche de résultat"
+msgstr "Spaß, ohne auf das Ergebnis zu schauen"
+
+msgid "Le plaisir d'une belle performance"
+msgstr "Die Freude an einer guten Leistung"
+
+msgid "Le classement (« chaque tour compte »)"
+msgstr "Die Platzierung („jede Runde zählt“)"
+
+msgid "1 à 2"
+msgstr "1 bis 2"
+
+msgid "3 ou plus"
+msgstr "3 oder mehr"
+
+msgid "Indifférent"
+msgstr "Beliebig"
+
+msgid "Active"
+msgstr "Aktiv"
+
+msgid "Désactivée"
+msgstr "Deaktiviert"
+
+msgid "Pourvue"
+msgstr "Besetzt"
+
+msgid "Expirée"
+msgstr "Abgelaufen"
+
+msgid "Suspendue"
+msgstr "Gesperrt"
+
+msgid "pratiques"
+msgstr "Disziplinen"
+
+msgid "pseudo"
+msgstr "Spitzname"
+
+msgid "date de naissance"
+msgstr "Geburtsdatum"
+
+msgid "sexe (au sens du règlement sportif)"
+msgstr "Geschlecht (im Sinne des Wettkampfreglements)"
+
+msgid "langues parlées"
+msgstr "gesprochene Sprachen"
+
+msgid "niveau"
+msgstr "Niveau"
+
+msgid "patins"
+msgstr "Skates"
+
+msgid "club"
+msgstr "Verein"
+
+msgid "expérience de l'endurance"
+msgstr "Erfahrung im Langstreckenbereich"
+
+msgid "courses passées"
+msgstr "bisherige Rennen"
+
+msgid "présentation"
+msgstr "Vorstellung"
+
+msgid "photo"
+msgstr "Foto"
+
+msgid "profil d'équipier"
+msgstr "Skater-Profil"
+
+msgid "profils d'équipiers"
+msgstr "Skater-Profile"
+
+msgid "nom de l'équipe"
+msgstr "Name des Teams"
+
+msgid "nom du capitaine (public)"
+msgstr "Name des Kapitäns (öffentlich)"
+
+msgid "pays"
+msgstr "Land"
+
+msgid "ville"
+msgstr "Stadt"
+
+msgid "région"
+msgstr "Region"
+
+msgid "langues acceptées"
+msgstr "akzeptierte Sprachen"
+
+msgid "site web"
+msgstr "Website"
+
+msgid "logo"
+msgstr "Logo"
+
+msgid "profil d'équipe"
+msgstr "Team-Profil"
+
+msgid "profils d'équipes"
+msgstr "Team-Profile"
+
+msgid "catégories"
+msgstr "Kategorien"
+
+msgid "objectif"
+msgstr "Ziel"
+
+msgid "participations à cette course"
+msgstr "bisherige Teilnahmen an diesem Rennen"
+
+msgid "meilleur temps ou résultat"
+msgstr "beste Zeit oder bestes Ergebnis"
+
+msgid "message"
+msgstr "Nachricht"
+
+msgid "publique"
+msgstr "öffentlich"
+
+msgid "statut"
+msgstr "Status"
+
+msgid "annonce d'équipier"
+msgstr "Skater-Anzeige"
+
+msgid "annonces d'équipiers"
+msgstr "Skater-Anzeigen"
+
+msgid "places à pourvoir"
+msgstr "freie Plätze"
+
+msgid "sexe recherché"
+msgstr "gesuchtes Geschlecht"
+
+msgid "hommes déjà dans l'équipe"
+msgstr "Männer bereits im Team"
+
+msgid "femmes déjà dans l'équipe"
+msgstr "Frauen bereits im Team"
+
+msgid "annonce d'équipe"
+msgstr "Team-Anzeige"
+
+msgid "annonces d'équipes"
+msgstr "Team-Anzeigen"
+
+msgid "Catégorie d'une autre course."
+msgstr "Kategorie eines anderen Rennens."
+
+msgid "Choisissez au moins une langue."
+msgstr "Wählen Sie mindestens eine Sprache."
+
+msgid "Langue inconnue : %(codes)s."
+msgstr "Unbekannte Sprache: %(codes)s."
+
+msgid "Choisissez au moins une valeur."
+msgstr "Wählen Sie mindestens einen Wert."
+
+msgid "Une même valeur est choisie deux fois."
+msgstr "Ein Wert wurde doppelt ausgewählt."
+
+msgid "Meet and Roll est réservé aux personnes majeures."
+msgstr "Meet and Roll ist volljährigen Personen vorbehalten."
+
+msgid "Au moins 2 caractères."
+msgstr "Mindestens 2 Zeichen."
+
+msgid "âge minimum %(n)s ans"
+msgstr "Mindestalter %(n)s Jahre"
+
+msgid "âge maximum %(n)s ans"
+msgstr "Höchstalter %(n)s Jahre"
+
+msgid "réservée aux femmes"
+msgstr "nur Frauen"
+
+msgid "réservée aux hommes"
+msgstr "nur Männer"
+
+msgid "réservée aux quads"
+msgstr "nur Quads"
+
+msgid "réservée au roller en ligne"
+msgstr "nur Inline-Skates"
+
+msgid "Catégorie inconnue pour cette course."
+msgstr "Unbekannte Kategorie für dieses Rennen."
+
+msgid "%(nom)s : %(raisons)s"
+msgstr "%(nom)s: %(raisons)s"
+
+msgid "Au moins une place."
+msgstr "Mindestens ein Platz."
+
+msgid "Trop de places pour %(nom)s (%(max)s équipiers au maximum)."
+msgstr "Zu viele Plätze für %(nom)s (höchstens %(max)s Teammitglieder)."
+
+msgid "Les inscriptions de cette course sont closes."
+msgstr "Die Anmeldung für dieses Rennen ist geschlossen."
+
+msgid "Vous avez déjà une annonce pour cette course."
+msgstr "Sie haben bereits eine Anzeige für dieses Rennen."
+
+msgid "Créez d'abord votre profil d'équipier."
+msgstr "Erstellen Sie zuerst Ihr Skater-Profil."
+
+msgid "Cette annonce ne peut plus être modifiée."
+msgstr "Diese Anzeige kann nicht mehr bearbeitet werden."
+
+msgid "Vous avez déjà un profil d'équipier"
+msgstr "Sie haben bereits ein Skater-Profil"
+
+msgid "Votre annonce pour %(course)s est enregistrée"
+msgstr "Ihre Anzeige für %(course)s wurde gespeichert"
+
+msgid "Votre annonce pour %(course)s est enregistrée."
+msgstr "Ihre Anzeige für %(course)s wurde gespeichert."
+
+msgid "Votre annonce pour <strong>%(course)s</strong> est enregistrée."
+msgstr "Ihre Anzeige für <strong>%(course)s</strong> wurde gespeichert."
+
+msgid "Équipe"
+msgstr "Team"
+
+msgid "Places à pourvoir"
+msgstr "Freie Plätze"
+
+msgid "Catégories"
+msgstr "Kategorien"
+
+msgid "sans préférence"
+msgstr "keine Präferenz"
+
+msgid "Objectif"
+msgstr "Ziel"
+
+msgid "Visibilité : publique. Elle apparaît dans la liste de la course."
+msgstr "Sichtbarkeit: öffentlich. Sie erscheint in der Liste des Rennens."
+
+msgid "Voir l'annonce"
+msgstr "Anzeige ansehen"
+
+msgid "Visibilité : privée. Seules les personnes avec qui vous échangez la voient ; elle n'apparaît pas dans la liste de la course et n'est suggérée à personne."
+msgstr "Sichtbarkeit: privat. Nur die Personen, mit denen Sie in Kontakt sind, sehen sie; sie erscheint nicht in der Liste des Rennens und wird niemandem vorgeschlagen."
+
+msgid "Pour la publier"
+msgstr "Zum Veröffentlichen"
+
+msgid "Modifier l'annonce"
+msgstr "Anzeige bearbeiten"
+
+msgid "Mon espace"
+msgstr "Mein Bereich"
+
+msgid "sans préférence de catégorie"
+msgstr "keine Kategoriepräferenz"
+
+msgid "Un équipier cherche une équipe · %(course)s"
+msgstr "Ein Skater sucht ein Team · %(course)s"
+
+msgid "Ce lien n'est plus valable."
+msgstr "Dieser Link ist nicht mehr gültig."
+
+msgid "Votre annonce pour %(course)s est-elle toujours d'actualité ?"
+msgstr "Ist Ihre Anzeige für %(course)s noch aktuell?"
+
+msgid "Votre annonce pour <strong>%(course)s</strong> est-elle toujours d'actualité ?"
+msgstr "Ist Ihre Anzeige für <strong>%(course)s</strong> noch aktuell?"
+
+msgid "Visibilité : publique."
+msgstr "Sichtbarkeit: öffentlich."
+
+msgid "Visibilité : privée."
+msgstr "Sichtbarkeit: privat."
+
+msgid "Oui, toujours d'actualité"
+msgstr "Ja, noch aktuell"
+
+msgid "Non, désactiver mon annonce"
+msgstr "Nein, meine Anzeige deaktivieren"
+
+msgid "Votre annonce pour %(course)s a été désactivée"
+msgstr "Ihre Anzeige für %(course)s wurde deaktiviert"
+
+msgid "Votre annonce pour %(course)s a été désactivée, faute de réponse à nos rappels. Elle n'apparaît plus dans la liste de la course."
+msgstr "Ihre Anzeige für %(course)s wurde deaktiviert, da Sie auf unsere Erinnerungen nicht geantwortet haben. Sie erscheint nicht mehr in der Liste des Rennens."
+
+msgid "Votre annonce pour <strong>%(course)s</strong> a été désactivée, faute de réponse à nos rappels. Elle n'apparaît plus dans la liste de la course."
+msgstr "Ihre Anzeige für <strong>%(course)s</strong> wurde deaktiviert, da Sie auf unsere Erinnerungen nicht geantwortet haben. Sie erscheint nicht mehr in der Liste des Rennens."
+
+msgid "Vous cherchez toujours ? Réactivez-la en un clic"
+msgstr "Sie suchen noch? Reaktivieren Sie sie mit einem Klick"
+
+msgid "Réactiver en un clic"
+msgstr "Mit einem Klick reaktivieren"
+
+msgid "Vous êtes déjà connecté."
+msgstr "Sie sind bereits angemeldet."
+
+msgid "Indiquez votre adresse e-mail."
+msgstr "Geben Sie Ihre E-Mail-Adresse ein."
+
+msgid "Équipe inconnue."
+msgstr "Unbekanntes Team."
+
+msgid "Acceptez les CGU et la politique de confidentialité."
+msgstr "Akzeptieren Sie die Nutzungsbedingungen und die Datenschutzerklärung."
+
+msgid "Nombre positif ou nul."
+msgstr "Null oder eine positive Zahl."
+
+msgid "Avec votre composition, cette catégorie accepte au plus %(n)s places."
+msgstr "Bei Ihrer Teamzusammensetzung erlaubt diese Kategorie höchstens %(n)s Plätze."
+
+msgid "équipe en formation"
+msgstr "Team im Aufbau"
+
+msgid "Seule une annonce active peut lancer une équipe."
+msgstr "Nur eine aktive Anzeige kann ein Team gründen."
+
+msgid "Vous avez déjà une annonce d'équipe pour cette course."
+msgstr "Sie haben bereits eine Team-Anzeige für dieses Rennen."
+
+msgid "Choisissez des catégories où vous êtes éligible."
+msgstr "Wählen Sie Kategorien, für die Sie teilnahmeberechtigt sind."
+
+msgid "%(nom)s cherche %(n)d équipier · %(course)s"
+msgid_plural "%(nom)s cherche %(n)d équipiers · %(course)s"
+msgstr[0] "%(nom)s sucht %(n)d Skater · %(course)s"
+msgstr[1] "%(nom)s sucht %(n)d Skater · %(course)s"
+
+msgid "Sans réponse après %(n)s rappel, l'annonce sera désactivée."
+msgid_plural "Sans réponse après %(n)s rappels, l'annonce sera désactivée."
+msgstr[0] "Ohne Antwort nach %(n)s Erinnerung wird die Anzeige deaktiviert."
+msgstr[1] "Ohne Antwort nach %(n)s Erinnerungen wird die Anzeige deaktiviert."

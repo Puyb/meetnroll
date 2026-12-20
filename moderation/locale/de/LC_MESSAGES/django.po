@@ -1,0 +1,165 @@
+# Traductions allemandes de l'app moderation (brouillon à relire).
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Spam"
+msgstr "Spam"
+
+msgid "Contenu inapproprié"
+msgstr "Unangemessener Inhalt"
+
+msgid "Faux profil"
+msgstr "Gefälschtes Profil"
+
+msgid "Personne mineure"
+msgstr "Minderjährige Person"
+
+msgid "Autre"
+msgstr "Sonstiges"
+
+msgid "Nouveau"
+msgstr "Neu"
+
+msgid "En cours"
+msgstr "In Bearbeitung"
+
+msgid "Fondé"
+msgstr "Begründet"
+
+msgid "Non fondé"
+msgstr "Unbegründet"
+
+msgid "motif"
+msgstr "Grund"
+
+msgid "commentaire"
+msgstr "Kommentar"
+
+msgid "statut"
+msgstr "Status"
+
+msgid "signalement"
+msgstr "Meldung"
+
+msgid "signalements"
+msgstr "Meldungen"
+
+msgid "Automatique (signalements)"
+msgstr "Automatisch (Meldungen)"
+
+msgid "Propriétaire de la course"
+msgstr "Eigentümer des Rennens"
+
+msgid "Admin"
+msgstr "Admin"
+
+msgid "suspension"
+msgstr "Sperre"
+
+msgid "suspensions"
+msgstr "Sperren"
+
+msgid "Une annonce de votre course a été signalée"
+msgstr "Eine Anzeige Ihres Rennens wurde gemeldet"
+
+msgid "Une annonce de votre course %(course)s a été signalée."
+msgstr "Eine Anzeige Ihres Rennens %(course)s wurde gemeldet."
+
+msgid "Motif"
+msgstr "Grund"
+
+msgid "Vous pouvez la suspendre depuis la page de modération de votre course"
+msgstr "Sie können sie auf der Moderationsseite Ihres Rennens sperren"
+
+msgid "Votre annonce sur %(course)s est suspendue"
+msgstr "Ihre Anzeige für %(course)s ist gesperrt"
+
+msgid "Votre annonce sur %(course)s est suspendue en attendant l'examen de signalements."
+msgstr "Ihre Anzeige für %(course)s ist gesperrt, bis Meldungen geprüft sind."
+
+msgid "Votre annonce sur %(course)s est suspendue."
+msgstr "Ihre Anzeige für %(course)s ist gesperrt."
+
+msgid "Elle n'apparaît plus dans les listes."
+msgstr "Sie erscheint nicht mehr in den Listen."
+
+msgid "Pour contester, écrivez à %(contact)s."
+msgstr "Für einen Einspruch schreiben Sie an %(contact)s."
+
+msgid "Mon espace"
+msgstr "Mein Bereich"
+
+msgid "Annonce suspendue sur %(course)s"
+msgstr "Anzeige für %(course)s gesperrt"
+
+msgid "Une annonce de %(course)s a été suspendue."
+msgstr "Eine Anzeige für %(course)s wurde gesperrt."
+
+msgid "Origine"
+msgstr "Herkunft"
+
+msgid "Par"
+msgstr "Durch"
+
+msgid "Suspension automatique à examiner sur %(course)s"
+msgstr "Automatische Sperre für %(course)s zu prüfen"
+
+msgid "Une annonce de %(course)s a été suspendue automatiquement après plusieurs signalements. Elle est à examiner (lever ou maintenir)."
+msgstr "Eine Anzeige für %(course)s wurde nach mehreren Meldungen automatisch gesperrt. Sie muss geprüft werden (aufheben oder aufrechterhalten)."
+
+msgid "Une annonce de votre course est suspendue : à examiner"
+msgstr "Eine Anzeige Ihres Rennens ist gesperrt: bitte prüfen"
+
+msgid "Une annonce de votre course %(course)s a été suspendue automatiquement après plusieurs signalements. Vous pouvez lever ou maintenir cette suspension."
+msgstr "Eine Anzeige Ihres Rennens %(course)s wurde nach mehreren Meldungen automatisch gesperrt. Sie können diese Sperre aufheben oder aufrechterhalten."
+
+msgid "On ne signale pas son propre contenu."
+msgstr "Eigene Inhalte können nicht gemeldet werden."
+
+msgid "adresse bannie"
+msgstr "ausgeschlossene Adresse"
+
+msgid "adresses bannies"
+msgstr "ausgeschlossene Adressen"
+
+msgid "Votre compte Meet and Roll a été fermé"
+msgstr "Ihr Konto bei Meet and Roll wurde geschlossen"
+
+msgid "Votre compte Meet and Roll a été fermé par l'équipe de modération."
+msgstr "Ihr Konto bei Meet and Roll wurde vom Moderationsteam geschlossen."
+
+msgid "Pour contester cette décision, écrivez à %(contact)s."
+msgstr "Für einen Einspruch gegen diese Entscheidung schreiben Sie an %(contact)s."
+
+msgid "Votre annonce sur %(course)s est rétablie"
+msgstr "Ihre Anzeige für %(course)s ist wieder freigegeben"
+
+msgid "Après examen, la suspension de votre annonce sur %(course)s est levée."
+msgstr "Nach Prüfung wurde die Sperre Ihrer Anzeige für %(course)s aufgehoben."
+
+msgid "Les inscriptions de la course étant closes, l'annonce est expirée."
+msgstr "Da die Anmeldung für das Rennen geschlossen ist, ist die Anzeige abgelaufen."
+
+msgid "Elle apparaît de nouveau dans les listes."
+msgstr "Sie erscheint wieder in den Listen."
+
+msgid "Votre annonce sur %(course)s reste suspendue"
+msgstr "Ihre Anzeige für %(course)s bleibt gesperrt"
+
+msgid "Après examen, la suspension de votre annonce sur %(course)s est maintenue."
+msgstr "Nach Prüfung bleibt die Sperre Ihrer Anzeige für %(course)s bestehen."
+
+msgid "Suspension revue par le propriétaire de %(course)s"
+msgstr "Sperre vom Eigentümer von %(course)s geprüft"
+
+msgid "Le propriétaire de %(course)s a revu une suspension."
+msgstr "Der Eigentümer von %(course)s hat eine Sperre geprüft."
+
+msgid "Décision : suspension levée."
+msgstr "Entscheidung: Sperre aufgehoben."
+
+msgid "Décision : suspension maintenue."
+msgstr "Entscheidung: Sperre aufrechterhalten."

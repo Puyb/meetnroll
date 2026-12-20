@@ -1,0 +1,54 @@
+# Traductions allemandes de l'app integration (brouillon à relire).
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "identifiant métier"
+msgstr "fachliche Kennung"
+
+msgid "appel d'intégration"
+msgstr "Integrationsaufruf"
+
+msgid "appels d'intégration"
+msgstr "Integrationsaufrufe"
+
+msgid "nom"
+msgstr "Nachname"
+
+msgid "prénom"
+msgstr "Vorname"
+
+msgid "transfert d'équipier"
+msgstr "Skater-Übermittlung"
+
+msgid "transferts d'équipiers"
+msgstr "Skater-Übermittlungen"
+
+msgid "Le transfert n'est pas possible ici."
+msgstr "Die Übermittlung ist hier nicht möglich."
+
+msgid "Votre accord est nécessaire."
+msgstr "Ihre Zustimmung ist erforderlich."
+
+msgid "Le nom et le prénom sont obligatoires."
+msgstr "Vor- und Nachname sind Pflichtfelder."
+
+msgid "Un transfert est déjà en cours."
+msgstr "Eine Übermittlung läuft bereits."
+
+msgid "Aucun transfert en cours."
+msgstr "Keine laufende Übermittlung."
+
+msgid "%(pseudo)s a transmis ses informations : ajoutez %(pseudo)s à votre équipe sur enduroller : %(lien)s"
+msgstr "%(pseudo)s hat die eigenen Angaben übermittelt: Fügen Sie %(pseudo)s Ihrem Team auf enduroller hinzu: %(lien)s"
+
+msgid "%(nom)s est au complet pour %(course)s"
+msgstr "%(nom)s ist für %(course)s vollständig"
+
+msgid "D'après votre inscription sur enduroller, %(nom)s n'a plus de place libre pour %(course)s : son annonce sur Meet and Roll est passée « pourvue » et ne figure plus dans la liste."
+msgstr "Laut Ihrer Anmeldung bei enduroller hat %(nom)s für %(course)s keinen freien Platz mehr: Die Anzeige auf Meet and Roll wurde auf „besetzt“ gesetzt und erscheint nicht mehr in der Liste."
+
+msgid "Si c'est une erreur, vous pouvez la rouvrir depuis « Mon espace » :"
+msgstr "Falls das ein Irrtum ist, können Sie sie unter „Mein Bereich“ wieder öffnen:"

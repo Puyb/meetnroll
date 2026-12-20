@@ -1,0 +1,54 @@
+# Traductions italiennes de l'app integration (brouillon à relire).
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: it\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "identifiant métier"
+msgstr "identificativo funzionale"
+
+msgid "appel d'intégration"
+msgstr "chiamata di integrazione"
+
+msgid "appels d'intégration"
+msgstr "chiamate di integrazione"
+
+msgid "nom"
+msgstr "cognome"
+
+msgid "prénom"
+msgstr "nome"
+
+msgid "transfert d'équipier"
+msgstr "trasferimento del pattinatore"
+
+msgid "transferts d'équipiers"
+msgstr "trasferimenti dei pattinatori"
+
+msgid "Le transfert n'est pas possible ici."
+msgstr "Il trasferimento non è possibile qui."
+
+msgid "Votre accord est nécessaire."
+msgstr "Serve il tuo consenso."
+
+msgid "Le nom et le prénom sont obligatoires."
+msgstr "Nome e cognome sono obbligatori."
+
+msgid "Un transfert est déjà en cours."
+msgstr "Un trasferimento è già in corso."
+
+msgid "Aucun transfert en cours."
+msgstr "Nessun trasferimento in corso."
+
+msgid "%(pseudo)s a transmis ses informations : ajoutez %(pseudo)s à votre équipe sur enduroller : %(lien)s"
+msgstr "%(pseudo)s ha trasmesso i suoi dati: aggiungi %(pseudo)s alla tua squadra su enduroller: %(lien)s"
+
+msgid "%(nom)s est au complet pour %(course)s"
+msgstr "%(nom)s è al completo per %(course)s"
+
+msgid "D'après votre inscription sur enduroller, %(nom)s n'a plus de place libre pour %(course)s : son annonce sur Meet and Roll est passée « pourvue » et ne figure plus dans la liste."
+msgstr "In base alla tua iscrizione su enduroller, %(nom)s non ha più posti liberi per %(course)s: il suo annuncio su Meet and Roll è passato a «completo» e non compare più nell'elenco."
+
+msgid "Si c'est une erreur, vous pouvez la rouvrir depuis « Mon espace » :"
+msgstr "Se è un errore, puoi riaprirlo da «La mia area»:"

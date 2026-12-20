@@ -1,0 +1,165 @@
+# Traductions italiennes de l'app moderation (brouillon à relire).
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: it\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Spam"
+msgstr "Spam"
+
+msgid "Contenu inapproprié"
+msgstr "Contenuto inappropriato"
+
+msgid "Faux profil"
+msgstr "Profilo falso"
+
+msgid "Personne mineure"
+msgstr "Persona minorenne"
+
+msgid "Autre"
+msgstr "Altro"
+
+msgid "Nouveau"
+msgstr "Nuovo"
+
+msgid "En cours"
+msgstr "In corso"
+
+msgid "Fondé"
+msgstr "Fondato"
+
+msgid "Non fondé"
+msgstr "Infondato"
+
+msgid "motif"
+msgstr "motivo"
+
+msgid "commentaire"
+msgstr "commento"
+
+msgid "statut"
+msgstr "stato"
+
+msgid "signalement"
+msgstr "segnalazione"
+
+msgid "signalements"
+msgstr "segnalazioni"
+
+msgid "Automatique (signalements)"
+msgstr "Automatica (segnalazioni)"
+
+msgid "Propriétaire de la course"
+msgstr "Proprietario della gara"
+
+msgid "Admin"
+msgstr "Amministratore"
+
+msgid "suspension"
+msgstr "sospensione"
+
+msgid "suspensions"
+msgstr "sospensioni"
+
+msgid "Une annonce de votre course a été signalée"
+msgstr "Un annuncio della tua gara è stato segnalato"
+
+msgid "Une annonce de votre course %(course)s a été signalée."
+msgstr "Un annuncio della tua gara %(course)s è stato segnalato."
+
+msgid "Motif"
+msgstr "Motivo"
+
+msgid "Vous pouvez la suspendre depuis la page de modération de votre course"
+msgstr "Puoi sospenderlo dalla pagina di moderazione della tua gara"
+
+msgid "Votre annonce sur %(course)s est suspendue"
+msgstr "Il tuo annuncio su %(course)s è sospeso"
+
+msgid "Votre annonce sur %(course)s est suspendue en attendant l'examen de signalements."
+msgstr "Il tuo annuncio su %(course)s è sospeso in attesa dell'esame delle segnalazioni."
+
+msgid "Votre annonce sur %(course)s est suspendue."
+msgstr "Il tuo annuncio su %(course)s è sospeso."
+
+msgid "Elle n'apparaît plus dans les listes."
+msgstr "Non compare più negli elenchi."
+
+msgid "Pour contester, écrivez à %(contact)s."
+msgstr "Per contestare, scrivi a %(contact)s."
+
+msgid "Mon espace"
+msgstr "La mia area"
+
+msgid "Annonce suspendue sur %(course)s"
+msgstr "Annuncio sospeso su %(course)s"
+
+msgid "Une annonce de %(course)s a été suspendue."
+msgstr "Un annuncio di %(course)s è stato sospeso."
+
+msgid "Origine"
+msgstr "Origine"
+
+msgid "Par"
+msgstr "Da"
+
+msgid "Suspension automatique à examiner sur %(course)s"
+msgstr "Sospensione automatica da esaminare su %(course)s"
+
+msgid "Une annonce de %(course)s a été suspendue automatiquement après plusieurs signalements. Elle est à examiner (lever ou maintenir)."
+msgstr "Un annuncio di %(course)s è stato sospeso automaticamente dopo diverse segnalazioni. È da esaminare (revocare o mantenere)."
+
+msgid "Une annonce de votre course est suspendue : à examiner"
+msgstr "Un annuncio della tua gara è sospeso: da esaminare"
+
+msgid "Une annonce de votre course %(course)s a été suspendue automatiquement après plusieurs signalements. Vous pouvez lever ou maintenir cette suspension."
+msgstr "Un annuncio della tua gara %(course)s è stato sospeso automaticamente dopo diverse segnalazioni. Puoi revocare o mantenere questa sospensione."
+
+msgid "On ne signale pas son propre contenu."
+msgstr "Non puoi segnalare un tuo contenuto."
+
+msgid "adresse bannie"
+msgstr "indirizzo bannato"
+
+msgid "adresses bannies"
+msgstr "indirizzi bannati"
+
+msgid "Votre compte Meet and Roll a été fermé"
+msgstr "Il tuo account Meet and Roll è stato chiuso"
+
+msgid "Votre compte Meet and Roll a été fermé par l'équipe de modération."
+msgstr "Il tuo account Meet and Roll è stato chiuso dal team di moderazione."
+
+msgid "Pour contester cette décision, écrivez à %(contact)s."
+msgstr "Per contestare questa decisione, scrivi a %(contact)s."
+
+msgid "Votre annonce sur %(course)s est rétablie"
+msgstr "Il tuo annuncio su %(course)s è stato ripristinato"
+
+msgid "Après examen, la suspension de votre annonce sur %(course)s est levée."
+msgstr "Dopo l'esame, la sospensione del tuo annuncio su %(course)s è stata revocata."
+
+msgid "Les inscriptions de la course étant closes, l'annonce est expirée."
+msgstr "Poiché le iscrizioni alla gara sono chiuse, l'annuncio è scaduto."
+
+msgid "Elle apparaît de nouveau dans les listes."
+msgstr "Compare di nuovo negli elenchi."
+
+msgid "Votre annonce sur %(course)s reste suspendue"
+msgstr "Il tuo annuncio su %(course)s resta sospeso"
+
+msgid "Après examen, la suspension de votre annonce sur %(course)s est maintenue."
+msgstr "Dopo l'esame, la sospensione del tuo annuncio su %(course)s è stata mantenuta."
+
+msgid "Suspension revue par le propriétaire de %(course)s"
+msgstr "Sospensione esaminata dal proprietario di %(course)s"
+
+msgid "Le propriétaire de %(course)s a revu une suspension."
+msgstr "Il proprietario di %(course)s ha esaminato una sospensione."
+
+msgid "Décision : suspension levée."
+msgstr "Decisione: sospensione revocata."
+
+msgid "Décision : suspension maintenue."
+msgstr "Decisione: sospensione mantenuta."

@@ -1,0 +1,368 @@
+# Traductions allemandes de l'app courses (brouillon à relire).
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "période"
+msgstr "Zeitraum"
+
+msgid "Organisation"
+msgstr "Organisation"
+
+msgid "Dates"
+msgstr "Daten"
+
+msgid "Technique"
+msgstr "Technisches"
+
+msgid "Activer les courses sélectionnées"
+msgstr "Ausgewählte Rennen aktivieren"
+
+msgid "Désactiver les courses sélectionnées"
+msgstr "Ausgewählte Rennen deaktivieren"
+
+msgid "Homme"
+msgstr "Mann"
+
+msgid "Femme"
+msgstr "Frau"
+
+msgid "Hommes"
+msgstr "Männer"
+
+msgid "Femmes"
+msgstr "Frauen"
+
+msgid "Hommes ou mixte"
+msgstr "Männer oder Mixed"
+
+msgid "Femmes ou mixte"
+msgstr "Frauen oder Mixed"
+
+msgid "Mixte"
+msgstr "Mixed"
+
+msgid "Sans critère"
+msgstr "Keine Einschränkung"
+
+msgid "Indifférent"
+msgstr "Beliebig"
+
+msgid "En ligne"
+msgstr "Inline"
+
+msgid "Quad"
+msgstr "Quads"
+
+msgid "Organisateur officiel"
+msgstr "Offizieller Veranstalter"
+
+msgid "Bénévole ou fan"
+msgstr "Helfer oder Fan"
+
+msgid "Autre"
+msgstr "Sonstiges"
+
+msgid "Lettres minuscules, chiffres et tirets uniquement (par exemple 24h-du-mans-2027)."
+msgstr "Nur Kleinbuchstaben, Ziffern und Bindestriche (zum Beispiel 24h-du-mans-2027)."
+
+msgid "Cet identifiant est réservé."
+msgstr "Diese Kennung ist reserviert."
+
+msgid "Inscriptions ouvertes"
+msgstr "Anmeldung offen"
+
+msgid "Inscriptions closes"
+msgstr "Anmeldung geschlossen"
+
+msgid "Terminée"
+msgstr "Beendet"
+
+msgid "propriétaire"
+msgstr "Eigentümer"
+
+msgid "nom"
+msgstr "Name"
+
+msgid "identifiant"
+msgstr "Kennung"
+
+msgid "Utilisé dans l'adresse de la page, par exemple 24h-du-mans-2027."
+msgstr "Wird in der Adresse der Seite verwendet, zum Beispiel 24h-du-mans-2027."
+
+msgid "organisateur"
+msgstr "Veranstalter"
+
+msgid "ville"
+msgstr "Stadt"
+
+msgid "pays"
+msgstr "Land"
+
+msgid "site web de la course"
+msgstr "Website des Rennens"
+
+msgid "inscriptions officielles"
+msgstr "offizielle Anmeldung"
+
+msgid "logo"
+msgstr "Logo"
+
+msgid "description"
+msgstr "Beschreibung"
+
+msgid "lien avec l'organisation"
+msgstr "Verbindung zur Organisation"
+
+msgid "date de la course"
+msgstr "Datum des Rennens"
+
+msgid "fermeture des inscriptions"
+msgstr "Anmeldeschluss"
+
+msgid "Les inscriptions sont closes à partir de ce jour."
+msgstr "Ab diesem Tag ist die Anmeldung geschlossen."
+
+msgid "date de calcul des âges"
+msgstr "Stichtag für die Altersberechnung"
+
+msgid "À défaut, la date de la course."
+msgstr "Standardmäßig das Datum des Rennens."
+
+msgid "activée"
+msgstr "aktiviert"
+
+msgid "publiée"
+msgstr "veröffentlicht"
+
+msgid "dupliquée de"
+msgstr "dupliziert von"
+
+msgid "proposée comme modèle"
+msgstr "als Vorlage angeboten"
+
+msgid "clé enduroller"
+msgstr "enduroller-Schlüssel"
+
+msgid "créée le"
+msgstr "erstellt am"
+
+msgid "modifiée le"
+msgstr "geändert am"
+
+msgid "course"
+msgstr "Rennen"
+
+msgid "courses"
+msgstr "Rennen"
+
+msgid "Une course doit avoir un propriétaire."
+msgstr "Ein Rennen muss einen Eigentümer haben."
+
+msgid "La fermeture des inscriptions doit précéder la course."
+msgstr "Der Anmeldeschluss muss vor dem Rennen liegen."
+
+msgid "code"
+msgstr "Code"
+
+msgid "épreuve"
+msgstr "Wettbewerb"
+
+msgid "Regroupement à l'affichage, par exemple 24h, 12h ou 6h."
+msgstr "Gruppierung in der Anzeige, zum Beispiel 24h, 12h oder 6h."
+
+msgid "ordre"
+msgstr "Reihenfolge"
+
+msgid "équipiers minimum"
+msgstr "Mindestanzahl Teammitglieder"
+
+msgid "équipiers maximum"
+msgstr "Höchstanzahl Teammitglieder"
+
+msgid "âge minimum"
+msgstr "Mindestalter"
+
+msgid "âge maximum"
+msgstr "Höchstalter"
+
+msgid "sexe"
+msgstr "Geschlecht"
+
+msgid "patins"
+msgstr "Skates"
+
+msgid "Règles complémentaires (âge moyen, etc.), non vérifiées par le site."
+msgstr "Zusätzliche Regeln (Durchschnittsalter usw.), die von der Website nicht geprüft werden."
+
+msgid "catégorie"
+msgstr "Kategorie"
+
+msgid "catégories"
+msgstr "Kategorien"
+
+msgid "Au moins un équipier."
+msgstr "Mindestens ein Teammitglied."
+
+msgid "Le maximum doit être supérieur ou égal au minimum."
+msgstr "Der Höchstwert muss größer oder gleich dem Mindestwert sein."
+
+msgid "L'âge maximum doit être supérieur ou égal à l'âge minimum."
+msgstr "Das Höchstalter muss größer oder gleich dem Mindestalter sein."
+
+msgid "Votre course <strong>%(nom)s</strong> est activée."
+msgstr "Ihr Rennen <strong>%(nom)s</strong> ist aktiviert."
+
+msgid "Elle est publiée : elle apparaît dès maintenant sur Meet and Roll."
+msgstr "Es ist veröffentlicht: Es erscheint ab sofort auf Meet and Roll."
+
+msgid "Voir la page de la course"
+msgstr "Seite des Rennens ansehen"
+
+msgid "Publiez-la depuis « Mes courses » pour qu'elle apparaisse sur le site :"
+msgstr "Veröffentlichen Sie es unter „Meine Rennen“, damit es auf der Website erscheint:"
+
+msgid "Gérer ma course"
+msgstr "Mein Rennen verwalten"
+
+msgid "Votre course %(nom)s est activée"
+msgstr "Ihr Rennen %(nom)s ist aktiviert"
+
+msgid "Votre course %(nom)s est activée."
+msgstr "Ihr Rennen %(nom)s ist aktiviert."
+
+msgid "Une nouvelle course attend votre activation."
+msgstr "Ein neues Rennen wartet auf Ihre Aktivierung."
+
+msgid "Course"
+msgstr "Rennen"
+
+msgid "Organisateur"
+msgstr "Veranstalter"
+
+msgid "Lien avec l'organisation"
+msgstr "Verbindung zur Organisation"
+
+msgid "Propriétaire"
+msgstr "Eigentümer"
+
+msgid "Date de la course"
+msgstr "Datum des Rennens"
+
+msgid "Fermeture des inscriptions"
+msgstr "Anmeldeschluss"
+
+msgid "Site web"
+msgstr "Website"
+
+msgid "Ouvrir dans l'admin"
+msgstr "Im Admin öffnen"
+
+msgid "Nouvelle course à activer : %(nom)s"
+msgstr "Neues Rennen zu aktivieren: %(nom)s"
+
+msgid "Pour l'activer, ouvrez la course dans l'admin et cochez « activée » :"
+msgstr "Um es zu aktivieren, öffnen Sie das Rennen im Admin und kreuzen Sie „aktiviert“ an:"
+
+msgid "%d course activée."
+msgid_plural "%d courses activées."
+msgstr[0] "%d Rennen aktiviert."
+msgstr[1] "%d Rennen aktiviert."
+
+msgid "%d course désactivée."
+msgid_plural "%d courses désactivées."
+msgstr[0] "%d Rennen deaktiviert."
+msgstr[1] "%d Rennen deaktiviert."
+
+msgid "Meet and Roll — la bourse aux équipiers"
+msgstr "Meet and Roll — die Teammitglieder-Börse"
+
+msgid "Équipiers sans équipe et équipes qui ont des places : trouvez-vous pour les courses de roller en équipe."
+msgstr "Skater ohne Team und Teams mit freien Plätzen: Finden Sie zueinander für Roller-Teamrennen."
+
+msgid "%(nom)s — Meet and Roll"
+msgstr "%(nom)s — Meet and Roll"
+
+msgid "%(n)d équipier cherche une équipe"
+msgid_plural "%(n)d équipiers cherchent une équipe"
+msgstr[0] "%(n)d Skater sucht ein Team"
+msgstr[1] "%(n)d Skater suchen ein Team"
+
+msgid "%(n)d équipe a des places"
+msgid_plural "%(n)d équipes ont des places"
+msgstr[0] "%(n)d Team hat freie Plätze"
+msgstr[1] "%(n)d Teams haben freie Plätze"
+
+msgid "Cet identifiant est déjà utilisé par une autre course."
+msgstr "Diese Kennung wird bereits von einem anderen Rennen verwendet."
+
+msgid "La date de la course est déjà passée."
+msgstr "Das Datum des Rennens liegt bereits in der Vergangenheit."
+
+msgid "Image trop lourde (5 Mo au maximum)."
+msgstr "Bild zu groß (höchstens 5 MB)."
+
+msgid "Ce code est déjà utilisé dans cette course."
+msgstr "Dieser Code wird in diesem Rennen bereits verwendet."
+
+msgid "Liste de catégories invalide."
+msgstr "Ungültige Kategorienliste."
+
+msgid "Course activée d'office : %(nom)s"
+msgstr "Rennen automatisch aktiviert: %(nom)s"
+
+msgid "La course %(nom)s a été activée d'office : elle est dupliquée de %(source)s, qui appartient au même propriétaire et était déjà activée."
+msgstr "Das Rennen %(nom)s wurde automatisch aktiviert: Es ist ein Duplikat von %(source)s, das demselben Eigentümer gehört und bereits aktiviert war."
+
+msgid "La course <strong>%(nom)s</strong> a été activée d'office : elle est dupliquée de %(source)s, qui appartient au même propriétaire et était déjà activée."
+msgstr "Das Rennen <strong>%(nom)s</strong> wurde automatisch aktiviert: Es ist ein Duplikat von %(source)s, das demselben Eigentümer gehört und bereits aktiviert war."
+
+msgid "Aucune action n'est nécessaire. Pour la désactiver si besoin :"
+msgstr "Es ist nichts zu tun. Um es bei Bedarf zu deaktivieren:"
+
+msgid "Sans propriétaire"
+msgstr "Ohne Eigentümer"
+
+msgid "Avec propriétaire"
+msgstr "Mit Eigentümer"
+
+msgid "La course %(nom)s a été activée d'office : elle a été créée depuis enduroller, où elle est déjà activée."
+msgstr "Das Rennen %(nom)s wurde automatisch aktiviert: Es wurde aus enduroller angelegt, wo es bereits aktiviert ist."
+
+msgid "Votre course %(nom)s a été créée depuis enduroller"
+msgstr "Ihr Rennen %(nom)s wurde aus enduroller angelegt"
+
+msgid "Votre course %(nom)s a été créée sur Meet and Roll depuis enduroller."
+msgstr "Ihr Rennen %(nom)s wurde aus enduroller auf Meet and Roll angelegt."
+
+msgid "Vérifiez les catégories (épreuve, âge maximum, patins ne viennent pas d'enduroller), puis publiez la course quand elle est prête :"
+msgstr "Prüfen Sie die Kategorien (Wettbewerb, Höchstalter und Skates kommen nicht aus enduroller) und veröffentlichen Sie das Rennen, sobald es bereit ist:"
+
+msgid "Votre course %(nom)s vous attend sur Meet and Roll"
+msgstr "Ihr Rennen %(nom)s wartet auf Meet and Roll auf Sie"
+
+msgid "Une bourse aux équipiers a été ouverte sur Meet and Roll pour %(nom)s, depuis enduroller."
+msgstr "Für %(nom)s wurde aus enduroller eine Teammitglieder-Börse auf Meet and Roll eröffnet."
+
+msgid "Créez votre compte avec cette adresse pour en devenir le propriétaire (sans mot de passe : un code vous sera envoyé) :"
+msgstr "Erstellen Sie Ihr Konto mit dieser Adresse, um Eigentümer zu werden (ohne Passwort: Sie erhalten einen Code):"
+
+msgid "Cette invitation est valable jusqu'au %(date)s."
+msgstr "Diese Einladung ist bis zum %(date)s gültig."
+
+msgid "invitation de propriétaire"
+msgstr "Eigentümer-Einladung"
+
+msgid "invitations de propriétaires"
+msgstr "Eigentümer-Einladungen"
+
+msgid "expire le"
+msgstr "läuft ab am"
+
+msgid "acceptée le"
+msgstr "angenommen am"
+
+msgid "e-mail"
+msgstr "E-Mail"

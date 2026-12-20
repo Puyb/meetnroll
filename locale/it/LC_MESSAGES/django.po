@@ -1,0 +1,30 @@
+# Traductions italiennes du projet (meetnroll/ : meta, images) (brouillon à relire).
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: it\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Image trop lourde (5 Mo au maximum)."
+msgstr "Immagine troppo pesante (massimo 5 MB)."
+
+msgid "Format accepté : JPEG, PNG ou WebP."
+msgstr "Formati accettati: JPEG, PNG o WebP."
+
+msgid "La bourse aux équipiers des courses de roller en équipe : trouve ton équipe, trouvez vos équipiers."
+msgstr "La bacheca dei compagni di squadra per le gare di pattinaggio a squadre: trova la tua squadra, trova i tuoi compagni."
+
+msgid "Français"
+msgstr "Français"
+
+msgid "English"
+msgstr "English"
+
+msgid "Ce champ est obligatoire."
+msgstr "Questo campo è obbligatorio."
+
+msgid "Choisissez une valeur dans la liste."
+msgstr "Scegli un valore dall'elenco."
+
+msgid "Valeur invalide."
+msgstr "Valore non valido."

@@ -1,0 +1,112 @@
+# Traductions allemandes de l'app matchmaking (brouillon à relire).
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "suggestion"
+msgstr "Vorschlag"
+
+msgid "suggestions"
+msgstr "Vorschläge"
+
+msgid "Même objectif"
+msgstr "Gleiches Ziel"
+
+msgid "Objectifs proches"
+msgstr "Ähnliche Ziele"
+
+msgid "Objectifs différents"
+msgstr "Unterschiedliche Ziele"
+
+msgid "Même niveau"
+msgstr "Gleiches Niveau"
+
+msgid "Niveau proche"
+msgstr "Ähnliches Niveau"
+
+msgid "Niveaux différents"
+msgstr "Unterschiedliches Niveau"
+
+msgid "Expérience similaire"
+msgstr "Vergleichbare Erfahrung"
+
+msgid "Expérience proche"
+msgstr "Ähnliche Erfahrung"
+
+msgid "Expériences différentes"
+msgstr "Unterschiedliche Erfahrung"
+
+msgid "Mon annonce"
+msgstr "Meine Anzeige"
+
+msgid "Nouvelles suggestions sur Meet and Roll"
+msgstr "Neue Vorschläge auf Meet and Roll"
+
+msgid "Pour votre annonce · %(titre)s"
+msgstr "Für Ihre Anzeige · %(titre)s"
+
+msgid "Voir la fiche"
+msgstr "Details ansehen"
+
+msgid "Voir toutes mes suggestions"
+msgstr "Alle meine Vorschläge ansehen"
+
+msgid "Vous recevez cet e-mail chaque jour."
+msgstr "Sie erhalten diese E-Mail täglich."
+
+msgid "Vous recevez cet e-mail chaque semaine."
+msgstr "Sie erhalten diese E-Mail wöchentlich."
+
+msgid "Changer la fréquence"
+msgstr "Häufigkeit ändern"
+
+msgid "Ne plus recevoir ces e-mails"
+msgstr "Diese E-Mails nicht mehr erhalten"
+
+msgid "%(n)s nouvelle suggestion pour %(course)s"
+msgid_plural "%(n)s nouvelles suggestions pour %(course)s"
+msgstr[0] "%(n)s neuer Vorschlag für %(course)s"
+msgstr[1] "%(n)s neue Vorschläge für %(course)s"
+
+msgid "et %(n)s autre"
+msgid_plural "et %(n)s autres"
+msgstr[0] "und %(n)s weiterer"
+msgstr[1] "und %(n)s weitere"
+
+msgid "Ils cherchent une équipe"
+msgstr "Sie suchen ein Team"
+
+msgid "%(n)s équipier cherche en %(categorie)s"
+msgid_plural "%(n)s équipiers cherchent en %(categorie)s"
+msgstr[0] "%(n)s Skater sucht in %(categorie)s"
+msgstr[1] "%(n)s Skater suchen in %(categorie)s"
+
+msgid " (dont %(m)s parle %(langue)s)"
+msgid_plural " (dont %(m)s parlent %(langue)s)"
+msgstr[0] " (davon spricht %(m)s %(langue)s)"
+msgstr[1] " (davon sprechen %(m)s %(langue)s)"
+
+msgid "invitation à lancer une équipe"
+msgstr "Einladung zur Teamgründung"
+
+msgid "invitations à lancer une équipe"
+msgstr "Einladungen zur Teamgründung"
+
+msgid "langue"
+msgstr "Sprache"
+
+msgid "Il ne manque peut-être qu'un capitaine"
+msgstr "Vielleicht fehlt nur noch ein Kapitän"
+
+msgid "Il ne manque peut-être qu'un capitaine. Lancez une équipe en formation : elle sera proposée à ces équipiers."
+msgstr "Vielleicht fehlt nur noch ein Kapitän. Gründen Sie ein Team im Aufbau: Es wird diesen Skatern vorgeschlagen."
+
+msgid "Lancer mon équipe"
+msgstr "Mein Team gründen"
+
+msgid "%(n)s équipier comme vous cherche en %(categorie)s et parle %(langue)s."
+msgid_plural "%(n)s équipiers comme vous cherchent en %(categorie)s et parlent %(langue)s."
+msgstr[0] "%(n)s Skater wie Sie sucht in %(categorie)s und spricht %(langue)s."
+msgstr[1] "%(n)s Skater wie Sie suchen in %(categorie)s und sprechen %(langue)s."

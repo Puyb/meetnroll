@@ -34,6 +34,9 @@ RUN pip install --no-cache-dir -r requirements.txt \
 
 COPY . /app/
 COPY --from=frontend /frontend_dist /app/frontend_dist
+# Catalogues de traduction (fiche 8.2) recompiles a la construction (equivalent de
+# compilemessages, sans charger les reglages)
+RUN find /app -path "*/locale/*/LC_MESSAGES/django.po" -execdir msgfmt --check-format -o django.mo django.po \;
 
 EXPOSE 8000
 

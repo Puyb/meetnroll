@@ -1,0 +1,135 @@
+# Traductions italiennes de l'app comptes (brouillon à relire).
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: it\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Votre code de connexion Meet and Roll"
+msgstr "Il tuo codice di accesso a Meet and Roll"
+
+msgid "Voici votre code de connexion :"
+msgstr "Ecco il tuo codice di accesso:"
+
+msgid "Saisissez-le sur la page de connexion. Il est valable quelques minutes."
+msgstr "Inseriscilo nella pagina di accesso. È valido per pochi minuti."
+
+msgid "Si vous n'avez pas demandé à vous connecter, ignorez simplement ce message."
+msgstr "Se non hai chiesto di accedere, ignora semplicemente questo messaggio."
+
+msgid "Confirmez votre adresse e-mail"
+msgstr "Conferma il tuo indirizzo e-mail"
+
+msgid "Voici votre code de vérification :"
+msgstr "Ecco il tuo codice di verifica:"
+
+msgid "Saisissez-le sur Meet and Roll pour confirmer votre adresse e-mail."
+msgstr "Inseriscilo su Meet and Roll per confermare il tuo indirizzo e-mail."
+
+msgid "Si vous n'êtes pas à l'origine de cette demande, ignorez simplement ce message."
+msgstr "Se non sei stato tu a fare questa richiesta, ignora semplicemente questo messaggio."
+
+msgid "Je certifie avoir 18 ans ou plus"
+msgstr "Dichiaro di avere almeno 18 anni"
+
+msgid "Meet and Roll est réservé aux personnes majeures."
+msgstr "Meet and Roll è riservato ai maggiorenni."
+
+msgid "L'adresse e-mail est obligatoire."
+msgstr "L'indirizzo e-mail è obbligatorio."
+
+msgid "e-mail"
+msgstr "e-mail"
+
+msgid "langue des e-mails"
+msgstr "lingua delle e-mail"
+
+msgid "majorité certifiée le"
+msgstr "maggiore età dichiarata il"
+
+msgid "Case « Je certifie avoir 18 ans ou plus » cochée à l'inscription."
+msgstr "Casella «Dichiaro di avere almeno 18 anni» spuntata al momento della registrazione."
+
+msgid "utilisateur"
+msgstr "utente"
+
+msgid "utilisateurs"
+msgstr "utenti"
+
+msgid "Votre code pour réactiver vos e-mails Meet and Roll"
+msgstr "Il tuo codice per riattivare le e-mail di Meet and Roll"
+
+msgid "Voici votre code :"
+msgstr "Ecco il tuo codice:"
+
+msgid "Saisissez-le sur Meet and Roll : nous recommencerons à vous envoyer les notifications."
+msgstr "Inseriscilo su Meet and Roll: ricominceremo a inviarti le notifiche."
+
+msgid "Vérification anti-robot échouée, réessayez."
+msgstr "Verifica anti-robot non riuscita, riprova."
+
+msgid "banni le"
+msgstr "bannato il"
+
+msgid "motif du bannissement"
+msgstr "motivo del ban"
+
+msgid "banni par"
+msgstr "bannato da"
+
+msgid "Bannissement"
+msgstr "Ban"
+
+msgid "Cette adresse e-mail ne peut pas être utilisée sur Meet and Roll. Contactez-nous si vous pensez qu'il s'agit d'une erreur."
+msgstr "Questo indirizzo e-mail non può essere usato su Meet and Roll. Contattaci se pensi che si tratti di un errore."
+
+msgid "version des CGU acceptée"
+msgstr "versione delle condizioni d'uso accettata"
+
+msgid "CGU acceptées le"
+msgstr "condizioni d'uso accettate il"
+
+msgid "Acceptez les CGU et la politique de confidentialité pour créer un compte."
+msgstr "Accetta le condizioni d'uso e l'informativa sulla privacy per creare un account."
+
+msgid "dernière activité"
+msgstr "ultima attività"
+
+msgid "averti d'inactivité le"
+msgstr "avvisato di inattività il"
+
+msgid "Votre compte Meet and Roll est supprimé"
+msgstr "Il tuo account Meet and Roll è stato eliminato"
+
+msgid "Votre compte Meet and Roll, inactif depuis longtemps, a été supprimé comme annoncé."
+msgstr "Il tuo account Meet and Roll, inattivo da molto tempo, è stato eliminato come annunciato."
+
+msgid "Votre compte Meet and Roll a été supprimé, ainsi que votre profil et vos annonces."
+msgstr "Il tuo account Meet and Roll è stato eliminato, insieme al tuo profilo e ai tuoi annunci."
+
+msgid "Vos messages restent visibles chez vos interlocuteurs, signés « membre supprimé »."
+msgstr "I tuoi messaggi restano visibili ai tuoi interlocutori, firmati «membro eliminato»."
+
+msgid "Votre compte Meet and Roll va être supprimé"
+msgstr "Il tuo account Meet and Roll sta per essere eliminato"
+
+msgid "Votre compte Meet and Roll n'a pas été utilisé depuis longtemps : il sera supprimé le %(date)s."
+msgstr "Il tuo account Meet and Roll non viene usato da molto tempo: sarà eliminato il %(date)s."
+
+msgid "Pour le conserver, connectez-vous simplement :"
+msgstr "Per conservarlo, ti basta accedere:"
+
+msgid "Jamais"
+msgstr "Mai"
+
+msgid "Chaque semaine"
+msgstr "Ogni settimana"
+
+msgid "Chaque jour"
+msgstr "Ogni giorno"
+
+msgid "fréquence des suggestions par e-mail"
+msgstr "frequenza dei suggerimenti via e-mail"
+
+msgid "dernier digest le"
+msgstr "ultimo riepilogo il"

@@ -1624,7 +1624,7 @@ export interface components {
              * Langue
              * @enum {string}
              */
-            langue: "fr" | "en";
+            langue: "fr" | "en" | "de" | "it";
         };
         /** OkOut */
         OkOut: {

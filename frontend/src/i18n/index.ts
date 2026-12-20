@@ -1,8 +1,11 @@
 import { createI18n } from 'vue-i18n'
+import de from './de.json'
 import en from './en.json'
 import fr from './fr.json'
+import it from './it.json'
 
-export const LANGUES = ['fr', 'en'] as const
+/** FR et EN au MVP, DE et IT ensuite (fiche 8.2). */
+export const LANGUES = ['fr', 'en', 'de', 'it'] as const
 export type Langue = (typeof LANGUES)[number]
 
 const CLE_STOCKAGE = 'mnr_langue'
@@ -11,8 +14,30 @@ function estLangue(valeur: unknown): valeur is Langue {
   return typeof valeur === 'string' && (LANGUES as readonly string[]).includes(valeur)
 }
 
-/** Langue enregistree, sinon celle du navigateur si elle est geree, sinon le francais. */
+/** Nom d'une langue dans cette langue (« Deutsch »), pour le selecteur. */
+export function nomNatif(langue: Langue): string {
+  try {
+    const nom = new Intl.DisplayNames([langue], { type: 'language' }).of(langue) ?? langue
+    return nom.charAt(0).toLocaleUpperCase(langue) + nom.slice(1)
+  } catch {
+    return langue
+  }
+}
+
+/**
+ * Langue demandee par le lien (?lang=, hreflang), sinon enregistree, sinon celle du navigateur
+ * si elle est geree, sinon le francais.
+ */
 export function langueInitiale(): Langue {
+  try {
+    const demandee = new URLSearchParams(window.location.search).get('lang')
+    if (estLangue(demandee)) {
+      localStorage.setItem(CLE_STOCKAGE, demandee)
+      return demandee
+    }
+  } catch {
+    // adresse ou stockage indisponible : on ignore
+  }
   try {
     const enregistree = localStorage.getItem(CLE_STOCKAGE)
     if (estLangue(enregistree)) return enregistree
@@ -26,8 +51,9 @@ export function langueInitiale(): Langue {
 export const i18n = createI18n({
   legacy: false,
   locale: langueInitiale(),
-  fallbackLocale: 'fr',
-  messages: { fr, en },
+  // Cle absente en allemand ou en italien : anglais (avertissement en developpement)
+  fallbackLocale: { de: ['en', 'fr'], it: ['en', 'fr'], default: ['fr'] },
+  messages: { fr, en, de, it },
 })
 
 type Ecouteur = (langue: Langue) => void | Promise<void>

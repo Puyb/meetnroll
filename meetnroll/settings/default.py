@@ -4,8 +4,6 @@ Ce qui depend du serveur est dans docker.py."""
 import datetime
 from pathlib import Path
 
-from django.utils.translation import gettext_lazy as _
-
 from .environnement import reglages_domaine
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
@@ -92,7 +90,8 @@ AUTH_USER_MODEL = "comptes.User"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 LANGUAGE_CODE = "fr"
-LANGUAGES = [("fr", _("Français")), ("en", _("English"))]
+# FR et EN au MVP, DE et IT ensuite (fiche 8.2) ; chaines manquantes : retombee sur l'anglais
+LANGUAGES = [("fr", "Français"), ("en", "English"), ("de", "Deutsch"), ("it", "Italiano")]
 # Langues proposees dans les profils et annonces (ISO 639-1), les plus courantes en tete.
 # Libelles : Intl.DisplayNames cote frontend.
 LANGUES_PROPOSEES = [

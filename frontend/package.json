@@ -9,7 +9,8 @@
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write src tests",
     "test": "vitest run",
-    "api:generate": "openapi-typescript openapi.json -o src/api/schema.d.ts"
+    "api:generate": "openapi-typescript openapi.json -o src/api/schema.d.ts",
+    "i18n:check": "node scripts/verifier-i18n.mjs"
   },
   "dependencies": {
     "@primeuix/themes": "2.0.3",

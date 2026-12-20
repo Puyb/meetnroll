@@ -28,7 +28,7 @@ class PreferencesIn(Schema):
 
 
 class MoiIn(Schema):
-    langue: Literal["fr", "en"]
+    langue: Literal["fr", "en", "de", "it"]
 
 
 class CodeIn(Schema):

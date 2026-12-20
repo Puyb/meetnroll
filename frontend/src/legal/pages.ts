@@ -20,7 +20,12 @@ export interface Rendu {
 }
 
 export function rendre(page: PageLegale, langue: string): Rendu {
-  const source = fichiers[`./${langue}/${page}.md`] ?? fichiers[`./fr/${page}.md`] ?? ''
+  // Pages legales non traduites en DE et IT (relecture juridique a prevoir) : version anglaise
+  const source =
+    fichiers[`./${langue}/${page}.md`] ??
+    fichiers[`./en/${page}.md`] ??
+    fichiers[`./fr/${page}.md`] ??
+    ''
   const entete = /^---\n([\s\S]*?)\n---\n/.exec(source)
   const meta: Record<string, string> = {}
   for (const ligne of (entete?.[1] ?? '').split('\n')) {

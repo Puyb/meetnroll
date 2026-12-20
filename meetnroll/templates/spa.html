@@ -11,6 +11,9 @@
   <meta property="og:description" content="{{ meta.description }}">
   <meta property="og:type" content="{{ meta.type }}">
   <meta property="og:url" content="{{ meta_url }}">
+  {% if og_locale %}<meta property="og:locale" content="{{ og_locale }}">{% endif %}
+  {% for code, url in alternates %}<link rel="alternate" hreflang="{{ code }}" href="{{ url }}">
+  {% endfor %}{% if alternates %}<link rel="alternate" hreflang="x-default" href="{{ meta_url }}">{% endif %}
   {% if meta_image %}<meta property="og:image" content="{{ meta_image }}">{% endif %}
   <meta name="twitter:card" content="{% if meta_image %}summary_large_image{% else %}summary{% endif %}">
   {{ config_spa|json_script:"mnr-config" }}

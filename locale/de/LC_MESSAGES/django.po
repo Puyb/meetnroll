@@ -1,0 +1,30 @@
+# Traductions allemandes de l'app meetnroll (brouillon à relire).
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Image trop lourde (5 Mo au maximum)."
+msgstr "Bild zu groß (höchstens 5 MB)."
+
+msgid "Format accepté : JPEG, PNG ou WebP."
+msgstr "Akzeptierte Formate: JPEG, PNG oder WebP."
+
+msgid "La bourse aux équipiers des courses de roller en équipe : trouve ton équipe, trouvez vos équipiers."
+msgstr "Die Teammitglieder-Börse für Roller-Teamrennen: Finden Sie Ihr Team, finden Sie Ihre Teammitglieder."
+
+msgid "Français"
+msgstr "Français"
+
+msgid "English"
+msgstr "English"
+
+msgid "Ce champ est obligatoire."
+msgstr "Dieses Feld ist ein Pflichtfeld."
+
+msgid "Choisissez une valeur dans la liste."
+msgstr "Wählen Sie einen Wert aus der Liste."
+
+msgid "Valeur invalide."
+msgstr "Ungültiger Wert."

@@ -3,12 +3,12 @@ import MesDonnees from '@/components/comptes/MesDonnees.vue'
 import PreferencesEmails from '@/components/comptes/PreferencesEmails.vue'
 import Button from 'primevue/button'
 import InputText from 'primevue/inputtext'
-import { computed, ref } from 'vue'
+import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { erreursAllauth } from '@/api/allauth'
 import ChampCode from '@/components/comptes/ChampCode.vue'
-import { LANGUES, type Langue } from '@/i18n'
+import { LANGUES, nomNatif, type Langue } from '@/i18n'
 import { useAuthStore } from '@/stores/auth'
 
 const { t } = useI18n()
@@ -20,11 +20,6 @@ const code = ref('')
 const codeEnvoye = ref(false)
 const erreurs = ref<Record<string, string>>({})
 const message = ref('')
-
-const libellesLangues = computed<Record<Langue, string>>(() => ({
-  fr: t('langues.fr'),
-  en: t('langues.en'),
-}))
 
 async function changerEmail() {
   erreurs.value = {}
@@ -89,7 +84,7 @@ async function deconnecter() {
       <label for="langue-emails">{{ t('compte.langue_emails_aide') }}</label>
       <select id="langue-emails" :value="auth.moi?.langue" @change="choisirLangue">
         <option v-for="langue in LANGUES" :key="langue" :value="langue">
-          {{ libellesLangues[langue] }}
+          {{ nomNatif(langue) }}
         </option>
       </select>
     </div>
