@@ -411,6 +411,40 @@ export interface paths {
         patch: operations["courses_api_modifier_categorie"];
         trace?: never;
     };
+    "/api/v1/courses/{uid}/statistiques": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Statistiques Course */
+        get: operations["courses_api_statistiques_course"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{uid}/statistiques.csv": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Statistiques Course Csv */
+        get: operations["courses_api_statistiques_course_csv"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/referentiels": {
         parameters: {
             query?: never;
@@ -2051,6 +2085,72 @@ export interface components {
             patins?: ("indifferent" | "en_ligne" | "quad") | null;
             /** Description */
             description?: string | null;
+        };
+        /** StatCategorieOut */
+        StatCategorieOut: {
+            /** Nom */
+            nom: string;
+            /** Epreuve */
+            epreuve: string;
+            /** Equipiers */
+            equipiers: number;
+            /** Equipes */
+            equipes: number;
+            /** Places */
+            places: number;
+        };
+        /** StatSemaineOut */
+        StatSemaineOut: {
+            /**
+             * Semaine
+             * Format: date
+             */
+            semaine: string;
+            /** Annonces Equipiers */
+            annonces_equipiers: number;
+            /** Annonces Equipes */
+            annonces_equipes: number;
+            /** Conversations */
+            conversations: number;
+            /** Conclues */
+            conclues: number;
+        };
+        /** StatistiquesOut */
+        StatistiquesOut: {
+            annonces_equipiers: components["schemas"]["VisibiliteOut"];
+            /** Annonces Equipes */
+            annonces_equipes: number;
+            /** Places Offertes */
+            places_offertes: number;
+            /** Equipes En Formation */
+            equipes_en_formation: number;
+            /** Conversations Ouvertes */
+            conversations_ouvertes: number;
+            /** Conversations Avec Reponse */
+            conversations_avec_reponse: number;
+            /** Conversations Conclues */
+            conversations_conclues: number;
+            /** Conversations Refusees */
+            conversations_refusees: number;
+            /** Categories */
+            categories: components["schemas"]["StatCategorieOut"][];
+            /** Statuts Equipiers */
+            statuts_equipiers: {
+                [key: string]: number;
+            };
+            /** Statuts Equipes */
+            statuts_equipes: {
+                [key: string]: number;
+            };
+            /** Evolution */
+            evolution: components["schemas"]["StatSemaineOut"][];
+        };
+        /** VisibiliteOut */
+        VisibiliteOut: {
+            /** Publiques */
+            publiques: number;
+            /** Privees */
+            privees: number;
         };
         /** ChoixOut */
         ChoixOut: {
@@ -4408,6 +4508,48 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["CategorieOut"];
                 };
+            };
+        };
+    };
+    courses_api_statistiques_course: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                uid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StatistiquesOut"];
+                };
+            };
+        };
+    };
+    courses_api_statistiques_course_csv: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                uid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

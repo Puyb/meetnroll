@@ -1069,6 +1069,73 @@
         ]
       }
     },
+    "/api/v1/courses/{uid}/statistiques": {
+      "get": {
+        "operationId": "courses_api_statistiques_course",
+        "summary": "Statistiques Course",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "uid",
+            "schema": {
+              "title": "Uid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatistiquesOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "courses"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/courses/{uid}/statistiques.csv": {
+      "get": {
+        "operationId": "courses_api_statistiques_course_csv",
+        "summary": "Statistiques Course Csv",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "uid",
+            "schema": {
+              "title": "Uid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "courses"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
     "/api/v1/referentiels": {
       "get": {
         "operationId": "annonces_api_referentiels",
@@ -5887,6 +5954,170 @@
           }
         },
         "title": "CategorieModifIn",
+        "type": "object"
+      },
+      "StatCategorieOut": {
+        "properties": {
+          "nom": {
+            "title": "Nom",
+            "type": "string"
+          },
+          "epreuve": {
+            "title": "Epreuve",
+            "type": "string"
+          },
+          "equipiers": {
+            "title": "Equipiers",
+            "type": "integer"
+          },
+          "equipes": {
+            "title": "Equipes",
+            "type": "integer"
+          },
+          "places": {
+            "title": "Places",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "nom",
+          "epreuve",
+          "equipiers",
+          "equipes",
+          "places"
+        ],
+        "title": "StatCategorieOut",
+        "type": "object"
+      },
+      "StatSemaineOut": {
+        "properties": {
+          "semaine": {
+            "format": "date",
+            "title": "Semaine",
+            "type": "string"
+          },
+          "annonces_equipiers": {
+            "title": "Annonces Equipiers",
+            "type": "integer"
+          },
+          "annonces_equipes": {
+            "title": "Annonces Equipes",
+            "type": "integer"
+          },
+          "conversations": {
+            "title": "Conversations",
+            "type": "integer"
+          },
+          "conclues": {
+            "title": "Conclues",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "semaine",
+          "annonces_equipiers",
+          "annonces_equipes",
+          "conversations",
+          "conclues"
+        ],
+        "title": "StatSemaineOut",
+        "type": "object"
+      },
+      "StatistiquesOut": {
+        "properties": {
+          "annonces_equipiers": {
+            "$ref": "#/components/schemas/VisibiliteOut"
+          },
+          "annonces_equipes": {
+            "title": "Annonces Equipes",
+            "type": "integer"
+          },
+          "places_offertes": {
+            "title": "Places Offertes",
+            "type": "integer"
+          },
+          "equipes_en_formation": {
+            "title": "Equipes En Formation",
+            "type": "integer"
+          },
+          "conversations_ouvertes": {
+            "title": "Conversations Ouvertes",
+            "type": "integer"
+          },
+          "conversations_avec_reponse": {
+            "title": "Conversations Avec Reponse",
+            "type": "integer"
+          },
+          "conversations_conclues": {
+            "title": "Conversations Conclues",
+            "type": "integer"
+          },
+          "conversations_refusees": {
+            "title": "Conversations Refusees",
+            "type": "integer"
+          },
+          "categories": {
+            "items": {
+              "$ref": "#/components/schemas/StatCategorieOut"
+            },
+            "title": "Categories",
+            "type": "array"
+          },
+          "statuts_equipiers": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Statuts Equipiers",
+            "type": "object"
+          },
+          "statuts_equipes": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Statuts Equipes",
+            "type": "object"
+          },
+          "evolution": {
+            "items": {
+              "$ref": "#/components/schemas/StatSemaineOut"
+            },
+            "title": "Evolution",
+            "type": "array"
+          }
+        },
+        "required": [
+          "annonces_equipiers",
+          "annonces_equipes",
+          "places_offertes",
+          "equipes_en_formation",
+          "conversations_ouvertes",
+          "conversations_avec_reponse",
+          "conversations_conclues",
+          "conversations_refusees",
+          "categories",
+          "statuts_equipiers",
+          "statuts_equipes",
+          "evolution"
+        ],
+        "title": "StatistiquesOut",
+        "type": "object"
+      },
+      "VisibiliteOut": {
+        "properties": {
+          "publiques": {
+            "title": "Publiques",
+            "type": "integer"
+          },
+          "privees": {
+            "title": "Privees",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "publiques",
+          "privees"
+        ],
+        "title": "VisibiliteOut",
         "type": "object"
       },
       "ChoixOut": {

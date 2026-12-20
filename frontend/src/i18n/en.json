@@ -651,5 +651,36 @@
     "actif": "Your details have been sent to {equipe} (link valid until {date}).",
     "revoquer": "Cancel sending",
     "consomme": "{equipe} has retrieved your details for registration."
+  },
+  "stats": {
+    "titre": "Statistics",
+    "lien": "Statistics",
+    "interdit": "These statistics are reserved for the race owner.",
+    "annonces_equipiers": "active skater listings",
+    "publiques_privees": "{publiques} public · {privees} private",
+    "annonces_equipes": "active team listings",
+    "dont_formation": "including {n} in the making",
+    "places": "spots offered",
+    "conversations": "open conversations",
+    "avec_reponse": "{n} with a reply",
+    "conclues": "concluded conversations",
+    "refusees": "{n} declined",
+    "par_categorie": "By category",
+    "aide_categories": "A skater “without preference” counts in every category they are eligible for: totals do not add up.",
+    "categorie": "Category",
+    "col_equipiers": "Skaters",
+    "col_equipes": "Teams",
+    "col_places": "Spots",
+    "par_statut": "Listings by status",
+    "evolution": "Weekly trend",
+    "aucune_donnee": "No data yet.",
+    "periode": "Weeks from {debut} to {fin}",
+    "csv": "Download as CSV",
+    "serie": {
+      "equipiers": "Skater listings",
+      "equipes": "Team listings",
+      "conversations": "Conversations",
+      "conclues": "Concluded"
+    }
   }
 }

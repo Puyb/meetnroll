@@ -23,6 +23,7 @@ from .schemas import (
     EligibiliteCategorieOut,
     EligibiliteIn,
     OrdreIn,
+    StatistiquesOut,
 )
 from .selecteurs import avec_compteurs, epreuves
 
@@ -190,3 +191,33 @@ def modifier_categorie(request, id: int, donnees: CategorieModifIn):
 def supprimer_categorie(request, id: int):
     services.supprimer_categorie(categorie_du_proprietaire(request, id))
     return 204, None
+
+
+# --- Tableau de bord du proprietaire (fiche 8.1) ---
+
+def _course_statistiques(request, uid):
+    from django.core.exceptions import PermissionDenied
+
+    course = get_object_or_404(Course, uid=uid)
+    if course.proprietaire_id != request.user.pk and not request.user.is_superuser:
+        raise PermissionDenied
+    return course
+
+
+@router.get("/courses/{uid}/statistiques", response=StatistiquesOut, auth=session)
+def statistiques_course(request, uid: str):
+    from .statistiques import statistiques
+
+    return statistiques(_course_statistiques(request, uid))
+
+
+@router.get("/courses/{uid}/statistiques.csv", auth=session)
+def statistiques_course_csv(request, uid: str):
+    from django.http import HttpResponse
+
+    from .statistiques import en_csv, statistiques
+
+    course = _course_statistiques(request, uid)
+    reponse = HttpResponse(en_csv(statistiques(course)), content_type="text/csv; charset=utf-8")
+    reponse["Content-Disposition"] = f'attachment; filename="statistiques-{course.uid}.csv"'
+    return reponse

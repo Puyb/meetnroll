@@ -259,3 +259,41 @@ class EligibiliteCategorieOut(Schema):
     epreuve: str
     eligible: bool
     raisons: list[RaisonOut]
+
+
+# --- Tableau de bord (fiche 8.1) : des nombres et des libelles de categories ---
+
+class VisibiliteOut(Schema):
+    publiques: int
+    privees: int
+
+
+class StatCategorieOut(Schema):
+    nom: str
+    epreuve: str
+    equipiers: int
+    equipes: int
+    places: int
+
+
+class StatSemaineOut(Schema):
+    semaine: datetime.date
+    annonces_equipiers: int
+    annonces_equipes: int
+    conversations: int
+    conclues: int
+
+
+class StatistiquesOut(Schema):
+    annonces_equipiers: VisibiliteOut
+    annonces_equipes: int
+    places_offertes: int
+    equipes_en_formation: int
+    conversations_ouvertes: int
+    conversations_avec_reponse: int
+    conversations_conclues: int
+    conversations_refusees: int
+    categories: list[StatCategorieOut]
+    statuts_equipiers: dict[str, int]
+    statuts_equipes: dict[str, int]
+    evolution: list[StatSemaineOut]

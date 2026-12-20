@@ -651,5 +651,36 @@
     "actif": "Vos informations sont transmises à {equipe} (lien valable jusqu'au {date}).",
     "revoquer": "Annuler la transmission",
     "consomme": "{equipe} a récupéré vos informations pour l'inscription."
+  },
+  "stats": {
+    "titre": "Statistiques",
+    "lien": "Statistiques",
+    "interdit": "Ces statistiques sont réservées au propriétaire de la course.",
+    "annonces_equipiers": "annonces d'équipiers actives",
+    "publiques_privees": "{publiques} publiques · {privees} privées",
+    "annonces_equipes": "annonces d'équipes actives",
+    "dont_formation": "dont {n} en formation",
+    "places": "places offertes",
+    "conversations": "conversations ouvertes",
+    "avec_reponse": "dont {n} avec une réponse",
+    "conclues": "conversations conclues",
+    "refusees": "{n} refusées",
+    "par_categorie": "Par catégorie",
+    "aide_categories": "Un équipier « sans préférence » compte dans chaque catégorie où il est éligible : les totaux ne s'additionnent pas.",
+    "categorie": "Catégorie",
+    "col_equipiers": "Équipiers",
+    "col_equipes": "Équipes",
+    "col_places": "Places",
+    "par_statut": "Annonces par statut",
+    "evolution": "Évolution par semaine",
+    "aucune_donnee": "Pas encore de données.",
+    "periode": "Semaines du {debut} au {fin}",
+    "csv": "Télécharger en CSV",
+    "serie": {
+      "equipiers": "Annonces d'équipiers",
+      "equipes": "Annonces d'équipes",
+      "conversations": "Conversations",
+      "conclues": "Conclues"
+    }
   }
 }

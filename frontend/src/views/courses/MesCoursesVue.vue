@@ -58,6 +58,9 @@ onMounted(async () => {
             <RouterLink :to="`/mes-courses/${course.uid}/categories`">
               {{ t('gestion.categories') }}
             </RouterLink>
+            <RouterLink :to="`/mes-courses/${course.uid}/statistiques`" data-test="statistiques">
+              {{ t('stats.lien') }}
+            </RouterLink>
             <RouterLink
               :to="{ path: '/mes-courses/nouvelle', query: { source: course.uid } }"
               data-test="dupliquer"
