@@ -4296,6 +4296,39 @@
           }
         ]
       }
+    },
+    "/api/v1/integration/prefill/equipe": {
+      "post": {
+        "operationId": "integration_api_prefill_equipe",
+        "summary": "Prefill Equipe",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PrefillEquipeOut"
+                }
+              }
+            }
+          }
+        },
+        "description": "Appele par le navigateur (lien d'enduroller apres inscription, fiche 7.3), sans cle.",
+        "tags": [
+          "integration"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JetonIn"
+              }
+            }
+          },
+          "required": true
+        }
+      }
     }
   },
   "components": {
@@ -7181,6 +7214,11 @@
             "title": "En Formation",
             "type": "boolean"
           },
+          "jeton_enduroller": {
+            "default": "",
+            "title": "Jeton Enduroller",
+            "type": "string"
+          },
           "profil_equipe_id": {
             "title": "Profil Equipe Id",
             "type": "integer"
@@ -9417,6 +9455,117 @@
           "email_invitation"
         ],
         "title": "CourseEndurollerIn",
+        "type": "object"
+      },
+      "CoursePrefillOut": {
+        "properties": {
+          "uid": {
+            "title": "Uid",
+            "type": "string"
+          },
+          "nom": {
+            "title": "Nom",
+            "type": "string"
+          },
+          "visible": {
+            "title": "Visible",
+            "type": "boolean"
+          },
+          "periode": {
+            "title": "Periode",
+            "type": "string"
+          }
+        },
+        "required": [
+          "uid",
+          "nom",
+          "visible",
+          "periode"
+        ],
+        "title": "CoursePrefillOut",
+        "type": "object"
+      },
+      "PrefillEquipeOut": {
+        "properties": {
+          "course": {
+            "$ref": "#/components/schemas/CoursePrefillOut"
+          },
+          "nom": {
+            "title": "Nom",
+            "type": "string"
+          },
+          "pays": {
+            "title": "Pays",
+            "type": "string"
+          },
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "categorie": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Categorie"
+          },
+          "places": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Places"
+          },
+          "composition_h": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Composition H"
+          },
+          "composition_f": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Composition F"
+          },
+          "profils_existants": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Profils Existants",
+            "type": "array"
+          }
+        },
+        "required": [
+          "course",
+          "nom",
+          "pays",
+          "email",
+          "categorie",
+          "places",
+          "composition_h",
+          "composition_f",
+          "profils_existants"
+        ],
+        "title": "PrefillEquipeOut",
         "type": "object"
       }
     },

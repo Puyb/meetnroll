@@ -226,6 +226,13 @@ export const routes: RouteRecordRaw[] = [
     },
   })),
   {
+    // Lien d'enduroller apres l'inscription d'une equipe (fiche 7.3)
+    path: '/integration/enduroller/equipe',
+    name: 'prefill-equipe',
+    component: () => import('@/views/integration/PrefillEquipeVue.vue'),
+    meta: { titre: 'prefill.titre' },
+  },
+  {
     // Lien « Ne plus recevoir ces e-mails » d'un digest (fiche 5.5), sans connexion.
     path: '/desinscription/:jeton',
     name: 'desinscription',

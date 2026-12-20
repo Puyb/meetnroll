@@ -88,8 +88,10 @@ describe('Lancer une equipe en formation', () => {
     expect(formulaire.find('[data-test="composition"]').exists()).toBe(false)
     await wrapper.find('#ep-nom').setValue('Les Nouvelles')
     await formulaire.trigger('submit')
-    await flushPromises()
-    await new Promise((resolve) => setTimeout(resolve, 50))
+    await vi.waitFor(
+      () => expect(routeur.currentRoute.value.fullPath).toBe('/moi/annonces?lancee=33'),
+      { timeout: 3000 },
+    )
     await flushPromises()
     const corps = appels.find((a) => a.cle.startsWith('POST'))?.corps as Record<string, unknown>
     expect(corps.nom).toBe('Les Nouvelles')

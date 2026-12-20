@@ -1454,6 +1454,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/integration/prefill/equipe": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Prefill Equipe
+         * @description Appele par le navigateur (lien d'enduroller apres inscription, fiche 7.3), sans cle.
+         */
+        post: operations["integration_api_prefill_equipe"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -2638,6 +2658,11 @@ export interface components {
              * @default false
              */
             en_formation: boolean;
+            /**
+             * Jeton Enduroller
+             * @default
+             */
+            jeton_enduroller: string;
             /** Profil Equipe Id */
             profil_equipe_id: number;
         };
@@ -3516,6 +3541,37 @@ export interface components {
              * @default []
              */
             categories: components["schemas"]["CategorieEndurollerIn"][];
+        };
+        /** CoursePrefillOut */
+        CoursePrefillOut: {
+            /** Uid */
+            uid: string;
+            /** Nom */
+            nom: string;
+            /** Visible */
+            visible: boolean;
+            /** Periode */
+            periode: string;
+        };
+        /** PrefillEquipeOut */
+        PrefillEquipeOut: {
+            course: components["schemas"]["CoursePrefillOut"];
+            /** Nom */
+            nom: string;
+            /** Pays */
+            pays: string;
+            /** Email */
+            email: string;
+            /** Categorie */
+            categorie: number | null;
+            /** Places */
+            places: number | null;
+            /** Composition H */
+            composition_h: number | null;
+            /** Composition F */
+            composition_f: number | null;
+            /** Profils Existants */
+            profils_existants: number[];
         };
     };
     responses: never;
@@ -5979,6 +6035,30 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CourseEndurollerOut"];
+                };
+            };
+        };
+    };
+    integration_api_prefill_equipe: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["JetonIn"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PrefillEquipeOut"];
                 };
             };
         };

@@ -621,5 +621,22 @@
     "existante": "Vous avez déjà une annonce d'équipe pour cette course.",
     "modifier_existante": "Modifier cette annonce",
     "non_active": "Seule une annonce active peut lancer une équipe."
+  },
+  "prefill": {
+    "titre": "Votre équipe sur Meet and Roll",
+    "intro": "Votre équipe est inscrite à {course} : il vous manque des équipiers ? Créez le profil de votre équipe et son annonce, déjà préremplis.",
+    "compte": "Créez d'abord votre compte (sans mot de passe, un code vous sera envoyé) ou connectez-vous : vous reviendrez ensuite sur cette page.",
+    "creer_compte": "Créer mon compte",
+    "se_connecter": "J'ai déjà un compte",
+    "reutiliser": "Profil d'équipe",
+    "profil_existant": "Réutiliser mon profil « {nom} »",
+    "nouveau_profil": "Créer un nouveau profil d'équipe",
+    "publier": "Publier l'annonce de mon équipe",
+    "jeton_invalide": "Ce lien n'est pas valide.",
+    "jeton_expire": "Ce lien a expiré. Vous pouvez publier votre annonce depuis la page de la course.",
+    "course_introuvable": "Cette course n'existe pas sur Meet and Roll.",
+    "accueil": "Voir les courses",
+    "course_fermee": "Les inscriptions de {course} sont closes sur Meet and Roll.",
+    "voir_course": "Voir la course"
   }
 }

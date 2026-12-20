@@ -251,6 +251,7 @@ class AnnonceEquipeIn(AnnonceIn):
 
 
 class AnnonceEquipeCreationIn(AnnonceEquipeIn):
+    jeton_enduroller: str = ""  # lien d'enduroller apres inscription (fiche 7.3)
     profil_equipe_id: int
 
 

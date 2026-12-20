@@ -35,3 +35,26 @@ class CourseEndurollerOut(Schema):
     url: str
     statut: str  # invitation_envoyee, proprietaire_existant ou mise_a_jour
     categories_orphelines: list[str]
+
+
+class JetonIn(Schema):
+    jeton: str
+
+
+class CoursePrefillOut(Schema):
+    uid: str
+    nom: str
+    visible: bool
+    periode: str
+
+
+class PrefillEquipeOut(Schema):
+    course: CoursePrefillOut
+    nom: str
+    pays: str
+    email: str
+    categorie: int | None
+    places: int | None
+    composition_h: int | None
+    composition_f: int | None
+    profils_existants: list[int]

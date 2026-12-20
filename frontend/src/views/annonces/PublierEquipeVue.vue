@@ -73,6 +73,7 @@ async function publier() {
         ...(corpsAnnonce(formulaire.value, 'equipe') as CorpsEquipe),
         profil_equipe_id: equipeId.value,
         turnstile_token: turnstile.value,
+        jeton_enduroller: '',
       },
     })
     widget.value?.reinitialiser()

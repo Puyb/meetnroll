@@ -11,7 +11,7 @@ from ninja import Router
 from ninja.security import HttpBearer
 
 from .actif import integration_active
-from .schemas import CourseEndurollerIn, CourseEndurollerOut
+from .schemas import CourseEndurollerIn, CourseEndurollerOut, JetonIn, PrefillEquipeOut
 
 
 class ErreurIntegration(Exception):
@@ -75,3 +75,21 @@ def synchroniser_course(request, enduroller_key: str, donnees: CourseEndurollerI
     except ValidationError as erreur:
         raise ErreurIntegration("validation", erreur.message_dict, 400) from erreur
     return (201 if creee else 200), corps
+
+
+@router.post("/integration/prefill/equipe", response=PrefillEquipeOut, auth=None)
+def prefill_equipe(request, donnees: JetonIn):
+    """Appele par le navigateur (lien d'enduroller apres inscription, fiche 7.3), sans cle."""
+    from courses.models import Course
+
+    from .prefill import lire
+    from .signature import JetonInvalide
+
+    if not integration_active():
+        raise Http404
+    try:
+        return lire(donnees.jeton, request.user)
+    except JetonInvalide as erreur:
+        raise ErreurIntegration(erreur.code, "", 400) from erreur
+    except Course.DoesNotExist as erreur:
+        raise ErreurIntegration("course_introuvable", "", 404) from erreur

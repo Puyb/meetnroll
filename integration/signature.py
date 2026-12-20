@@ -21,6 +21,12 @@ DUREES = {
 class JetonInvalide(Exception):
     """Jeton altere, expire, d'un autre usage ou d'une version inconnue."""
 
+    code = "jeton_invalide"
+
+
+class JetonExpire(JetonInvalide):
+    code = "jeton_expire"
+
 
 def _sel(usage):
     if usage not in DUREES:
@@ -41,6 +47,8 @@ def verifier(usage: str, jeton: str, secret: str | None = None,
             jeton, key=secret or settings.INTEGRATION_SECRET,
             fallback_keys=settings.INTEGRATION_SECRET_ANCIENS if anciens is None else anciens,
             salt=_sel(usage), max_age=DUREES[usage])
+    except signing.SignatureExpired as erreur:
+        raise JetonExpire(str(erreur)) from erreur
     except signing.BadSignature as erreur:
         raise JetonInvalide(str(erreur)) from erreur
     if not isinstance(donnees, dict) or donnees.get("v") != VERSION:

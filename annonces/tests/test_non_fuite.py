@@ -36,7 +36,10 @@ ENDPOINTS_PUBLICS = [
 ]
 
 # Schemas de sortie autorises a porter des donnees du proprietaire.
-SCHEMAS_OPENAPI_PROPRIETAIRE = {"MoiOut"}
+# MoiOut : l'adresse du compte connecte. PrefillEquipeOut (fiche 7.3) : l'e-mail du gerant que
+# le lien signe d'enduroller contient deja (signe, pas chiffre), renvoye au porteur du lien pour
+# preremplir son inscription.
+SCHEMAS_OPENAPI_PROPRIETAIRE = {"MoiOut", "PrefillEquipeOut"}
 
 
 def cles_et_valeurs(objet, cles=None, valeurs=None):

@@ -282,8 +282,13 @@ def preremplissage_equipe(request, uid: str, profil: int):
 def creer_annonce_equipe(request, uid: str, donnees: AnnonceEquipeCreationIn):
     course = _course_visible(uid)
     turnstile.exiger(request, donnees.turnstile_token)
+    champs = _champs(donnees, "jeton_enduroller")
+    if donnees.jeton_enduroller:
+        from integration.prefill import equipe_enduroller
+
+        champs["enduroller_equipe"] = equipe_enduroller(donnees.jeton_enduroller, course)
     with erreurs_en_422():
-        annonce = services.creer_annonce_equipe(request.user, course, **_champs(donnees))
+        annonce = services.creer_annonce_equipe(request.user, course, **champs)
     return 201, _avec_relations(AnnonceEquipe, annonce.pk)
 
 

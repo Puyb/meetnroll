@@ -621,5 +621,22 @@
     "existante": "You already have a team listing for this race.",
     "modifier_existante": "Edit this listing",
     "non_active": "Only an active listing can start a team."
+  },
+  "prefill": {
+    "titre": "Your team on Meet and Roll",
+    "intro": "Your team is registered for {course}: missing teammates? Create your team profile and its listing, already prefilled.",
+    "compte": "First create your account (no password, a code will be sent to you) or log in: you will then come back to this page.",
+    "creer_compte": "Create my account",
+    "se_connecter": "I already have an account",
+    "reutiliser": "Team profile",
+    "profil_existant": "Reuse my profile “{nom}”",
+    "nouveau_profil": "Create a new team profile",
+    "publier": "Publish my team's listing",
+    "jeton_invalide": "This link is not valid.",
+    "jeton_expire": "This link has expired. You can publish your listing from the race page.",
+    "course_introuvable": "This race does not exist on Meet and Roll.",
+    "accueil": "See the races",
+    "course_fermee": "Registrations for {course} are closed on Meet and Roll.",
+    "voir_course": "See the race"
   }
 }
