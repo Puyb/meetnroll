@@ -12,6 +12,11 @@ class MailLog(models.Model):
         ENVOYE = "envoye", _("Envoyé")
         ERREUR = "erreur", _("Erreur")
         BOUNCE = "bounce", _("Bounce")
+        SUPPRIME = "supprime", _("Non envoyé (adresse suspendue)")
+
+    class TypeBounce(models.TextChoices):
+        DEFINITIF = "definitif", _("Définitif")
+        TEMPORAIRE = "temporaire", _("Temporaire")
 
     destinataire = models.EmailField(_("destinataire"))
     utilisateur = models.ForeignKey(
@@ -28,6 +33,9 @@ class MailLog(models.Model):
     cree_le = models.DateTimeField(_("créé le"), auto_now_add=True)
     envoye_le = models.DateTimeField(_("envoyé le"), null=True, blank=True)
     bounce_le = models.DateTimeField(_("bounce le"), null=True, blank=True)
+    bounce_type = models.CharField(_("type de bounce"), max_length=10,
+                                   choices=TypeBounce.choices, blank=True)
+    bounce_diagnostic = models.CharField(_("diagnostic"), max_length=500, blank=True)
 
     class Meta:
         verbose_name = _("e-mail envoyé")
@@ -37,3 +45,36 @@ class MailLog(models.Model):
 
     def __str__(self):
         return f"{self.type} → {self.destinataire}"
+
+
+class AdresseSuspendue(models.Model):
+    """Adresse vers laquelle plus rien ne part, sauf l'authentification (fiche 3.5)."""
+
+    class Raison(models.TextChoices):
+        BOUNCE_DEFINITIF = "bounce_definitif", _("Bounce définitif")
+        BOUNCES_TEMPORAIRES = "bounces_temporaires_repetes", _("Bounces temporaires répétés")
+
+    email = models.CharField(_("adresse (normalisée)"), max_length=320, unique=True)
+    raison = models.CharField(_("raison"), max_length=30, choices=Raison.choices)
+    depuis = models.DateTimeField(_("depuis"), auto_now_add=True)
+    nb_bounces = models.PositiveIntegerField(default=0)
+    dernier_diagnostic = models.CharField(max_length=500, blank=True)
+
+    class Meta:
+        verbose_name = _("adresse suspendue")
+        verbose_name_plural = _("adresses suspendues")
+
+    def __str__(self):
+        return self.email
+
+    @classmethod
+    def est_suspendue(cls, adresse) -> bool:
+        from comptes.emails import normaliser_email
+
+        return cls.objects.filter(email=normaliser_email(adresse)).exists()
+
+    @classmethod
+    def lever(cls, adresse):
+        from comptes.emails import normaliser_email
+
+        cls.objects.filter(email=normaliser_email(adresse)).delete()

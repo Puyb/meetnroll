@@ -42,6 +42,43 @@ export interface paths {
         patch: operations["comptes_api_modifier_moi"];
         trace?: never;
     };
+    "/api/v1/moi/email/reactiver": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Reactiver Adresse
+         * @description Adresse suspendue apres des bounces (fiche 3.5) : envoie un code de verification.
+         */
+        post: operations["comptes_api_reactiver_adresse"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/moi/email/reactiver/confirmer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Confirmer Reactivation */
+        post: operations["comptes_api_confirmer_reactivation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/courses": {
         parameters: {
             query?: never;
@@ -1102,6 +1139,11 @@ export interface components {
             langue: string;
             /** Est Admin */
             est_admin: boolean;
+            /**
+             * Email Suspendu
+             * @default false
+             */
+            email_suspendu: boolean;
         };
         /** MoiIn */
         MoiIn: {
@@ -1110,6 +1152,16 @@ export interface components {
              * @enum {string}
              */
             langue: "fr" | "en";
+        };
+        /** OkOut */
+        OkOut: {
+            /** Ok */
+            ok: boolean;
+        };
+        /** CodeIn */
+        CodeIn: {
+            /** Code */
+            code: string;
         };
         /** CourseCarteOut */
         CourseCarteOut: {
@@ -2427,11 +2479,6 @@ export interface components {
             /** Ok */
             ok: boolean;
         };
-        /** CodeIn */
-        CodeIn: {
-            /** Code */
-            code: string;
-        };
         /** AutrePartieResume */
         AutrePartieResume: {
             /** Nom */
@@ -2727,6 +2774,59 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MoiOut"];
+                };
+            };
+        };
+    };
+    comptes_api_reactiver_adresse: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OkOut"];
+                };
+            };
+        };
+    };
+    comptes_api_confirmer_reactivation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CodeIn"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OkOut"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OkOut"];
                 };
             };
         };

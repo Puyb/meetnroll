@@ -91,6 +91,81 @@
         ]
       }
     },
+    "/api/v1/moi/email/reactiver": {
+      "post": {
+        "operationId": "comptes_api_reactiver_adresse",
+        "summary": "Reactiver Adresse",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkOut"
+                }
+              }
+            }
+          }
+        },
+        "description": "Adresse suspendue apres des bounces (fiche 3.5) : envoie un code de verification.",
+        "tags": [
+          "comptes"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/moi/email/reactiver/confirmer": {
+      "post": {
+        "operationId": "comptes_api_confirmer_reactivation",
+        "summary": "Confirmer Reactivation",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "comptes"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CodeIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
     "/api/v1/courses": {
       "get": {
         "operationId": "courses_api_liste_courses",
@@ -3427,6 +3502,11 @@
           "est_admin": {
             "title": "Est Admin",
             "type": "boolean"
+          },
+          "email_suspendu": {
+            "default": false,
+            "title": "Email Suspendu",
+            "type": "boolean"
           }
         },
         "required": [
@@ -3454,6 +3534,32 @@
           "langue"
         ],
         "title": "MoiIn",
+        "type": "object"
+      },
+      "OkOut": {
+        "properties": {
+          "ok": {
+            "title": "Ok",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "title": "OkOut",
+        "type": "object"
+      },
+      "CodeIn": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "title": "CodeIn",
         "type": "object"
       },
       "CourseCarteOut": {
@@ -6750,19 +6856,6 @@
           "ok"
         ],
         "title": "CodeOut",
-        "type": "object"
-      },
-      "CodeIn": {
-        "properties": {
-          "code": {
-            "title": "Code",
-            "type": "string"
-          }
-        },
-        "required": [
-          "code"
-        ],
-        "title": "CodeIn",
         "type": "object"
       },
       "AutrePartieResume": {

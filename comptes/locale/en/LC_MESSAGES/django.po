@@ -54,3 +54,12 @@ msgstr "user"
 
 msgid "utilisateurs"
 msgstr "users"
+
+msgid "Votre code pour réactiver vos e-mails Meet and Roll"
+msgstr "Your code to reactivate your Meet and Roll emails"
+
+msgid "Voici votre code :"
+msgstr "Here is your code:"
+
+msgid "Saisissez-le sur Meet and Roll : nous recommencerons à vous envoyer les notifications."
+msgstr "Enter it on Meet and Roll: we will start sending you notifications again."

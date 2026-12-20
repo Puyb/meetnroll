@@ -466,5 +466,10 @@
       "corps_vide": "Écrivez un message.",
       "impossible": "Action impossible."
     }
+  },
+  "adresse_suspendue": {
+    "texte": "Nous n'arrivons plus à vous envoyer d'e-mails : votre adresse est refusée par votre fournisseur. Vous ne recevez plus les notifications.",
+    "bouton": "Mon adresse fonctionne de nouveau",
+    "code": "Code reçu par e-mail"
   }
 }

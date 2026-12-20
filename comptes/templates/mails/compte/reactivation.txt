@@ -1,0 +1,5 @@
+{% extends "mails/base.txt" %}{% load i18n %}{% block contenu %}{% translate "Voici votre code :" %}
+
+    {{ code }}
+
+{% translate "Saisissez-le sur Meet and Roll : nous recommencerons à vous envoyer les notifications." %}{% endblock %}

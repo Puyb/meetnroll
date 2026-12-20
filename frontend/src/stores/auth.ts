@@ -10,6 +10,8 @@ export interface Moi {
   email_verifie: boolean
   langue: string
   est_admin: boolean
+  /** Adresse suspendue apres des bounces (fiche 3.5). */
+  email_suspendu?: boolean
 }
 
 /**

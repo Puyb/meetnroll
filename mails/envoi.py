@@ -25,6 +25,15 @@ logger = logging.getLogger(__name__)
 CANAL = "mail"
 
 
+# E-mails demandes par l'utilisateur pour prouver son adresse : partent meme si elle est
+# suspendue (c'est la seule facon d'en sortir).
+TYPES_AUTHENTIFICATION = {"compte", "reactivation_adresse"}
+
+
+def adresse_bounce(maillog_id) -> str:
+    return f"bounce+{maillog_id}@{settings.REPLY_DOMAIN}"
+
+
 def nouveau_message_id():
     return f"{uuid.uuid4().hex}@{settings.SITE_DOMAIN}"
 
@@ -59,13 +68,19 @@ def envoyer(*, destinataire: str, sujet: str, gabarit: str, contexte: dict, type
         sujet = sujet_gabarit
     sujet = " ".join(str(sujet).split())  # jamais de retour a la ligne dans un sujet
 
+    from .models import AdresseSuspendue
+
+    suspendue = type not in TYPES_AUTHENTIFICATION and AdresseSuspendue.est_suspendue(destinataire)
     maillog = MailLog.objects.create(
         destinataire=destinataire,
         utilisateur=utilisateur,
         type=type,
         sujet=sujet[:255],
         message_id=message_id or nouveau_message_id(),
+        statut=MailLog.Statut.SUPPRIME if suspendue else MailLog.Statut.EN_ATTENTE,
     )
+    if suspendue:
+        return maillog  # adresse en echec durable (fiche 3.5) : rien ne part
     entetes = dict(entetes or {})
     if automatique:
         entetes.setdefault("Auto-Submitted", "auto-generated")
@@ -80,7 +95,8 @@ def envoyer(*, destinataire: str, sujet: str, gabarit: str, contexte: dict, type
         "reply_to": list(reply_to or []),
         "entetes": entetes,
         "message_id": maillog.message_id,
-        "enveloppe": enveloppe,
+        # VERP (fiche 3.5) : un bounce revient a bounce+<id du MailLog>, ce qui le rattache.
+        "enveloppe": enveloppe or adresse_bounce(maillog.pk),
     }
     transaction.on_commit(lambda: _publier(message))
     return maillog

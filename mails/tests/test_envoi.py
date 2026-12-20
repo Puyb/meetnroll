@@ -107,8 +107,11 @@ class EnvoyerTests(TestCase):
         self.assertEqual(brut["Auto-Submitted"], "auto-generated")
 
     def test_enveloppe_par_defaut(self):
-        self.envoyer()
-        self.assertEqual(mail.outbox[0].from_email, "notifications@meet.example")
+        # VERP (fiche 3.5) : l'enveloppe rattache un eventuel bounce a son MailLog.
+        from django.conf import settings
+        maillog = self.envoyer()
+        self.assertEqual(mail.outbox[0].from_email,
+                         f"bounce+{maillog.pk}@{settings.REPLY_DOMAIN}")
         self.assertEqual(
             mail.outbox[0].message()["From"], "Meet and Roll <notifications@meet.example>"
         )

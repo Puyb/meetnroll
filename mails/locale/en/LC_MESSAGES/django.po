@@ -28,3 +28,39 @@ msgstr "Error"
 
 msgid "Bounce"
 msgstr "Bounce"
+
+msgid "Non envoyé (adresse suspendue)"
+msgstr "Not sent (address suspended)"
+
+msgid "Définitif"
+msgstr "Permanent"
+
+msgid "Temporaire"
+msgstr "Temporary"
+
+msgid "type de bounce"
+msgstr "bounce type"
+
+msgid "diagnostic"
+msgstr "diagnostic"
+
+msgid "Bounce définitif"
+msgstr "Permanent bounce"
+
+msgid "Bounces temporaires répétés"
+msgstr "Repeated temporary bounces"
+
+msgid "adresse (normalisée)"
+msgstr "address (normalised)"
+
+msgid "raison"
+msgstr "reason"
+
+msgid "depuis"
+msgstr "since"
+
+msgid "adresse suspendue"
+msgstr "suspended address"
+
+msgid "adresses suspendues"
+msgstr "suspended addresses"

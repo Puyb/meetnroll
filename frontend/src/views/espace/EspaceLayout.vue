@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import BandeauAdresseSuspendue from '@/components/BandeauAdresseSuspendue.vue'
 
 /**
  * « Mon espace » (fiche 2.7) : navigation laterale, onglets sur mobile. Entrees des taches
@@ -23,6 +24,7 @@ const entrees = computed(() => [
       <RouterLink v-for="e in entrees" :key="e.to" :to="e.to">{{ e.libelle }}</RouterLink>
     </nav>
     <div class="mnr-contenu-espace">
+      <BandeauAdresseSuspendue />
       <RouterView />
     </div>
   </div>

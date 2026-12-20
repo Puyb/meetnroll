@@ -1,8 +1,10 @@
 from ninja import Router
 
+from mails.models import AdresseSuspendue
 from meetnroll.api_outils import session
 
-from .schemas import MoiIn, MoiOut, SanteOut
+from . import reactivation
+from .schemas import CodeIn, MoiIn, MoiOut, OkOut, SanteOut
 from .verification import email_verifie
 
 router = Router(tags=["comptes"])
@@ -20,6 +22,7 @@ def _moi(user):
         "email_verifie": email_verifie(user),
         "langue": user.langue,
         "est_admin": user.is_superuser,
+        "email_suspendu": AdresseSuspendue.est_suspendue(user.email),
     }
 
 
@@ -34,3 +37,16 @@ def modifier_moi(request, donnees: MoiIn):
     request.user.langue = donnees.langue
     request.user.save(update_fields=["langue"])
     return _moi(request.user)
+
+
+@router.post("/moi/email/reactiver", response=OkOut, auth=session)
+def reactiver_adresse(request):
+    """Adresse suspendue apres des bounces (fiche 3.5) : envoie un code de verification."""
+    reactivation.envoyer_code(request)
+    return {"ok": True}
+
+
+@router.post("/moi/email/reactiver/confirmer", response={200: OkOut, 400: OkOut}, auth=session)
+def confirmer_reactivation(request, donnees: CodeIn):
+    ok = reactivation.confirmer(request, donnees.code)
+    return (200 if ok else 400), {"ok": ok}

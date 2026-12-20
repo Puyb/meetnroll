@@ -15,7 +15,16 @@ class MoiOut(Schema):
     email_verifie: bool
     langue: str
     est_admin: bool
+    email_suspendu: bool = False
 
 
 class MoiIn(Schema):
     langue: Literal["fr", "en"]
+
+
+class CodeIn(Schema):
+    code: str
+
+
+class OkOut(Schema):
+    ok: bool
