@@ -53,7 +53,11 @@ class FichesApiTests(TestCase):
         donnees = self.get(f"/annonces-equipiers/{privee.pk}").json()
         self.assertTrue(donnees["est_auteur"])
         self.assertFalse(donnees["listee"])
-        # Participant a une conversation : branche par la fiche 3.1.
+        from messagerie.factories import ConversationFactory
+        conversation = ConversationFactory(course=self.course, profil_equipier=privee.profil,
+                                           annonce_equipier=privee)
+        self.client.force_login(conversation.profil_equipe.responsable)
+        self.assertEqual(self.get(f"/annonces-equipiers/{privee.pk}").status_code, 200)
 
     def test_inconnue(self):
         self.assertEqual(self.get("/annonces-equipiers/999999").status_code, 404)

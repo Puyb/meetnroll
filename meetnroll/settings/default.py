@@ -98,6 +98,9 @@ LANGUES_PROPOSEES = [
     "ar", "ca", "cs", "da", "el", "eu", "fi", "hr", "hu", "ja", "ko", "lb", "no", "pl",
     "ro", "ru", "sk", "sl", "sr", "sv", "tr", "uk", "zh",
 ]
+# Messagerie (fiche 3.1)
+MESSAGE_LONGUEUR_MAX = 10_000
+
 # Taches planifiees des annonces (fiche 2.8)
 RAPPEL_ACTUALITE_JOURS = 21
 RAPPELS_AVANT_DESACTIVATION = 2

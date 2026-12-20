@@ -3,6 +3,7 @@ ses endpoints a ENDPOINTS_PUBLICS."""
 import importlib
 import json
 
+from django.contrib.auth.models import AnonymousUser
 from django.test import TestCase
 from ninja import ModelSchema
 
@@ -175,10 +176,14 @@ class AccesTests(Donnees):
         tiers = UserFactory(verifie=True)
         self.assertTrue(peut_voir_annonce(privee.profil.user, privee))  # auteur
         self.assertFalse(peut_voir_annonce(tiers, privee))  # tiers
-        self.assertFalse(peut_voir_annonce(UserFactory.build(), privee))  # anonyme
+        self.assertFalse(peut_voir_annonce(AnonymousUser(), privee))  # anonyme
         self.assertTrue(peut_voir_annonce(tiers, self.annonce_equipier))  # listable
         self.assertTrue(peut_voir_annonce(tiers, self.annonce_equipe))
-        # Conversation : cas branche par la fiche 3.1 (messagerie).
+        # Participant a une conversation (fiche 3.1) : il lit l'annonce privee.
+        from messagerie.factories import ConversationFactory
+        conversation = ConversationFactory(course=privee.course, profil_equipier=privee.profil,
+                                           annonce_equipier=privee)
+        self.assertTrue(peut_voir_annonce(conversation.profil_equipe.responsable, privee))
 
     def test_annonce_non_listable_invisible_meme_publique(self):
         self.annonce_equipier.statut = "desactivee"

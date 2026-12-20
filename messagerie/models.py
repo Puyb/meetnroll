@@ -1,1 +1,214 @@
-# Modeles definis par les taches du lot correspondant (voir docs/taches/README.md).
+"""Messagerie relayee : conversations entre un profil d'equipe et un profil d'equipier pour une
+course, avec double acceptation (fiche 3.1). Le corps des messages n'est jamais montre dans
+l'admin Django."""
+import secrets
+
+from django.conf import settings
+from django.core.exceptions import ValidationError
+from django.db import models
+from django.db.models import Q
+from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
+
+
+class Sens(models.TextChoices):
+    EQUIPE_VERS_EQUIPIER = "equipe_vers_equipier", _("Proposition d'une équipe")
+    EQUIPIER_VERS_EQUIPE = "equipier_vers_equipe", _("Candidature d'un équipier")
+
+
+class Role(models.TextChoices):
+    EQUIPE = "equipe", _("Équipe")
+    EQUIPIER = "equipier", _("Équipier")
+
+
+class StatutConversation(models.TextChoices):
+    OUVERTE = "ouverte", _("Ouverte")
+    CONCLUE = "conclue", _("Conclue")
+    REFUSEE = "refusee", _("Refusée")
+
+
+class Source(models.TextChoices):
+    WEB = "web", _("Site")
+    EMAIL = "email", _("E-mail")
+
+
+def nouveau_jeton():
+    return secrets.token_hex(16)  # 128 bits (§4.7)
+
+
+class ConversationQuerySet(models.QuerySet):
+    def de(self, user):
+        return self.filter(participants__user=user)
+
+    def entre(self, user, annonce):
+        """Conversations entre un profil de ``user`` et le profil d'une annonce, sur sa course
+        (droit de lire une annonce privee, fiche 2.3 bis)."""
+        from annonces.models import AnnonceEquipier
+
+        if isinstance(annonce, AnnonceEquipier):
+            filtre = Q(profil_equipier_id=annonce.profil_id, profil_equipe__responsable=user)
+        else:
+            filtre = Q(profil_equipe_id=annonce.profil_id, profil_equipier__user=user)
+        return self.filter(filtre, course_id=annonce.course_id)
+
+
+class Conversation(models.Model):
+    course = models.ForeignKey("courses.Course", on_delete=models.CASCADE,
+                               related_name="conversations")
+    profil_equipe = models.ForeignKey("annonces.ProfilEquipe", on_delete=models.SET_NULL,
+                                      null=True, related_name="conversations")
+    profil_equipier = models.ForeignKey("annonces.ProfilEquipier", on_delete=models.SET_NULL,
+                                        null=True, related_name="conversations")
+    annonce_equipe = models.ForeignKey("annonces.AnnonceEquipe", on_delete=models.SET_NULL,
+                                       null=True, blank=True, related_name="conversations")
+    annonce_equipier = models.ForeignKey("annonces.AnnonceEquipier", on_delete=models.SET_NULL,
+                                         null=True, blank=True, related_name="conversations")
+    initiateur = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL,
+                                   null=True, related_name="conversations_initiees")
+    sens_initial = models.CharField(max_length=20, choices=Sens.choices)
+    creee_le = models.DateTimeField(auto_now_add=True)
+    dernier_message_le = models.DateTimeField(default=timezone.now, db_index=True)
+    statut = models.CharField(max_length=10, choices=StatutConversation.choices,
+                              default=StatutConversation.OUVERTE, db_index=True)
+    acceptee_equipe_le = models.DateTimeField(null=True, blank=True)
+    acceptee_equipier_le = models.DateTimeField(null=True, blank=True)
+    conclue_le = models.DateTimeField(null=True, blank=True)
+    refusee_le = models.DateTimeField(null=True, blank=True)
+    refusee_par = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL,
+                                    null=True, blank=True, related_name="+")
+
+    objects = ConversationQuerySet.as_manager()
+
+    class Meta:
+        verbose_name = _("conversation")
+        verbose_name_plural = _("conversations")
+        ordering = ["-dernier_message_le"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["course", "profil_equipe", "profil_equipier"],
+                condition=Q(profil_equipe__isnull=False, profil_equipier__isnull=False),
+                name="conversation_unique_par_paire_et_course",
+            ),
+            models.CheckConstraint(
+                condition=(
+                    ~Q(statut=StatutConversation.CONCLUE)
+                    | Q(conclue_le__isnull=False, acceptee_equipe_le__isnull=False,
+                        acceptee_equipier_le__isnull=False)
+                ) & (
+                    Q(statut=StatutConversation.CONCLUE) | Q(conclue_le__isnull=True)
+                ),
+                name="conversation_conclue_coherente",
+            ),
+            models.CheckConstraint(
+                condition=(Q(statut=StatutConversation.REFUSEE) & Q(refusee_le__isnull=False))
+                | (~Q(statut=StatutConversation.REFUSEE) & Q(refusee_le__isnull=True)),
+                name="conversation_refusee_coherente",
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.profil_equipe} ↔ {self.profil_equipier} ({self.course})"
+
+    def clean(self):
+        super().clean()
+        for annonce in (self.annonce_equipe, self.annonce_equipier):
+            if annonce is not None and annonce.course_id != self.course_id:
+                raise ValidationError(_("L'annonce doit être celle de la course."))
+
+    def participant(self, user):
+        return self.participants.filter(user=user).first()
+
+    def autre_participant(self, user):
+        return self.participants.exclude(user=user).first()
+
+
+class ParticipantConversation(models.Model):
+    conversation = models.ForeignKey(Conversation, on_delete=models.CASCADE,
+                                     related_name="participants")
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
+                             related_name="participations")
+    role = models.CharField(max_length=10, choices=Role.choices)
+    jeton_reponse = models.CharField(max_length=32, unique=True, default=nouveau_jeton)
+    jeton_revoque_le = models.DateTimeField(null=True, blank=True)
+    lu_jusqua = models.DateTimeField(null=True, blank=True)
+    archivee = models.BooleanField(default=False)
+    notifie_jusqua = models.DateTimeField(null=True, blank=True)
+    derniere_notification_le = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        verbose_name = _("participant")
+        constraints = [
+            models.UniqueConstraint(fields=["conversation", "role"],
+                                    name="participant_unique_par_role"),
+        ]
+
+    def __str__(self):
+        return f"{self.user} ({self.role})"
+
+    def revoquer_jeton(self):
+        """Invalide l'adresse de reponse actuelle (bannissement, fuite) et en cree une autre."""
+        self.jeton_revoque_le = timezone.now()
+        self.jeton_reponse = nouveau_jeton()
+        self.save(update_fields=["jeton_revoque_le", "jeton_reponse"])
+
+    @property
+    def adresse_reponse(self):
+        return f"r+{self.jeton_reponse}@{settings.REPLY_DOMAIN}"
+
+
+class Message(models.Model):
+    conversation = models.ForeignKey(Conversation, on_delete=models.CASCADE,
+                                     related_name="messages")
+    auteur = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True,
+                               related_name="messages")
+    role_auteur = models.CharField(max_length=10, choices=Role.choices)
+    corps = models.TextField()
+    source = models.CharField(max_length=5, choices=Source.choices, default=Source.WEB)
+    piece_jointe_ignoree = models.BooleanField(default=False)
+    message_id_entrant = models.CharField(max_length=998, null=True, blank=True, unique=True)
+    cree_le = models.DateTimeField(auto_now_add=True, db_index=True)
+
+    class Meta:
+        verbose_name = _("message")
+        ordering = ["cree_le", "pk"]
+
+
+class MessageEnAttente(models.Model):
+    """Premier message d'un compte dont l'e-mail n'est pas encore verifie (fiche 2.9)."""
+
+    expediteur = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
+                                   related_name="messages_en_attente")
+    course = models.ForeignKey("courses.Course", on_delete=models.CASCADE, related_name="+")
+    profil_equipe = models.ForeignKey("annonces.ProfilEquipe", on_delete=models.CASCADE,
+                                      related_name="+")
+    profil_equipier = models.ForeignKey("annonces.ProfilEquipier", on_delete=models.CASCADE,
+                                        related_name="+")
+    sens = models.CharField(max_length=20, choices=Sens.choices)
+    corps = models.TextField()
+    cree_le = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = _("message en attente")
+        verbose_name_plural = _("messages en attente")
+
+
+class Blocage(models.Model):
+    """Porte sur le compte : bloquer un responsable bloque tous ses profils (§9.1)."""
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
+                             related_name="blocages")
+    bloque = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
+                               related_name="bloque_par")
+    cree_le = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = _("blocage")
+        constraints = [
+            models.UniqueConstraint(fields=["user", "bloque"], name="blocage_unique"),
+            models.CheckConstraint(condition=~Q(user=models.F("bloque")),
+                                   name="blocage_pas_soi_meme"),
+        ]
+
+    @classmethod
+    def entre(cls, a, b) -> bool:
+        return cls.objects.filter(Q(user=a, bloque=b) | Q(user=b, bloque=a)).exists()

@@ -1,0 +1,2 @@
+{% extends "mails/base.html" %}{% load i18n %}{% block contenu %}<p>{% blocktranslate with course=course.nom %}Votre adresse e-mail est confirmée, mais le message que vous aviez écrit pour {{ course }} n'a pas pu être envoyé : le contact n'est plus possible (inscriptions closes ou annonce retirée, par exemple).{% endblocktranslate %}</p>
+<p><a href="{{ lien_course }}">{% translate "Voir la course" %}</a></p>{% endblock %}

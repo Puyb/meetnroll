@@ -1,5 +1,4 @@
 """Droit de lire une annonce (fiche 2.3 bis). Refus : l'API repond 404, jamais 403."""
-from django.apps import apps
 
 
 def est_auteur(user, annonce) -> bool:
@@ -8,11 +7,9 @@ def est_auteur(user, annonce) -> bool:
 
 def _conversation_existe(user, annonce) -> bool:
     """Une conversation relie un profil de ``user`` et le profil de l'annonce sur cette course
-    (fiche 3.1). Faux tant que la messagerie n'existe pas."""
-    try:
-        Conversation = apps.get_model("messagerie", "Conversation")
-    except LookupError:
-        return False
+    (fiche 3.1), quel que soit son statut."""
+    from messagerie.models import Conversation
+
     return Conversation.objects.entre(user, annonce).exists()
 
 

@@ -1,0 +1,66 @@
+# Traductions anglaises de l'app messagerie.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Proposition d'une équipe"
+msgstr "Offer from a team"
+
+msgid "Candidature d'un équipier"
+msgstr "Application from a skater"
+
+msgid "Équipe"
+msgstr "Team"
+
+msgid "Équipier"
+msgstr "Skater"
+
+msgid "Ouverte"
+msgstr "Open"
+
+msgid "Conclue"
+msgstr "Concluded"
+
+msgid "Refusée"
+msgstr "Declined"
+
+msgid "Site"
+msgstr "Website"
+
+msgid "E-mail"
+msgstr "Email"
+
+msgid "conversation"
+msgstr "conversation"
+
+msgid "conversations"
+msgstr "conversations"
+
+msgid "L'annonce doit être celle de la course."
+msgstr "The listing must belong to the race."
+
+msgid "participant"
+msgstr "participant"
+
+msgid "message"
+msgstr "message"
+
+msgid "message en attente"
+msgstr "pending message"
+
+msgid "messages en attente"
+msgstr "pending messages"
+
+msgid "blocage"
+msgstr "block"
+
+msgid "Votre message n'a pas pu être envoyé"
+msgstr "Your message could not be sent"
+
+msgid "Votre adresse e-mail est confirmée, mais le message que vous aviez écrit pour %(course)s n'a pas pu être envoyé : le contact n'est plus possible (inscriptions closes ou annonce retirée, par exemple)."
+msgstr "Your email address is confirmed, but the message you wrote for %(course)s could not be sent: contact is no longer possible (registrations closed or listing withdrawn, for example)."
+
+msgid "Voir la course"
+msgstr "View the race"
