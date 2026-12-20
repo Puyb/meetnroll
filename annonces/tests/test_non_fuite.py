@@ -25,6 +25,9 @@ ENDPOINTS_PUBLICS = [
     ("get", "/api/v1/referentiels", None),
     ("get", "/api/v1/courses", None),
     ("get", "/api/v1/courses/{uid}", None),
+    ("get", "/api/v1/courses/{uid}/annonces-equipiers", None),
+    ("get", "/api/v1/courses/{uid}/annonces-equipes", None),
+    ("get", "/api/v1/courses/{uid}/annonces-equipiers?q=equipier", None),
     ("post", "/api/v1/courses/{uid}/eligibilite",
      {"date_naissance": "1990-01-01", "sexe": "F", "patins": "quad"}),
 ]

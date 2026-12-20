@@ -1,0 +1,59 @@
+<script setup lang="ts">
+import Button from 'primevue/button'
+import Tag from 'primevue/tag'
+import { useI18n } from 'vue-i18n'
+import type { components } from '@/api/schema'
+import LogoCourse from '@/components/courses/LogoCourse.vue'
+import { useReferentielsStore } from '@/stores/referentiels'
+import { nomLangue, resume } from '@/annonces/affichage'
+
+defineProps<{ annonce: components['schemas']['AnnonceEquipePublic'] }>()
+const { t, locale } = useI18n()
+const referentiels = useReferentielsStore()
+</script>
+
+<template>
+  <article class="mnr-carte-annonce" data-test="carte-equipe">
+    <header>
+      <LogoCourse :nom="annonce.profil.nom" :logo="annonce.profil.logo_url" :taille="56" />
+      <div>
+        <h2>
+          <RouterLink :to="`/courses/${annonce.course_uid}/equipes/${annonce.id}`">
+            {{ annonce.profil.nom }}
+          </RouterLink>
+        </h2>
+        <p class="mnr-places" data-test="places">
+          {{ t('liste.places', { n: annonce.places }, annonce.places) }}
+        </p>
+      </div>
+    </header>
+    <p class="mnr-tags">
+      <Tag v-for="c in annonce.categories" :key="c.id" :value="c.nom" severity="secondary" />
+      <Tag
+        v-if="!annonce.categories.length"
+        :value="t('liste.sans_preference')"
+        severity="secondary"
+      />
+    </p>
+    <dl>
+      <dt>{{ t('liste.langues') }}</dt>
+      <dd>{{ annonce.profil.langues_acceptees.map((l) => nomLangue(l, locale)).join(', ') }}</dd>
+      <dt>{{ t('profil.champ.niveau') }}</dt>
+      <dd>{{ referentiels.libelle('niveaux', annonce.profil.niveau) }}</dd>
+      <dt>{{ t('annonce.champ.objectif') }}</dt>
+      <dd>{{ referentiels.libelle('objectifs', annonce.objectif) }}</dd>
+    </dl>
+    <p v-if="annonce.message" class="mnr-message">{{ resume(annonce.message) }}</p>
+    <div class="mnr-actions">
+      <Button
+        as="router-link"
+        :to="`/courses/${annonce.course_uid}/equipes/${annonce.id}/candidater`"
+        :label="t('liste.candidater')"
+        data-test="candidater"
+      />
+      <RouterLink :to="`/courses/${annonce.course_uid}/equipes/${annonce.id}`">
+        {{ t('liste.voir_fiche') }}
+      </RouterLink>
+    </div>
+  </article>
+</template>

@@ -1,14 +1,14 @@
 """API des profils (fiche 2.3) et des annonces (2.4 et suivantes)."""
 from django.conf import settings
 from django.shortcuts import get_object_or_404
-from ninja import File, Router
+from ninja import File, Query, Router
 from ninja.files import UploadedFile
 
 from courses.models import Course
 from meetnroll.api_outils import erreurs_en_422, membre_verifie, session
 from meetnroll.images import remplacer_image, supprimer_image
 
-from . import services
+from . import listes, services
 from .choix import (
     ExperienceEndurance,
     Niveau,
@@ -28,6 +28,10 @@ from .schemas import (
     AnnonceIn,
     EquipeProprietaire,
     EquipierProprietaire,
+    FiltresEquipes,
+    FiltresEquipiers,
+    PageAnnoncesEquipes,
+    PageAnnoncesEquipiers,
     PreremplissageOut,
     ProfilEquipeIn,
     ProfilEquipierIn,
@@ -241,3 +245,17 @@ def modifier_annonce_equipe(request, id: int, donnees: AnnonceEquipeIn):
     with erreurs_en_422():
         services.modifier_annonce(annonce, **_champs(donnees))
     return _avec_relations(AnnonceEquipe, annonce.pk)
+
+
+# --- Listes publiques (fiche 2.5) ---
+
+@router.get("/courses/{uid}/annonces-equipes", response=PageAnnoncesEquipes)
+def liste_annonces_equipes(request, uid: str, filtres: Query[FiltresEquipes]):
+    course = _course_visible(uid)
+    return listes.page(listes.filtrer(AnnonceEquipe, course, filtres), filtres.page)
+
+
+@router.get("/courses/{uid}/annonces-equipiers", response=PageAnnoncesEquipiers)
+def liste_annonces_equipiers(request, uid: str, filtres: Query[FiltresEquipiers]):
+    course = _course_visible(uid)
+    return listes.page(listes.filtrer(AnnonceEquipier, course, filtres), filtres.page)

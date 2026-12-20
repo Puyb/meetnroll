@@ -415,7 +415,8 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /** Liste Annonces Equipiers */
+        get: operations["annonces_api_liste_annonces_equipiers"];
         put?: never;
         /** Creer Annonce Equipier */
         post: operations["annonces_api_creer_annonce_equipier"];
@@ -483,7 +484,8 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /** Liste Annonces Equipes */
+        get: operations["annonces_api_liste_annonces_equipes"];
         put?: never;
         /** Creer Annonce Equipe */
         post: operations["annonces_api_creer_annonce_equipe"];
@@ -1294,6 +1296,95 @@ export interface components {
             /** Turnstile Token */
             turnstile_token?: string | null;
         };
+        /** FiltresEquipiers */
+        FiltresEquipiers: {
+            /**
+             * Categorie
+             * @default []
+             */
+            categorie: number[];
+            /**
+             * Langue
+             * @default []
+             */
+            langue: string[];
+            /**
+             * Niveau
+             * @default []
+             */
+            niveau: string[];
+            /**
+             * Pratique
+             * @default []
+             */
+            pratique: string[];
+            /**
+             * Objectif
+             * @default []
+             */
+            objectif: string[];
+            /**
+             * Experience
+             * @default []
+             */
+            experience: string[];
+            /**
+             * Participations
+             * @default []
+             */
+            participations: string[];
+            /**
+             * Q
+             * @default
+             */
+            q: string;
+            /**
+             * Page
+             * @default 1
+             */
+            page: number;
+            /**
+             * Sexe
+             * @default []
+             */
+            sexe: string[];
+            /**
+             * Patins
+             * @default []
+             */
+            patins: string[];
+        };
+        /** AnnonceEquipierPublic */
+        AnnonceEquipierPublic: {
+            /** Id */
+            id: number;
+            /** Objectif */
+            objectif: string;
+            /** Participations Course */
+            participations_course: string;
+            /** Meilleur Temps */
+            meilleur_temps: string;
+            /** Message */
+            message: string;
+            /** Publiee Le */
+            publiee_le: string | null;
+            /** Categories Possibles */
+            categories_possibles: components["schemas"]["CategorieResume"][];
+            profil: components["schemas"]["EquipierPublic"];
+            /** Course Uid */
+            course_uid: string;
+            /** Categories */
+            categories: components["schemas"]["CategorieResume"][];
+        };
+        /** PageAnnoncesEquipiers */
+        PageAnnoncesEquipiers: {
+            /** Items */
+            items: components["schemas"]["AnnonceEquipierPublic"][];
+            /** Total */
+            total: number;
+            /** Page */
+            page: number;
+        };
         /** AnnonceEquipeProprietaire */
         AnnonceEquipeProprietaire: {
             /** Publique */
@@ -1408,6 +1499,90 @@ export interface components {
             sexe_recherche: string;
             /** Profil Equipe Id */
             profil_equipe_id: number;
+        };
+        /** FiltresEquipes */
+        FiltresEquipes: {
+            /**
+             * Categorie
+             * @default []
+             */
+            categorie: number[];
+            /**
+             * Langue
+             * @default []
+             */
+            langue: string[];
+            /**
+             * Niveau
+             * @default []
+             */
+            niveau: string[];
+            /**
+             * Pratique
+             * @default []
+             */
+            pratique: string[];
+            /**
+             * Objectif
+             * @default []
+             */
+            objectif: string[];
+            /**
+             * Experience
+             * @default []
+             */
+            experience: string[];
+            /**
+             * Participations
+             * @default []
+             */
+            participations: string[];
+            /**
+             * Q
+             * @default
+             */
+            q: string;
+            /**
+             * Page
+             * @default 1
+             */
+            page: number;
+        };
+        /** AnnonceEquipePublic */
+        AnnonceEquipePublic: {
+            /** Id */
+            id: number;
+            /** Objectif */
+            objectif: string;
+            /** Participations Course */
+            participations_course: string;
+            /** Meilleur Temps */
+            meilleur_temps: string;
+            /** Message */
+            message: string;
+            /** Publiee Le */
+            publiee_le: string | null;
+            /** Places À Pourvoir */
+            places: number;
+            /**
+             * Sexe Recherché
+             * @default indifferent
+             */
+            sexe_recherche: string;
+            profil: components["schemas"]["EquipePublic"];
+            /** Course Uid */
+            course_uid: string;
+            /** Categories */
+            categories: components["schemas"]["CategorieResume"][];
+        };
+        /** PageAnnoncesEquipes */
+        PageAnnoncesEquipes: {
+            /** Items */
+            items: components["schemas"]["AnnonceEquipePublic"][];
+            /** Total */
+            total: number;
+            /** Page */
+            page: number;
         };
         /** AnnonceEquipeIn */
         AnnonceEquipeIn: {
@@ -2256,6 +2431,40 @@ export interface operations {
             };
         };
     };
+    annonces_api_liste_annonces_equipiers: {
+        parameters: {
+            query?: {
+                categorie?: number[];
+                langue?: string[];
+                niveau?: string[];
+                pratique?: string[];
+                objectif?: string[];
+                experience?: string[];
+                participations?: string[];
+                q?: string;
+                page?: number;
+                sexe?: string[];
+                patins?: string[];
+            };
+            header?: never;
+            path: {
+                uid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PageAnnoncesEquipiers"];
+                };
+            };
+        };
+    };
     annonces_api_creer_annonce_equipier: {
         parameters: {
             query?: never;
@@ -2350,6 +2559,38 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PreremplissageOut"];
+                };
+            };
+        };
+    };
+    annonces_api_liste_annonces_equipes: {
+        parameters: {
+            query?: {
+                categorie?: number[];
+                langue?: string[];
+                niveau?: string[];
+                pratique?: string[];
+                objectif?: string[];
+                experience?: string[];
+                participations?: string[];
+                q?: string;
+                page?: number;
+            };
+            header?: never;
+            path: {
+                uid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PageAnnoncesEquipes"];
                 };
             };
         };

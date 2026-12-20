@@ -257,3 +257,34 @@ class PreremplissageOut(Schema):
     message: str | None = None
     places: int | None = None
     sexe_recherche: str | None = None
+
+
+# --- Listes publiques (fiche 2.5) : aucun parametre d'age ---
+
+class FiltresEquipes(Schema):
+    categorie: list[int] = []
+    langue: list[str] = []
+    niveau: list[str] = []
+    pratique: list[str] = []
+    objectif: list[str] = []
+    experience: list[str] = []
+    participations: list[str] = []
+    q: str = ""
+    page: int = 1
+
+
+class FiltresEquipiers(FiltresEquipes):
+    sexe: list[str] = []
+    patins: list[str] = []
+
+
+class PageAnnoncesEquipes(Schema):
+    items: list[AnnonceEquipePublic]
+    total: int
+    page: int
+
+
+class PageAnnoncesEquipiers(Schema):
+    items: list[AnnonceEquipierPublic]
+    total: int
+    page: int

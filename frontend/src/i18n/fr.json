@@ -298,5 +298,28 @@
       "quad": "réservée aux quads",
       "en_ligne": "réservée au roller en ligne"
     }
+  },
+  "liste": {
+    "onglet_equipes": "Équipes",
+    "onglet_equipiers": "Équipiers",
+    "publier_equipier": "Publier mon annonce sans contacter d'équipe",
+    "publier_equipe": "Publier l'annonce de mon équipe",
+    "filtres": "Filtres",
+    "recherche": "Recherche",
+    "categorie": "Catégorie",
+    "langues": "Langues",
+    "participations": "Participations à cette course",
+    "appliquer": "Appliquer",
+    "reinitialiser": "Réinitialiser",
+    "total_equipes": "Aucune équipe | {n} équipe | {n} équipes",
+    "total_equipiers": "Aucun équipier | {n} équipier | {n} équipiers",
+    "vide_filtres": "Aucune annonce ne correspond à ces filtres.",
+    "vide_equipes": "Aucune équipe n'a encore publié d'annonce pour cette course.",
+    "vide_equipiers": "Aucun équipier n'a encore publié d'annonce pour cette course.",
+    "places": "Aucune place | {n} place à pourvoir | {n} places à pourvoir",
+    "sans_preference": "Sans préférence de catégorie",
+    "candidater": "Candidater",
+    "contacter": "Contacter",
+    "voir_fiche": "Voir la fiche"
   }
 }

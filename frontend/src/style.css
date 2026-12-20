@@ -63,3 +63,63 @@ body {
 .mnr-succes {
   color: #067647;
 }
+
+/* Cartes d'annonces (listes 2.5, suggestions 5.4) */
+.mnr-carte-annonce {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--mnr-bordure);
+  border-radius: 12px;
+  background: #fff;
+}
+.mnr-carte-annonce header {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.mnr-carte-annonce h2 {
+  margin: 0 0 4px;
+  font-size: 1.1rem;
+}
+.mnr-carte-annonce h2 a {
+  color: inherit;
+}
+.mnr-carte-annonce p {
+  margin: 0;
+}
+.mnr-carte-annonce .mnr-places {
+  color: var(--mnr-texte-doux);
+}
+.mnr-carte-annonce .mnr-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.mnr-carte-annonce dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 12px;
+  margin: 0;
+  font-size: 0.95rem;
+}
+.mnr-carte-annonce dt {
+  color: var(--mnr-texte-doux);
+}
+.mnr-carte-annonce dd {
+  margin: 0;
+}
+.mnr-carte-annonce .mnr-message {
+  white-space: pre-line;
+}
+.mnr-carte-annonce .mnr-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+}
+.mnr-carte-annonce .mnr-actions .p-button {
+  text-decoration: none;
+}

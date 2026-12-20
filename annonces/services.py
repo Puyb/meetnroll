@@ -177,3 +177,11 @@ def preremplissage(course, profil) -> dict:
     if modele is AnnonceEquipe:
         valeurs.update(places=origine.places or None, sexe_recherche=origine.sexe_recherche)
     return valeurs
+
+
+def compteurs(course) -> dict:
+    """Annonces listees publiquement de chaque type (accueil, fiche 1.5)."""
+    return {
+        "equipiers": AnnonceEquipier.objects.listables().filter(course=course).count(),
+        "equipes": AnnonceEquipe.objects.listables().filter(course=course).count(),
+    }

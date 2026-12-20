@@ -298,5 +298,28 @@
       "quad": "quad skates only",
       "en_ligne": "inline skates only"
     }
+  },
+  "liste": {
+    "onglet_equipes": "Teams",
+    "onglet_equipiers": "Skaters",
+    "publier_equipier": "Post my listing without contacting a team",
+    "publier_equipe": "Post my team's listing",
+    "filtres": "Filters",
+    "recherche": "Search",
+    "categorie": "Category",
+    "langues": "Languages",
+    "participations": "Participations in this race",
+    "appliquer": "Apply",
+    "reinitialiser": "Reset",
+    "total_equipes": "No teams | {n} team | {n} teams",
+    "total_equipiers": "No skaters | {n} skater | {n} skaters",
+    "vide_filtres": "No listing matches these filters.",
+    "vide_equipes": "No team has posted a listing for this race yet.",
+    "vide_equipiers": "No skater has posted a listing for this race yet.",
+    "places": "No spots | {n} open spot | {n} open spots",
+    "sans_preference": "No category preference",
+    "candidater": "Apply",
+    "contacter": "Contact",
+    "voir_fiche": "View details"
   }
 }
