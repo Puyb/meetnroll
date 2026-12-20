@@ -1,0 +1,228 @@
+# Traductions anglaises de l'app annonces.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Homme"
+msgstr "Man"
+
+msgid "Femme"
+msgstr "Woman"
+
+msgid "Loisir / randonnée"
+msgstr "Leisure / touring"
+
+msgid "Course loisir"
+msgstr "Leisure racing"
+
+msgid "Vitesse"
+msgstr "Speed"
+
+msgid "Endurance"
+msgstr "Endurance"
+
+msgid "Autre"
+msgstr "Other"
+
+msgid "Débutant"
+msgstr "Beginner"
+
+msgid "Intermédiaire"
+msgstr "Intermediate"
+
+msgid "Confirmé"
+msgstr "Experienced"
+
+msgid "Compétition"
+msgstr "Competition"
+
+msgid "Roller en ligne"
+msgstr "Inline skates"
+
+msgid "Quad"
+msgstr "Quad skates"
+
+msgid "Les deux"
+msgstr "Both"
+
+msgid "Aucune"
+msgstr "None"
+
+msgid "1 à 2 courses"
+msgstr "1 to 2 races"
+
+msgid "Plusieurs"
+msgstr "Several"
+
+msgid "Le fun sans recherche de résultat"
+msgstr "Fun, no focus on results"
+
+msgid "Le plaisir d'une belle performance"
+msgstr "The pleasure of a good performance"
+
+msgid "Le classement (« chaque tour compte »)"
+msgstr "The ranking (“every lap counts”)"
+
+msgid "1 à 2"
+msgstr "1 to 2"
+
+msgid "3 ou plus"
+msgstr "3 or more"
+
+msgid "Indifférent"
+msgstr "Any"
+
+msgid "Active"
+msgstr "Active"
+
+msgid "Désactivée"
+msgstr "Deactivated"
+
+msgid "Pourvue"
+msgstr "Filled"
+
+msgid "Expirée"
+msgstr "Expired"
+
+msgid "Suspendue"
+msgstr "Suspended"
+
+msgid "pratiques"
+msgstr "disciplines"
+
+msgid "pseudo"
+msgstr "nickname"
+
+msgid "date de naissance"
+msgstr "date of birth"
+
+msgid "sexe (au sens du règlement sportif)"
+msgstr "sex (as defined by race rules)"
+
+msgid "langues parlées"
+msgstr "languages spoken"
+
+msgid "niveau"
+msgstr "level"
+
+msgid "patins"
+msgstr "skates"
+
+msgid "club"
+msgstr "club"
+
+msgid "expérience de l'endurance"
+msgstr "endurance experience"
+
+msgid "courses passées"
+msgstr "past races"
+
+msgid "présentation"
+msgstr "introduction"
+
+msgid "photo"
+msgstr "photo"
+
+msgid "profil d'équipier"
+msgstr "skater profile"
+
+msgid "profils d'équipiers"
+msgstr "skater profiles"
+
+msgid "nom de l'équipe"
+msgstr "team name"
+
+msgid "nom du capitaine (public)"
+msgstr "captain's name (public)"
+
+msgid "pays"
+msgstr "country"
+
+msgid "ville"
+msgstr "city"
+
+msgid "région"
+msgstr "region"
+
+msgid "langues acceptées"
+msgstr "accepted languages"
+
+msgid "site web"
+msgstr "website"
+
+msgid "logo"
+msgstr "logo"
+
+msgid "profil d'équipe"
+msgstr "team profile"
+
+msgid "profils d'équipes"
+msgstr "team profiles"
+
+msgid "catégories"
+msgstr "categories"
+
+msgid "objectif"
+msgstr "goal"
+
+msgid "participations à cette course"
+msgstr "previous participations in this race"
+
+msgid "meilleur temps ou résultat"
+msgstr "best time or result"
+
+msgid "message"
+msgstr "message"
+
+msgid "publique"
+msgstr "public"
+
+msgid "statut"
+msgstr "status"
+
+msgid "annonce d'équipier"
+msgstr "skater listing"
+
+msgid "annonces d'équipiers"
+msgstr "skater listings"
+
+msgid "places à pourvoir"
+msgstr "open spots"
+
+msgid "sexe recherché"
+msgstr "sex sought"
+
+msgid "hommes déjà dans l'équipe"
+msgstr "men already in the team"
+
+msgid "femmes déjà dans l'équipe"
+msgstr "women already in the team"
+
+msgid "annonce d'équipe"
+msgstr "team listing"
+
+msgid "annonces d'équipes"
+msgstr "team listings"
+
+msgid "Catégorie d'une autre course."
+msgstr "Category from another race."
+
+msgid "Choisissez au moins une langue."
+msgstr "Choose at least one language."
+
+msgid "Langue inconnue : %(codes)s."
+msgstr "Unknown language: %(codes)s."
+
+msgid "Choisissez au moins une valeur."
+msgstr "Choose at least one value."
+
+msgid "Une même valeur est choisie deux fois."
+msgstr "The same value is chosen twice."
+
+msgid "Meet and Roll est réservé aux personnes majeures."
+msgstr "Meet and Roll is for adults only."
+
+msgid "Au moins 2 caractères."
+msgstr "At least 2 characters."

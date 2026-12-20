@@ -5,13 +5,13 @@ convertit en 422 (``erreurs_validation``).
 """
 import os
 
-from django import forms
-from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.files.base import ContentFile
 from django.db import transaction
 from django.db.models import Max
 from django.utils.translation import gettext as _
+
+from meetnroll.images import remplacer_image, supprimer_image
 
 from .models import Categorie, Course, aujourd_hui
 
@@ -59,28 +59,11 @@ def modifier_course(course, **champs) -> Course:
 
 
 def changer_logo(course, fichier) -> Course:
-    """Remplace le logo apres avoir verifie que le fichier est bien une image."""
-    if fichier.size > settings.TAILLE_MAX_IMAGE:
-        raise ValidationError({"fichier": _("Image trop lourde (5 Mo au maximum).")})
-    try:
-        forms.ImageField().clean(fichier)
-    except ValidationError as erreur:
-        raise ValidationError({"fichier": erreur.messages}) from erreur
-    fichier.seek(0)
-    ancien = course.logo.name if course.logo else None
-    course.logo.save(os.path.basename(fichier.name), fichier, save=False)
-    course.save(update_fields=["logo", "modifie_le"])
-    if ancien and ancien != course.logo.name:
-        course.logo.storage.delete(ancien)
-    return course
+    return remplacer_image(course, "logo", fichier)
 
 
 def supprimer_logo(course) -> Course:
-    if course.logo:
-        course.logo.delete(save=False)
-        course.logo = None
-        course.save(update_fields=["logo", "modifie_le"])
-    return course
+    return supprimer_image(course, "logo")
 
 
 @transaction.atomic

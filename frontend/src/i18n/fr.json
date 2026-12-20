@@ -204,5 +204,55 @@
       "epreuve": "Regroupe les catégories, par exemple 24h, 12h ou 6h.",
       "description": "Les règles plus fines (âge moyen, nombre de femmes, etc.) vont ici : elles sont affichées mais pas vérifiées."
     }
+  },
+  "profil": {
+    "mon_profil": "Mon profil d'équipier",
+    "creer_profil": "Créer mon profil d'équipier",
+    "intro_creation": "Votre profil sert pour toutes les courses : vous le créez une fois, puis vous publiez une annonce ou contactez des équipes.",
+    "equipier_public": "Votre profil est public : pseudo, sexe, langues, pratiques, niveau, patins, club, expérience, présentation et photo. Votre âge et votre adresse e-mail ne sont jamais affichés.",
+    "equipe_public": "La fiche de votre équipe est publique, sauf votre nom de compte et votre e-mail.",
+    "obligatoire": "Obligatoire",
+    "facultatif": "Facultatif",
+    "choisir": "Choisir…",
+    "non_renseigne": "Non renseigné",
+    "choisir_langues": "Choisir une ou plusieurs langues",
+    "enregistre": "Profil enregistré.",
+    "mes_equipes": "Mes équipes",
+    "nouvelle_equipe": "Nouvelle équipe",
+    "creer_equipe": "Créer l'équipe",
+    "aucune_equipe": "Vous n'avez pas encore créé d'équipe.",
+    "supprimer_equipe": "Supprimer cette équipe",
+    "aide_suppression": "Ses annonces seront supprimées aussi.",
+    "confirmer_suppression": "Supprimer l'équipe « {nom} » et toutes ses annonces ? Cette action est définitive.",
+    "image_ajouter": "Ajouter une image",
+    "image_changer": "Changer l'image",
+    "image_supprimer": "Supprimer l'image",
+    "image_aide": "JPEG, PNG ou WebP, 5 Mo au maximum.",
+    "image_erreur": "Impossible d'envoyer ce fichier.",
+    "aide": {
+      "date_naissance": "Votre âge n'est jamais affiché. Il sert à savoir à quelles catégories vous pouvez participer."
+    },
+    "champ": {
+      "pseudo": "Pseudo",
+      "date_naissance": "Date de naissance",
+      "sexe": "Sexe (au sens du règlement sportif)",
+      "langues": "Langues parlées",
+      "pratiques": "Pratiques",
+      "niveau": "Niveau",
+      "patins": "Patins",
+      "club": "Club",
+      "experience": "Expérience de l'endurance",
+      "courses_passees": "Courses passées",
+      "presentation": "Présentation",
+      "photo": "Photo",
+      "logo": "Logo",
+      "nom_equipe": "Nom de l'équipe",
+      "pays": "Pays",
+      "langues_acceptees": "Langues acceptées dans l'équipe",
+      "nom_capitaine": "Nom du capitaine (affiché)",
+      "ville": "Ville",
+      "region": "Région",
+      "site_web": "Site web"
+    }
   }
 }

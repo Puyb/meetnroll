@@ -30,12 +30,23 @@ def _url(fichier):
 
 
 class CategorieResume(ModelSchema):
+    id: int
+    epreuve: str
+
     class Meta:
         model = Categorie
         fields = ["id", "code", "nom", "epreuve"]
 
 
 class EquipierPublic(ModelSchema):
+    # Types exacts (ModelSchema rend facultatifs la cle primaire et les champs blank=True).
+    id: int
+    langues: list[str]
+    pratiques: list[str]
+    club: str
+    experience_endurance: str
+    courses_passees: str
+    presentation: str
     photo_url: str | None
 
     class Meta:
@@ -59,6 +70,16 @@ class EquipierProprietaire(EquipierPublic):
 
 
 class EquipePublic(ModelSchema):
+    id: int
+    nom_capitaine_public: str
+    ville: str
+    region: str
+    langues_acceptees: list[str]
+    site_web: str
+    pratiques: list[str]
+    experience_endurance: str
+    courses_passees: str
+    presentation: str
     logo_url: str | None
     pays: str
 
@@ -82,6 +103,11 @@ class EquipeProprietaire(EquipePublic):
 
 
 class _AnnonceCommun(Schema):
+    id: int
+    participations_course: str
+    meilleur_temps: str
+    message: str
+    publiee_le: datetime.datetime | None
     course_uid: str
     categories: list[CategorieResume]
 
@@ -139,3 +165,56 @@ class AnnonceEquipeProprietaire(AnnonceEquipePublic, _SuiviProprietaire):
 
 SCHEMAS_PROPRIETAIRE = (EquipierProprietaire, EquipeProprietaire, AnnonceEquipierProprietaire,
                         AnnonceEquipeProprietaire)
+
+
+# --- Entrees (fiche 2.3) ---
+# Types volontairement larges (chaines, date facultative) : les choix, listes vides et date
+# manquante sont verifies par full_clean(), qui renvoie toutes les erreurs en une fois, avec
+# des messages traduits (une erreur de type Pydantic masquerait les autres).
+
+
+class ProfilEquipierIn(Schema):
+    pseudo: str
+    date_naissance: datetime.date | None = None
+    sexe: str
+    langues: list[str]
+    pratiques: list[str]
+    niveau: str
+    patins: str
+    club: str = ""
+    experience_endurance: str = ""
+    courses_passees: str = ""
+    presentation: str = ""
+
+
+class ProfilEquipeIn(Schema):
+    nom: str
+    nom_capitaine_public: str = ""
+    pays: str
+    ville: str = ""
+    region: str = ""
+    langues_acceptees: list[str]
+    site_web: str = ""
+    pratiques: list[str]
+    niveau: str
+    experience_endurance: str = ""
+    courses_passees: str = ""
+    presentation: str = ""
+
+
+class ChoixOut(Schema):
+    valeur: str
+    libelle: str
+
+
+class ReferentielsOut(Schema):
+    langues: list[str]
+    langues_frequentes: int
+    sexes: list[ChoixOut]
+    pratiques: list[ChoixOut]
+    niveaux: list[ChoixOut]
+    patins: list[ChoixOut]
+    experiences: list[ChoixOut]
+    objectifs: list[ChoixOut]
+    participations: list[ChoixOut]
+    sexes_recherches: list[ChoixOut]

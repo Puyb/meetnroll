@@ -798,6 +798,460 @@
           }
         ]
       }
+    },
+    "/api/v1/referentiels": {
+      "get": {
+        "operationId": "annonces_api_referentiels",
+        "summary": "Referentiels",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReferentielsOut"
+                }
+              }
+            }
+          }
+        },
+        "description": "Listes de choix et libelles, dans la langue de la requete.",
+        "tags": [
+          "annonces"
+        ],
+        "security": [
+          {
+            "_Public": []
+          }
+        ]
+      }
+    },
+    "/api/v1/moi/profil-equipier": {
+      "get": {
+        "operationId": "annonces_api_lire_profil_equipier",
+        "summary": "Lire Profil Equipier",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EquipierProprietaire"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "annonces"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "annonces_api_creer_profil_equipier",
+        "summary": "Creer Profil Equipier",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EquipierProprietaire"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "annonces"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfilEquipierIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      },
+      "put": {
+        "operationId": "annonces_api_modifier_profil_equipier",
+        "summary": "Modifier Profil Equipier",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EquipierProprietaire"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "annonces"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfilEquipierIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/moi/profil-equipier/photo": {
+      "post": {
+        "operationId": "annonces_api_envoyer_photo",
+        "summary": "Envoyer Photo",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EquipierProprietaire"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "annonces"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "properties": {
+                  "photo": {
+                    "format": "binary",
+                    "title": "Photo",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "photo"
+                ],
+                "title": "FileParams",
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "annonces_api_supprimer_photo",
+        "summary": "Supprimer Photo",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "tags": [
+          "annonces"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/moi/equipes": {
+      "get": {
+        "operationId": "annonces_api_mes_equipes",
+        "summary": "Mes Equipes",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/EquipeProprietaire"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "annonces"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "annonces_api_creer_equipe",
+        "summary": "Creer Equipe",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EquipeProprietaire"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "annonces"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfilEquipeIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/moi/equipes/{id}": {
+      "get": {
+        "operationId": "annonces_api_lire_equipe",
+        "summary": "Lire Equipe",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EquipeProprietaire"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "annonces"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      },
+      "put": {
+        "operationId": "annonces_api_modifier_equipe",
+        "summary": "Modifier Equipe",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EquipeProprietaire"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "annonces"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfilEquipeIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "annonces_api_supprimer_equipe",
+        "summary": "Supprimer Equipe",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "description": "Supprime aussi les annonces de l'equipe (cascade).",
+        "tags": [
+          "annonces"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/moi/equipes/{id}/logo": {
+      "post": {
+        "operationId": "annonces_api_envoyer_logo_equipe",
+        "summary": "Envoyer Logo Equipe",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EquipeProprietaire"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "annonces"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "properties": {
+                  "logo": {
+                    "format": "binary",
+                    "title": "Logo",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "logo"
+                ],
+                "title": "FileParams",
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "annonces_api_supprimer_logo_equipe",
+        "summary": "Supprimer Logo Equipe",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "tags": [
+          "annonces"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -2047,6 +2501,445 @@
           }
         },
         "title": "CategorieModifIn",
+        "type": "object"
+      },
+      "ChoixOut": {
+        "properties": {
+          "valeur": {
+            "title": "Valeur",
+            "type": "string"
+          },
+          "libelle": {
+            "title": "Libelle",
+            "type": "string"
+          }
+        },
+        "required": [
+          "valeur",
+          "libelle"
+        ],
+        "title": "ChoixOut",
+        "type": "object"
+      },
+      "ReferentielsOut": {
+        "properties": {
+          "langues": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Langues",
+            "type": "array"
+          },
+          "langues_frequentes": {
+            "title": "Langues Frequentes",
+            "type": "integer"
+          },
+          "sexes": {
+            "items": {
+              "$ref": "#/components/schemas/ChoixOut"
+            },
+            "title": "Sexes",
+            "type": "array"
+          },
+          "pratiques": {
+            "items": {
+              "$ref": "#/components/schemas/ChoixOut"
+            },
+            "title": "Pratiques",
+            "type": "array"
+          },
+          "niveaux": {
+            "items": {
+              "$ref": "#/components/schemas/ChoixOut"
+            },
+            "title": "Niveaux",
+            "type": "array"
+          },
+          "patins": {
+            "items": {
+              "$ref": "#/components/schemas/ChoixOut"
+            },
+            "title": "Patins",
+            "type": "array"
+          },
+          "experiences": {
+            "items": {
+              "$ref": "#/components/schemas/ChoixOut"
+            },
+            "title": "Experiences",
+            "type": "array"
+          },
+          "objectifs": {
+            "items": {
+              "$ref": "#/components/schemas/ChoixOut"
+            },
+            "title": "Objectifs",
+            "type": "array"
+          },
+          "participations": {
+            "items": {
+              "$ref": "#/components/schemas/ChoixOut"
+            },
+            "title": "Participations",
+            "type": "array"
+          },
+          "sexes_recherches": {
+            "items": {
+              "$ref": "#/components/schemas/ChoixOut"
+            },
+            "title": "Sexes Recherches",
+            "type": "array"
+          }
+        },
+        "required": [
+          "langues",
+          "langues_frequentes",
+          "sexes",
+          "pratiques",
+          "niveaux",
+          "patins",
+          "experiences",
+          "objectifs",
+          "participations",
+          "sexes_recherches"
+        ],
+        "title": "ReferentielsOut",
+        "type": "object"
+      },
+      "EquipierProprietaire": {
+        "description": "Le membre lui-meme (/moi/...) : seule exception pour la date de naissance.",
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "langues": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Langues",
+            "type": "array"
+          },
+          "pratiques": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Pratiques",
+            "type": "array"
+          },
+          "club": {
+            "title": "Club",
+            "type": "string"
+          },
+          "experience_endurance": {
+            "title": "Experience Endurance",
+            "type": "string"
+          },
+          "courses_passees": {
+            "title": "Courses Passees",
+            "type": "string"
+          },
+          "presentation": {
+            "title": "Presentation",
+            "type": "string"
+          },
+          "photo_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Photo Url"
+          },
+          "pseudo": {
+            "maxLength": 30,
+            "title": "Pseudo",
+            "type": "string"
+          },
+          "sexe": {
+            "maxLength": 1,
+            "title": "Sexe (Au Sens Du Règlement Sportif)",
+            "type": "string"
+          },
+          "niveau": {
+            "maxLength": 20,
+            "title": "Niveau",
+            "type": "string"
+          },
+          "patins": {
+            "maxLength": 10,
+            "title": "Patins",
+            "type": "string"
+          },
+          "date_naissance": {
+            "format": "date",
+            "title": "Date Naissance",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "langues",
+          "pratiques",
+          "club",
+          "experience_endurance",
+          "courses_passees",
+          "presentation",
+          "photo_url",
+          "pseudo",
+          "sexe",
+          "niveau",
+          "patins",
+          "date_naissance"
+        ],
+        "title": "EquipierProprietaire",
+        "type": "object"
+      },
+      "ProfilEquipierIn": {
+        "properties": {
+          "pseudo": {
+            "title": "Pseudo",
+            "type": "string"
+          },
+          "date_naissance": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date Naissance"
+          },
+          "sexe": {
+            "title": "Sexe",
+            "type": "string"
+          },
+          "langues": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Langues",
+            "type": "array"
+          },
+          "pratiques": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Pratiques",
+            "type": "array"
+          },
+          "niveau": {
+            "title": "Niveau",
+            "type": "string"
+          },
+          "patins": {
+            "title": "Patins",
+            "type": "string"
+          },
+          "club": {
+            "default": "",
+            "title": "Club",
+            "type": "string"
+          },
+          "experience_endurance": {
+            "default": "",
+            "title": "Experience Endurance",
+            "type": "string"
+          },
+          "courses_passees": {
+            "default": "",
+            "title": "Courses Passees",
+            "type": "string"
+          },
+          "presentation": {
+            "default": "",
+            "title": "Presentation",
+            "type": "string"
+          }
+        },
+        "required": [
+          "pseudo",
+          "sexe",
+          "langues",
+          "pratiques",
+          "niveau",
+          "patins"
+        ],
+        "title": "ProfilEquipierIn",
+        "type": "object"
+      },
+      "EquipeProprietaire": {
+        "description": "Le responsable est le demandeur : inutile de l'exposer.",
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "nom_capitaine_public": {
+            "title": "Nom Capitaine Public",
+            "type": "string"
+          },
+          "ville": {
+            "title": "Ville",
+            "type": "string"
+          },
+          "region": {
+            "title": "Region",
+            "type": "string"
+          },
+          "langues_acceptees": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Langues Acceptees",
+            "type": "array"
+          },
+          "site_web": {
+            "title": "Site Web",
+            "type": "string"
+          },
+          "pratiques": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Pratiques",
+            "type": "array"
+          },
+          "experience_endurance": {
+            "title": "Experience Endurance",
+            "type": "string"
+          },
+          "courses_passees": {
+            "title": "Courses Passees",
+            "type": "string"
+          },
+          "presentation": {
+            "title": "Presentation",
+            "type": "string"
+          },
+          "logo_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Logo Url"
+          },
+          "pays": {
+            "title": "Pays",
+            "type": "string"
+          },
+          "nom": {
+            "maxLength": 200,
+            "title": "Nom De L'Équipe",
+            "type": "string"
+          },
+          "niveau": {
+            "maxLength": 20,
+            "title": "Niveau",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "nom_capitaine_public",
+          "ville",
+          "region",
+          "langues_acceptees",
+          "site_web",
+          "pratiques",
+          "experience_endurance",
+          "courses_passees",
+          "presentation",
+          "logo_url",
+          "pays",
+          "nom",
+          "niveau"
+        ],
+        "title": "EquipeProprietaire",
+        "type": "object"
+      },
+      "ProfilEquipeIn": {
+        "properties": {
+          "nom": {
+            "title": "Nom",
+            "type": "string"
+          },
+          "nom_capitaine_public": {
+            "default": "",
+            "title": "Nom Capitaine Public",
+            "type": "string"
+          },
+          "pays": {
+            "title": "Pays",
+            "type": "string"
+          },
+          "ville": {
+            "default": "",
+            "title": "Ville",
+            "type": "string"
+          },
+          "region": {
+            "default": "",
+            "title": "Region",
+            "type": "string"
+          },
+          "langues_acceptees": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Langues Acceptees",
+            "type": "array"
+          },
+          "site_web": {
+            "default": "",
+            "title": "Site Web",
+            "type": "string"
+          },
+          "pratiques": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Pratiques",
+            "type": "array"
+          },
+          "niveau": {
+            "title": "Niveau",
+            "type": "string"
+          },
+          "experience_endurance": {
+            "default": "",
+            "title": "Experience Endurance",
+            "type": "string"
+          },
+          "courses_passees": {
+            "default": "",
+            "title": "Courses Passees",
+            "type": "string"
+          },
+          "presentation": {
+            "default": "",
+            "title": "Presentation",
+            "type": "string"
+          }
+        },
+        "required": [
+          "nom",
+          "pays",
+          "langues_acceptees",
+          "pratiques",
+          "niveau"
+        ],
+        "title": "ProfilEquipeIn",
         "type": "object"
       }
     },

@@ -204,5 +204,55 @@
       "epreuve": "Groups categories, for example 24h, 12h or 6h.",
       "description": "Finer rules (average age, number of women, etc.) go here: they are displayed but not checked."
     }
+  },
+  "profil": {
+    "mon_profil": "My skater profile",
+    "creer_profil": "Create my skater profile",
+    "intro_creation": "Your profile is used for every race: create it once, then post a listing or contact teams.",
+    "equipier_public": "Your profile is public: nickname, sex, languages, disciplines, level, skates, club, experience, introduction and photo. Your age and email address are never shown.",
+    "equipe_public": "Your team's page is public, except your account name and email.",
+    "obligatoire": "Required",
+    "facultatif": "Optional",
+    "choisir": "Choose…",
+    "non_renseigne": "Not specified",
+    "choisir_langues": "Choose one or more languages",
+    "enregistre": "Profile saved.",
+    "mes_equipes": "My teams",
+    "nouvelle_equipe": "New team",
+    "creer_equipe": "Create the team",
+    "aucune_equipe": "You have not created any team yet.",
+    "supprimer_equipe": "Delete this team",
+    "aide_suppression": "Its listings will be deleted too.",
+    "confirmer_suppression": "Delete the team “{nom}” and all its listings? This cannot be undone.",
+    "image_ajouter": "Add an image",
+    "image_changer": "Change the image",
+    "image_supprimer": "Remove the image",
+    "image_aide": "JPEG, PNG or WebP, 5 MB maximum.",
+    "image_erreur": "This file could not be uploaded.",
+    "aide": {
+      "date_naissance": "Your age is never shown. It is used to work out which categories you can enter."
+    },
+    "champ": {
+      "pseudo": "Nickname",
+      "date_naissance": "Date of birth",
+      "sexe": "Sex (as defined by race rules)",
+      "langues": "Languages spoken",
+      "pratiques": "Disciplines",
+      "niveau": "Level",
+      "patins": "Skates",
+      "club": "Club",
+      "experience": "Endurance experience",
+      "courses_passees": "Past races",
+      "presentation": "Introduction",
+      "photo": "Photo",
+      "logo": "Logo",
+      "nom_equipe": "Team name",
+      "pays": "Country",
+      "langues_acceptees": "Languages accepted in the team",
+      "nom_capitaine": "Captain's name (shown)",
+      "ville": "City",
+      "region": "Region",
+      "site_web": "Website"
+    }
   }
 }

@@ -22,6 +22,7 @@ CLES_INTERDITES = schemas.CHAMPS_INTERDITS
 # Endpoints publics ou de conversation : (methode, chemin avec {uid} {annonce_equipier}
 # {annonce_equipe} {profil_equipier} {profil_equipe}, corps).
 ENDPOINTS_PUBLICS = [
+    ("get", "/api/v1/referentiels", None),
     ("get", "/api/v1/courses", None),
     ("get", "/api/v1/courses/{uid}", None),
     ("post", "/api/v1/courses/{uid}/eligibilite",

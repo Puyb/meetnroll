@@ -276,6 +276,121 @@ export interface paths {
         patch: operations["courses_api_modifier_categorie"];
         trace?: never;
     };
+    "/api/v1/referentiels": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Referentiels
+         * @description Listes de choix et libelles, dans la langue de la requete.
+         */
+        get: operations["annonces_api_referentiels"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/moi/profil-equipier": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lire Profil Equipier */
+        get: operations["annonces_api_lire_profil_equipier"];
+        /** Modifier Profil Equipier */
+        put: operations["annonces_api_modifier_profil_equipier"];
+        /** Creer Profil Equipier */
+        post: operations["annonces_api_creer_profil_equipier"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/moi/profil-equipier/photo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Envoyer Photo */
+        post: operations["annonces_api_envoyer_photo"];
+        /** Supprimer Photo */
+        delete: operations["annonces_api_supprimer_photo"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/moi/equipes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Mes Equipes */
+        get: operations["annonces_api_mes_equipes"];
+        put?: never;
+        /** Creer Equipe */
+        post: operations["annonces_api_creer_equipe"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/moi/equipes/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lire Equipe */
+        get: operations["annonces_api_lire_equipe"];
+        /** Modifier Equipe */
+        put: operations["annonces_api_modifier_equipe"];
+        post?: never;
+        /**
+         * Supprimer Equipe
+         * @description Supprime aussi les annonces de l'equipe (cascade).
+         */
+        delete: operations["annonces_api_supprimer_equipe"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/moi/equipes/{id}/logo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Envoyer Logo Equipe */
+        post: operations["annonces_api_envoyer_logo_equipe"];
+        /** Supprimer Logo Equipe */
+        delete: operations["annonces_api_supprimer_logo_equipe"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -728,6 +843,190 @@ export interface components {
             patins?: ("indifferent" | "en_ligne" | "quad") | null;
             /** Description */
             description?: string | null;
+        };
+        /** ChoixOut */
+        ChoixOut: {
+            /** Valeur */
+            valeur: string;
+            /** Libelle */
+            libelle: string;
+        };
+        /** ReferentielsOut */
+        ReferentielsOut: {
+            /** Langues */
+            langues: string[];
+            /** Langues Frequentes */
+            langues_frequentes: number;
+            /** Sexes */
+            sexes: components["schemas"]["ChoixOut"][];
+            /** Pratiques */
+            pratiques: components["schemas"]["ChoixOut"][];
+            /** Niveaux */
+            niveaux: components["schemas"]["ChoixOut"][];
+            /** Patins */
+            patins: components["schemas"]["ChoixOut"][];
+            /** Experiences */
+            experiences: components["schemas"]["ChoixOut"][];
+            /** Objectifs */
+            objectifs: components["schemas"]["ChoixOut"][];
+            /** Participations */
+            participations: components["schemas"]["ChoixOut"][];
+            /** Sexes Recherches */
+            sexes_recherches: components["schemas"]["ChoixOut"][];
+        };
+        /**
+         * EquipierProprietaire
+         * @description Le membre lui-meme (/moi/...) : seule exception pour la date de naissance.
+         */
+        EquipierProprietaire: {
+            /** Id */
+            id: number;
+            /** Langues */
+            langues: string[];
+            /** Pratiques */
+            pratiques: string[];
+            /** Club */
+            club: string;
+            /** Experience Endurance */
+            experience_endurance: string;
+            /** Courses Passees */
+            courses_passees: string;
+            /** Presentation */
+            presentation: string;
+            /** Photo Url */
+            photo_url: string | null;
+            /** Pseudo */
+            pseudo: string;
+            /** Sexe (Au Sens Du Règlement Sportif) */
+            sexe: string;
+            /** Niveau */
+            niveau: string;
+            /** Patins */
+            patins: string;
+            /**
+             * Date Naissance
+             * Format: date
+             */
+            date_naissance: string;
+        };
+        /** ProfilEquipierIn */
+        ProfilEquipierIn: {
+            /** Pseudo */
+            pseudo: string;
+            /** Date Naissance */
+            date_naissance?: string | null;
+            /** Sexe */
+            sexe: string;
+            /** Langues */
+            langues: string[];
+            /** Pratiques */
+            pratiques: string[];
+            /** Niveau */
+            niveau: string;
+            /** Patins */
+            patins: string;
+            /**
+             * Club
+             * @default
+             */
+            club: string;
+            /**
+             * Experience Endurance
+             * @default
+             */
+            experience_endurance: string;
+            /**
+             * Courses Passees
+             * @default
+             */
+            courses_passees: string;
+            /**
+             * Presentation
+             * @default
+             */
+            presentation: string;
+        };
+        /**
+         * EquipeProprietaire
+         * @description Le responsable est le demandeur : inutile de l'exposer.
+         */
+        EquipeProprietaire: {
+            /** Id */
+            id: number;
+            /** Nom Capitaine Public */
+            nom_capitaine_public: string;
+            /** Ville */
+            ville: string;
+            /** Region */
+            region: string;
+            /** Langues Acceptees */
+            langues_acceptees: string[];
+            /** Site Web */
+            site_web: string;
+            /** Pratiques */
+            pratiques: string[];
+            /** Experience Endurance */
+            experience_endurance: string;
+            /** Courses Passees */
+            courses_passees: string;
+            /** Presentation */
+            presentation: string;
+            /** Logo Url */
+            logo_url: string | null;
+            /** Pays */
+            pays: string;
+            /** Nom De L'Équipe */
+            nom: string;
+            /** Niveau */
+            niveau: string;
+        };
+        /** ProfilEquipeIn */
+        ProfilEquipeIn: {
+            /** Nom */
+            nom: string;
+            /**
+             * Nom Capitaine Public
+             * @default
+             */
+            nom_capitaine_public: string;
+            /** Pays */
+            pays: string;
+            /**
+             * Ville
+             * @default
+             */
+            ville: string;
+            /**
+             * Region
+             * @default
+             */
+            region: string;
+            /** Langues Acceptees */
+            langues_acceptees: string[];
+            /**
+             * Site Web
+             * @default
+             */
+            site_web: string;
+            /** Pratiques */
+            pratiques: string[];
+            /** Niveau */
+            niveau: string;
+            /**
+             * Experience Endurance
+             * @default
+             */
+            experience_endurance: string;
+            /**
+             * Courses Passees
+             * @default
+             */
+            courses_passees: string;
+            /**
+             * Presentation
+             * @default
+             */
+            presentation: string;
         };
     };
     responses: never;
@@ -1212,6 +1511,306 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["CategorieOut"];
                 };
+            };
+        };
+    };
+    annonces_api_referentiels: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReferentielsOut"];
+                };
+            };
+        };
+    };
+    annonces_api_lire_profil_equipier: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EquipierProprietaire"];
+                };
+            };
+        };
+    };
+    annonces_api_modifier_profil_equipier: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProfilEquipierIn"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EquipierProprietaire"];
+                };
+            };
+        };
+    };
+    annonces_api_creer_profil_equipier: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProfilEquipierIn"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EquipierProprietaire"];
+                };
+            };
+        };
+    };
+    annonces_api_envoyer_photo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /**
+                     * Photo
+                     * Format: binary
+                     */
+                    photo: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EquipierProprietaire"];
+                };
+            };
+        };
+    };
+    annonces_api_supprimer_photo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    annonces_api_mes_equipes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EquipeProprietaire"][];
+                };
+            };
+        };
+    };
+    annonces_api_creer_equipe: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProfilEquipeIn"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EquipeProprietaire"];
+                };
+            };
+        };
+    };
+    annonces_api_lire_equipe: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EquipeProprietaire"];
+                };
+            };
+        };
+    };
+    annonces_api_modifier_equipe: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProfilEquipeIn"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EquipeProprietaire"];
+                };
+            };
+        };
+    };
+    annonces_api_supprimer_equipe: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    annonces_api_envoyer_logo_equipe: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /**
+                     * Logo
+                     * Format: binary
+                     */
+                    logo: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EquipeProprietaire"];
+                };
+            };
+        };
+    };
+    annonces_api_supprimer_logo_equipe: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

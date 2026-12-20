@@ -1,0 +1,30 @@
+# Traductions anglaises du projet (meetnroll/ : meta, images).
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Image trop lourde (5 Mo au maximum)."
+msgstr "Image too large (5 MB maximum)."
+
+msgid "Format accepté : JPEG, PNG ou WebP."
+msgstr "Accepted formats: JPEG, PNG or WebP."
+
+msgid "La bourse aux équipiers des courses de roller en équipe : trouve ton équipe, trouvez vos équipiers."
+msgstr "The team-mate exchange for team roller races: find your team, find your team-mates."
+
+msgid "Français"
+msgstr "Français"
+
+msgid "English"
+msgstr "English"
+
+msgid "Ce champ est obligatoire."
+msgstr "This field is required."
+
+msgid "Choisissez une valeur dans la liste."
+msgstr "Choose a value from the list."
+
+msgid "Valeur invalide."
+msgstr "Invalid value."
