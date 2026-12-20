@@ -1269,6 +1269,75 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/suggestions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lister */
+        get: operations["matchmaking_api_lister"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/suggestions/nouvelles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Nouvelles */
+        get: operations["matchmaking_api_nouvelles"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/suggestions/vues": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Marquer Vues */
+        post: operations["matchmaking_api_marquer_vues"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/suggestions/{id}/ecarter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Ecarter */
+        post: operations["matchmaking_api_ecarter"];
+        /** Annuler Ecart */
+        delete: operations["matchmaking_api_annuler_ecart"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -3012,6 +3081,73 @@ export interface components {
              * @default
              */
             note: string;
+        };
+        /** AnnonceSuggereeOut */
+        AnnonceSuggereeOut: {
+            /** Type */
+            type: string;
+            /** Id */
+            id: number;
+            /** Libelle */
+            libelle: string;
+            /** Course Uid */
+            course_uid: string;
+            /** Course Nom */
+            course_nom: string;
+            /** Publique */
+            publique: boolean;
+        };
+        /** CibleSuggestionOut */
+        CibleSuggestionOut: {
+            /** Type */
+            type: string;
+            equipe?: components["schemas"]["AnnonceEquipePublic"] | null;
+            equipier?: components["schemas"]["AnnonceEquipierPublic"] | null;
+        };
+        /** CritereSuggestionOut */
+        CritereSuggestionOut: {
+            /** Critere */
+            critere: string;
+            /** Proximite */
+            proximite: string;
+            /** Points */
+            points: number;
+        };
+        /** ExplicationSuggestionOut */
+        ExplicationSuggestionOut: {
+            /** Criteres */
+            criteres: components["schemas"]["CritereSuggestionOut"][];
+            /** Categories Communes */
+            categories_communes: components["schemas"]["CategorieResume"][];
+            /** Langues Communes */
+            langues_communes: string[];
+        };
+        /** GroupeSuggestionsOut */
+        GroupeSuggestionsOut: {
+            annonce: components["schemas"]["AnnonceSuggereeOut"];
+            /** Suggestions */
+            suggestions: components["schemas"]["SuggestionOut"][];
+        };
+        /** SuggestionOut */
+        SuggestionOut: {
+            /** Id */
+            id: number;
+            /** Score */
+            score: number;
+            explication: components["schemas"]["ExplicationSuggestionOut"];
+            cible: components["schemas"]["CibleSuggestionOut"];
+            /** Nouvelle */
+            nouvelle: boolean;
+        };
+        /** SuggestionsNouvellesOut */
+        SuggestionsNouvellesOut: {
+            /** Total */
+            total: number;
+        };
+        /** SuggestionsVuesIn */
+        SuggestionsVuesIn: {
+            /** Ids */
+            ids: number[];
         };
     };
     responses: never;
@@ -5165,6 +5301,110 @@ export interface operations {
                 "application/json": components["schemas"]["NoteIn"];
             };
         };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    matchmaking_api_lister: {
+        parameters: {
+            query?: {
+                annonce?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GroupeSuggestionsOut"][];
+                };
+            };
+        };
+    };
+    matchmaking_api_nouvelles: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SuggestionsNouvellesOut"];
+                };
+            };
+        };
+    };
+    matchmaking_api_marquer_vues: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SuggestionsVuesIn"];
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    matchmaking_api_ecarter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    matchmaking_api_annuler_ecart: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
         responses: {
             /** @description No Content */
             204: {

@@ -79,6 +79,12 @@ export const routes: RouteRecordRaw[] = [
         meta: { titre: 'annonce.modifier' },
       },
       {
+        path: 'suggestions',
+        name: 'suggestions',
+        component: () => import('@/views/espace/SuggestionsVue.vue'),
+        meta: { titre: 'suggestions.titre' },
+      },
+      {
         path: 'messages',
         name: 'messages',
         component: () => import('@/views/messagerie/MessagesVue.vue'),

@@ -1,15 +1,19 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import Badge from 'primevue/badge'
+import { computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import BandeauAdresseSuspendue from '@/components/BandeauAdresseSuspendue.vue'
+import { useSuggestionsStore } from '@/stores/suggestions'
 
 /**
- * « Mon espace » (fiche 2.7) : navigation laterale, onglets sur mobile. Entrees des taches
- * suivantes (suggestions 5.4, preferences 5.5) ajoutees a leur livraison.
+ * « Mon espace » (fiche 2.7) : navigation laterale, onglets sur mobile.
  */
 const { t } = useI18n()
+const suggestions = useSuggestionsStore()
+onMounted(() => void suggestions.rafraichir())
 const entrees = computed(() => [
   { to: '/moi/annonces', libelle: t('espace.annonces') },
+  { to: '/moi/suggestions', libelle: t('espace.suggestions'), badge: suggestions.nouvelles },
   { to: '/moi/messages', libelle: t('espace.messages') },
   { to: '/moi/profil-equipier', libelle: t('espace.profil') },
   { to: '/moi/equipes', libelle: t('espace.equipes') },
@@ -21,7 +25,15 @@ const entrees = computed(() => [
 <template>
   <div class="mnr-espace">
     <nav class="mnr-nav-espace" :aria-label="t('espace.titre')" data-test="nav-espace">
-      <RouterLink v-for="e in entrees" :key="e.to" :to="e.to">{{ e.libelle }}</RouterLink>
+      <RouterLink v-for="e in entrees" :key="e.to" :to="e.to">
+        {{ e.libelle }}
+        <Badge
+          v-if="'badge' in e && e.badge"
+          :value="e.badge"
+          size="small"
+          data-test="badge-suggestions"
+        />
+      </RouterLink>
     </nav>
     <div class="mnr-contenu-espace">
       <BandeauAdresseSuspendue />

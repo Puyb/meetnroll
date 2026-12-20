@@ -376,7 +376,8 @@
       "pourvue": "Noted. If needed, you can create a new listing later.",
       "erreur": "This action is not possible."
     },
-    "messages": "My messages"
+    "messages": "My messages",
+    "suggestions": "Suggestions"
   },
   "actualite": {
     "titre": "Your listing",
@@ -539,5 +540,40 @@
     "code_envoye": "For security, a code has just been sent to you by email.",
     "erreur": "The deletion could not be completed.",
     "course_non_terminee": "You own a race that is not over yet. Ask the admin to reassign it to another account, then you will be able to delete yours:"
+  },
+  "suggestions": {
+    "titre": "Suggestions",
+    "mon_annonce": "My listing",
+    "annonce": "Listing",
+    "aucune_annonce": "Create your listing to receive suggestions.",
+    "voir_courses": "See the races",
+    "aucune": "No suggestions yet. We'll let you know by e-mail according to your preferences.",
+    "annonce_privee": "Your listing is private: you can see teams, but they can't see you.",
+    "publier": "Publish my listing",
+    "score": "Match",
+    "nouvelle": "New",
+    "categories_communes": "Shared categories",
+    "langues_communes": "Shared languages",
+    "pas_interesse": "Not interested",
+    "masquee": "Suggestion hidden",
+    "annuler": "Undo",
+    "critere": {
+      "objectif": {
+        "identique": "Same goal",
+        "proche": "Similar goals",
+        "eloigne": "Different goals"
+      },
+      "niveau": {
+        "identique": "Same level",
+        "proche": "Similar level",
+        "eloigne": "Different levels"
+      },
+      "experience": {
+        "identique": "Similar experience",
+        "proche": "Close experience",
+        "eloigne": "Different experience"
+      }
+    },
+    "pourcentage": "{n}%"
   }
 }

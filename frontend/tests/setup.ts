@@ -21,3 +21,8 @@ if (!('ResizeObserver' in window)) {
     disconnect() {}
   }
 }
+
+// jsdom n'implemente pas scrollTo sur les elements (fil de messagerie).
+if (!Element.prototype.scrollTo) {
+  Element.prototype.scrollTo = () => {}
+}

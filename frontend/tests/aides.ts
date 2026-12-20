@@ -34,7 +34,7 @@ export function simulerFetch(reponses: Record<string, Reponse[]>) {
     const file = reponses[cle] ?? []
     const r = file.length > 1 ? file.shift()! : file[0]
     if (!r) throw new Error(`Appel inattendu : ${cle}`)
-    return new Response(JSON.stringify(r.body), {
+    return new Response(r.status === 204 ? null : JSON.stringify(r.body), {
       status: r.status,
       headers: { 'Content-Type': 'application/json' },
     })

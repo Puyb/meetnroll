@@ -16,6 +16,8 @@ class Suggestion(models.Model):
     calculee_le = models.DateTimeField()
     notifiee_equipe_le = models.DateTimeField(null=True, blank=True)
     notifiee_equipier_le = models.DateTimeField(null=True, blank=True)
+    vue_par_equipe_le = models.DateTimeField(null=True, blank=True)  # onglet (fiche 5.4)
+    vue_par_equipier_le = models.DateTimeField(null=True, blank=True)
     ecartee_par_equipe = models.BooleanField(default=False)
     ecartee_par_equipier = models.BooleanField(default=False)
 

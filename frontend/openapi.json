@@ -3814,6 +3814,169 @@
           }
         ]
       }
+    },
+    "/api/v1/suggestions": {
+      "get": {
+        "operationId": "matchmaking_api_lister",
+        "summary": "Lister",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "annonce",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Annonce"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/GroupeSuggestionsOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "suggestions"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/suggestions/nouvelles": {
+      "get": {
+        "operationId": "matchmaking_api_nouvelles",
+        "summary": "Nouvelles",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuggestionsNouvellesOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "suggestions"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/suggestions/vues": {
+      "post": {
+        "operationId": "matchmaking_api_marquer_vues",
+        "summary": "Marquer Vues",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "tags": [
+          "suggestions"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SuggestionsVuesIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/suggestions/{id}/ecarter": {
+      "post": {
+        "operationId": "matchmaking_api_ecarter",
+        "summary": "Ecarter",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "tags": [
+          "suggestions"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "matchmaking_api_annuler_ecart",
+        "summary": "Annuler Ecart",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "tags": [
+          "suggestions"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -8319,6 +8482,212 @@
           }
         },
         "title": "NoteIn",
+        "type": "object"
+      },
+      "AnnonceSuggereeOut": {
+        "properties": {
+          "type": {
+            "title": "Type",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "libelle": {
+            "title": "Libelle",
+            "type": "string"
+          },
+          "course_uid": {
+            "title": "Course Uid",
+            "type": "string"
+          },
+          "course_nom": {
+            "title": "Course Nom",
+            "type": "string"
+          },
+          "publique": {
+            "title": "Publique",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "libelle",
+          "course_uid",
+          "course_nom",
+          "publique"
+        ],
+        "title": "AnnonceSuggereeOut",
+        "type": "object"
+      },
+      "CibleSuggestionOut": {
+        "properties": {
+          "type": {
+            "title": "Type",
+            "type": "string"
+          },
+          "equipe": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AnnonceEquipePublic"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "equipier": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AnnonceEquipierPublic"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "title": "CibleSuggestionOut",
+        "type": "object"
+      },
+      "CritereSuggestionOut": {
+        "properties": {
+          "critere": {
+            "title": "Critere",
+            "type": "string"
+          },
+          "proximite": {
+            "title": "Proximite",
+            "type": "string"
+          },
+          "points": {
+            "title": "Points",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "critere",
+          "proximite",
+          "points"
+        ],
+        "title": "CritereSuggestionOut",
+        "type": "object"
+      },
+      "ExplicationSuggestionOut": {
+        "properties": {
+          "criteres": {
+            "items": {
+              "$ref": "#/components/schemas/CritereSuggestionOut"
+            },
+            "title": "Criteres",
+            "type": "array"
+          },
+          "categories_communes": {
+            "items": {
+              "$ref": "#/components/schemas/CategorieResume"
+            },
+            "title": "Categories Communes",
+            "type": "array"
+          },
+          "langues_communes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Langues Communes",
+            "type": "array"
+          }
+        },
+        "required": [
+          "criteres",
+          "categories_communes",
+          "langues_communes"
+        ],
+        "title": "ExplicationSuggestionOut",
+        "type": "object"
+      },
+      "GroupeSuggestionsOut": {
+        "properties": {
+          "annonce": {
+            "$ref": "#/components/schemas/AnnonceSuggereeOut"
+          },
+          "suggestions": {
+            "items": {
+              "$ref": "#/components/schemas/SuggestionOut"
+            },
+            "title": "Suggestions",
+            "type": "array"
+          }
+        },
+        "required": [
+          "annonce",
+          "suggestions"
+        ],
+        "title": "GroupeSuggestionsOut",
+        "type": "object"
+      },
+      "SuggestionOut": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "score": {
+            "title": "Score",
+            "type": "integer"
+          },
+          "explication": {
+            "$ref": "#/components/schemas/ExplicationSuggestionOut"
+          },
+          "cible": {
+            "$ref": "#/components/schemas/CibleSuggestionOut"
+          },
+          "nouvelle": {
+            "title": "Nouvelle",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "score",
+          "explication",
+          "cible",
+          "nouvelle"
+        ],
+        "title": "SuggestionOut",
+        "type": "object"
+      },
+      "SuggestionsNouvellesOut": {
+        "properties": {
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "total"
+        ],
+        "title": "SuggestionsNouvellesOut",
+        "type": "object"
+      },
+      "SuggestionsVuesIn": {
+        "properties": {
+          "ids": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "ids"
+        ],
+        "title": "SuggestionsVuesIn",
         "type": "object"
       }
     },

@@ -376,7 +376,8 @@
       "pourvue": "C'est noté. Si besoin, vous pourrez créer une nouvelle annonce plus tard.",
       "erreur": "Action impossible."
     },
-    "messages": "Mes messages"
+    "messages": "Mes messages",
+    "suggestions": "Suggestions"
   },
   "actualite": {
     "titre": "Votre annonce",
@@ -539,5 +540,40 @@
     "code_envoye": "Par sécurité, un code vient de vous être envoyé par e-mail.",
     "erreur": "La suppression n'a pas pu être faite.",
     "course_non_terminee": "Vous êtes propriétaire d'une course qui n'est pas encore terminée. Demandez à l'admin de la réaffecter à un autre compte, puis vous pourrez supprimer le vôtre :"
+  },
+  "suggestions": {
+    "titre": "Suggestions",
+    "mon_annonce": "Mon annonce",
+    "annonce": "Annonce",
+    "aucune_annonce": "Créez votre annonce pour recevoir des suggestions.",
+    "voir_courses": "Voir les courses",
+    "aucune": "Aucune suggestion pour l'instant. Nous vous préviendrons par e-mail selon vos préférences.",
+    "annonce_privee": "Votre annonce est privée : vous voyez des équipes, mais elles ne vous voient pas.",
+    "publier": "Publier mon annonce",
+    "score": "Compatibilité",
+    "nouvelle": "Nouvelle",
+    "categories_communes": "Catégories communes",
+    "langues_communes": "Langues communes",
+    "pas_interesse": "Pas intéressé",
+    "masquee": "Suggestion masquée",
+    "annuler": "Annuler",
+    "critere": {
+      "objectif": {
+        "identique": "Même objectif",
+        "proche": "Objectifs proches",
+        "eloigne": "Objectifs différents"
+      },
+      "niveau": {
+        "identique": "Même niveau",
+        "proche": "Niveau proche",
+        "eloigne": "Niveaux différents"
+      },
+      "experience": {
+        "identique": "Expérience similaire",
+        "proche": "Expérience proche",
+        "eloigne": "Expériences différentes"
+      }
+    },
+    "pourcentage": "{n} %"
   }
 }
