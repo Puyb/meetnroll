@@ -1,0 +1,6 @@
+{% extends "mails/base.txt" %}{% load i18n %}{% block contenu %}{% blocktranslate with course=course.nom %}Une annonce de {{ course }} a été suspendue.{% endblocktranslate %}
+{% translate "Origine" %} : {{ suspension.get_origine_display }}
+{% translate "Par" %} : {{ suspension.auteur.email|default:"—" }}
+{% translate "Motif" %} : {{ suspension.motif|default:"—" }}
+
+{{ lien_admin }}{% endblock %}

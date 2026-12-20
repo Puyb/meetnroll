@@ -1,0 +1,18 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<p>Conversation entre <strong>{{ conversation.profil_equipe|default:"membre supprimé" }}</strong> et
+<strong>{{ conversation.profil_equipier|default:"membre supprimé" }}</strong> ({{ conversation.course }}),
+ouverte depuis le signalement n° {{ signalement.pk }} ({{ signalement.get_motif_display }}). Lecture journalisée.</p>
+<table>
+  <thead><tr><th>Date</th><th>Côté</th><th>Message</th></tr></thead>
+  <tbody>
+  {% for m in messages_conversation %}
+    <tr{% if m.pk == message_signale.pk %} style="background:#fff3cd"{% endif %}>
+      <td>{{ m.cree_le|date:"d/m/Y H:i" }}</td>
+      <td>{{ m.get_role_auteur_display }}{% if not m.auteur_id %} (supprimé){% endif %}</td>
+      <td style="white-space:pre-wrap">{{ m.corps }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,3 @@
+{% extends "mails/base.txt" %}{% load i18n %}{% block contenu %}{% blocktranslate with course=course.nom %}Une annonce de votre course {{ course }} a été suspendue automatiquement après plusieurs signalements. Vous pouvez lever ou maintenir cette suspension.{% endblocktranslate %}
+
+{{ lien_moderation }}{% endblock %}

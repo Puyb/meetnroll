@@ -1,0 +1,120 @@
+# Traductions anglaises de l'app moderation.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Spam"
+msgstr "Spam"
+
+msgid "Contenu inapproprié"
+msgstr "Inappropriate content"
+
+msgid "Faux profil"
+msgstr "Fake profile"
+
+msgid "Personne mineure"
+msgstr "Minor"
+
+msgid "Autre"
+msgstr "Other"
+
+msgid "Nouveau"
+msgstr "New"
+
+msgid "En cours"
+msgstr "In progress"
+
+msgid "Fondé"
+msgstr "Founded"
+
+msgid "Non fondé"
+msgstr "Unfounded"
+
+msgid "motif"
+msgstr "reason"
+
+msgid "commentaire"
+msgstr "comment"
+
+msgid "statut"
+msgstr "status"
+
+msgid "signalement"
+msgstr "report"
+
+msgid "signalements"
+msgstr "reports"
+
+msgid "Automatique (signalements)"
+msgstr "Automatic (reports)"
+
+msgid "Propriétaire de la course"
+msgstr "Race owner"
+
+msgid "Admin"
+msgstr "Admin"
+
+msgid "suspension"
+msgstr "suspension"
+
+msgid "suspensions"
+msgstr "suspensions"
+
+msgid "Une annonce de votre course a été signalée"
+msgstr "A listing on your race has been reported"
+
+msgid "Une annonce de votre course %(course)s a été signalée."
+msgstr "A listing on your race %(course)s has been reported."
+
+msgid "Motif"
+msgstr "Reason"
+
+msgid "Vous pouvez la suspendre depuis la page de modération de votre course"
+msgstr "You can suspend it from your race's moderation page"
+
+msgid "Votre annonce sur %(course)s est suspendue"
+msgstr "Your listing on %(course)s is suspended"
+
+msgid "Votre annonce sur %(course)s est suspendue en attendant l'examen de signalements."
+msgstr "Your listing on %(course)s is suspended pending the review of reports."
+
+msgid "Votre annonce sur %(course)s est suspendue."
+msgstr "Your listing on %(course)s is suspended."
+
+msgid "Elle n'apparaît plus dans les listes."
+msgstr "It no longer appears in the lists."
+
+msgid "Pour contester, écrivez à %(contact)s."
+msgstr "To contest this, write to %(contact)s."
+
+msgid "Mon espace"
+msgstr "My space"
+
+msgid "Annonce suspendue sur %(course)s"
+msgstr "Listing suspended on %(course)s"
+
+msgid "Une annonce de %(course)s a été suspendue."
+msgstr "A listing on %(course)s has been suspended."
+
+msgid "Origine"
+msgstr "Origin"
+
+msgid "Par"
+msgstr "By"
+
+msgid "Suspension automatique à examiner sur %(course)s"
+msgstr "Automatic suspension to review on %(course)s"
+
+msgid "Une annonce de %(course)s a été suspendue automatiquement après plusieurs signalements. Elle est à examiner (lever ou maintenir)."
+msgstr "A listing on %(course)s was automatically suspended after several reports. It needs review (lift or uphold)."
+
+msgid "Une annonce de votre course est suspendue : à examiner"
+msgstr "A listing on your race is suspended: review needed"
+
+msgid "Une annonce de votre course %(course)s a été suspendue automatiquement après plusieurs signalements. Vous pouvez lever ou maintenir cette suspension."
+msgstr "A listing on your race %(course)s was automatically suspended after several reports. You can lift or uphold this suspension."
+
+msgid "On ne signale pas son propre contenu."
+msgstr "You cannot report your own content."

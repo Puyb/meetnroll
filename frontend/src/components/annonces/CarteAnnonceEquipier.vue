@@ -4,6 +4,7 @@ import Tag from 'primevue/tag'
 import { useI18n } from 'vue-i18n'
 import type { components } from '@/api/schema'
 import LogoCourse from '@/components/courses/LogoCourse.vue'
+import BoutonSignaler from '@/components/moderation/BoutonSignaler.vue'
 import { useReferentielsStore } from '@/stores/referentiels'
 import { nomLangue, resume } from '@/annonces/affichage'
 
@@ -58,6 +59,7 @@ const referentiels = useReferentielsStore()
       <RouterLink :to="`/courses/${annonce.course_uid}/equipiers/${annonce.id}`">
         {{ t('liste.voir_fiche') }}
       </RouterLink>
+      <BoutonSignaler :id="annonce.id" type="annonce_equipier" />
     </div>
   </article>
 </template>

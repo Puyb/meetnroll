@@ -476,5 +476,24 @@
     "captcha_invalide": "The anti-robot check failed. Please try again.",
     "limite_annonce": "You have reached the limit of {n} listings per day. Try again tomorrow.",
     "limite_conversation": "You have reached the limit of {n} new contacts per day. Try again tomorrow."
+  },
+  "signalement": {
+    "signaler": "Report",
+    "signaler_annonce": "Report the listing",
+    "signaler_profil": "Report the profile",
+    "titre": "Report content",
+    "connexion": "Log in to report content.",
+    "merci": "Thank you, the moderation team will review this report.",
+    "erreur": "The report could not be sent.",
+    "motif_libelle": "Reason",
+    "commentaire": "Comment (optional)",
+    "envoyer": "Send",
+    "motif": {
+      "spam": "Spam",
+      "contenu_inapproprie": "Inappropriate content",
+      "faux_profil": "Fake profile",
+      "mineur": "Minor",
+      "autre": "Other"
+    }
   }
 }

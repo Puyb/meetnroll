@@ -10,6 +10,7 @@ import { nomLangue } from '@/annonces/affichage'
 import { api } from '@/api/client'
 import type { components } from '@/api/schema'
 import LogoCourse from '@/components/courses/LogoCourse.vue'
+import BoutonSignaler from '@/components/moderation/BoutonSignaler.vue'
 import { nomPays } from '@/courses/format'
 import type { CoursePublic } from '@/courses/types'
 import { useReferentielsStore } from '@/stores/referentiels'
@@ -136,6 +137,16 @@ function langues(codes: string[]) {
           />
           <small>{{ t('course.inscriptions_closes') }}</small>
         </template>
+        <BoutonSignaler
+          :id="annonce.id"
+          :type="type === 'equipier' ? 'annonce_equipier' : 'annonce_equipe'"
+          :libelle="t('signalement.signaler_annonce')"
+        />
+        <BoutonSignaler
+          :id="(equipier ?? equipe)!.profil.id"
+          :type="type === 'equipier' ? 'profil_equipier' : 'profil_equipe'"
+          :libelle="t('signalement.signaler_profil')"
+        />
       </template>
     </div>
 

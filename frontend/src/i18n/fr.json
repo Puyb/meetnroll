@@ -476,5 +476,24 @@
     "captcha_invalide": "La vérification anti-robot a échoué. Réessayez.",
     "limite_annonce": "Vous avez atteint la limite de {n} annonces par jour. Réessayez demain.",
     "limite_conversation": "Vous avez atteint la limite de {n} nouveaux contacts par jour. Réessayez demain."
+  },
+  "signalement": {
+    "signaler": "Signaler",
+    "signaler_annonce": "Signaler l'annonce",
+    "signaler_profil": "Signaler le profil",
+    "titre": "Signaler un contenu",
+    "connexion": "Connectez-vous pour signaler un contenu.",
+    "merci": "Merci, l'équipe de modération va examiner ce signalement.",
+    "erreur": "Le signalement n'a pas pu être envoyé.",
+    "motif_libelle": "Motif",
+    "commentaire": "Commentaire (facultatif)",
+    "envoyer": "Envoyer",
+    "motif": {
+      "spam": "Spam",
+      "contenu_inapproprie": "Contenu inapproprié",
+      "faux_profil": "Faux profil",
+      "mineur": "Personne mineure",
+      "autre": "Autre"
+    }
   }
 }

@@ -146,3 +146,34 @@ describe('fil de conversation', () => {
     expect(seule.wrapper.text()).toContain('lecture seule')
   })
 })
+
+describe('signalement', () => {
+  beforeEach(() => appliquerLangue('fr'))
+  afterEach(() => vi.unstubAllGlobals())
+
+  it('signale un message recu depuis le fil', async () => {
+    const { wrapper, appels } = await monter(detail(), {
+      'POST /api/v1/moderation/signalements': [{ status: 201, body: { id: 1, cree: true } }],
+      'GET /_allauth/browser/v1/auth/session': [
+        {
+          status: 200,
+          body: { status: 200, data: { user: { id: 1 } }, meta: { is_authenticated: true } },
+        },
+      ],
+    })
+    const { useAuthStore } = await import('@/stores/auth')
+    useAuthStore().moi = {
+      id: 1,
+      email: 'x@y.z',
+      email_verifie: true,
+      langue: 'fr',
+      est_admin: false,
+    }
+    const boutons = wrapper.findAll('[data-test="signaler"]')
+    expect(boutons).toHaveLength(1) // seulement le message recu
+    await boutons[0]!.trigger('click')
+    await flushPromises()
+    expect(document.body.textContent).toContain('Signaler un contenu')
+    expect(appels.filter((a) => a.cle.includes('signalements'))).toHaveLength(0)
+  })
+})

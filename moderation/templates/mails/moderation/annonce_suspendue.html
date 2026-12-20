@@ -1,0 +1,3 @@
+{% extends "mails/base.html" %}{% load i18n %}{% block contenu %}<p>{% if suspension.origine == "auto_signalements" %}{% blocktranslate with course=course.nom %}Votre annonce sur {{ course }} est suspendue en attendant l'examen de signalements.{% endblocktranslate %}{% else %}{% blocktranslate with course=course.nom %}Votre annonce sur {{ course }} est suspendue.{% endblocktranslate %}<br>{% translate "Motif" %} : {{ suspension.motif }}{% endif %}</p>
+<p>{% translate "Elle n'apparaît plus dans les listes." %}{% if contact %} {% blocktranslate %}Pour contester, écrivez à {{ contact }}.{% endblocktranslate %}{% endif %}</p>
+<p><a href="{{ lien_espace }}">{% translate "Mon espace" %}</a></p>{% endblock %}

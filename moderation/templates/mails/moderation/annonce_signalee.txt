@@ -1,0 +1,4 @@
+{% extends "mails/base.txt" %}{% load i18n %}{% block contenu %}{% blocktranslate with course=course.nom %}Une annonce de votre course {{ course }} a été signalée.{% endblocktranslate %}
+{% translate "Motif" %} : {{ motif }}
+
+{% translate "Vous pouvez la suspendre depuis la page de modération de votre course" %} : {{ lien_moderation }}{% endblock %}

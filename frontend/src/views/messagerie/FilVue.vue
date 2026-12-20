@@ -9,6 +9,7 @@ import { useRoute } from 'vue-router'
 import { api } from '@/api/client'
 import type { components } from '@/api/schema'
 import LogoCourse from '@/components/courses/LogoCourse.vue'
+import BoutonSignaler from '@/components/moderation/BoutonSignaler.vue'
 import { libelleCode, segments } from '@/messagerie/textes'
 import { useMessagerieStore } from '@/stores/messagerie'
 import { useReferentielsStore } from '@/stores/referentiels'
@@ -326,6 +327,7 @@ function heure(iso: string) {
             ></span>
             {{ heure(m.cree_le) }}
           </small>
+          <BoutonSignaler v-if="!m.moi && !m.auteur_supprime" :id="m.id" type="message" />
         </div>
       </li>
     </ol>

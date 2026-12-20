@@ -116,6 +116,9 @@ TURNSTILE_SECRET = ""
 # allauth limite deja par IP et par adresse les demandes de code, inscriptions et verifications
 # (ACCOUNT_RATE_LIMITS par defaut, verifie pour la fiche 4.1) : pas de surcharge.
 
+# Moderation (fiche 4.2) : auteurs distincts de signalements avant suspension automatique
+MODERATION_SEUIL_SUSPENSION_AUTO = 3
+
 # Taches planifiees des annonces (fiche 2.8)
 RAPPEL_ACTUALITE_JOURS = 21
 RAPPELS_AVANT_DESACTIVATION = 2

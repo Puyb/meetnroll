@@ -1,0 +1,1 @@
+{% load i18n %}{% translate "Une annonce de votre course est suspendue : à examiner" %}

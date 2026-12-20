@@ -3464,6 +3464,54 @@
           }
         ]
       }
+    },
+    "/api/v1/moderation/signalements": {
+      "post": {
+        "operationId": "moderation_api_signaler",
+        "summary": "Signaler",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignalementOut"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignalementOut"
+                }
+              }
+            }
+          }
+        },
+        "description": "Membre verifie ; doublon : 200 sans nouveau signalement ; cible invisible : 404.",
+        "tags": [
+          "moderation"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignalementIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -7521,6 +7569,66 @@
           "total"
         ],
         "title": "NonLusOut",
+        "type": "object"
+      },
+      "SignalementOut": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "cree": {
+            "title": "Cree",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "cree"
+        ],
+        "title": "SignalementOut",
+        "type": "object"
+      },
+      "SignalementIn": {
+        "properties": {
+          "type_cible": {
+            "enum": [
+              "annonce_equipier",
+              "annonce_equipe",
+              "profil_equipier",
+              "profil_equipe",
+              "message"
+            ],
+            "title": "Type Cible",
+            "type": "string"
+          },
+          "id_cible": {
+            "title": "Id Cible",
+            "type": "integer"
+          },
+          "motif": {
+            "enum": [
+              "spam",
+              "contenu_inapproprie",
+              "faux_profil",
+              "mineur",
+              "autre"
+            ],
+            "title": "Motif",
+            "type": "string"
+          },
+          "commentaire": {
+            "default": "",
+            "title": "Commentaire",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type_cible",
+          "id_cible",
+          "motif"
+        ],
+        "title": "SignalementIn",
         "type": "object"
       }
     },
