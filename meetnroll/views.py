@@ -22,7 +22,8 @@ def spa(request, *args, **kwargs):
         "meta": meta,
         "meta_image": image,
         "meta_url": f"{settings.SITE_URL}{request.path}",
-        "config_spa": {"csrfCookieName": settings.CSRF_COOKIE_NAME, "langue": langue},
+        "config_spa": {"csrfCookieName": settings.CSRF_COOKIE_NAME, "langue": langue,
+                       "turnstileSitekey": getattr(settings, "TURNSTILE_SITEKEY", "")},
     }
     reponse = render(request, "spa.html", contexte)
     if meta.robots:

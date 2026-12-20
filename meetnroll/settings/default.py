@@ -105,6 +105,17 @@ NOTIFICATION_DELAI_REGROUPEMENT = datetime.timedelta(minutes=10)
 NOTIFICATION_HISTORIQUE = 5
 MAIL_IN_TAILLE_MAX = 5 * 1024 * 1024  # fiche 3.4
 
+# Limites de debit par compte (fiche 4.1, §9.1)
+MEETNROLL_LIMITES = {
+    "annonce": {"par_jour": 3},
+    "nouvelle_conversation": {"par_jour": 10, "par_jour_compte_recent": 3,
+                              "compte_recent_heures": 48},
+}
+TURNSTILE_SITEKEY = ""
+TURNSTILE_SECRET = ""
+# allauth limite deja par IP et par adresse les demandes de code, inscriptions et verifications
+# (ACCOUNT_RATE_LIMITS par defaut, verifie pour la fiche 4.1) : pas de surcharge.
+
 # Taches planifiees des annonces (fiche 2.8)
 RAPPEL_ACTUALITE_JOURS = 21
 RAPPELS_AVANT_DESACTIVATION = 2

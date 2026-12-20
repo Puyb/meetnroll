@@ -53,7 +53,12 @@ describe('store auth', () => {
     await auth.inscrire('alice@example.com', true)
     expect(auth.verificationEnAttente).toBe(true)
     expect(auth.connecte).toBe(false)
-    expect(appels[0]!.corps).toEqual({ email: 'alice@example.com', majeur: true, langue: 'fr' })
+    expect(appels[0]!.corps).toEqual({
+      email: 'alice@example.com',
+      majeur: true,
+      langue: 'fr',
+      turnstile: '',
+    })
 
     await auth.verifierEmail('ABC123')
     expect(appels[1]!.corps).toEqual({ key: 'ABC123' })

@@ -8,6 +8,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { erreursAllauth } from '@/api/allauth'
 import ChampCode from '@/components/comptes/ChampCode.vue'
 import { allerVers } from '@/navigation'
+import TurnstileWidget from '@/components/TurnstileWidget.vue'
 import { useAuthStore } from '@/stores/auth'
 
 const { t } = useI18n()
@@ -21,6 +22,8 @@ const code = ref('')
 const etape = ref<'formulaire' | 'code'>('formulaire')
 const erreurs = ref<Record<string, string>>({})
 const envoi = ref(false)
+const turnstile = ref('')
+const widget = ref<InstanceType<typeof TurnstileWidget> | null>(null)
 
 async function inscrire() {
   erreurs.value = {}
@@ -30,7 +33,8 @@ async function inscrire() {
   }
   envoi.value = true
   try {
-    const reponse = await auth.inscrire(email.value, majeur.value)
+    const reponse = await auth.inscrire(email.value, majeur.value, turnstile.value)
+    widget.value?.reinitialiser()
     if (reponse.status === 400) erreurs.value = erreursAllauth(reponse)
     else if (auth.verificationEnAttente) etape.value = 'code'
     else if (auth.connecte) await allerVers(routeur, route.query.next)
@@ -77,6 +81,8 @@ async function verifier() {
       <small v-if="erreurs.majeur" class="mnr-erreur" data-test="erreur-majeur">
         {{ erreurs.majeur }}
       </small>
+      <TurnstileWidget ref="widget" v-model="turnstile" />
+      <small v-if="erreurs.turnstile" class="mnr-erreur">{{ erreurs.turnstile }}</small>
       <p v-if="erreurs.__all__" class="mnr-erreur">{{ erreurs.__all__ }}</p>
       <Button type="submit" :label="t('inscription.envoyer')" :loading="envoi" />
       <p>

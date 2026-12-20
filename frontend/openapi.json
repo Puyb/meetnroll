@@ -2780,6 +2780,7 @@
             }
           }
         },
+        "description": "Un seul jeton Turnstile pour tout l'envoi ; pas redemande a la saisie du code.",
         "tags": [
           "annonces"
         ],
@@ -7029,6 +7030,17 @@
           "corps": {
             "title": "Corps",
             "type": "string"
+          },
+          "turnstile_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Turnstile Token"
           }
         },
         "required": [

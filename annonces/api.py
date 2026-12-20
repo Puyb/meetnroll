@@ -15,6 +15,7 @@ from meetnroll.api_outils import (
     session,
 )
 from meetnroll.images import remplacer_image, supprimer_image
+from moderation import turnstile
 
 from . import actualite, candidature, listes, services
 from .acces import est_auteur, peut_voir_annonce
@@ -219,6 +220,7 @@ def preremplissage_equipier(request, uid: str):
 @membre_verifie
 def creer_annonce_equipier(request, uid: str, donnees: AnnonceIn):
     course = _course_visible(uid)
+    turnstile.exiger(request, donnees.turnstile_token)
     with erreurs_en_422():
         annonce = services.creer_annonce_equipier(request.user, course, **_champs(donnees))
     return 201, _avec_relations(AnnonceEquipier, annonce.pk)
@@ -253,6 +255,7 @@ def preremplissage_equipe(request, uid: str, profil: int):
 @membre_verifie
 def creer_annonce_equipe(request, uid: str, donnees: AnnonceEquipeCreationIn):
     course = _course_visible(uid)
+    turnstile.exiger(request, donnees.turnstile_token)
     with erreurs_en_422():
         annonce = services.creer_annonce_equipe(request.user, course, **_champs(donnees))
     return 201, _avec_relations(AnnonceEquipe, annonce.pk)
@@ -489,6 +492,8 @@ def etat_candidature(request, annonce_equipe: int | None = None,
 
 @router.post("/candidatures", response={201: CandidatureOut, 202: CandidatureOut})
 def candidater(request, donnees: CandidatureIn):
+    """Un seul jeton Turnstile pour tout l'envoi ; pas redemande a la saisie du code."""
+    turnstile.exiger(request, donnees.turnstile_token)
     annonce = _cible(*((donnees.cible.id, None) if donnees.cible.type == "annonce_equipe"
                        else (None, donnees.cible.id)))
     with erreurs_en_422():

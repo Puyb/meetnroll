@@ -63,3 +63,6 @@ msgstr "Here is your code:"
 
 msgid "Saisissez-le sur Meet and Roll : nous recommencerons à vous envoyer les notifications."
 msgstr "Enter it on Meet and Roll: we will start sending you notifications again."
+
+msgid "Vérification anti-robot échouée, réessayez."
+msgstr "Anti-robot check failed, please try again."

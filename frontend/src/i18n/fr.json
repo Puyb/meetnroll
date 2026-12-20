@@ -471,5 +471,10 @@
     "texte": "Nous n'arrivons plus à vous envoyer d'e-mails : votre adresse est refusée par votre fournisseur. Vous ne recevez plus les notifications.",
     "bouton": "Mon adresse fonctionne de nouveau",
     "code": "Code reçu par e-mail"
+  },
+  "moderation": {
+    "captcha_invalide": "La vérification anti-robot a échoué. Réessayez.",
+    "limite_annonce": "Vous avez atteint la limite de {n} annonces par jour. Réessayez demain.",
+    "limite_conversation": "Vous avez atteint la limite de {n} nouveaux contacts par jour. Réessayez demain."
   }
 }

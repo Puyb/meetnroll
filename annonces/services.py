@@ -89,7 +89,7 @@ def valider_categories(course, ids, *, profil_equipier=None, places=None):
     return categories
 
 
-def _verifier_creation(course, modele, profil):
+def _verifier_creation(course, modele, profil, user=None):
     if not course.inscriptions_ouvertes:
         raise ValidationError({"__all__": ValidationError(
             _("Les inscriptions de cette course sont closes."), code="inscriptions_closes")})
@@ -97,6 +97,9 @@ def _verifier_creation(course, modele, profil):
     if existante:
         raise Conflit("annonce_existante", _("Vous avez déjà une annonce pour cette course."),
                       id=existante.pk)
+    from moderation import limites
+
+    limites.verifier(user, "annonce")
 
 
 def _enregistrer_annonce(annonce, categories, champs):
@@ -113,7 +116,7 @@ def creer_annonce_equipier(user, course, categories=(), **champs) -> AnnonceEqui
     profil = ProfilEquipier.objects.filter(user=user).first()
     if profil is None:
         raise Conflit("profil_requis", _("Créez d'abord votre profil d'équipier."))
-    _verifier_creation(course, AnnonceEquipier, profil)
+    _verifier_creation(course, AnnonceEquipier, profil, user)
     valides = valider_categories(course, categories, profil_equipier=profil)
     annonce = _enregistrer_annonce(AnnonceEquipier(profil=profil, course=course), valides,
                                    champs)
@@ -126,7 +129,7 @@ def creer_annonce_equipe(user, course, profil_equipe_id, categories=(), **champs
     profil = ProfilEquipe.objects.filter(pk=profil_equipe_id, responsable=user).first()
     if profil is None:
         raise Http404
-    _verifier_creation(course, AnnonceEquipe, profil)
+    _verifier_creation(course, AnnonceEquipe, profil, user)
     valides = valider_categories(course, categories, places=champs.get("places"))
     annonce = _enregistrer_annonce(AnnonceEquipe(profil=profil, course=course), valides, champs)
     notifications.annonce_creee(annonce)

@@ -80,10 +80,8 @@ def _controles_ouverture(expediteur, course, profil_equipe, profil_equipier, sen
 
 
 def _verifier_limite(user, action):
-    try:
-        limites.verifier(user, action)
-    except limites.LimiteAtteinte as erreur:
-        raise ContactRefuse("limite_atteinte") from erreur
+    """LimiteAtteinte remonte telle quelle : l'API repond 429 avec l'heure de reessai."""
+    limites.verifier(user, action)
 
 
 def _corps(corps):
@@ -157,13 +155,15 @@ def convertir_messages_en_attente(user, ids=None) -> list:
             with transaction.atomic():
                 if attente.donnees is not None:
                     materialiser(attente)
+                # Supprimee avant l'ouverture : elle ne compte pas deux fois dans les limites.
+                MessageEnAttente.objects.filter(pk=attente.pk).delete()
                 conversations.append(ouvrir_conversation(
                     user, attente.course, attente.profil_equipe, attente.profil_equipier,
                     attente.sens, attente.corps))
-        except (ContactRefuse, ValidationError) as refus:
+        except (ContactRefuse, ValidationError, limites.LimiteAtteinte) as refus:
             notifications.message_en_attente_non_envoye(
-                attente, getattr(refus, "code", "donnees_invalides"))
-        attente.delete()
+                attente, getattr(refus, "code", "limite_atteinte"))
+        MessageEnAttente.objects.filter(pk=attente.pk).delete()
     return conversations
 
 

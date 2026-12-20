@@ -6,6 +6,7 @@ from ninja import Router
 from annonces.models import ProfilEquipe, ProfilEquipier
 from courses.models import Course
 from meetnroll.api_outils import session
+from moderation import turnstile
 
 from . import lecture, services
 from .models import Blocage, Conversation, Role, Sens
@@ -117,6 +118,9 @@ def ouvrir(request, donnees: NouvelleConversationIn):
     equipier = get_object_or_404(ProfilEquipier, pk=donnees.profil_equipier_id)
     sens = (Sens.EQUIPE_VERS_EQUIPIER if equipe.responsable_id == request.user.pk
             else Sens.EQUIPIER_VERS_EQUIPE)
+    if not Conversation.objects.filter(course=course, profil_equipe=equipe,
+                                       profil_equipier=equipier).exists():
+        turnstile.exiger(request, donnees.turnstile_token)
     conversation = services.ouvrir_conversation(request.user, course, equipe, equipier, sens,
                                                 donnees.corps)
     return 201, {"id": conversation.pk}

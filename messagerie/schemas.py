@@ -98,6 +98,7 @@ class NouvelleConversationIn(Schema):
     profil_equipe_id: int
     profil_equipier_id: int
     corps: str
+    turnstile_token: str | None = None  # exige seulement pour une nouvelle conversation
 
 
 class CorpsIn(Schema):

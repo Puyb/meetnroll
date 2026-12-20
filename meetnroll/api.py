@@ -5,6 +5,8 @@ from ninja.errors import ValidationError
 
 from annonces.models import TransitionInterdite
 from messagerie.services import ContactRefuse
+from moderation.limites import LimiteAtteinte
+from moderation.turnstile import CaptchaInvalide
 
 from .api_outils import Conflit, ErreurMetier, docs_seulement_en_debug, public
 
@@ -36,6 +38,22 @@ def _contact_refuse(request, erreur):
     statut = 429 if erreur.code == "limite_atteinte" else 409
     return api.create_response(request, {"detail": erreur.code, "code": erreur.code},
                                status=statut)
+
+
+@api.exception_handler(LimiteAtteinte)
+def _limite(request, erreur):
+    """429 (fiche 4.1) : l'action et l'heure a partir de laquelle reessayer."""
+    return api.create_response(request, {
+        "detail": "limite_atteinte", "code": "limite_atteinte", "action": erreur.action,
+        "limite": erreur.limite,
+        "reessayer_apres": erreur.reessayer_apres.isoformat() if erreur.reessayer_apres else None,
+    }, status=429)
+
+
+@api.exception_handler(CaptchaInvalide)
+def _captcha(request, erreur):
+    return api.create_response(request, {"detail": "captcha_invalide",
+                                         "code": "captcha_invalide"}, status=400)
 
 
 @api.exception_handler(TransitionInterdite)

@@ -54,9 +54,14 @@ export const useAuthStore = defineStore('auth', () => {
     }
   }
 
-  const inscrire = async (email: string, majeur: boolean) =>
+  const inscrire = async (email: string, majeur: boolean, turnstile = '') =>
     appliquer(
-      await appelAllauth('POST', '/auth/signup', { email, majeur, langue: langueCourante() }),
+      await appelAllauth('POST', '/auth/signup', {
+        email,
+        majeur,
+        langue: langueCourante(),
+        turnstile,
+      }),
     )
 
   const verifierEmail = async (code: string) =>

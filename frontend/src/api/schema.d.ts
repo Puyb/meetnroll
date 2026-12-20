@@ -844,7 +844,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Candidater */
+        /**
+         * Candidater
+         * @description Un seul jeton Turnstile pour tout l'envoi ; pas redemande a la saisie du code.
+         */
         post: operations["annonces_api_candidater"];
         delete?: never;
         options?: never;
@@ -2547,6 +2550,8 @@ export interface components {
             profil_equipier_id: number;
             /** Corps */
             corps: string;
+            /** Turnstile Token */
+            turnstile_token?: string | null;
         };
         /** AutrePartie */
         AutrePartie: {

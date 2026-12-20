@@ -471,5 +471,10 @@
     "texte": "We can no longer send you emails: your address is rejected by your provider. You no longer receive notifications.",
     "bouton": "My address works again",
     "code": "Code received by email"
+  },
+  "moderation": {
+    "captcha_invalide": "The anti-robot check failed. Please try again.",
+    "limite_annonce": "You have reached the limit of {n} listings per day. Try again tomorrow.",
+    "limite_conversation": "You have reached the limit of {n} new contacts per day. Try again tomorrow."
   }
 }

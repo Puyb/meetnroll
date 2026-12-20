@@ -14,6 +14,8 @@ import {
 } from '@/annonces/types'
 import { api, erreursDeChamps } from '@/api/client'
 import FormAnnonce from '@/components/annonces/FormAnnonce.vue'
+import TurnstileWidget from '@/components/TurnstileWidget.vue'
+import { messageModeration } from '@/moderation'
 import ResultatPublication from '@/components/annonces/ResultatPublication.vue'
 import FormProfilEquipier from '@/components/profils/FormProfilEquipier.vue'
 import { corpsEquipier, equipierVide } from '@/profils/types'
@@ -32,6 +34,8 @@ const erreurs = ref<Record<string, string>>({})
 const envoi = ref(false)
 const existante = ref<number | null>(null)
 const creee = ref<{ id: number; publique: boolean } | null>(null)
+const turnstile = ref('')
+const widget = ref<InstanceType<typeof TurnstileWidget> | null>(null)
 
 async function preparerAnnonce() {
   const [elig, pre] = await Promise.all([
@@ -77,12 +81,13 @@ async function publier() {
   try {
     const { data, error, response } = await api.POST('/api/v1/courses/{uid}/annonces-equipiers', {
       params: { path: { uid } },
-      body: corpsAnnonce(formulaire.value, 'equipier'),
+      body: { ...corpsAnnonce(formulaire.value, 'equipier'), turnstile_token: turnstile.value },
     })
+    widget.value?.reinitialiser()
     if (data) creee.value = { id: data.id, publique: data.publique }
     else if (response.status === 409 && conflit(error).code === 'annonce_existante') {
       existante.value = conflit(error).id ?? null
-    } else erreurs.value = erreursDeChamps(error)
+    } else erreurs.value = { __all__: messageModeration(error, t) ?? '', ...erreursDeChamps(error) }
   } finally {
     envoi.value = false
   }
@@ -138,6 +143,7 @@ async function publier() {
         :libelle-envoi="t('annonce.enregistrer')"
         @envoyer="publier"
       />
+      <TurnstileWidget ref="widget" v-model="turnstile" />
     </template>
   </section>
 </template>

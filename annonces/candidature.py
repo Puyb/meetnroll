@@ -148,6 +148,10 @@ def valider_blocs(cote_, course, profil_existant, donnees_profil, donnees_annonc
 # --- Traitement ---
 
 def _enregistrer(user, cote_, profil, annonce, categories):
+    from moderation import limites
+
+    if annonce is not None:
+        limites.verifier(user, "annonce")
     if profil.pk is None:
         if cote_ == "equipier":
             profil.user = user
@@ -308,11 +312,11 @@ def materialiser(attente):
         cote_, course, profil, donnees.get("profil"),
         None if annonce_existante else (donnees.get("annonce") or {}))
     profil = _enregistrer(user, cote_, profil, annonce, categories)
+    # En memoire seulement : l'attente est supprimee juste apres (convertir_messages_en_attente).
     if cote_ == "equipier":
         attente.profil_equipier = profil
     else:
         attente.profil_equipe = profil
-    attente.save(update_fields=["profil_equipier", "profil_equipe"])
 
 
 # --- Code recu par e-mail ---

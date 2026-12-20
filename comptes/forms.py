@@ -16,6 +16,16 @@ class InscriptionForm(forms.Form):
         error_messages={"required": _("Meet and Roll est réservé aux personnes majeures.")},
     )
     langue = forms.ChoiceField(choices=settings.LANGUAGES, required=False)
+    turnstile = forms.CharField(required=False)
+
+    def clean_turnstile(self):
+        from moderation.turnstile import verifier_jeton
+
+        jeton = self.cleaned_data.get("turnstile")
+        if not verifier_jeton(jeton):
+            raise forms.ValidationError(_("Vérification anti-robot échouée, réessayez."),
+                                        code="captcha_invalide")
+        return jeton
 
     def signup(self, request, user):
         user.majeur_certifie_le = timezone.now()

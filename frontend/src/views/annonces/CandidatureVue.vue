@@ -21,6 +21,8 @@ import FormAnnonce from '@/components/annonces/FormAnnonce.vue'
 import FormProfilEquipe from '@/components/profils/FormProfilEquipe.vue'
 import FormProfilEquipier from '@/components/profils/FormProfilEquipier.vue'
 import type { CoursePublic } from '@/courses/types'
+import TurnstileWidget from '@/components/TurnstileWidget.vue'
+import { messageModeration } from '@/moderation'
 import { corpsEquipe, corpsEquipier, equipeVide, equipierVide } from '@/profils/types'
 import { useAuthStore } from '@/stores/auth'
 import PageIntrouvable from '@/views/PageIntrouvable.vue'
@@ -57,6 +59,8 @@ const etape = ref<'formulaire' | 'code' | 'envoye'>('formulaire')
 const code = ref('')
 const conversationId = ref<number | null>(null)
 const codeRenvoye = ref(false)
+const turnstile = ref('')
+const widget = ref<InstanceType<typeof TurnstileWidget> | null>(null)
 
 async function chargerEtat() {
   const query =
@@ -171,6 +175,7 @@ async function envoyer() {
   const corps: Record<string, unknown> = {
     cible: { type: typeCible.value, id: idCible.value },
     message: message.value,
+    turnstile_token: turnstile.value,
   }
   if (montrerCompte.value) corps.compte = { email: email.value, certifie_majeur: majeur.value }
   if (montrerProfil.value) {
@@ -195,13 +200,16 @@ async function envoyer() {
       etape.value = 'envoye'
     } else if (response.status === 202) {
       etape.value = 'code'
-    } else if (response.status === 409 || response.status === 429) {
+    } else if (response.status === 409) {
       refus.value = libelleRefus((error as unknown as { code?: string })?.code ?? '')
+    } else if (messageModeration(error, t)) {
+      refus.value = messageModeration(error, t)
     } else {
       erreurs.value = erreursDeReponse(error)
     }
   } finally {
     envoi.value = false
+    widget.value?.reinitialiser()
   }
 }
 
@@ -361,6 +369,7 @@ async function renvoyer() {
         <Textarea id="cand-message" v-model="message" rows="6" auto-resize data-test="message" />
         <small v-if="erreurs.message" class="mnr-erreur">{{ erreurs.message }}</small>
       </div>
+      <TurnstileWidget ref="widget" v-model="turnstile" />
       <Message v-if="refus" severity="warn" data-test="refus-envoi">{{ refus }}</Message>
       <Button
         type="submit"
