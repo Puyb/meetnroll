@@ -58,9 +58,29 @@ def _libelle_raison(raison):
     return _("réservée aux quads") if raison.valeur == "quad" else _("réservée au roller en ligne")
 
 
-def valider_categories(course, ids, *, profil_equipier=None, places=None):
+def _valider_places(categories, places, composition):
+    """Places >= 1 et, avec la composition (fiche 5.2), pas plus que le maximum de chaque
+    categorie cochee."""
+    if places < 1:
+        raise ValidationError({"places": _("Au moins une place.")})
+    h, f = composition or (None, None)
+    if any(v is not None and v < 0 for v in (h, f)):
+        raise ValidationError({"composition_h": _("Nombre positif ou nul.")})
+    deja = (h or 0) + (f or 0)
+    trop = [c for c in categories if deja + places > c.max_equipiers]
+    if trop and deja:
+        raise ValidationError({"places": _(
+            "Avec votre composition, cette catégorie accepte au plus %(n)s places."
+        ) % {"n": max(trop[0].max_equipiers - deja, 0)}})
+    if trop:
+        raise ValidationError({"places": _(
+            "Trop de places pour %(nom)s (%(max)s équipiers au maximum)."
+        ) % {"nom": trop[0].nom, "max": trop[0].max_equipiers}})
+
+
+def valider_categories(course, ids, *, profil_equipier=None, places=None, composition=None):
     """Categories de la course ; pour un equipier, individuellement eligibles ; pour une
-    equipe, ``places <= max_equipiers`` de chacune (la composition s'y ajoutera en 5.2)."""
+    equipe, places compatibles avec le maximum de chacune, composition comprise (5.2)."""
     ids = list(dict.fromkeys(ids or []))
     categories = list(course.categories.filter(pk__in=ids))
     if len(categories) != len(ids):
@@ -79,13 +99,7 @@ def valider_categories(course, ids, *, profil_equipier=None, places=None):
     if erreurs:
         raise ValidationError({"categories": erreurs})
     if places is not None:
-        if places < 1:
-            raise ValidationError({"places": _("Au moins une place.")})
-        trop = [c for c in categories if places > c.max_equipiers]
-        if trop:
-            raise ValidationError({"places": _(
-                "Trop de places pour %(nom)s (%(max)s équipiers au maximum)."
-            ) % {"nom": trop[0].nom, "max": trop[0].max_equipiers}})
+        _valider_places(categories, places, composition)
     return categories
 
 
@@ -133,7 +147,9 @@ def creer_annonce_equipe(user, course, profil_equipe_id, categories=(), **champs
     if profil is None:
         raise Http404
     _verifier_creation(course, AnnonceEquipe, profil, user)
-    valides = valider_categories(course, categories, places=champs.get("places"))
+    valides = valider_categories(course, categories, places=champs.get("places"),
+                                 composition=(champs.get("composition_h"),
+                                              champs.get("composition_f")))
     annonce = _enregistrer_annonce(AnnonceEquipe(profil=profil, course=course), valides, champs)
     notifications.annonce_creee(annonce)
     return annonce
@@ -149,8 +165,10 @@ def modifier_annonce(annonce, categories=(), **champs):
     if isinstance(annonce, AnnonceEquipier):
         valides = valider_categories(annonce.course, categories, profil_equipier=annonce.profil)
     else:
-        valides = valider_categories(annonce.course, categories,
-                                     places=champs.get("places", annonce.places))
+        valides = valider_categories(
+            annonce.course, categories, places=champs.get("places", annonce.places),
+            composition=(champs.get("composition_h", annonce.composition_h),
+                         champs.get("composition_f", annonce.composition_f)))
     return _enregistrer_annonce(annonce, valides, champs)
 
 
@@ -181,7 +199,9 @@ def preremplissage(course, profil) -> dict:
         "message": origine.message,
     }
     if modele is AnnonceEquipe:
-        valeurs.update(places=origine.places or None, sexe_recherche=origine.sexe_recherche)
+        valeurs.update(places=origine.places or None, sexe_recherche=origine.sexe_recherche,
+                       composition_h=origine.composition_h,
+                       composition_f=origine.composition_f)
     return valeurs
 
 

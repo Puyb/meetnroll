@@ -1940,6 +1940,10 @@ export interface components {
         };
         /** PreremplissageOut */
         PreremplissageOut: {
+            /** Composition H */
+            composition_h?: number | null;
+            /** Composition F */
+            composition_f?: number | null;
             /**
              * Categories
              * @default []
@@ -2234,6 +2238,10 @@ export interface components {
              * @default indifferent
              */
             sexe_recherche: string;
+            /** Hommes Déjà Dans L'Équipe */
+            composition_h?: number | null;
+            /** Femmes Déjà Dans L'Équipe */
+            composition_f?: number | null;
         };
         /** EquipePublic */
         EquipePublic: {
@@ -2304,6 +2312,10 @@ export interface components {
              * @default indifferent
              */
             sexe_recherche: string;
+            /** Composition H */
+            composition_h?: number | null;
+            /** Composition F */
+            composition_f?: number | null;
             /** Profil Equipe Id */
             profil_equipe_id: number;
         };
@@ -2376,6 +2388,10 @@ export interface components {
              * @default indifferent
              */
             sexe_recherche: string;
+            /** Hommes Déjà Dans L'Équipe */
+            composition_h?: number | null;
+            /** Femmes Déjà Dans L'Équipe */
+            composition_f?: number | null;
             profil: components["schemas"]["EquipePublic"];
             /** Course Uid */
             course_uid: string;
@@ -2429,6 +2445,10 @@ export interface components {
              * @default indifferent
              */
             sexe_recherche: string;
+            /** Composition H */
+            composition_h?: number | null;
+            /** Composition F */
+            composition_f?: number | null;
         };
         /** AnnonceEquipeFiche */
         AnnonceEquipeFiche: {
@@ -2471,6 +2491,10 @@ export interface components {
              * @default indifferent
              */
             sexe_recherche: string;
+            /** Hommes Déjà Dans L'Équipe */
+            composition_h?: number | null;
+            /** Femmes Déjà Dans L'Équipe */
+            composition_f?: number | null;
         };
         /** CourseDeMesAnnonces */
         CourseDeMesAnnonces: {
@@ -2612,6 +2636,10 @@ export interface components {
              * @default indifferent
              */
             sexe_recherche: string;
+            /** Composition H */
+            composition_h?: number | null;
+            /** Composition F */
+            composition_f?: number | null;
         };
         /** CandidatureIn */
         CandidatureIn: {

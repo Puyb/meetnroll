@@ -268,7 +268,9 @@
       "objectif": "Goal",
       "participations": "Previous participations in this race",
       "meilleur_temps": "Best time or result",
-      "message": "Message"
+      "message": "Message",
+      "composition_h": "Men already in the team",
+      "composition_f": "Women already in the team"
     },
     "aide_meilleur_temps": "Lap time, distance covered, ranking… in this race.",
     "publier_equipier": "Publish my listing",
@@ -294,7 +296,8 @@
       "hommes": "men only",
       "quad": "quad skates only",
       "en_ligne": "inline skates only"
-    }
+    },
+    "aide_composition": "Optional. Lets us suggest only skaters who keep your team in its category."
   },
   "liste": {
     "onglet_equipes": "Teams",

@@ -164,7 +164,8 @@ class AnnonceEquipePublic(_AnnonceCommun, ModelSchema):
 
     class Meta:
         model = AnnonceEquipe
-        fields = CHAMPS_ANNONCE + ["places", "sexe_recherche"]
+        fields = CHAMPS_ANNONCE + ["places", "sexe_recherche", "composition_h",
+                                   "composition_f"]
 
 
 class AnnonceEquipeProprietaire(AnnonceEquipePublic, _SuiviProprietaire):
@@ -244,6 +245,8 @@ class AnnonceIn(Schema):
 class AnnonceEquipeIn(AnnonceIn):
     places: int | None = None
     sexe_recherche: str = "indifferent"
+    composition_h: int | None = None
+    composition_f: int | None = None
 
 
 class AnnonceEquipeCreationIn(AnnonceEquipeIn):
@@ -251,6 +254,8 @@ class AnnonceEquipeCreationIn(AnnonceEquipeIn):
 
 
 class PreremplissageOut(Schema):
+    composition_h: int | None = None
+    composition_f: int | None = None
     categories: list[int] = []
     objectif: str | None = None
     participations_course: str | None = None
@@ -369,6 +374,8 @@ class AnnonceCandidatureIn(Schema):
     publique: bool = False  # decochee par defaut dans ce parcours
     places: int | None = None
     sexe_recherche: str = "indifferent"
+    composition_h: int | None = None
+    composition_f: int | None = None
 
 
 class CandidatureIn(Schema):

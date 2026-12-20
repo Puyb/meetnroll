@@ -205,6 +205,7 @@ class PreremplissageTests(Base):
         self.origine.delete()
         AnnonceEquipierFactory(profil=self.profil, objectif="fun")
         self.assertEqual(self.get(), {"categories": [], "objectif": "fun",
+                                      "composition_h": None, "composition_f": None,
                                       "participations_course": None, "meilleur_temps": None,
                                       "message": None, "places": None,
                                       "sexe_recherche": None})

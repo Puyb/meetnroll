@@ -108,6 +108,12 @@ def raison_incompatibilite(e, i, ctx) -> Optional[str]:
     return None
 
 
+def _categories_affichees(e, i, ctx):
+    from .composition import categories_compatibles
+
+    return categories_compatibles(e, i, ctx, categories_communes(e, i, ctx))
+
+
 def _proximite(ecart):
     return {0: "identique", 1: "proche"}.get(ecart, "eloigne")
 
@@ -137,7 +143,7 @@ def score(e, i, ctx, bareme=None) -> ResultatScore:
         score=round(100 * total / maximum) if maximum else 0,
         details={
             "criteres": criteres,
-            "categories_communes": sorted(categories_communes(e, i, ctx)),
+            "categories_communes": sorted(_categories_affichees(e, i, ctx)),
             "langues_communes": sorted(e.langues_acceptees & i.langues),
         },
     )

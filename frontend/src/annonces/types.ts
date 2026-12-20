@@ -17,6 +17,8 @@ export interface FormulaireAnnonce {
   publique: boolean
   places: number | null
   sexe_recherche: string
+  composition_h: number | null
+  composition_f: number | null
 }
 
 export function annonceVide(): FormulaireAnnonce {
@@ -29,6 +31,8 @@ export function annonceVide(): FormulaireAnnonce {
     publique: true, // case « Publier » cochee par defaut (fiche 2.4)
     places: null,
     sexe_recherche: 'indifferent',
+    composition_h: null,
+    composition_f: null,
   }
 }
 
@@ -46,6 +50,8 @@ export function appliquerPreremplissage(
     message: p.message ?? f.message,
     places: p.places ?? f.places,
     sexe_recherche: p.sexe_recherche ?? f.sexe_recherche,
+    composition_h: p.composition_h ?? f.composition_h,
+    composition_f: p.composition_f ?? f.composition_f,
   }
 }
 
@@ -61,6 +67,8 @@ export function annonceDepuis(
     publique: a.publique,
     places: 'places' in a ? a.places : null,
     sexe_recherche: 'sexe_recherche' in a ? a.sexe_recherche : 'indifferent',
+    composition_h: 'composition_h' in a ? (a.composition_h ?? null) : null,
+    composition_f: 'composition_f' in a ? (a.composition_f ?? null) : null,
   }
 }
 

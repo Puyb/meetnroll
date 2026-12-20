@@ -112,12 +112,14 @@ def _annonce_non_enregistree(cote_, course, profil, donnees):
     donnees = dict(donnees)
     categories = donnees.pop("categories", [])
     if cote_ == "equipier":
-        donnees.pop("places", None)
-        donnees.pop("sexe_recherche", None)
+        for champ in ("places", "sexe_recherche", "composition_h", "composition_f"):
+            donnees.pop(champ, None)
         valides = valider_categories(course, categories, profil_equipier=profil)
         annonce = AnnonceEquipier(course=course, **donnees)
     else:
-        valides = valider_categories(course, categories, places=donnees.get("places"))
+        valides = valider_categories(course, categories, places=donnees.get("places"),
+                                     composition=(donnees.get("composition_h"),
+                                                  donnees.get("composition_f")))
         annonce = AnnonceEquipe(course=course, **donnees)
     annonce.full_clean(exclude=["profil", "categories"], validate_constraints=False)
     return annonce, valides

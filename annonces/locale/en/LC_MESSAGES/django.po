@@ -368,6 +368,12 @@ msgstr "Unknown team."
 msgid "Acceptez les CGU et la politique de confidentialité."
 msgstr "Accept the terms of use and the privacy policy."
 
+msgid "Nombre positif ou nul."
+msgstr "Zero or a positive number."
+
+msgid "Avec votre composition, cette catégorie accepte au plus %(n)s places."
+msgstr "With your current members, this category accepts at most %(n)s spots."
+
 msgid "%(nom)s cherche %(n)d équipier · %(course)s"
 msgid_plural "%(nom)s cherche %(n)d équipiers · %(course)s"
 msgstr[0] "%(nom)s is looking for %(n)d skater · %(course)s"

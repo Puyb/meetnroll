@@ -268,7 +268,9 @@
       "objectif": "Objectif",
       "participations": "Participations précédentes à cette course",
       "meilleur_temps": "Meilleur temps ou résultat",
-      "message": "Message"
+      "message": "Message",
+      "composition_h": "Hommes déjà dans l'équipe",
+      "composition_f": "Femmes déjà dans l'équipe"
     },
     "aide_meilleur_temps": "Temps au tour, distance parcourue, classement… sur cette course.",
     "publier_equipier": "Publier mon annonce",
@@ -294,7 +296,8 @@
       "hommes": "réservée aux hommes",
       "quad": "réservée aux quads",
       "en_ligne": "réservée au roller en ligne"
-    }
+    },
+    "aide_composition": "Facultatif. Permet de ne vous proposer que des équipiers qui gardent votre équipe dans sa catégorie."
   },
   "liste": {
     "onglet_equipes": "Équipes",

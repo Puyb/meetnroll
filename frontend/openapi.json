@@ -5565,6 +5565,28 @@
       },
       "PreremplissageOut": {
         "properties": {
+          "composition_h": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Composition H"
+          },
+          "composition_f": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Composition F"
+          },
           "categories": {
             "default": [],
             "items": {
@@ -6262,6 +6284,28 @@
             "maxLength": 12,
             "title": "Sexe Recherché",
             "type": "string"
+          },
+          "composition_h": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hommes Déjà Dans L'Équipe"
+          },
+          "composition_f": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Femmes Déjà Dans L'Équipe"
           }
         },
         "required": [
@@ -6438,6 +6482,28 @@
             "title": "Sexe Recherche",
             "type": "string"
           },
+          "composition_h": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Composition H"
+          },
+          "composition_f": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Composition F"
+          },
           "profil_equipe_id": {
             "title": "Profil Equipe Id",
             "type": "integer"
@@ -6567,6 +6633,28 @@
             "title": "Sexe Recherché",
             "type": "string"
           },
+          "composition_h": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hommes Déjà Dans L'Équipe"
+          },
+          "composition_f": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Femmes Déjà Dans L'Équipe"
+          },
           "profil": {
             "$ref": "#/components/schemas/EquipePublic"
           },
@@ -6683,6 +6771,28 @@
             "default": "indifferent",
             "title": "Sexe Recherche",
             "type": "string"
+          },
+          "composition_h": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Composition H"
+          },
+          "composition_f": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Composition F"
           }
         },
         "required": [
@@ -6764,6 +6874,28 @@
             "maxLength": 12,
             "title": "Sexe Recherché",
             "type": "string"
+          },
+          "composition_h": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hommes Déjà Dans L'Équipe"
+          },
+          "composition_f": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Femmes Déjà Dans L'Équipe"
           }
         },
         "required": [
@@ -7107,6 +7239,28 @@
             "default": "indifferent",
             "title": "Sexe Recherche",
             "type": "string"
+          },
+          "composition_h": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Composition H"
+          },
+          "composition_f": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Composition F"
           }
         },
         "title": "AnnonceCandidatureIn",

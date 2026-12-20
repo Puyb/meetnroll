@@ -108,6 +108,28 @@ const aDesCategories = computed(() => props.course.epreuves.some((e) => e.catego
           />
         </div>
       </div>
+      <div v-if="type === 'equipe'" class="mnr-ligne" data-test="composition">
+        <div class="mnr-champ">
+          <label for="an-composition-h">{{ t('annonce.champ.composition_h') }}</label>
+          <InputNumber
+            v-model="formulaire.composition_h"
+            input-id="an-composition-h"
+            :min="0"
+            :max="99"
+          />
+        </div>
+        <div class="mnr-champ">
+          <label for="an-composition-f">{{ t('annonce.champ.composition_f') }}</label>
+          <InputNumber
+            v-model="formulaire.composition_f"
+            input-id="an-composition-f"
+            :min="0"
+            :max="99"
+          />
+          <small v-if="erreurs.composition_h" class="mnr-erreur">{{ erreurs.composition_h }}</small>
+        </div>
+        <small class="mnr-aide mnr-large">{{ t('annonce.aide_composition') }}</small>
+      </div>
       <div class="mnr-champ">
         <label for="an-objectif">{{ t('annonce.champ.objectif') }}</label>
         <Select
@@ -227,5 +249,8 @@ legend {
 }
 .mnr-aide {
   color: var(--mnr-texte-doux);
+}
+.mnr-large {
+  grid-column: 1 / -1;
 }
 </style>
