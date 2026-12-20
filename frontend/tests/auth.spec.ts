@@ -130,6 +130,9 @@ describe('gardes de route', () => {
     simulerFetch({
       'GET /_allauth/browser/v1/auth/session': [CONNECTE],
       'GET /api/v1/moi': [{ status: 200, body: MOI }],
+      'GET /api/v1/comptes/preferences': [
+        { status: 200, body: { frequence_suggestions: 'hebdomadaire' } },
+      ],
     })
     const routeur = await monter('/compte')
     expect(routeur.currentRoute.value.path).toBe('/compte')

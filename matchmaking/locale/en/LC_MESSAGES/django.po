@@ -1,0 +1,76 @@
+# Traductions anglaises de l'app matchmaking.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "suggestion"
+msgstr "suggestion"
+
+msgid "suggestions"
+msgstr "suggestions"
+
+msgid "Même objectif"
+msgstr "Same goal"
+
+msgid "Objectifs proches"
+msgstr "Similar goals"
+
+msgid "Objectifs différents"
+msgstr "Different goals"
+
+msgid "Même niveau"
+msgstr "Same level"
+
+msgid "Niveau proche"
+msgstr "Similar level"
+
+msgid "Niveaux différents"
+msgstr "Different levels"
+
+msgid "Expérience similaire"
+msgstr "Similar experience"
+
+msgid "Expérience proche"
+msgstr "Close experience"
+
+msgid "Expériences différentes"
+msgstr "Different experience"
+
+msgid "Mon annonce"
+msgstr "My listing"
+
+msgid "Nouvelles suggestions sur Meet and Roll"
+msgstr "New suggestions on Meet and Roll"
+
+msgid "Pour votre annonce · %(titre)s"
+msgstr "For your listing · %(titre)s"
+
+msgid "Voir la fiche"
+msgstr "View profile"
+
+msgid "Voir toutes mes suggestions"
+msgstr "See all my suggestions"
+
+msgid "Vous recevez cet e-mail chaque jour."
+msgstr "You receive this e-mail every day."
+
+msgid "Vous recevez cet e-mail chaque semaine."
+msgstr "You receive this e-mail every week."
+
+msgid "Changer la fréquence"
+msgstr "Change frequency"
+
+msgid "Ne plus recevoir ces e-mails"
+msgstr "Stop receiving these e-mails"
+
+msgid "%(n)s nouvelle suggestion pour %(course)s"
+msgid_plural "%(n)s nouvelles suggestions pour %(course)s"
+msgstr[0] "%(n)s new suggestion for %(course)s"
+msgstr[1] "%(n)s new suggestions for %(course)s"
+
+msgid "et %(n)s autre"
+msgid_plural "et %(n)s autres"
+msgstr[0] "and %(n)s other"
+msgstr[1] "and %(n)s others"

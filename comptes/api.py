@@ -1,10 +1,20 @@
+from django.http import HttpResponseRedirect
 from ninja import Router
 
 from mails.models import AdresseSuspendue
 from meetnroll.api_outils import session
 
 from . import reactivation
-from .schemas import CodeIn, ConfirmationIn, MoiIn, MoiOut, OkOut, SanteOut
+from .schemas import (
+    CodeIn,
+    ConfirmationIn,
+    MoiIn,
+    MoiOut,
+    OkOut,
+    PreferencesIn,
+    PreferencesOut,
+    SanteOut,
+)
 from .verification import email_verifie
 
 router = Router(tags=["comptes"])
@@ -95,3 +105,31 @@ def supprimer_mon_compte(request, donnees: ConfirmationIn):
     logout(request)
     supprimer_compte(user, motif="demande")
     return 204, None
+
+
+# --- Preferences et desinscription en un clic (fiche 5.5, RFC 8058) ---
+
+@router.get("/comptes/preferences", response=PreferencesOut, auth=session)
+def preferences(request):
+    return request.user
+
+
+@router.patch("/comptes/preferences", response=PreferencesOut, auth=session)
+def modifier_preferences(request, donnees: PreferencesIn):
+    request.user.frequence_suggestions = donnees.frequence_suggestions
+    request.user.save(update_fields=["frequence_suggestions"])
+    return request.user
+
+
+@router.post("/comptes/desinscription/{jeton}", response={200: OkOut, 400: OkOut}, auth=None)
+def desinscription(request, jeton: str):
+    """Sans authentification ni CSRF : appele par la messagerie du destinataire."""
+    from .desinscription import desinscrire
+
+    return (200, {"ok": True}) if desinscrire(jeton) else (400, {"ok": False})
+
+
+@router.get("/comptes/desinscription/{jeton}", auth=None, include_in_schema=False)
+def page_desinscription(request, jeton: str):
+    """Un GET ne desinscrit jamais (antivirus, apercus) : page de confirmation."""
+    return HttpResponseRedirect(f"/desinscription/{jeton}")

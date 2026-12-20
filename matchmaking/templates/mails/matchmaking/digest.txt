@@ -1,0 +1,14 @@
+{% extends "mails/base.txt" %}{% load i18n %}{% block contenu %}{% for c in courses %}{{ c.course.nom }}
+{% for a in c.annonces %}
+{% blocktranslate with titre=a.titre %}Pour votre annonce · {{ titre }}{% endblocktranslate %}
+{% for s in a.suggestions %}
+- {{ s.nom }}{% if s.categories %} ({{ s.categories|join:", " }}){% endif %}{% if s.explication %}
+  {{ s.explication|join:" · " }}{% endif %}
+  {% translate "Voir la fiche" %} : {{ s.lien }}
+{% endfor %}{% if a.autres %}{% blocktranslate count n=a.autres %}et {{ n }} autre{% plural %}et {{ n }} autres{% endblocktranslate %} : {{ lien_suggestions }}
+{% endif %}{% endfor %}
+{% endfor %}{% translate "Voir toutes mes suggestions" %} : {{ lien_suggestions }}{% endblock %}{% block desinscription %}
+
+{% if frequence == "quotidienne" %}{% translate "Vous recevez cet e-mail chaque jour." %}{% else %}{% translate "Vous recevez cet e-mail chaque semaine." %}{% endif %}
+{% translate "Changer la fréquence" %} : {{ lien_preferences }}
+{% translate "Ne plus recevoir ces e-mails" %} : {{ lien_desinscription }}{% endblock %}

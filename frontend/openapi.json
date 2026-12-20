@@ -256,6 +256,111 @@
         ]
       }
     },
+    "/api/v1/comptes/preferences": {
+      "get": {
+        "operationId": "comptes_api_preferences",
+        "summary": "Preferences",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PreferencesOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "comptes"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "comptes_api_modifier_preferences",
+        "summary": "Modifier Preferences",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PreferencesOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "comptes"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PreferencesIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/comptes/desinscription/{jeton}": {
+      "post": {
+        "operationId": "comptes_api_desinscription",
+        "summary": "Desinscription",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "jeton",
+            "schema": {
+              "title": "Jeton",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkOut"
+                }
+              }
+            }
+          }
+        },
+        "description": "Sans authentification ni CSRF : appele par la messagerie du destinataire.",
+        "tags": [
+          "comptes"
+        ]
+      }
+    },
     "/api/v1/courses": {
       "get": {
         "operationId": "courses_api_liste_courses",
@@ -4092,6 +4197,37 @@
           "confirmation"
         ],
         "title": "ConfirmationIn",
+        "type": "object"
+      },
+      "PreferencesOut": {
+        "properties": {
+          "frequence_suggestions": {
+            "title": "Frequence Suggestions",
+            "type": "string"
+          }
+        },
+        "required": [
+          "frequence_suggestions"
+        ],
+        "title": "PreferencesOut",
+        "type": "object"
+      },
+      "PreferencesIn": {
+        "properties": {
+          "frequence_suggestions": {
+            "enum": [
+              "jamais",
+              "hebdomadaire",
+              "quotidienne"
+            ],
+            "title": "Frequence Suggestions",
+            "type": "string"
+          }
+        },
+        "required": [
+          "frequence_suggestions"
+        ],
+        "title": "PreferencesIn",
         "type": "object"
       },
       "CourseCarteOut": {

@@ -1,5 +1,6 @@
 # Taches planifiees de Meet and Roll, executees par supercronic dans le service `cron`.
-# Format cron standard ; chaque ligne lance une commande manage.py depuis /app.
+# Format cron standard, heure de Paris (TZ du service) ; chaque ligne lance une commande
+# manage.py depuis /app.
 # Les taches sont ajoutees par les fiches qui les definissent (2.8, 4.5, 5.3, 5.5...).
 
 # Fiche 2.8 : annonces et comptes
@@ -15,3 +16,6 @@
 
 # Fiche 5.3 : suggestions de matchmaking
 15 * * * *  cd /app && ./manage.py calcule_suggestions
+
+# Fiche 5.5 : digests des suggestions (8 h)
+0 8 * * *  cd /app && ./manage.py envoie_digests

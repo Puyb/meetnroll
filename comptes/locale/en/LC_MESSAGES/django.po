@@ -117,3 +117,18 @@ msgstr "Your Meet and Roll account has not been used for a long time: it will be
 
 msgid "Pour le conserver, connectez-vous simplement :"
 msgstr "To keep it, simply log in:"
+
+msgid "Jamais"
+msgstr "Never"
+
+msgid "Chaque semaine"
+msgstr "Every week"
+
+msgid "Chaque jour"
+msgstr "Every day"
+
+msgid "fréquence des suggestions par e-mail"
+msgstr "suggestion e-mail frequency"
+
+msgid "dernier digest le"
+msgstr "last digest on"

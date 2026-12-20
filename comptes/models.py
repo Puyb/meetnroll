@@ -60,6 +60,17 @@ class User(AbstractUser):
     banni_par = models.ForeignKey("self", verbose_name=_("banni par"), null=True, blank=True,
                                   on_delete=models.SET_NULL, related_name="+")
 
+    # Digest des suggestions (fiche 5.5)
+    class Frequence(models.TextChoices):
+        JAMAIS = "jamais", _("Jamais")
+        HEBDOMADAIRE = "hebdomadaire", _("Chaque semaine")
+        QUOTIDIENNE = "quotidienne", _("Chaque jour")
+
+    frequence_suggestions = models.CharField(
+        _("fréquence des suggestions par e-mail"), max_length=12, choices=Frequence.choices,
+        default=Frequence.HEBDOMADAIRE)
+    dernier_digest_le = models.DateTimeField(_("dernier digest le"), null=True, blank=True)
+
     USERNAME_FIELD = "email"
     EMAIL_FIELD = "email"
     REQUIRED_FIELDS = []

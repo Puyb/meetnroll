@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import MesDonnees from '@/components/comptes/MesDonnees.vue'
+import PreferencesEmails from '@/components/comptes/PreferencesEmails.vue'
 import Button from 'primevue/button'
 import InputText from 'primevue/inputtext'
 import { computed, ref } from 'vue'
@@ -92,6 +93,8 @@ async function deconnecter() {
         </option>
       </select>
     </div>
+
+    <PreferencesEmails />
 
     <h2>{{ t('compte.session') }}</h2>
     <Button

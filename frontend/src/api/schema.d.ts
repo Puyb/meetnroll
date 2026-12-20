@@ -139,6 +139,44 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/comptes/preferences": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Preferences */
+        get: operations["comptes_api_preferences"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Modifier Preferences */
+        patch: operations["comptes_api_modifier_preferences"];
+        trace?: never;
+    };
+    "/api/v1/comptes/desinscription/{jeton}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Desinscription
+         * @description Sans authentification ni CSRF : appele par la messagerie du destinataire.
+         */
+        post: operations["comptes_api_desinscription"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/courses": {
         parameters: {
             query?: never;
@@ -1395,6 +1433,19 @@ export interface components {
         ConfirmationIn: {
             /** Confirmation */
             confirmation: string;
+        };
+        /** PreferencesOut */
+        PreferencesOut: {
+            /** Frequence Suggestions */
+            frequence_suggestions: string;
+        };
+        /** PreferencesIn */
+        PreferencesIn: {
+            /**
+             * Frequence Suggestions
+             * @enum {string}
+             */
+            frequence_suggestions: "jamais" | "hebdomadaire" | "quotidienne";
         };
         /** CourseCarteOut */
         CourseCarteOut: {
@@ -3335,6 +3386,81 @@ export interface operations {
             };
             /** @description Unauthorized */
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OkOut"];
+                };
+            };
+        };
+    };
+    comptes_api_preferences: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PreferencesOut"];
+                };
+            };
+        };
+    };
+    comptes_api_modifier_preferences: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PreferencesIn"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PreferencesOut"];
+                };
+            };
+        };
+    };
+    comptes_api_desinscription: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                jeton: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OkOut"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
                 headers: {
                     [name: string]: unknown;
                 };

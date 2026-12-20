@@ -220,6 +220,13 @@ export const routes: RouteRecordRaw[] = [
     },
   })),
   {
+    // Lien « Ne plus recevoir ces e-mails » d'un digest (fiche 5.5), sans connexion.
+    path: '/desinscription/:jeton',
+    name: 'desinscription',
+    component: () => import('@/views/comptes/DesinscriptionVue.vue'),
+    meta: { titre: 'desinscription.titre' },
+  },
+  {
     // Lien d'un e-mail de rappel (fiche 2.8) : utilisable sans etre connecte.
     path: '/annonces/actualite/:jeton',
     name: 'actualite',

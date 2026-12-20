@@ -19,6 +19,14 @@ class MoiOut(Schema):
     cgu_a_accepter: bool = False
 
 
+class PreferencesOut(Schema):
+    frequence_suggestions: str
+
+
+class PreferencesIn(Schema):
+    frequence_suggestions: Literal["jamais", "hebdomadaire", "quotidienne"]
+
+
 class MoiIn(Schema):
     langue: Literal["fr", "en"]
 

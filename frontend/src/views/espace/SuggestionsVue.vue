@@ -162,6 +162,7 @@ onBeforeUnmount(() => {
 
       <p v-if="!groupe.suggestions.length" data-test="aucune-suggestion">
         {{ t('suggestions.aucune') }}
+        <RouterLink to="/compte#emails">{{ t('suggestions.preferences') }}</RouterLink>
       </p>
       <article
         v-for="s in groupe.suggestions"

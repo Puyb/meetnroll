@@ -1,0 +1,16 @@
+# Catalogue francais : seulement les pluriels (sans lui, ngettext suit la regle anglaise).
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "%(n)s nouvelle suggestion pour %(course)s"
+msgid_plural "%(n)s nouvelles suggestions pour %(course)s"
+msgstr[0] "%(n)s nouvelle suggestion pour %(course)s"
+msgstr[1] "%(n)s nouvelles suggestions pour %(course)s"
+
+msgid "et %(n)s autre"
+msgid_plural "et %(n)s autres"
+msgstr[0] "et %(n)s autre"
+msgstr[1] "et %(n)s autres"

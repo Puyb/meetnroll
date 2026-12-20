@@ -574,6 +574,24 @@
         "eloigne": "Expériences différentes"
       }
     },
-    "pourcentage": "{n} %"
+    "pourcentage": "{n} %",
+    "preferences": "Mes préférences d'e-mail"
+  },
+  "preferences": {
+    "titre": "E-mails",
+    "suggestions": "Suggestions par e-mail",
+    "quotidienne": "Chaque jour",
+    "hebdomadaire": "Chaque semaine",
+    "jamais": "Jamais",
+    "aide": "Nous ne vous écrivons que s'il y a de nouvelles suggestions.",
+    "enregistre": "Préférence enregistrée."
+  },
+  "desinscription": {
+    "titre": "Ne plus recevoir les suggestions",
+    "explication": "Vous ne recevrez plus les e-mails de suggestions. Les messages de vos conversations continueront d'arriver.",
+    "confirmer": "Confirmer la désinscription",
+    "ok": "C'est fait : vous ne recevrez plus ces e-mails. Vous pouvez changer d'avis depuis votre compte.",
+    "invalide": "Lien invalide, gérez vos préférences depuis votre compte.",
+    "compte": "Mon compte"
   }
 }

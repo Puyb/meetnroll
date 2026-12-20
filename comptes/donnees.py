@@ -100,7 +100,31 @@ def exporter(user) -> dict:
 
     donnees["blocages"] = [{"bloque": nom_du_compte(b.bloque), "le": b.cree_le.isoformat()}
                            for b in Blocage.objects.filter(user=user).select_related("bloque")]
+    donnees["preferences"] = {
+        "frequence_suggestions": user.frequence_suggestions,
+        "dernier_digest_le": (user.dernier_digest_le.isoformat()
+                              if user.dernier_digest_le else None),
+    }
+    donnees["suggestions"] = _suggestions(user)
     return donnees
+
+
+def _suggestions(user):
+    """Suggestions recues (fiche 5.5) ; l'autre partie par son nom public seulement."""
+    from matchmaking.models import Suggestion
+
+    lignes = []
+    for s in (Suggestion.objects.filter(annonce_equipe__profil__responsable=user)
+              .select_related("annonce_equipe__course", "annonce_equipier__profil")):
+        lignes.append({"course": s.annonce_equipe.course.nom, "pour": "equipe",
+                       "avec": s.annonce_equipier.profil.pseudo, "score": s.score,
+                       "ecartee": s.ecartee_par_equipe, "creee_le": s.creee_le.isoformat()})
+    for s in (Suggestion.objects.filter(annonce_equipier__profil__user=user)
+              .select_related("annonce_equipier__course", "annonce_equipe__profil")):
+        lignes.append({"course": s.annonce_equipier.course.nom, "pour": "equipier",
+                       "avec": s.annonce_equipe.profil.nom, "score": s.score,
+                       "ecartee": s.ecartee_par_equipier, "creee_le": s.creee_le.isoformat()})
+    return lignes
 
 
 def courses_bloquantes(user):

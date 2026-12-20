@@ -42,6 +42,8 @@ services:
   cron:
     <<: *app
     command: supercronic /app/deploy/crontab
+    environment:
+      TZ: Europe/Paris  # heures du crontab en heure de Paris
 
   db:
     image: postgres:16
