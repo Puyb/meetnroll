@@ -59,7 +59,8 @@ def date_reference(course) -> datetime.date:
 def categories_avec_eligibilite(course, *, date_naissance, sexe, patins):
     reference = date_reference(course)
     # Ordre du proprietaire (comme la page publique, qui groupe par epreuve dans cet ordre).
-    categories = course.categories.order_by("ordre", "nom")
+    # Tri en Python : profite d'un prefetch_related("course__categories") dans les listes.
+    categories = sorted(course.categories.all(), key=lambda c: (c.ordre, c.nom))
     return [
         (categorie, eligibilite(categorie, date_naissance=date_naissance, sexe=sexe,
                                 patins=patins, date_reference=reference))
