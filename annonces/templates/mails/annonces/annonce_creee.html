@@ -1,0 +1,11 @@
+{% extends "mails/base.html" %}{% load i18n %}{% block contenu %}<p>{% blocktranslate with course=course.nom %}Votre annonce pour <strong>{{ course }}</strong> est enregistrée.{% endblocktranslate %}</p>
+<table role="presentation" cellpadding="0" cellspacing="0" style="font-size:14px;line-height:1.6;">
+{% if type_annonce == "equipe" %}<tr><td style="padding-right:12px;color:#616e7c;">{% translate "Équipe" %}</td><td>{{ annonce.profil.nom }}</td></tr>
+<tr><td style="padding-right:12px;color:#616e7c;">{% translate "Places à pourvoir" %}</td><td>{{ annonce.places }}</td></tr>{% endif %}
+<tr><td style="padding-right:12px;color:#616e7c;">{% translate "Catégories" %}</td><td>{% for c in categories %}{{ c.nom }}{% if not forloop.last %}, {% endif %}{% empty %}{% translate "sans préférence" %}{% endfor %}</td></tr>
+<tr><td style="padding-right:12px;color:#616e7c;">{% translate "Objectif" %}</td><td>{{ annonce.get_objectif_display }}</td></tr>
+</table>
+{% if annonce.publique %}<p>{% translate "Visibilité : publique. Elle apparaît dans la liste de la course." %}</p>
+<p><a href="{{ lien_fiche }}" style="display:inline-block;padding:10px 18px;background:#0f766e;color:#ffffff;border-radius:6px;text-decoration:none;">{% translate "Voir l'annonce" %}</a></p>{% else %}<p>{% translate "Visibilité : privée. Seules les personnes avec qui vous échangez la voient ; elle n'apparaît pas dans la liste de la course et n'est suggérée à personne." %}</p>
+<p><a href="{{ lien_modifier }}" style="display:inline-block;padding:10px 18px;background:#0f766e;color:#ffffff;border-radius:6px;text-decoration:none;">{% translate "Pour la publier" %}</a></p>{% endif %}
+<p><a href="{{ lien_modifier }}">{% translate "Modifier l'annonce" %}</a> · <a href="{{ lien_espace }}">{% translate "Mon espace" %}</a></p>{% endblock %}

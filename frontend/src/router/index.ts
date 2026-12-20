@@ -103,8 +103,26 @@ export const routes: RouteRecordRaw[] = [
     name: 'course',
     component: () => import('@/views/courses/CourseVue.vue'),
   },
-  // Ecrans des taches 2.4 et 2.5 : page d'attente en attendant leur livraison.
-  ...['equipes', 'equipiers', 'publier/equipier', 'publier/equipe'].map((suite) => ({
+  {
+    path: '/courses/:uid/publier/equipier',
+    name: 'publier-equipier',
+    component: () => import('@/views/annonces/PublierEquipierVue.vue'),
+    meta: { titre: 'annonce.publier_equipier', requiresVerifiedEmail: true },
+  },
+  {
+    path: '/courses/:uid/publier/equipe',
+    name: 'publier-equipe',
+    component: () => import('@/views/annonces/PublierEquipeVue.vue'),
+    meta: { titre: 'annonce.publier_equipe', requiresVerifiedEmail: true },
+  },
+  {
+    path: '/moi/annonces/:type(equipier|equipe)/:id(\\d+)',
+    name: 'modifier-annonce',
+    component: () => import('@/views/annonces/ModifierAnnonceVue.vue'),
+    meta: { titre: 'annonce.modifier', requiresVerifiedEmail: true },
+  },
+  // Listes de la tache 2.5 : page d'attente en attendant leur livraison.
+  ...['equipes', 'equipiers'].map((suite) => ({
     path: `/courses/:uid/${suite}`,
     component: () => import('@/views/EnPreparationVue.vue'),
     meta: { titre: 'en_preparation.titre' },

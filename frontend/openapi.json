@@ -1252,6 +1252,351 @@
           }
         ]
       }
+    },
+    "/api/v1/courses/{uid}/annonces-equipiers/preremplissage": {
+      "get": {
+        "operationId": "annonces_api_preremplissage_equipier",
+        "summary": "Preremplissage Equipier",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "uid",
+            "schema": {
+              "title": "Uid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PreremplissageOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "annonces"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/courses/{uid}/annonces-equipiers": {
+      "post": {
+        "operationId": "annonces_api_creer_annonce_equipier",
+        "summary": "Creer Annonce Equipier",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "uid",
+            "schema": {
+              "title": "Uid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnnonceEquipierProprietaire"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "annonces"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnnonceIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/moi/annonces-equipiers/{id}": {
+      "get": {
+        "operationId": "annonces_api_mon_annonce_equipier",
+        "summary": "Mon Annonce Equipier",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnnonceEquipierProprietaire"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "annonces"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/annonces-equipiers/{id}": {
+      "put": {
+        "operationId": "annonces_api_modifier_annonce_equipier",
+        "summary": "Modifier Annonce Equipier",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnnonceEquipierProprietaire"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "annonces"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnnonceIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/courses/{uid}/annonces-equipes/preremplissage": {
+      "get": {
+        "operationId": "annonces_api_preremplissage_equipe",
+        "summary": "Preremplissage Equipe",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "uid",
+            "schema": {
+              "title": "Uid",
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "profil",
+            "schema": {
+              "title": "Profil",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PreremplissageOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "annonces"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/courses/{uid}/annonces-equipes": {
+      "post": {
+        "operationId": "annonces_api_creer_annonce_equipe",
+        "summary": "Creer Annonce Equipe",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "uid",
+            "schema": {
+              "title": "Uid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnnonceEquipeProprietaire"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "annonces"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnnonceEquipeCreationIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/moi/annonces-equipes/{id}": {
+      "get": {
+        "operationId": "annonces_api_mon_annonce_equipe",
+        "summary": "Mon Annonce Equipe",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnnonceEquipeProprietaire"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "annonces"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/annonces-equipes/{id}": {
+      "put": {
+        "operationId": "annonces_api_modifier_annonce_equipe",
+        "summary": "Modifier Annonce Equipe",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnnonceEquipeProprietaire"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "annonces"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnnonceEquipeIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -1739,6 +2084,10 @@
       },
       "CategoriePublicOut": {
         "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
           "nom": {
             "title": "Nom",
             "type": "string"
@@ -1791,6 +2140,7 @@
           }
         },
         "required": [
+          "id",
           "nom",
           "code",
           "min_equipiers",
@@ -2940,6 +3290,688 @@
           "niveau"
         ],
         "title": "ProfilEquipeIn",
+        "type": "object"
+      },
+      "PreremplissageOut": {
+        "properties": {
+          "categories": {
+            "default": [],
+            "items": {
+              "type": "integer"
+            },
+            "title": "Categories",
+            "type": "array"
+          },
+          "objectif": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Objectif"
+          },
+          "participations_course": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Participations Course"
+          },
+          "meilleur_temps": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Meilleur Temps"
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message"
+          },
+          "places": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Places"
+          },
+          "sexe_recherche": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sexe Recherche"
+          }
+        },
+        "title": "PreremplissageOut",
+        "type": "object"
+      },
+      "AnnonceEquipierProprietaire": {
+        "properties": {
+          "publique": {
+            "title": "Publique",
+            "type": "boolean"
+          },
+          "statut": {
+            "title": "Statut",
+            "type": "string"
+          },
+          "confirmee_le": {
+            "format": "date-time",
+            "title": "Confirmee Le",
+            "type": "string"
+          },
+          "rappels_sans_reponse": {
+            "title": "Rappels Sans Reponse",
+            "type": "integer"
+          },
+          "cree_le": {
+            "format": "date-time",
+            "title": "Cree Le",
+            "type": "string"
+          },
+          "course_uid": {
+            "title": "Course Uid",
+            "type": "string"
+          },
+          "categories": {
+            "items": {
+              "$ref": "#/components/schemas/CategorieResume"
+            },
+            "title": "Categories",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "participations_course": {
+            "title": "Participations Course",
+            "type": "string"
+          },
+          "meilleur_temps": {
+            "title": "Meilleur Temps",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "publiee_le": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Publiee Le"
+          },
+          "categories_possibles": {
+            "items": {
+              "$ref": "#/components/schemas/CategorieResume"
+            },
+            "title": "Categories Possibles",
+            "type": "array"
+          },
+          "profil": {
+            "$ref": "#/components/schemas/EquipierPublic"
+          },
+          "objectif": {
+            "maxLength": 20,
+            "title": "Objectif",
+            "type": "string"
+          }
+        },
+        "required": [
+          "publique",
+          "statut",
+          "confirmee_le",
+          "rappels_sans_reponse",
+          "cree_le",
+          "course_uid",
+          "categories",
+          "id",
+          "participations_course",
+          "meilleur_temps",
+          "message",
+          "publiee_le",
+          "categories_possibles",
+          "profil",
+          "objectif"
+        ],
+        "title": "AnnonceEquipierProprietaire",
+        "type": "object"
+      },
+      "CategorieResume": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "code": {
+            "maxLength": 50,
+            "title": "Code",
+            "type": "string"
+          },
+          "nom": {
+            "maxLength": 200,
+            "title": "Nom",
+            "type": "string"
+          },
+          "epreuve": {
+            "title": "Epreuve",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "code",
+          "nom",
+          "epreuve"
+        ],
+        "title": "CategorieResume",
+        "type": "object"
+      },
+      "EquipierPublic": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "pseudo": {
+            "maxLength": 30,
+            "title": "Pseudo",
+            "type": "string"
+          },
+          "sexe": {
+            "maxLength": 1,
+            "title": "Sexe (Au Sens Du Règlement Sportif)",
+            "type": "string"
+          },
+          "langues": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Langues",
+            "type": "array"
+          },
+          "pratiques": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Pratiques",
+            "type": "array"
+          },
+          "niveau": {
+            "maxLength": 20,
+            "title": "Niveau",
+            "type": "string"
+          },
+          "patins": {
+            "maxLength": 10,
+            "title": "Patins",
+            "type": "string"
+          },
+          "club": {
+            "title": "Club",
+            "type": "string"
+          },
+          "experience_endurance": {
+            "title": "Experience Endurance",
+            "type": "string"
+          },
+          "courses_passees": {
+            "title": "Courses Passees",
+            "type": "string"
+          },
+          "presentation": {
+            "title": "Presentation",
+            "type": "string"
+          },
+          "photo_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Photo Url"
+          }
+        },
+        "required": [
+          "id",
+          "pseudo",
+          "sexe",
+          "langues",
+          "pratiques",
+          "niveau",
+          "patins",
+          "club",
+          "experience_endurance",
+          "courses_passees",
+          "presentation",
+          "photo_url"
+        ],
+        "title": "EquipierPublic",
+        "type": "object"
+      },
+      "AnnonceIn": {
+        "properties": {
+          "categories": {
+            "default": [],
+            "items": {
+              "type": "integer"
+            },
+            "title": "Categories",
+            "type": "array"
+          },
+          "objectif": {
+            "title": "Objectif",
+            "type": "string"
+          },
+          "participations_course": {
+            "default": "",
+            "title": "Participations Course",
+            "type": "string"
+          },
+          "meilleur_temps": {
+            "default": "",
+            "title": "Meilleur Temps",
+            "type": "string"
+          },
+          "message": {
+            "default": "",
+            "title": "Message",
+            "type": "string"
+          },
+          "publique": {
+            "default": true,
+            "title": "Publique",
+            "type": "boolean"
+          },
+          "turnstile_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Turnstile Token"
+          }
+        },
+        "required": [
+          "objectif"
+        ],
+        "title": "AnnonceIn",
+        "type": "object"
+      },
+      "AnnonceEquipeProprietaire": {
+        "properties": {
+          "publique": {
+            "title": "Publique",
+            "type": "boolean"
+          },
+          "statut": {
+            "title": "Statut",
+            "type": "string"
+          },
+          "confirmee_le": {
+            "format": "date-time",
+            "title": "Confirmee Le",
+            "type": "string"
+          },
+          "rappels_sans_reponse": {
+            "title": "Rappels Sans Reponse",
+            "type": "integer"
+          },
+          "cree_le": {
+            "format": "date-time",
+            "title": "Cree Le",
+            "type": "string"
+          },
+          "course_uid": {
+            "title": "Course Uid",
+            "type": "string"
+          },
+          "categories": {
+            "items": {
+              "$ref": "#/components/schemas/CategorieResume"
+            },
+            "title": "Categories",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "participations_course": {
+            "title": "Participations Course",
+            "type": "string"
+          },
+          "meilleur_temps": {
+            "title": "Meilleur Temps",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "publiee_le": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Publiee Le"
+          },
+          "profil": {
+            "$ref": "#/components/schemas/EquipePublic"
+          },
+          "objectif": {
+            "maxLength": 20,
+            "title": "Objectif",
+            "type": "string"
+          },
+          "places": {
+            "title": "Places À Pourvoir",
+            "type": "integer"
+          },
+          "sexe_recherche": {
+            "default": "indifferent",
+            "maxLength": 12,
+            "title": "Sexe Recherché",
+            "type": "string"
+          }
+        },
+        "required": [
+          "publique",
+          "statut",
+          "confirmee_le",
+          "rappels_sans_reponse",
+          "cree_le",
+          "course_uid",
+          "categories",
+          "id",
+          "participations_course",
+          "meilleur_temps",
+          "message",
+          "publiee_le",
+          "profil",
+          "objectif",
+          "places"
+        ],
+        "title": "AnnonceEquipeProprietaire",
+        "type": "object"
+      },
+      "EquipePublic": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "nom": {
+            "maxLength": 200,
+            "title": "Nom De L'Équipe",
+            "type": "string"
+          },
+          "nom_capitaine_public": {
+            "title": "Nom Capitaine Public",
+            "type": "string"
+          },
+          "ville": {
+            "title": "Ville",
+            "type": "string"
+          },
+          "region": {
+            "title": "Region",
+            "type": "string"
+          },
+          "langues_acceptees": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Langues Acceptees",
+            "type": "array"
+          },
+          "site_web": {
+            "title": "Site Web",
+            "type": "string"
+          },
+          "pratiques": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Pratiques",
+            "type": "array"
+          },
+          "niveau": {
+            "maxLength": 20,
+            "title": "Niveau",
+            "type": "string"
+          },
+          "experience_endurance": {
+            "title": "Experience Endurance",
+            "type": "string"
+          },
+          "courses_passees": {
+            "title": "Courses Passees",
+            "type": "string"
+          },
+          "presentation": {
+            "title": "Presentation",
+            "type": "string"
+          },
+          "logo_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Logo Url"
+          },
+          "pays": {
+            "title": "Pays",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "nom",
+          "nom_capitaine_public",
+          "ville",
+          "region",
+          "langues_acceptees",
+          "site_web",
+          "pratiques",
+          "niveau",
+          "experience_endurance",
+          "courses_passees",
+          "presentation",
+          "logo_url",
+          "pays"
+        ],
+        "title": "EquipePublic",
+        "type": "object"
+      },
+      "AnnonceEquipeCreationIn": {
+        "properties": {
+          "categories": {
+            "default": [],
+            "items": {
+              "type": "integer"
+            },
+            "title": "Categories",
+            "type": "array"
+          },
+          "objectif": {
+            "title": "Objectif",
+            "type": "string"
+          },
+          "participations_course": {
+            "default": "",
+            "title": "Participations Course",
+            "type": "string"
+          },
+          "meilleur_temps": {
+            "default": "",
+            "title": "Meilleur Temps",
+            "type": "string"
+          },
+          "message": {
+            "default": "",
+            "title": "Message",
+            "type": "string"
+          },
+          "publique": {
+            "default": true,
+            "title": "Publique",
+            "type": "boolean"
+          },
+          "turnstile_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Turnstile Token"
+          },
+          "places": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Places"
+          },
+          "sexe_recherche": {
+            "default": "indifferent",
+            "title": "Sexe Recherche",
+            "type": "string"
+          },
+          "profil_equipe_id": {
+            "title": "Profil Equipe Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "objectif",
+          "profil_equipe_id"
+        ],
+        "title": "AnnonceEquipeCreationIn",
+        "type": "object"
+      },
+      "AnnonceEquipeIn": {
+        "properties": {
+          "categories": {
+            "default": [],
+            "items": {
+              "type": "integer"
+            },
+            "title": "Categories",
+            "type": "array"
+          },
+          "objectif": {
+            "title": "Objectif",
+            "type": "string"
+          },
+          "participations_course": {
+            "default": "",
+            "title": "Participations Course",
+            "type": "string"
+          },
+          "meilleur_temps": {
+            "default": "",
+            "title": "Meilleur Temps",
+            "type": "string"
+          },
+          "message": {
+            "default": "",
+            "title": "Message",
+            "type": "string"
+          },
+          "publique": {
+            "default": true,
+            "title": "Publique",
+            "type": "boolean"
+          },
+          "turnstile_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Turnstile Token"
+          },
+          "places": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Places"
+          },
+          "sexe_recherche": {
+            "default": "indifferent",
+            "title": "Sexe Recherche",
+            "type": "string"
+          }
+        },
+        "required": [
+          "objectif"
+        ],
+        "title": "AnnonceEquipeIn",
         "type": "object"
       }
     },

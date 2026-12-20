@@ -16,6 +16,7 @@ def url_logo(course) -> str | None:
 
 
 class CategoriePublicOut(Schema):
+    id: int
     nom: str
     code: str
     min_equipiers: int

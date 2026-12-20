@@ -103,7 +103,7 @@ class DetailCourseTests(TestCase):
         self.assertEqual(donnees["url_inscription"], "https://exemple.org/inscription")
         self.assertEqual(donnees["date_fermeture_inscriptions"], "2027-05-01")
         categorie = donnees["epreuves"][0]["categories"][0]
-        self.assertEqual(set(categorie), {"nom", "code", "min_equipiers", "max_equipiers",
+        self.assertEqual(set(categorie), {"id", "nom", "code", "min_equipiers", "max_equipiers",
                                           "min_age", "max_age", "sexe", "patins",
                                           "description"})
 

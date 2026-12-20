@@ -60,18 +60,27 @@ class Conflit(Exception):
         super().__init__(self.message)
 
 
+class ErreurMetier(ValidationError):
+    """422 produite par le code metier : ses messages sont gardes tels quels (les erreurs de
+    type Pydantic, elles, recoivent un message generique traduit, voir meetnroll/api.py)."""
+
+
 def erreur_champ(champ: str, message: str, type: str = "value_error") -> ValidationError:
     """A lever dans une vue : ``raise erreur_champ("nom", "Ce nom est deja pris")``."""
-    return ValidationError([{"loc": ["body", champ], "msg": message, "type": type}])
+    return ErreurMetier([{"loc": ["body", champ], "msg": message, "type": type}])
 
 
 def erreurs_validation(erreur) -> ValidationError:
-    """Convertit une ValidationError de Django (full_clean) en 422 par champ."""
+    """Convertit une ValidationError de Django (full_clean) en 422 par champ. Le code de
+    l'erreur Django, s'il existe, devient le ``type`` (ex. ``inscriptions_closes``)."""
     details = []
-    for champ, messages in erreur.message_dict.items():
+    for champ, erreurs in erreur.error_dict.items():
         nom = "__all__" if champ == NON_FIELD_ERRORS else champ
-        details += [{"loc": ["body", nom], "msg": str(m), "type": "value_error"} for m in messages]
-    return ValidationError(details)
+        for e in erreurs:
+            for message in e.messages:
+                details.append({"loc": ["body", nom], "msg": str(message),
+                                "type": e.code or "value_error"})
+    return ErreurMetier(details)
 
 
 @contextmanager

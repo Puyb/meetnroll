@@ -254,5 +254,49 @@
       "region": "Région",
       "site_web": "Site web"
     }
+  },
+  "annonce": {
+    "titre_equipier": "Mon annonce pour {course}",
+    "titre_equipe": "L'annonce de mon équipe pour {course}",
+    "intro": "Votre annonce vaut pour cette course seulement. Vous pourrez la modifier, la rendre privée ou la désactiver à tout moment.",
+    "profil_requis": "Pour publier une annonce, créez d'abord votre profil d'équipier (une seule fois, il servira pour toutes les courses).",
+    "creer_profil_continuer": "Créer mon profil et continuer",
+    "inscriptions_closes": "Les inscriptions de cette course sont closes : il n'est plus possible de publier une annonce.",
+    "categories": "Catégories visées",
+    "aide_categories": "Aucune sélection = sans préférence.",
+    "votre_annonce": "Votre annonce",
+    "champ": {
+      "places": "Nombre de places à pourvoir",
+      "sexe_recherche": "Sexe recherché",
+      "objectif": "Objectif",
+      "participations": "Participations précédentes à cette course",
+      "meilleur_temps": "Meilleur temps ou résultat",
+      "message": "Message"
+    },
+    "aide_meilleur_temps": "Temps au tour, distance parcourue, classement… sur cette course.",
+    "publier_equipier": "Publier mon annonce",
+    "publier_equipe": "Publier l'annonce de mon équipe",
+    "aide_privee": "Décochée, votre annonce reste privée : seules les personnes avec qui vous échangez la voient.",
+    "enregistrer": "Enregistrer mon annonce",
+    "enregistree": "Annonce enregistrée.",
+    "creee_publique": "Votre annonce est enregistrée et publiée. Un e-mail de confirmation vous a été envoyé.",
+    "creee_privee": "Votre annonce est enregistrée, en privé : seules les personnes avec qui vous échangez la voient. Un e-mail de confirmation vous a été envoyé.",
+    "modifier": "Modifier mon annonce",
+    "modifier_titre": "Modifier mon annonce pour {course}",
+    "deja_une": "Vous avez déjà une annonce pour cette course.",
+    "deja_une_equipe": "Cette équipe a déjà une annonce pour cette course.",
+    "quelle_equipe": "Pour quelle équipe ?",
+    "aucune_equipe": "Vous n'avez pas encore d'équipe.",
+    "creer_equipe": "Créer une équipe",
+    "non_modifiable": "Cette annonce n'est plus modifiable (pourvue, expirée ou suspendue).",
+    "course_terminee": "La course de cette annonce n'est plus visible.",
+    "raison": {
+      "age_min": "âge minimum {n} ans",
+      "age_max": "âge maximum {n} ans",
+      "femmes": "réservée aux femmes",
+      "hommes": "réservée aux hommes",
+      "quad": "réservée aux quads",
+      "en_ligne": "réservée au roller en ligne"
+    }
   }
 }

@@ -103,11 +103,6 @@ class EquipeProprietaire(EquipePublic):
 
 
 class _AnnonceCommun(Schema):
-    id: int
-    participations_course: str
-    meilleur_temps: str
-    message: str
-    publiee_le: datetime.datetime | None
     course_uid: str
     categories: list[CategorieResume]
 
@@ -135,6 +130,12 @@ class _SuiviProprietaire(Schema):
 
 
 class AnnonceEquipierPublic(_AnnonceCommun, ModelSchema):
+    # Types exacts declares dans la classe meme : ModelSchema ecrase ceux des classes melangees.
+    id: int
+    participations_course: str
+    meilleur_temps: str
+    message: str
+    publiee_le: datetime.datetime | None
     categories_possibles: list[CategorieResume]
     profil: EquipierPublic
 
@@ -152,6 +153,12 @@ class AnnonceEquipierProprietaire(AnnonceEquipierPublic, _SuiviProprietaire):
 
 
 class AnnonceEquipePublic(_AnnonceCommun, ModelSchema):
+    # Types exacts declares dans la classe meme : ModelSchema ecrase ceux des classes melangees.
+    id: int
+    participations_course: str
+    meilleur_temps: str
+    message: str
+    publiee_le: datetime.datetime | None
     profil: EquipePublic
 
     class Meta:
@@ -218,3 +225,35 @@ class ReferentielsOut(Schema):
     objectifs: list[ChoixOut]
     participations: list[ChoixOut]
     sexes_recherches: list[ChoixOut]
+
+
+# --- Annonces (fiche 2.4) : types larges, verifies par full_clean (comme les profils) ---
+
+class AnnonceIn(Schema):
+    categories: list[int] = []
+    objectif: str
+    participations_course: str = ""
+    meilleur_temps: str = ""
+    message: str = ""
+    publique: bool = True
+    # Point d'accroche de Turnstile (fiche 4.1) : ignore pour l'instant.
+    turnstile_token: str | None = None
+
+
+class AnnonceEquipeIn(AnnonceIn):
+    places: int | None = None
+    sexe_recherche: str = "indifferent"
+
+
+class AnnonceEquipeCreationIn(AnnonceEquipeIn):
+    profil_equipe_id: int
+
+
+class PreremplissageOut(Schema):
+    categories: list[int] = []
+    objectif: str | None = None
+    participations_course: str | None = None
+    meilleur_temps: str | None = None
+    message: str | None = None
+    places: int | None = None
+    sexe_recherche: str | None = None

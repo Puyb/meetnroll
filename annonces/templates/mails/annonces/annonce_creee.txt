@@ -1,0 +1,13 @@
+{% extends "mails/base.txt" %}{% load i18n %}{% block contenu %}{% blocktranslate with course=course.nom %}Votre annonce pour {{ course }} est enregistrée.{% endblocktranslate %}
+{% if type_annonce == "equipe" %}
+{% translate "Équipe" %} : {{ annonce.profil.nom }}
+{% translate "Places à pourvoir" %} : {{ annonce.places }}{% endif %}
+{% translate "Catégories" %} : {% for c in categories %}{{ c.nom }}{% if not forloop.last %}, {% endif %}{% empty %}{% translate "sans préférence" %}{% endfor %}
+{% translate "Objectif" %} : {{ annonce.get_objectif_display }}
+{% if annonce.publique %}{% translate "Visibilité : publique. Elle apparaît dans la liste de la course." %}
+
+{% translate "Voir l'annonce" %} : {{ lien_fiche }}{% else %}{% translate "Visibilité : privée. Seules les personnes avec qui vous échangez la voient ; elle n'apparaît pas dans la liste de la course et n'est suggérée à personne." %}
+
+{% translate "Pour la publier" %} : {{ lien_modifier }}{% endif %}
+{% translate "Modifier l'annonce" %} : {{ lien_modifier }}
+{% translate "Mon espace" %} : {{ lien_espace }}{% endblock %}

@@ -1,9 +1,10 @@
-"""API des profils (fiche 2.3) ; les annonces suivent (2.4 et suivantes)."""
+"""API des profils (fiche 2.3) et des annonces (2.4 et suivantes)."""
 from django.conf import settings
 from django.shortcuts import get_object_or_404
 from ninja import File, Router
 from ninja.files import UploadedFile
 
+from courses.models import Course
 from meetnroll.api_outils import erreurs_en_422, membre_verifie, session
 from meetnroll.images import remplacer_image, supprimer_image
 
@@ -18,10 +19,16 @@ from .choix import (
     Sexe,
     SexeRecherche,
 )
-from .models import ProfilEquipe, ProfilEquipier
+from .models import AnnonceEquipe, AnnonceEquipier, ProfilEquipe, ProfilEquipier
 from .schemas import (
+    AnnonceEquipeCreationIn,
+    AnnonceEquipeIn,
+    AnnonceEquipeProprietaire,
+    AnnonceEquipierProprietaire,
+    AnnonceIn,
     EquipeProprietaire,
     EquipierProprietaire,
+    PreremplissageOut,
     ProfilEquipeIn,
     ProfilEquipierIn,
     ReferentielsOut,
@@ -150,3 +157,87 @@ def envoyer_logo_equipe(request, id: int, logo: File[UploadedFile]):
 def supprimer_logo_equipe(request, id: int):
     supprimer_image(_mon_equipe(request, id), "logo")
     return 204, None
+
+
+# --- Annonces : creation, modification, preremplissage (fiche 2.4) ---
+
+def _course_visible(uid) -> Course:
+    return get_object_or_404(Course.objects.visibles(), uid=uid)
+
+
+def _champs(donnees, *exclus):
+    return donnees.dict(exclude={"turnstile_token", *exclus})
+
+
+def _avec_relations(modele, pk):
+    return modele.objects.select_related("course", "profil").prefetch_related(
+        "categories", "course__categories").get(pk=pk)
+
+
+@router.get("/courses/{uid}/annonces-equipiers/preremplissage", response=PreremplissageOut,
+            auth=session)
+@membre_verifie
+def preremplissage_equipier(request, uid: str):
+    course = _course_visible(uid)
+    profil = ProfilEquipier.objects.filter(user=request.user).first()
+    return services.preremplissage(course, profil) if profil else {}
+
+
+@router.post("/courses/{uid}/annonces-equipiers", response={201: AnnonceEquipierProprietaire},
+             auth=session)
+@membre_verifie
+def creer_annonce_equipier(request, uid: str, donnees: AnnonceIn):
+    course = _course_visible(uid)
+    with erreurs_en_422():
+        annonce = services.creer_annonce_equipier(request.user, course, **_champs(donnees))
+    return 201, _avec_relations(AnnonceEquipier, annonce.pk)
+
+
+@router.get("/moi/annonces-equipiers/{id}", response=AnnonceEquipierProprietaire, auth=session)
+@membre_verifie
+def mon_annonce_equipier(request, id: int):
+    annonce = get_object_or_404(AnnonceEquipier, pk=id, profil__user=request.user)
+    return _avec_relations(AnnonceEquipier, annonce.pk)
+
+
+@router.put("/annonces-equipiers/{id}", response=AnnonceEquipierProprietaire, auth=session)
+@membre_verifie
+def modifier_annonce_equipier(request, id: int, donnees: AnnonceIn):
+    annonce = get_object_or_404(AnnonceEquipier, pk=id, profil__user=request.user)
+    with erreurs_en_422():
+        services.modifier_annonce(annonce, **_champs(donnees))
+    return _avec_relations(AnnonceEquipier, annonce.pk)
+
+
+@router.get("/courses/{uid}/annonces-equipes/preremplissage", response=PreremplissageOut,
+            auth=session)
+@membre_verifie
+def preremplissage_equipe(request, uid: str, profil: int):
+    course = _course_visible(uid)
+    return services.preremplissage(course, _mon_equipe(request, profil))
+
+
+@router.post("/courses/{uid}/annonces-equipes", response={201: AnnonceEquipeProprietaire},
+             auth=session)
+@membre_verifie
+def creer_annonce_equipe(request, uid: str, donnees: AnnonceEquipeCreationIn):
+    course = _course_visible(uid)
+    with erreurs_en_422():
+        annonce = services.creer_annonce_equipe(request.user, course, **_champs(donnees))
+    return 201, _avec_relations(AnnonceEquipe, annonce.pk)
+
+
+@router.get("/moi/annonces-equipes/{id}", response=AnnonceEquipeProprietaire, auth=session)
+@membre_verifie
+def mon_annonce_equipe(request, id: int):
+    annonce = get_object_or_404(AnnonceEquipe, pk=id, profil__responsable=request.user)
+    return _avec_relations(AnnonceEquipe, annonce.pk)
+
+
+@router.put("/annonces-equipes/{id}", response=AnnonceEquipeProprietaire, auth=session)
+@membre_verifie
+def modifier_annonce_equipe(request, id: int, donnees: AnnonceEquipeIn):
+    annonce = get_object_or_404(AnnonceEquipe, pk=id, profil__responsable=request.user)
+    with erreurs_en_422():
+        services.modifier_annonce(annonce, **_champs(donnees))
+    return _avec_relations(AnnonceEquipe, annonce.pk)

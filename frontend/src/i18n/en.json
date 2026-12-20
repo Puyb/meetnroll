@@ -254,5 +254,49 @@
       "region": "Region",
       "site_web": "Website"
     }
+  },
+  "annonce": {
+    "titre_equipier": "My listing for {course}",
+    "titre_equipe": "My team's listing for {course}",
+    "intro": "Your listing is for this race only. You can edit it, make it private or deactivate it at any time.",
+    "profil_requis": "To post a listing, first create your skater profile (just once, it is used for every race).",
+    "creer_profil_continuer": "Create my profile and continue",
+    "inscriptions_closes": "Registrations for this race are closed: listings can no longer be posted.",
+    "categories": "Target categories",
+    "aide_categories": "No selection = no preference.",
+    "votre_annonce": "Your listing",
+    "champ": {
+      "places": "Number of open spots",
+      "sexe_recherche": "Sex sought",
+      "objectif": "Goal",
+      "participations": "Previous participations in this race",
+      "meilleur_temps": "Best time or result",
+      "message": "Message"
+    },
+    "aide_meilleur_temps": "Lap time, distance covered, ranking… in this race.",
+    "publier_equipier": "Publish my listing",
+    "publier_equipe": "Publish my team's listing",
+    "aide_privee": "Unticked, your listing stays private: only the people you are talking with can see it.",
+    "enregistrer": "Save my listing",
+    "enregistree": "Listing saved.",
+    "creee_publique": "Your listing has been saved and published. A confirmation email has been sent to you.",
+    "creee_privee": "Your listing has been saved, privately: only the people you are talking with can see it. A confirmation email has been sent to you.",
+    "modifier": "Edit my listing",
+    "modifier_titre": "Edit my listing for {course}",
+    "deja_une": "You already have a listing for this race.",
+    "deja_une_equipe": "This team already has a listing for this race.",
+    "quelle_equipe": "For which team?",
+    "aucune_equipe": "You don't have a team yet.",
+    "creer_equipe": "Create a team",
+    "non_modifiable": "This listing can no longer be edited (filled, expired or suspended).",
+    "course_terminee": "The race of this listing is no longer visible.",
+    "raison": {
+      "age_min": "minimum age {n}",
+      "age_max": "maximum age {n}",
+      "femmes": "women only",
+      "hommes": "men only",
+      "quad": "quad skates only",
+      "en_ligne": "inline skates only"
+    }
   }
 }

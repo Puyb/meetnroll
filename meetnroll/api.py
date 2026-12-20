@@ -5,7 +5,7 @@ from ninja.errors import ValidationError
 
 from annonces.models import TransitionInterdite
 
-from .api_outils import Conflit, docs_seulement_en_debug, public
+from .api_outils import Conflit, ErreurMetier, docs_seulement_en_debug, public
 
 api = NinjaAPI(
     title="Meet and Roll",
@@ -32,23 +32,23 @@ def _transition_interdite(request, erreur):
     return api.create_response(request, {"detail": str(erreur), "code": erreur.code}, status=409)
 
 
-# Erreurs de type detectees par Pydantic (avant la vue) : message generique traduit a la place
-# du texte anglais technique. Les erreurs metier (erreur_champ, full_clean) gardent le leur.
+# Erreurs de type detectees par Pydantic (avant la vue) : message generique traduit a la place du
+# texte anglais technique. Les erreurs metier (ErreurMetier : erreur_champ, full_clean) gardent
+# le leur.
 TYPES_PYDANTIC = {
     "missing": lambda: _("Ce champ est obligatoire."),
     "literal_error": lambda: _("Choisissez une valeur dans la liste."),
     "enum": lambda: _("Choisissez une valeur dans la liste."),
 }
-TYPES_METIER = {"value_error"}
 
 
 @api.exception_handler(ValidationError)
 def _validation(request, erreur):
+    if isinstance(erreur, ErreurMetier):
+        return api.create_response(request, {"detail": erreur.errors}, status=422)
     details = []
     for detail in erreur.errors:
         detail = dict(detail)
-        type_ = detail.get("type", "")
-        if type_ not in TYPES_METIER:
-            detail["msg"] = TYPES_PYDANTIC.get(type_, lambda: _("Valeur invalide."))()
+        detail["msg"] = TYPES_PYDANTIC.get(detail.get("type"), lambda: _("Valeur invalide."))()
         details.append(detail)
     return api.create_response(request, {"detail": details}, status=422)

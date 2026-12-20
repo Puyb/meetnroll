@@ -226,3 +226,90 @@ msgstr "Meet and Roll is for adults only."
 
 msgid "Au moins 2 caractères."
 msgstr "At least 2 characters."
+
+msgid "âge minimum %(n)s ans"
+msgstr "minimum age %(n)s"
+
+msgid "âge maximum %(n)s ans"
+msgstr "maximum age %(n)s"
+
+msgid "réservée aux femmes"
+msgstr "women only"
+
+msgid "réservée aux hommes"
+msgstr "men only"
+
+msgid "réservée aux quads"
+msgstr "quad skates only"
+
+msgid "réservée au roller en ligne"
+msgstr "inline skates only"
+
+msgid "Catégorie inconnue pour cette course."
+msgstr "Unknown category for this race."
+
+msgid "%(nom)s : %(raisons)s"
+msgstr "%(nom)s: %(raisons)s"
+
+msgid "Au moins une place."
+msgstr "At least one spot."
+
+msgid "Trop de places pour %(nom)s (%(max)s équipiers au maximum)."
+msgstr "Too many spots for %(nom)s (%(max)s skaters maximum)."
+
+msgid "Les inscriptions de cette course sont closes."
+msgstr "Registrations for this race are closed."
+
+msgid "Vous avez déjà une annonce pour cette course."
+msgstr "You already have a listing for this race."
+
+msgid "Créez d'abord votre profil d'équipier."
+msgstr "Create your skater profile first."
+
+msgid "Cette annonce ne peut plus être modifiée."
+msgstr "This listing can no longer be edited."
+
+msgid "Vous avez déjà un profil d'équipier"
+msgstr "You already have a skater profile"
+
+msgid "Votre annonce pour %(course)s est enregistrée"
+msgstr "Your listing for %(course)s has been saved"
+
+msgid "Votre annonce pour %(course)s est enregistrée."
+msgstr "Your listing for %(course)s has been saved."
+
+msgid "Votre annonce pour <strong>%(course)s</strong> est enregistrée."
+msgstr "Your listing for <strong>%(course)s</strong> has been saved."
+
+msgid "Équipe"
+msgstr "Team"
+
+msgid "Places à pourvoir"
+msgstr "Open spots"
+
+msgid "Catégories"
+msgstr "Categories"
+
+msgid "sans préférence"
+msgstr "no preference"
+
+msgid "Objectif"
+msgstr "Goal"
+
+msgid "Visibilité : publique. Elle apparaît dans la liste de la course."
+msgstr "Visibility: public. It appears in the race's list."
+
+msgid "Voir l'annonce"
+msgstr "View the listing"
+
+msgid "Visibilité : privée. Seules les personnes avec qui vous échangez la voient ; elle n'apparaît pas dans la liste de la course et n'est suggérée à personne."
+msgstr "Visibility: private. Only the people you are talking with can see it; it does not appear in the race's list and is not suggested to anyone."
+
+msgid "Pour la publier"
+msgstr "To publish it"
+
+msgid "Modifier l'annonce"
+msgstr "Edit the listing"
+
+msgid "Mon espace"
+msgstr "My space"
