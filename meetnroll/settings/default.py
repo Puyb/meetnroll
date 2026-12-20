@@ -13,6 +13,10 @@ DEBUG = False
 
 INSTALLED_APPS = [
     "django.contrib.admin",
+    # Avant django.contrib.auth : a nom egal, Django prend la commande de la premiere app
+    # listee, et le createsuperuser de comptes (sans mot de passe, adresse verifiee) doit
+    # masquer celui de Django.
+    "comptes",
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
@@ -26,7 +30,6 @@ INSTALLED_APPS = [
     "allauth",
     "allauth.account",
     "allauth.headless",
-    "comptes",
     "courses",
     "annonces",
     "messagerie",

@@ -157,6 +157,15 @@ class AucunMotDePasseTests(TestCase):
         user = get_user_model().objects.get(email="admin@example.com")
         self.assertTrue(user.is_superuser)
         self.assertFalse(user.has_usable_password())
+        # Sans adresse verifiee, la connexion par code s'arrete sur l'etape « verifier
+        # l'e-mail » (arrive avec le createsuperuser de Django, qui masquait le notre).
+        self.assertTrue(EmailAddress.objects.filter(
+            user=user, email="admin@example.com", verified=True, primary=True).exists())
+
+    def test_createsuperuser_est_celui_de_comptes(self):
+        from django.core.management import get_commands
+
+        self.assertEqual(get_commands()["createsuperuser"], "comptes")
 
 
 class AdminTests(TestCase):

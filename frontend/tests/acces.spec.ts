@@ -109,6 +109,30 @@ describe('Creer un compte ou se connecter sur une seule page', () => {
     expect(routeur.currentRoute.value.query.next).toBe(PUBLIER)
   })
 
+  it("code de connexion accepte mais adresse non verifiee : page de verification, pas « code expire »", async () => {
+    const appels = simulerFetch({
+      'GET /_allauth/browser/v1/auth/session': [NON_CONNECTE],
+      'POST /_allauth/browser/v1/auth/code/confirm': [VERIFICATION_EN_ATTENTE],
+      'POST /_allauth/browser/v1/auth/email/verify': [CONNECTE],
+      'GET /api/v1/moi': [{ status: 200, body: MOI }],
+      'GET /api/v1/courses/roller': [{ status: 404, body: {} }],
+    })
+    const { wrapper, routeur } = await monter(`/connexion/code?next=${encodeURIComponent(PUBLIER)}`)
+    await wrapper.find('[data-test="code"]').setValue('CODE01')
+    await wrapper.find('form').trigger('submit')
+    await flushPromises()
+    await vi.waitFor(() => expect(routeur.currentRoute.value.path).toBe('/compte/verification'))
+    expect(routeur.currentRoute.value.query.next).toBe(PUBLIER)
+    expect(wrapper.text()).not.toContain('expiré')
+
+    await wrapper.find('[data-test="code"]').setValue('CODE02')
+    await wrapper.find('form').trigger('submit')
+    await flushPromises()
+    const verification = appels.find((a) => a.cle.endsWith('/auth/email/verify'))!
+    expect(verification.corps).toEqual({ key: 'CODE02' })
+    await vi.waitFor(() => expect(routeur.currentRoute.value.fullPath).toBe(PUBLIER))
+  })
+
   it('page rechargee pendant la verification : on reste sur la saisie du code', async () => {
     simulerFetch({ 'GET /_allauth/browser/v1/auth/session': [VERIFICATION_EN_ATTENTE] })
     const { wrapper } = await monter(`/inscription?next=${encodeURIComponent(PUBLIER)}`)

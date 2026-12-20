@@ -23,6 +23,10 @@ async function confirmer() {
   try {
     const reponse = await auth.confirmerCode(code.value.trim())
     if (reponse.status === 200) await allerVers(routeur, route.query.next)
+    // Code accepte, mais l'adresse n'etait pas encore verifiee (compte sans adresse allauth) :
+    // allauth vient d'envoyer un code de verification, a saisir sur la page dediee.
+    else if (auth.verificationEnAttente)
+      await routeur.replace({ name: 'verification', query: { next: route.query.next } })
     else if (reponse.status === 409 || !auth.codeConnexionEnAttente)
       erreur.value = t('connexion.code_expire')
     else erreur.value = erreursAllauth(reponse).code ?? t('commun.code_invalide')
