@@ -1,0 +1,3 @@
+{% extends "mails/base.txt" %}{% load i18n %}{% block contenu %}{% blocktranslate %}Cette conversation avec {{ nom }} est close : votre message n'a pas été transmis.{% endblocktranslate %}
+
+{{ lien }}{% endblock %}

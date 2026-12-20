@@ -14,3 +14,4 @@ uwsgi==2.0.31
 django-ninja==1.8.0
 django-vite==3.2.0
 django-allauth==65.23.2
+imapclient==3.0.1

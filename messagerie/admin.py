@@ -2,7 +2,7 @@
 conversation que depuis un signalement (fiche 4.2)."""
 from django.contrib import admin
 
-from .models import Blocage, Conversation, ParticipantConversation
+from .models import Blocage, Conversation, MailEntrant, ParticipantConversation
 
 
 class LectureSeule(admin.ModelAdmin):
@@ -44,3 +44,12 @@ class ConversationAdmin(LectureSeule):
 @admin.register(Blocage)
 class BlocageAdmin(LectureSeule):
     list_display = ("user", "bloque", "cree_le")
+
+
+@admin.register(MailEntrant)
+class MailEntrantAdmin(LectureSeule):
+    """Sans le corps des e-mails : seulement le resultat du traitement."""
+
+    list_display = ("recu_le", "statut", "raison", "participant", "message_id")
+    list_filter = ("statut", "raison")
+    search_fields = ("message_id",)

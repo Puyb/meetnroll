@@ -32,9 +32,11 @@ services:
     command: sh -c 'while true; do ./manage.py runworker mail; sleep 1; done'
 
   mail-in:
-    # Releve IMAP des reponses par e-mail (fiche 3.4) : pas demarre tant que 3.4 n'est pas livree.
+    # Releve IMAP des reponses par e-mail (fiche 3.4) : COMPOSE_PROFILES=mail-in une fois la boite
+    # configuree (MAIL_IN_* dans .env, deploy/mail.md).
     <<: *app
     command: ./manage.py releve_mails
+    restart: unless-stopped
     profiles: ["mail-in"]
 
   cron:

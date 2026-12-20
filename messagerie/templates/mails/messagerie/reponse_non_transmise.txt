@@ -1,0 +1,1 @@
+{% extends "mails/base.txt" %}{% load i18n %}{% block contenu %}{% blocktranslate %}Votre message à {{ nom }} n'a pas pu être transmis.{% endblocktranslate %}{% endblock %}

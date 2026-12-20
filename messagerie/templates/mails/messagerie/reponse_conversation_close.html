@@ -1,0 +1,2 @@
+{% extends "mails/base.html" %}{% load i18n %}{% block contenu %}<p>{% blocktranslate %}Cette conversation avec {{ nom }} est close : votre message n'a pas été transmis.{% endblocktranslate %}</p>
+<p><a href="{{ lien }}">{% translate "Voir la conversation" %}</a></p>{% endblock %}

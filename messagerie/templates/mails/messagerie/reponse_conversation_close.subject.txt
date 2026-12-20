@@ -1,0 +1,1 @@
+{% load i18n %}{% translate "Votre réponse n'a pas été transmise" %}

@@ -221,3 +221,30 @@ class Blocage(models.Model):
     @classmethod
     def entre(cls, a, b) -> bool:
         return cls.objects.filter(Q(user=a, bloque=b) | Q(user=b, bloque=a)).exists()
+
+
+class MailEntrant(models.Model):
+    """Journal des e-mails recus (reponses r+… et bounces bounce+…), sans leur corps (3.4)."""
+
+    class Statut(models.TextChoices):
+        ACCEPTE = "accepte", _("Accepté")
+        IGNORE = "ignore", _("Ignoré")
+        REJETE = "rejete", _("Rejeté")
+        ERREUR = "erreur", _("Erreur")
+
+    recu_le = models.DateTimeField(auto_now_add=True, db_index=True)
+    message_id = models.CharField(max_length=998, blank=True, db_index=True)
+    destinataire = models.CharField(max_length=320, blank=True)
+    statut = models.CharField(max_length=10, choices=Statut.choices)
+    raison = models.CharField(max_length=40, blank=True)
+    participant = models.ForeignKey(ParticipantConversation, on_delete=models.SET_NULL,
+                                    null=True, blank=True, related_name="mails_entrants")
+    message_cree = models.ForeignKey(Message, on_delete=models.SET_NULL, null=True, blank=True,
+                                     related_name="+")
+    explication_envoyee = models.BooleanField(default=False)
+    details = models.TextField(blank=True)
+
+    class Meta:
+        verbose_name = _("e-mail reçu")
+        verbose_name_plural = _("e-mails reçus")
+        ordering = ["-recu_le"]

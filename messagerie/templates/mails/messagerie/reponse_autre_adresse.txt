@@ -1,0 +1,3 @@
+{% extends "mails/base.txt" %}{% load i18n %}{% block contenu %}{% blocktranslate %}Une réponse à votre conversation avec {{ nom }} a été reçue depuis une autre adresse et n'a pas été transmise. Répondez depuis {{ adresse_masquee }} ou depuis le site.{% endblocktranslate %}
+
+{{ lien }}{% endblock %}

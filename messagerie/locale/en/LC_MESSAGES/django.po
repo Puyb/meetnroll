@@ -151,3 +151,33 @@ msgstr "%(nom)s is full: their offer is withdrawn."
 
 msgid "La conversation reste ouverte."
 msgstr "The conversation stays open."
+
+msgid "Accepté"
+msgstr "Accepted"
+
+msgid "Ignoré"
+msgstr "Ignored"
+
+msgid "Rejeté"
+msgstr "Rejected"
+
+msgid "Erreur"
+msgstr "Error"
+
+msgid "e-mail reçu"
+msgstr "received email"
+
+msgid "e-mails reçus"
+msgstr "received emails"
+
+msgid "Votre réponse n'a pas été transmise"
+msgstr "Your reply was not forwarded"
+
+msgid "Une réponse à votre conversation avec %(nom)s a été reçue depuis une autre adresse et n'a pas été transmise. Répondez depuis %(adresse_masquee)s ou depuis le site."
+msgstr "A reply to your conversation with %(nom)s was received from another address and was not forwarded. Reply from %(adresse_masquee)s or from the website."
+
+msgid "Cette conversation avec %(nom)s est close : votre message n'a pas été transmis."
+msgstr "This conversation with %(nom)s is closed: your message was not forwarded."
+
+msgid "Votre message à %(nom)s n'a pas pu être transmis."
+msgstr "Your message to %(nom)s could not be forwarded."
