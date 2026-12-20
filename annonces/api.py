@@ -2,11 +2,12 @@
 from django.conf import settings
 from django.http import Http404
 from django.shortcuts import get_object_or_404
+from django.utils.translation import gettext as _
 from ninja import File, Query, Router
 from ninja.files import UploadedFile
 
 from courses.models import Course
-from meetnroll.api_outils import erreurs_en_422, membre_verifie, session
+from meetnroll.api_outils import erreur_champ, erreurs_en_422, membre_verifie, session
 from meetnroll.images import remplacer_image, supprimer_image
 
 from . import listes, services
@@ -20,8 +21,15 @@ from .choix import (
     Pratique,
     Sexe,
     SexeRecherche,
+    StatutAnnonce,
 )
-from .models import AnnonceEquipe, AnnonceEquipier, ProfilEquipe, ProfilEquipier
+from .models import (
+    AnnonceEquipe,
+    AnnonceEquipier,
+    ProfilEquipe,
+    ProfilEquipier,
+    TransitionInterdite,
+)
 from .schemas import (
     AnnonceEquipeCreationIn,
     AnnonceEquipeFiche,
@@ -34,12 +42,14 @@ from .schemas import (
     EquipierProprietaire,
     FiltresEquipes,
     FiltresEquipiers,
+    MesAnnoncesParCourse,
     PageAnnoncesEquipes,
     PageAnnoncesEquipiers,
     PreremplissageOut,
     ProfilEquipeIn,
     ProfilEquipierIn,
     ReferentielsOut,
+    RouvrirEquipeIn,
 )
 
 router = Router(tags=["annonces"])
@@ -287,3 +297,108 @@ def fiche_annonce_equipier(request, id: int):
 @router.get("/annonces-equipes/{id}", response=AnnonceEquipeFiche)
 def fiche_annonce_equipe(request, id: int):
     return _fiche(request, AnnonceEquipe, id)
+
+
+# --- Mon espace (fiche 2.7) : actions sur mes annonces ; celles d'un autre -> 404 ---
+
+@router.get("/moi/annonces", response=list[MesAnnoncesParCourse], auth=session)
+@membre_verifie
+def mes_annonces(request):
+    """Groupees par course : courses a venir d'abord (les plus proches en tete), puis passees."""
+    groupes = {}
+    for modele, cle in ((AnnonceEquipier, "equipiers"), (AnnonceEquipe, "equipes")):
+        annonces = (modele.objects.de_l_utilisateur(request.user)
+                    .select_related("course", "profil")
+                    .prefetch_related("categories", "course__categories")
+                    .order_by("cree_le"))
+        for annonce in annonces:
+            groupe = groupes.setdefault(annonce.course_id, {
+                "course": annonce.course, "equipiers": [], "equipes": []})
+            groupe[cle].append(annonce)
+    a_venir = sorted((g for g in groupes.values() if not g["course"].terminee),
+                     key=lambda g: g["course"].date_course)
+    passees = sorted((g for g in groupes.values() if g["course"].terminee),
+                     key=lambda g: g["course"].date_course, reverse=True)
+    return a_venir + passees
+
+
+def _mon_annonce(request, modele, id):
+    chemin = modele.CHEMIN_UTILISATEUR
+    annonce = get_object_or_404(modele.objects.select_related("course"),
+                                **{"pk": id, chemin: request.user})
+    return annonce
+
+
+def _agir(request, modele, id, action, statuts=None, **kwargs):
+    """Applique une transition ; inscriptions closes -> 422, autre refus -> 409."""
+    annonce = _mon_annonce(request, modele, id)
+    if statuts is not None and annonce.statut not in statuts:
+        raise TransitionInterdite(message=f"{annonce.statut} : {action}")
+    try:
+        getattr(annonce, action)(**kwargs)
+    except TransitionInterdite as erreur:
+        if erreur.code == "inscriptions_closes":
+            raise erreur_champ("__all__", _("Les inscriptions de cette course sont closes."),
+                               type="inscriptions_closes") from erreur
+        raise
+    return _avec_relations(modele, annonce.pk)
+
+
+ACTIVE = [StatutAnnonce.ACTIVE]
+# chemin -> (methode du modele, statuts acceptes par l'ecran ; None = ceux du modele)
+ACTIONS = {
+    "publier": ("publier", ACTIVE),
+    "rendre-privee": ("rendre_privee", ACTIVE),
+    "desactiver": ("desactiver", None),
+    "reactiver": ("reactiver", None),
+    "pourvue": ("marquer_pourvue", None),
+}
+
+
+def _vue_action(modele, methode, statuts):
+    def vue(request, id: int):
+        return _agir(request, modele, id, methode, statuts)
+
+    vue.__name__ = f"{methode}_{modele._meta.model_name}"
+    return membre_verifie(vue)
+
+
+def _brancher_actions(prefixe, modele, schema):
+    for chemin, (methode, statuts) in ACTIONS.items():
+        vue = _vue_action(modele, methode, statuts)
+        router.post(f"/{prefixe}/{{id}}/{chemin}", response=schema, auth=session,
+                    operation_id=f"annonces_{vue.__name__}")(vue)
+
+
+_brancher_actions("annonces-equipiers", AnnonceEquipier, AnnonceEquipierProprietaire)
+_brancher_actions("annonces-equipes", AnnonceEquipe, AnnonceEquipeProprietaire)
+
+
+@router.post("/annonces-equipiers/{id}/rouvrir", response=AnnonceEquipierProprietaire,
+             auth=session)
+@membre_verifie
+def rouvrir_annonce_equipier(request, id: int):
+    return _agir(request, AnnonceEquipier, id, "rouvrir")
+
+
+@router.post("/annonces-equipes/{id}/rouvrir", response=AnnonceEquipeProprietaire,
+             auth=session)
+@membre_verifie
+def rouvrir_annonce_equipe(request, id: int, donnees: RouvrirEquipeIn):
+    if donnees.places < 1:
+        raise erreur_champ("places", _("Au moins une place."))
+    return _agir(request, AnnonceEquipe, id, "rouvrir", places=donnees.places)
+
+
+@router.delete("/annonces-equipiers/{id}", response={204: None}, auth=session)
+@membre_verifie
+def supprimer_annonce_equipier(request, id: int):
+    _mon_annonce(request, AnnonceEquipier, id).delete()
+    return 204, None
+
+
+@router.delete("/annonces-equipes/{id}", response={204: None}, auth=session)
+@membre_verifie
+def supprimer_annonce_equipe(request, id: int):
+    _mon_annonce(request, AnnonceEquipe, id).delete()
+    return 204, None

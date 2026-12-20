@@ -1626,6 +1626,34 @@
             "_Public": []
           }
         ]
+      },
+      "delete": {
+        "operationId": "annonces_api_supprimer_annonce_equipier",
+        "summary": "Supprimer Annonce Equipier",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "tags": [
+          "annonces"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
       }
     },
     "/api/v1/courses/{uid}/annonces-equipes/preremplissage": {
@@ -1982,6 +2010,520 @@
         "security": [
           {
             "_Public": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "annonces_api_supprimer_annonce_equipe",
+        "summary": "Supprimer Annonce Equipe",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "tags": [
+          "annonces"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/moi/annonces": {
+      "get": {
+        "operationId": "annonces_api_mes_annonces",
+        "summary": "Mes Annonces",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/MesAnnoncesParCourse"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "description": "Groupees par course : courses a venir d'abord (les plus proches en tete), puis passees.",
+        "tags": [
+          "annonces"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/annonces-equipiers/{id}/publier": {
+      "post": {
+        "operationId": "annonces_publier_annonceequipier",
+        "summary": "Publier Annonceequipier",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnnonceEquipierProprietaire"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "annonces"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/annonces-equipiers/{id}/rendre-privee": {
+      "post": {
+        "operationId": "annonces_rendre_privee_annonceequipier",
+        "summary": "Rendre Privee Annonceequipier",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnnonceEquipierProprietaire"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "annonces"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/annonces-equipiers/{id}/desactiver": {
+      "post": {
+        "operationId": "annonces_desactiver_annonceequipier",
+        "summary": "Desactiver Annonceequipier",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnnonceEquipierProprietaire"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "annonces"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/annonces-equipiers/{id}/reactiver": {
+      "post": {
+        "operationId": "annonces_reactiver_annonceequipier",
+        "summary": "Reactiver Annonceequipier",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnnonceEquipierProprietaire"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "annonces"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/annonces-equipiers/{id}/pourvue": {
+      "post": {
+        "operationId": "annonces_marquer_pourvue_annonceequipier",
+        "summary": "Marquer Pourvue Annonceequipier",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnnonceEquipierProprietaire"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "annonces"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/annonces-equipes/{id}/publier": {
+      "post": {
+        "operationId": "annonces_publier_annonceequipe",
+        "summary": "Publier Annonceequipe",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnnonceEquipeProprietaire"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "annonces"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/annonces-equipes/{id}/rendre-privee": {
+      "post": {
+        "operationId": "annonces_rendre_privee_annonceequipe",
+        "summary": "Rendre Privee Annonceequipe",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnnonceEquipeProprietaire"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "annonces"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/annonces-equipes/{id}/desactiver": {
+      "post": {
+        "operationId": "annonces_desactiver_annonceequipe",
+        "summary": "Desactiver Annonceequipe",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnnonceEquipeProprietaire"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "annonces"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/annonces-equipes/{id}/reactiver": {
+      "post": {
+        "operationId": "annonces_reactiver_annonceequipe",
+        "summary": "Reactiver Annonceequipe",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnnonceEquipeProprietaire"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "annonces"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/annonces-equipes/{id}/pourvue": {
+      "post": {
+        "operationId": "annonces_marquer_pourvue_annonceequipe",
+        "summary": "Marquer Pourvue Annonceequipe",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnnonceEquipeProprietaire"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "annonces"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/annonces-equipiers/{id}/rouvrir": {
+      "post": {
+        "operationId": "annonces_api_rouvrir_annonce_equipier",
+        "summary": "Rouvrir Annonce Equipier",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnnonceEquipierProprietaire"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "annonces"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/annonces-equipes/{id}/rouvrir": {
+      "post": {
+        "operationId": "annonces_api_rouvrir_annonce_equipe",
+        "summary": "Rouvrir Annonce Equipe",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnnonceEquipeProprietaire"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "annonces"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RouvrirEquipeIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "SessionAuth": []
           }
         ]
       }
@@ -4886,6 +5428,81 @@
           "places"
         ],
         "title": "AnnonceEquipeFiche",
+        "type": "object"
+      },
+      "CourseDeMesAnnonces": {
+        "properties": {
+          "uid": {
+            "title": "Uid",
+            "type": "string"
+          },
+          "nom": {
+            "title": "Nom",
+            "type": "string"
+          },
+          "date_course": {
+            "format": "date",
+            "title": "Date Course",
+            "type": "string"
+          },
+          "periode": {
+            "title": "Periode",
+            "type": "string"
+          },
+          "visible": {
+            "title": "Visible",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "uid",
+          "nom",
+          "date_course",
+          "periode",
+          "visible"
+        ],
+        "title": "CourseDeMesAnnonces",
+        "type": "object"
+      },
+      "MesAnnoncesParCourse": {
+        "properties": {
+          "course": {
+            "$ref": "#/components/schemas/CourseDeMesAnnonces"
+          },
+          "equipiers": {
+            "items": {
+              "$ref": "#/components/schemas/AnnonceEquipierProprietaire"
+            },
+            "title": "Equipiers",
+            "type": "array"
+          },
+          "equipes": {
+            "items": {
+              "$ref": "#/components/schemas/AnnonceEquipeProprietaire"
+            },
+            "title": "Equipes",
+            "type": "array"
+          }
+        },
+        "required": [
+          "course",
+          "equipiers",
+          "equipes"
+        ],
+        "title": "MesAnnoncesParCourse",
+        "type": "object"
+      },
+      "RouvrirEquipeIn": {
+        "properties": {
+          "places": {
+            "title": "Places",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "places"
+        ],
+        "title": "RouvrirEquipeIn",
         "type": "object"
       }
     },

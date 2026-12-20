@@ -8,7 +8,7 @@
     "connexion": "Connexion",
     "langue": "Langue",
     "mon_compte": "Mon compte",
-    "mes_courses": "Mes courses"
+    "mon_espace": "Mon espace"
   },
   "pied": {
     "confidentialite": "Confidentialité",
@@ -332,5 +332,49 @@
     "aucune": "Aucune",
     "profil_sportif": "Profil sportif",
     "l_equipe": "L'équipe"
+  },
+  "espace": {
+    "titre": "Mon espace",
+    "annonces": "Mes annonces",
+    "profil": "Mon profil d'équipier",
+    "equipes": "Mes équipes",
+    "courses": "Mes courses",
+    "compte": "Mon compte",
+    "mon_annonce": "Mon annonce d'équipier",
+    "publique": "Publique",
+    "privee": "Privée",
+    "suspendue": "Suspendue par la modération.",
+    "aucune_annonce": "Vous n'avez encore aucune annonce.",
+    "voir_courses": "Voir les courses ouvertes",
+    "creer_profil": "Créer mon profil d'équipier",
+    "statut": {
+      "active": "Active",
+      "desactivee": "Désactivée",
+      "pourvue": "Pourvue",
+      "expiree": "Expirée",
+      "suspendue": "Suspendue"
+    },
+    "action": {
+      "modifier": "Modifier",
+      "publier": "Publier",
+      "rendre_privee": "Rendre privée",
+      "desactiver": "Désactiver",
+      "reactiver": "Réactiver",
+      "trouve": "J'ai trouvé une équipe",
+      "complete": "Notre équipe est complète",
+      "rouvrir": "Rouvrir",
+      "supprimer": "Supprimer"
+    },
+    "confirmer": {
+      "supprimer": "Supprimer définitivement cette annonce ?",
+      "trouve": "Marquer votre annonce comme pourvue ? Elle n'apparaîtra plus dans la liste.",
+      "complete": "Marquer l'équipe comme complète ? L'annonce n'apparaîtra plus dans la liste.",
+      "rouvrir": "Rouvrir cette annonce ?"
+    },
+    "message": {
+      "fait": "C'est fait.",
+      "pourvue": "C'est noté. Si besoin, vous pourrez créer une nouvelle annonce plus tard.",
+      "erreur": "Action impossible."
+    }
   }
 }

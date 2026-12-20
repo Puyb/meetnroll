@@ -8,7 +8,7 @@
     "connexion": "Log in",
     "langue": "Language",
     "mon_compte": "My account",
-    "mes_courses": "My races"
+    "mon_espace": "My space"
   },
   "pied": {
     "confidentialite": "Privacy",
@@ -332,5 +332,49 @@
     "aucune": "None",
     "profil_sportif": "Sporting profile",
     "l_equipe": "The team"
+  },
+  "espace": {
+    "titre": "My space",
+    "annonces": "My listings",
+    "profil": "My skater profile",
+    "equipes": "My teams",
+    "courses": "My races",
+    "compte": "My account",
+    "mon_annonce": "My skater listing",
+    "publique": "Public",
+    "privee": "Private",
+    "suspendue": "Suspended by moderation.",
+    "aucune_annonce": "You don't have any listings yet.",
+    "voir_courses": "See open races",
+    "creer_profil": "Create my skater profile",
+    "statut": {
+      "active": "Active",
+      "desactivee": "Deactivated",
+      "pourvue": "Filled",
+      "expiree": "Expired",
+      "suspendue": "Suspended"
+    },
+    "action": {
+      "modifier": "Edit",
+      "publier": "Publish",
+      "rendre_privee": "Make private",
+      "desactiver": "Deactivate",
+      "reactiver": "Reactivate",
+      "trouve": "I found a team",
+      "complete": "Our team is complete",
+      "rouvrir": "Reopen",
+      "supprimer": "Delete"
+    },
+    "confirmer": {
+      "supprimer": "Delete this listing permanently?",
+      "trouve": "Mark your listing as filled? It will no longer appear in the list.",
+      "complete": "Mark the team as complete? The listing will no longer appear in the list.",
+      "rouvrir": "Reopen this listing?"
+    },
+    "message": {
+      "fait": "Done.",
+      "pourvue": "Noted. If needed, you can create a new listing later.",
+      "erreur": "This action is not possible."
+    }
   }
 }

@@ -305,3 +305,23 @@ class AnnonceEquipierFiche(AnnonceEquipierPublic, _Fiche):
 
 class AnnonceEquipeFiche(AnnonceEquipePublic, _Fiche):
     pass
+
+
+# --- Mon espace (fiche 2.7) ---
+
+class CourseDeMesAnnonces(Schema):
+    uid: str
+    nom: str
+    date_course: datetime.date
+    periode: str
+    visible: bool
+
+
+class MesAnnoncesParCourse(Schema):
+    course: CourseDeMesAnnonces
+    equipiers: list[AnnonceEquipierProprietaire]
+    equipes: list[AnnonceEquipeProprietaire]
+
+
+class RouvrirEquipeIn(Schema):
+    places: int

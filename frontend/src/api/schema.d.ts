@@ -455,7 +455,8 @@ export interface paths {
         /** Modifier Annonce Equipier */
         put: operations["annonces_api_modifier_annonce_equipier"];
         post?: never;
-        delete?: never;
+        /** Supprimer Annonce Equipier */
+        delete: operations["annonces_api_supprimer_annonce_equipier"];
         options?: never;
         head?: never;
         patch?: never;
@@ -525,6 +526,231 @@ export interface paths {
         /** Modifier Annonce Equipe */
         put: operations["annonces_api_modifier_annonce_equipe"];
         post?: never;
+        /** Supprimer Annonce Equipe */
+        delete: operations["annonces_api_supprimer_annonce_equipe"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/moi/annonces": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Mes Annonces
+         * @description Groupees par course : courses a venir d'abord (les plus proches en tete), puis passees.
+         */
+        get: operations["annonces_api_mes_annonces"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/annonces-equipiers/{id}/publier": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Publier Annonceequipier */
+        post: operations["annonces_publier_annonceequipier"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/annonces-equipiers/{id}/rendre-privee": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Rendre Privee Annonceequipier */
+        post: operations["annonces_rendre_privee_annonceequipier"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/annonces-equipiers/{id}/desactiver": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Desactiver Annonceequipier */
+        post: operations["annonces_desactiver_annonceequipier"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/annonces-equipiers/{id}/reactiver": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reactiver Annonceequipier */
+        post: operations["annonces_reactiver_annonceequipier"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/annonces-equipiers/{id}/pourvue": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Marquer Pourvue Annonceequipier */
+        post: operations["annonces_marquer_pourvue_annonceequipier"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/annonces-equipes/{id}/publier": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Publier Annonceequipe */
+        post: operations["annonces_publier_annonceequipe"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/annonces-equipes/{id}/rendre-privee": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Rendre Privee Annonceequipe */
+        post: operations["annonces_rendre_privee_annonceequipe"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/annonces-equipes/{id}/desactiver": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Desactiver Annonceequipe */
+        post: operations["annonces_desactiver_annonceequipe"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/annonces-equipes/{id}/reactiver": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reactiver Annonceequipe */
+        post: operations["annonces_reactiver_annonceequipe"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/annonces-equipes/{id}/pourvue": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Marquer Pourvue Annonceequipe */
+        post: operations["annonces_marquer_pourvue_annonceequipe"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/annonces-equipiers/{id}/rouvrir": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Rouvrir Annonce Equipier */
+        post: operations["annonces_api_rouvrir_annonce_equipier"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/annonces-equipes/{id}/rouvrir": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Rouvrir Annonce Equipe */
+        post: operations["annonces_api_rouvrir_annonce_equipe"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1694,6 +1920,35 @@ export interface components {
              */
             sexe_recherche: string;
         };
+        /** CourseDeMesAnnonces */
+        CourseDeMesAnnonces: {
+            /** Uid */
+            uid: string;
+            /** Nom */
+            nom: string;
+            /**
+             * Date Course
+             * Format: date
+             */
+            date_course: string;
+            /** Periode */
+            periode: string;
+            /** Visible */
+            visible: boolean;
+        };
+        /** MesAnnoncesParCourse */
+        MesAnnoncesParCourse: {
+            course: components["schemas"]["CourseDeMesAnnonces"];
+            /** Equipiers */
+            equipiers: components["schemas"]["AnnonceEquipierProprietaire"][];
+            /** Equipes */
+            equipes: components["schemas"]["AnnonceEquipeProprietaire"][];
+        };
+        /** RouvrirEquipeIn */
+        RouvrirEquipeIn: {
+            /** Places */
+            places: number;
+        };
     };
     responses: never;
     parameters: never;
@@ -2632,6 +2887,26 @@ export interface operations {
             };
         };
     };
+    annonces_api_supprimer_annonce_equipier: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     annonces_api_preremplissage_equipe: {
         parameters: {
             query: {
@@ -2770,6 +3045,314 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["AnnonceEquipeIn"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnnonceEquipeProprietaire"];
+                };
+            };
+        };
+    };
+    annonces_api_supprimer_annonce_equipe: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    annonces_api_mes_annonces: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MesAnnoncesParCourse"][];
+                };
+            };
+        };
+    };
+    annonces_publier_annonceequipier: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnnonceEquipierProprietaire"];
+                };
+            };
+        };
+    };
+    annonces_rendre_privee_annonceequipier: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnnonceEquipierProprietaire"];
+                };
+            };
+        };
+    };
+    annonces_desactiver_annonceequipier: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnnonceEquipierProprietaire"];
+                };
+            };
+        };
+    };
+    annonces_reactiver_annonceequipier: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnnonceEquipierProprietaire"];
+                };
+            };
+        };
+    };
+    annonces_marquer_pourvue_annonceequipier: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnnonceEquipierProprietaire"];
+                };
+            };
+        };
+    };
+    annonces_publier_annonceequipe: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnnonceEquipeProprietaire"];
+                };
+            };
+        };
+    };
+    annonces_rendre_privee_annonceequipe: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnnonceEquipeProprietaire"];
+                };
+            };
+        };
+    };
+    annonces_desactiver_annonceequipe: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnnonceEquipeProprietaire"];
+                };
+            };
+        };
+    };
+    annonces_reactiver_annonceequipe: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnnonceEquipeProprietaire"];
+                };
+            };
+        };
+    };
+    annonces_marquer_pourvue_annonceequipe: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnnonceEquipeProprietaire"];
+                };
+            };
+        };
+    };
+    annonces_api_rouvrir_annonce_equipier: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnnonceEquipierProprietaire"];
+                };
+            };
+        };
+    };
+    annonces_api_rouvrir_annonce_equipe: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RouvrirEquipeIn"];
             };
         };
         responses: {

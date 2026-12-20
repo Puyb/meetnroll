@@ -55,52 +55,74 @@ export const routes: RouteRecordRaw[] = [
     meta: { titre: 'compte.titre', requiresAuth: true },
   },
   {
-    path: '/mes-courses',
-    name: 'mes-courses',
-    component: () => import('@/views/courses/MesCoursesVue.vue'),
-    meta: { titre: 'gestion.mes_courses', requiresVerifiedEmail: true },
-  },
-  {
-    path: '/mes-courses/nouvelle',
-    name: 'nouvelle-course',
-    component: () => import('@/views/courses/NouvelleCourseVue.vue'),
-    meta: { titre: 'gestion.creer', requiresVerifiedEmail: true },
-  },
-  {
-    path: '/mes-courses/:uid',
-    name: 'gestion-course',
-    component: () => import('@/views/courses/GestionCourseVue.vue'),
-    meta: { titre: 'gestion.mes_courses', requiresVerifiedEmail: true },
-  },
-  {
-    path: '/mes-courses/:uid/categories',
-    name: 'categories-course',
-    component: () => import('@/views/courses/CategoriesVue.vue'),
-    meta: { titre: 'categories.titre', requiresVerifiedEmail: true },
-  },
-  {
-    path: '/moi/profil-equipier',
-    name: 'profil-equipier',
-    component: () => import('@/views/profils/ProfilEquipierVue.vue'),
-    meta: { titre: 'profil.mon_profil', requiresVerifiedEmail: true },
-  },
-  {
-    path: '/moi/equipes',
-    name: 'mes-equipes',
-    component: () => import('@/views/profils/MesEquipesVue.vue'),
-    meta: { titre: 'profil.mes_equipes', requiresVerifiedEmail: true },
-  },
-  {
-    path: '/moi/equipes/nouvelle',
-    name: 'nouvelle-equipe',
-    component: () => import('@/views/profils/EquipeVue.vue'),
-    meta: { titre: 'profil.nouvelle_equipe', requiresVerifiedEmail: true },
-  },
-  {
-    path: '/moi/equipes/:id(\\d+)',
-    name: 'equipe',
-    component: () => import('@/views/profils/EquipeVue.vue'),
-    meta: { titre: 'profil.mes_equipes', requiresVerifiedEmail: true },
+    // « Mon espace » (fiche 2.7) : navigation commune autour des pages du membre.
+    path: '/moi',
+    component: () => import('@/views/espace/EspaceLayout.vue'),
+    meta: { requiresVerifiedEmail: true },
+    children: [
+      { path: '', redirect: '/moi/annonces' },
+      {
+        path: 'annonces',
+        name: 'mes-annonces',
+        component: () => import('@/views/espace/MesAnnoncesVue.vue'),
+        meta: { titre: 'espace.annonces' },
+      },
+      {
+        path: 'annonces/:type(equipier|equipe)/:id(\\d+)',
+        name: 'modifier-annonce',
+        component: () => import('@/views/annonces/ModifierAnnonceVue.vue'),
+        meta: { titre: 'annonce.modifier' },
+      },
+      {
+        path: 'profil-equipier',
+        name: 'profil-equipier',
+        component: () => import('@/views/profils/ProfilEquipierVue.vue'),
+        meta: { titre: 'profil.mon_profil' },
+      },
+      {
+        path: 'equipes',
+        name: 'mes-equipes',
+        component: () => import('@/views/profils/MesEquipesVue.vue'),
+        meta: { titre: 'profil.mes_equipes' },
+      },
+      {
+        path: 'equipes/nouvelle',
+        name: 'nouvelle-equipe',
+        component: () => import('@/views/profils/EquipeVue.vue'),
+        meta: { titre: 'profil.nouvelle_equipe' },
+      },
+      {
+        path: 'equipes/:id(\\d+)',
+        name: 'equipe',
+        component: () => import('@/views/profils/EquipeVue.vue'),
+        meta: { titre: 'profil.mes_equipes' },
+      },
+      // Chemins absolus : « Mes courses » (fiche 1.3) garde son adresse, dans la navigation.
+      {
+        path: '/mes-courses',
+        name: 'mes-courses',
+        component: () => import('@/views/courses/MesCoursesVue.vue'),
+        meta: { titre: 'gestion.mes_courses' },
+      },
+      {
+        path: '/mes-courses/nouvelle',
+        name: 'nouvelle-course',
+        component: () => import('@/views/courses/NouvelleCourseVue.vue'),
+        meta: { titre: 'gestion.creer' },
+      },
+      {
+        path: '/mes-courses/:uid',
+        name: 'gestion-course',
+        component: () => import('@/views/courses/GestionCourseVue.vue'),
+        meta: { titre: 'gestion.mes_courses' },
+      },
+      {
+        path: '/mes-courses/:uid/categories',
+        name: 'categories-course',
+        component: () => import('@/views/courses/CategoriesVue.vue'),
+        meta: { titre: 'categories.titre' },
+      },
+    ],
   },
   {
     path: '/courses/:uid',
@@ -118,12 +140,6 @@ export const routes: RouteRecordRaw[] = [
     name: 'publier-equipe',
     component: () => import('@/views/annonces/PublierEquipeVue.vue'),
     meta: { titre: 'annonce.publier_equipe', requiresVerifiedEmail: true },
-  },
-  {
-    path: '/moi/annonces/:type(equipier|equipe)/:id(\\d+)',
-    name: 'modifier-annonce',
-    component: () => import('@/views/annonces/ModifierAnnonceVue.vue'),
-    meta: { titre: 'annonce.modifier', requiresVerifiedEmail: true },
   },
   {
     path: '/courses/:uid/equipes',
