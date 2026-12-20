@@ -188,5 +188,5 @@ def modifier_categorie(request, id: int, donnees: CategorieModifIn):
 @router.delete("/categories/{id}", response={204: None}, auth=session)
 @membre_verifie
 def supprimer_categorie(request, id: int):
-    categorie_du_proprietaire(request, id).delete()
+    services.supprimer_categorie(categorie_du_proprietaire(request, id))
     return 204, None

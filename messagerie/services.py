@@ -121,6 +121,9 @@ def ouvrir_conversation(expediteur, course, profil_equipe, profil_equipier, sens
     ParticipantConversation.objects.create(conversation=conversation, user=equipier,
                                            role=Role.EQUIPIER)
     envoyer_message(expediteur, conversation, corps)
+    from matchmaking.services import notifier_changement
+
+    notifier_changement(conversation)  # regle 9 : la paire n'est plus suggeree
     return conversation
 
 
@@ -228,6 +231,9 @@ def bloquer(user, conversation) -> Blocage:
     participant = _participant(user, conversation)
     autre = conversation.participants.exclude(pk=participant.pk).select_related("user").first()
     blocage, _cree = Blocage.objects.get_or_create(user=user, bloque=autre.user)
+    from matchmaking.services import notifier_changement
+
+    notifier_changement(blocage)
     participant.archivee = True
     participant.save(update_fields=["archivee"])
     return blocage

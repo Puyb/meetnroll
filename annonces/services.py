@@ -9,6 +9,7 @@ from django.http import Http404
 from django.utils.translation import gettext as _
 
 from courses.eligibilite import date_reference, eligibilite
+from matchmaking.services import notifier_changement
 from meetnroll.api_outils import Conflit
 
 from . import notifications
@@ -33,7 +34,9 @@ def creer_profil_equipier(user, **champs) -> ProfilEquipier:
 
 @transaction.atomic
 def modifier_profil_equipier(profil, **champs) -> ProfilEquipier:
-    return _enregistrer(profil, champs)
+    profil = _enregistrer(profil, champs)
+    notifier_changement(profil)
+    return profil
 
 
 @transaction.atomic
@@ -43,7 +46,9 @@ def creer_profil_equipe(responsable, **champs) -> ProfilEquipe:
 
 @transaction.atomic
 def modifier_profil_equipe(profil, **champs) -> ProfilEquipe:
-    return _enregistrer(profil, champs)
+    profil = _enregistrer(profil, champs)
+    notifier_changement(profil)
+    return profil
 
 
 # --- Annonces (fiche 2.4) ---
@@ -125,6 +130,7 @@ def _enregistrer_annonce(annonce, categories, champs):
     annonce.save()
     annonce.categories.set(categories)
     noter(annonce.auteur)
+    notifier_changement(annonce)
     return annonce
 
 

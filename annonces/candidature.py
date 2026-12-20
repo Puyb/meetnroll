@@ -164,6 +164,9 @@ def _enregistrer(user, cote_, profil, annonce, categories):
         annonce.profil = profil
         annonce.save()
         annonce.categories.set(categories)
+        from matchmaking.services import notifier_changement
+
+        notifier_changement(annonce)
     return profil
 
 

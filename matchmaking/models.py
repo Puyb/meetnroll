@@ -1,1 +1,28 @@
-# Modeles definis par les taches du lot correspondant (voir docs/taches/README.md).
+"""Suggestions de matchmaking (fiche 5.3). Une paire devenue incompatible garde sa ligne
+(compatible=False) : ses « pas interesse » et dates de notification sont conserves."""
+from django.db import models
+from django.utils.translation import gettext_lazy as _
+
+
+class Suggestion(models.Model):
+    annonce_equipe = models.ForeignKey("annonces.AnnonceEquipe", on_delete=models.CASCADE,
+                                       related_name="suggestions")
+    annonce_equipier = models.ForeignKey("annonces.AnnonceEquipier", on_delete=models.CASCADE,
+                                         related_name="suggestions")
+    score = models.PositiveSmallIntegerField()
+    details = models.JSONField(default=dict)  # codes seulement (moteur.score)
+    compatible = models.BooleanField(default=True)
+    creee_le = models.DateTimeField(auto_now_add=True)
+    calculee_le = models.DateTimeField()
+    notifiee_equipe_le = models.DateTimeField(null=True, blank=True)
+    notifiee_equipier_le = models.DateTimeField(null=True, blank=True)
+    ecartee_par_equipe = models.BooleanField(default=False)
+    ecartee_par_equipier = models.BooleanField(default=False)
+
+    class Meta:
+        verbose_name = _("suggestion")
+        verbose_name_plural = _("suggestions")
+        constraints = [models.UniqueConstraint(fields=["annonce_equipe", "annonce_equipier"],
+                                               name="suggestion_unique")]
+        indexes = [models.Index(fields=["annonce_equipe", "compatible"]),
+                   models.Index(fields=["annonce_equipier", "compatible"])]

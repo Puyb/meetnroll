@@ -226,6 +226,13 @@ class AnnonceBase(models.Model):
         for nom, valeur in champs.items():
             setattr(self, nom, valeur)
         self.save(update_fields=["statut", "modifie_le", *champs])
+        self._recalculer_suggestions()
+
+    def _recalculer_suggestions(self):
+        """Recalcul cible des suggestions apres le commit (fiche 5.3)."""
+        from matchmaking.services import notifier_changement
+
+        notifier_changement(self)
 
     def _exiger_inscriptions_ouvertes(self):
         if not self.course.inscriptions_ouvertes:
@@ -368,6 +375,7 @@ class AnnonceEquipe(AnnonceBase):
             champs.append("statut")
         annonce.save(update_fields=champs)
         self.places, self.statut = annonce.places, annonce.statut
+        self._recalculer_suggestions()
 
 
 @receiver(m2m_changed, sender=AnnonceEquipier.categories.through)

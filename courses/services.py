@@ -115,6 +115,19 @@ def _code_unique(categorie):
 
 
 @transaction.atomic
+def _recalculer(course):
+    """Les categories changent l'eligibilite et la compatibilite (fiche 5.3)."""
+    from matchmaking.services import notifier_changement
+
+    notifier_changement(course)
+
+
+def supprimer_categorie(categorie):
+    course = categorie.course
+    categorie.delete()
+    _recalculer(course)
+
+
 def creer_categorie(course, **champs) -> Categorie:
     if champs.get("ordre") is None:
         dernier = course.categories.aggregate(m=Max("ordre"))["m"]
@@ -123,6 +136,7 @@ def creer_categorie(course, **champs) -> Categorie:
     _valider(categorie)
     _code_unique(categorie)
     categorie.save()
+    _recalculer(categorie.course)
     return categorie
 
 
@@ -133,6 +147,7 @@ def modifier_categorie(categorie, **champs) -> Categorie:
     _valider(categorie)
     _code_unique(categorie)
     categorie.save()
+    _recalculer(categorie.course)
     return categorie
 
 
