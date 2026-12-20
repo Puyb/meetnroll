@@ -376,5 +376,19 @@
       "pourvue": "C'est noté. Si besoin, vous pourrez créer une nouvelle annonce plus tard.",
       "erreur": "Action impossible."
     }
+  },
+  "actualite": {
+    "titre": "Votre annonce",
+    "lien_invalide": "Ce lien n'est plus valable (il a expiré ou il est incorrect). Gérez vos annonces depuis votre espace.",
+    "impossible": "Cette action n'est plus possible.",
+    "question_confirmer": "Votre annonce pour {course} est-elle toujours d'actualité ?",
+    "question_desactiver": "Désactiver votre annonce pour {course} ?",
+    "question_reactiver": "Réactiver votre annonce pour {course} ?",
+    "bouton_confirmer": "Oui, toujours d'actualité",
+    "bouton_desactiver": "Désactiver mon annonce",
+    "bouton_reactiver": "Réactiver mon annonce",
+    "fait_confirmer": "Merci, votre annonce reste en ligne.",
+    "fait_desactiver": "Votre annonce est désactivée. Vous pourrez la réactiver depuis votre espace.",
+    "fait_reactiver": "Votre annonce est de nouveau active."
   }
 }

@@ -757,6 +757,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/annonces/actualite": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lire Lien Actualite
+         * @description Page de confirmation : ce que le lien va faire, sans encore le faire.
+         */
+        get: operations["annonces_api_lire_lien_actualite"];
+        put?: never;
+        /** Executer Lien Actualite */
+        post: operations["annonces_api_executer_lien_actualite"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1948,6 +1969,30 @@ export interface components {
         RouvrirEquipeIn: {
             /** Places */
             places: number;
+        };
+        /** ActualiteOut */
+        ActualiteOut: {
+            /** Action */
+            action: string;
+            /** Type */
+            type: string;
+            /** Annonce Id */
+            annonce_id: number;
+            /** Course Uid */
+            course_uid: string;
+            /** Course Nom */
+            course_nom: string;
+            /** Statut */
+            statut: string;
+            /** Publique */
+            publique: boolean;
+            /** Inscriptions Ouvertes */
+            inscriptions_ouvertes: boolean;
+        };
+        /** JetonIn */
+        JetonIn: {
+            /** Jeton */
+            jeton: string;
         };
     };
     responses: never;
@@ -3363,6 +3408,52 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AnnonceEquipeProprietaire"];
+                };
+            };
+        };
+    };
+    annonces_api_lire_lien_actualite: {
+        parameters: {
+            query: {
+                jeton: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ActualiteOut"];
+                };
+            };
+        };
+    };
+    annonces_api_executer_lien_actualite: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["JetonIn"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ActualiteOut"];
                 };
             };
         };

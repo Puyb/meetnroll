@@ -320,7 +320,48 @@ msgstr "no category preference"
 msgid "Un équipier cherche une équipe · %(course)s"
 msgstr "A skater is looking for a team · %(course)s"
 
+msgid "Ce lien n'est plus valable."
+msgstr "This link is no longer valid."
+
+msgid "Votre annonce pour %(course)s est-elle toujours d'actualité ?"
+msgstr "Is your listing for %(course)s still current?"
+
+msgid "Votre annonce pour <strong>%(course)s</strong> est-elle toujours d'actualité ?"
+msgstr "Is your listing for <strong>%(course)s</strong> still current?"
+
+msgid "Visibilité : publique."
+msgstr "Visibility: public."
+
+msgid "Visibilité : privée."
+msgstr "Visibility: private."
+
+msgid "Oui, toujours d'actualité"
+msgstr "Yes, still current"
+
+msgid "Non, désactiver mon annonce"
+msgstr "No, deactivate my listing"
+
+msgid "Votre annonce pour %(course)s a été désactivée"
+msgstr "Your listing for %(course)s has been deactivated"
+
+msgid "Votre annonce pour %(course)s a été désactivée, faute de réponse à nos rappels. Elle n'apparaît plus dans la liste de la course."
+msgstr "Your listing for %(course)s has been deactivated because our reminders went unanswered. It no longer appears in the race's list."
+
+msgid "Votre annonce pour <strong>%(course)s</strong> a été désactivée, faute de réponse à nos rappels. Elle n'apparaît plus dans la liste de la course."
+msgstr "Your listing for <strong>%(course)s</strong> has been deactivated because our reminders went unanswered. It no longer appears in the race's list."
+
+msgid "Vous cherchez toujours ? Réactivez-la en un clic"
+msgstr "Still looking? Reactivate it in one click"
+
+msgid "Réactiver en un clic"
+msgstr "Reactivate in one click"
+
 msgid "%(nom)s cherche %(n)d équipier · %(course)s"
 msgid_plural "%(nom)s cherche %(n)d équipiers · %(course)s"
 msgstr[0] "%(nom)s is looking for %(n)d skater · %(course)s"
 msgstr[1] "%(nom)s is looking for %(n)d skaters · %(course)s"
+
+msgid "Sans réponse après %(n)s rappel, l'annonce sera désactivée."
+msgid_plural "Sans réponse après %(n)s rappels, l'annonce sera désactivée."
+msgstr[0] "Without a reply after %(n)s reminder, the listing will be deactivated."
+msgstr[1] "Without a reply after %(n)s reminders, the listing will be deactivated."

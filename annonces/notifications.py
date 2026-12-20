@@ -28,3 +28,30 @@ def annonce_creee(annonce):
         langue=auteur.langue,
         utilisateur=auteur,
     )
+
+
+def _envoyer_actualite(annonce, gabarit, type_, liens):
+    from .actualite import jeton
+
+    auteur = annonce.auteur
+    contexte = {
+        "annonce": annonce, "course": annonce.course,
+        "categories": list(annonce.categories.order_by("ordre", "nom")),
+        "rappels_max": settings.RAPPELS_AVANT_DESACTIVATION,
+        **liens_annonce(annonce),
+        **{f"lien_{action}": f"{settings.SITE_URL}/annonces/actualite/{jeton(annonce, action)}"
+           for action in liens},
+    }
+    mails.envoyer(destinataire=auteur.email, sujet=f"Meet and Roll : {annonce.course.nom}",
+                  gabarit=gabarit, contexte=contexte, type=type_, langue=auteur.langue,
+                  utilisateur=auteur)
+
+
+def rappel_actualite(annonce):
+    _envoyer_actualite(annonce, "annonces/rappel_actualite", "rappel_actualite",
+                       ["confirmer", "desactiver"])
+
+
+def annonce_desactivee_auto(annonce):
+    _envoyer_actualite(annonce, "annonces/annonce_desactivee_auto", "annonce_desactivee_auto",
+                       ["reactiver"])

@@ -172,6 +172,13 @@ export const routes: RouteRecordRaw[] = [
     meta: { titre: 'en_preparation.titre' },
   })),
   {
+    // Lien d'un e-mail de rappel (fiche 2.8) : utilisable sans etre connecte.
+    path: '/annonces/actualite/:jeton',
+    name: 'actualite',
+    component: () => import('@/views/annonces/ActualiteVue.vue'),
+    meta: { titre: 'actualite.titre' },
+  },
+  {
     path: '/:pathMatch(.*)*',
     name: 'introuvable',
     component: () => import('@/views/PageIntrouvable.vue'),

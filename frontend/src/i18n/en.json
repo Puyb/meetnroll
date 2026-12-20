@@ -376,5 +376,19 @@
       "pourvue": "Noted. If needed, you can create a new listing later.",
       "erreur": "This action is not possible."
     }
+  },
+  "actualite": {
+    "titre": "Your listing",
+    "lien_invalide": "This link is no longer valid (expired or incorrect). Manage your listings from your space.",
+    "impossible": "This action is no longer possible.",
+    "question_confirmer": "Is your listing for {course} still current?",
+    "question_desactiver": "Deactivate your listing for {course}?",
+    "question_reactiver": "Reactivate your listing for {course}?",
+    "bouton_confirmer": "Yes, still current",
+    "bouton_desactiver": "Deactivate my listing",
+    "bouton_reactiver": "Reactivate my listing",
+    "fait_confirmer": "Thank you, your listing stays online.",
+    "fait_desactiver": "Your listing is deactivated. You can reactivate it from your space.",
+    "fait_reactiver": "Your listing is active again."
   }
 }

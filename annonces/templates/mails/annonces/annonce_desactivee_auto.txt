@@ -1,0 +1,4 @@
+{% extends "mails/base.txt" %}{% load i18n %}{% block contenu %}{% blocktranslate with course=course.nom %}Votre annonce pour {{ course }} a été désactivée, faute de réponse à nos rappels. Elle n'apparaît plus dans la liste de la course.{% endblocktranslate %}
+
+{% translate "Vous cherchez toujours ? Réactivez-la en un clic" %} : {{ lien_reactiver }}
+{% translate "Mon espace" %} : {{ lien_espace }}{% endblock %}

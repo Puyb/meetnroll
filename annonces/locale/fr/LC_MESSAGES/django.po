@@ -9,3 +9,8 @@ msgid "%(nom)s cherche %(n)d équipier · %(course)s"
 msgid_plural "%(nom)s cherche %(n)d équipiers · %(course)s"
 msgstr[0] "%(nom)s cherche %(n)d équipier · %(course)s"
 msgstr[1] "%(nom)s cherche %(n)d équipiers · %(course)s"
+
+msgid "Sans réponse après %(n)s rappel, l'annonce sera désactivée."
+msgid_plural "Sans réponse après %(n)s rappels, l'annonce sera désactivée."
+msgstr[0] "Sans réponse après %(n)s rappel, l'annonce sera désactivée."
+msgstr[1] "Sans réponse après %(n)s rappels, l'annonce sera désactivée."

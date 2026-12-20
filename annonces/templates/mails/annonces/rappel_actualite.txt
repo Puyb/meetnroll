@@ -1,0 +1,11 @@
+{% extends "mails/base.txt" %}{% load i18n %}{% block contenu %}{% blocktranslate with course=course.nom %}Votre annonce pour {{ course }} est-elle toujours d'actualité ?{% endblocktranslate %}
+{% if type_annonce == "equipe" %}
+{% translate "Équipe" %} : {{ annonce.profil.nom }}{% endif %}
+{% translate "Catégories" %} : {% for c in categories %}{{ c.nom }}{% if not forloop.last %}, {% endif %}{% empty %}{% translate "sans préférence" %}{% endfor %}
+{% if annonce.publique %}{% translate "Visibilité : publique." %}{% else %}{% translate "Visibilité : privée." %}{% endif %}
+
+{% translate "Oui, toujours d'actualité" %} : {{ lien_confirmer }}
+{% translate "Non, désactiver mon annonce" %} : {{ lien_desactiver }}
+
+{% blocktranslate count n=rappels_max %}Sans réponse après {{ n }} rappel, l'annonce sera désactivée.{% plural %}Sans réponse après {{ n }} rappels, l'annonce sera désactivée.{% endblocktranslate %}
+{% translate "Mon espace" %} : {{ lien_espace }}{% endblock %}

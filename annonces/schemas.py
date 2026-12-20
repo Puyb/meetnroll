@@ -325,3 +325,20 @@ class MesAnnoncesParCourse(Schema):
 
 class RouvrirEquipeIn(Schema):
     places: int
+
+
+# --- Liens « toujours d'actualite ? » (fiche 2.8) ---
+
+class JetonIn(Schema):
+    jeton: str
+
+
+class ActualiteOut(Schema):
+    action: str
+    type: str
+    annonce_id: int
+    course_uid: str
+    course_nom: str
+    statut: str
+    publique: bool
+    inscriptions_ouvertes: bool

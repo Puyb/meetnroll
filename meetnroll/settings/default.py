@@ -98,6 +98,12 @@ LANGUES_PROPOSEES = [
     "ar", "ca", "cs", "da", "el", "eu", "fi", "hr", "hu", "ja", "ko", "lb", "no", "pl",
     "ro", "ru", "sk", "sl", "sr", "sv", "tr", "uk", "zh",
 ]
+# Taches planifiees des annonces (fiche 2.8)
+RAPPEL_ACTUALITE_JOURS = 21
+RAPPELS_AVANT_DESACTIVATION = 2
+PURGE_COMPTES_NON_VERIFIES_JOURS = 7
+LIEN_ACTUALITE_VALIDITE_JOURS = 30
+
 LOCALE_PATHS = [BASE_DIR / "locale"]
 TIME_ZONE = "Europe/Paris"
 USE_I18N = True

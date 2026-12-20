@@ -1,0 +1,1 @@
+{% load i18n %}{% blocktranslate with course=course.nom %}Votre annonce pour {{ course }} est-elle toujours d'actualité ?{% endblocktranslate %}

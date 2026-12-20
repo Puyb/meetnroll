@@ -2527,6 +2527,79 @@
           }
         ]
       }
+    },
+    "/api/v1/annonces/actualite": {
+      "get": {
+        "operationId": "annonces_api_lire_lien_actualite",
+        "summary": "Lire Lien Actualite",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "jeton",
+            "schema": {
+              "title": "Jeton",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActualiteOut"
+                }
+              }
+            }
+          }
+        },
+        "description": "Page de confirmation : ce que le lien va faire, sans encore le faire.",
+        "tags": [
+          "annonces"
+        ],
+        "security": [
+          {
+            "_Public": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "annonces_api_executer_lien_actualite",
+        "summary": "Executer Lien Actualite",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActualiteOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "annonces"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JetonIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "_Public": []
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -5503,6 +5576,67 @@
           "places"
         ],
         "title": "RouvrirEquipeIn",
+        "type": "object"
+      },
+      "ActualiteOut": {
+        "properties": {
+          "action": {
+            "title": "Action",
+            "type": "string"
+          },
+          "type": {
+            "title": "Type",
+            "type": "string"
+          },
+          "annonce_id": {
+            "title": "Annonce Id",
+            "type": "integer"
+          },
+          "course_uid": {
+            "title": "Course Uid",
+            "type": "string"
+          },
+          "course_nom": {
+            "title": "Course Nom",
+            "type": "string"
+          },
+          "statut": {
+            "title": "Statut",
+            "type": "string"
+          },
+          "publique": {
+            "title": "Publique",
+            "type": "boolean"
+          },
+          "inscriptions_ouvertes": {
+            "title": "Inscriptions Ouvertes",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "action",
+          "type",
+          "annonce_id",
+          "course_uid",
+          "course_nom",
+          "statut",
+          "publique",
+          "inscriptions_ouvertes"
+        ],
+        "title": "ActualiteOut",
+        "type": "object"
+      },
+      "JetonIn": {
+        "properties": {
+          "jeton": {
+            "title": "Jeton",
+            "type": "string"
+          }
+        },
+        "required": [
+          "jeton"
+        ],
+        "title": "JetonIn",
         "type": "object"
       }
     },

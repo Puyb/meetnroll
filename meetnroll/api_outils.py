@@ -50,13 +50,13 @@ def membre_verifie(vue):
 
 
 class Conflit(Exception):
-    """409 avec un code metier : ``raise Conflit("profil_requis", "Profil requis", id=3)``.
+    """409 (ou ``statut``) avec un code metier : ``raise Conflit("profil_requis", "...", id=3)``.
 
     Reponse : ``{"detail": message, "code": code, ...extra}``.
     """
 
-    def __init__(self, code: str, message: str = "", **extra):
-        self.code, self.message, self.extra = code, message or code, extra
+    def __init__(self, code: str, message: str = "", statut: int = 409, **extra):
+        self.code, self.message, self.statut, self.extra = code, message or code, statut, extra
         super().__init__(self.message)
 
 

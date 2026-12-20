@@ -23,7 +23,8 @@ api.add_router("/", "annonces.api.router")
 @api.exception_handler(Conflit)
 def _conflit(request, erreur):
     return api.create_response(
-        request, {"detail": erreur.message, "code": erreur.code, **erreur.extra}, status=409
+        request, {"detail": erreur.message, "code": erreur.code, **erreur.extra},
+        status=erreur.statut,
     )
 
 

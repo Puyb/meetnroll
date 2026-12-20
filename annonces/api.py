@@ -7,10 +7,16 @@ from ninja import File, Query, Router
 from ninja.files import UploadedFile
 
 from courses.models import Course
-from meetnroll.api_outils import erreur_champ, erreurs_en_422, membre_verifie, session
+from meetnroll.api_outils import (
+    Conflit,
+    erreur_champ,
+    erreurs_en_422,
+    membre_verifie,
+    session,
+)
 from meetnroll.images import remplacer_image, supprimer_image
 
-from . import listes, services
+from . import actualite, listes, services
 from .acces import est_auteur, peut_voir_annonce
 from .choix import (
     ExperienceEndurance,
@@ -31,6 +37,7 @@ from .models import (
     TransitionInterdite,
 )
 from .schemas import (
+    ActualiteOut,
     AnnonceEquipeCreationIn,
     AnnonceEquipeFiche,
     AnnonceEquipeIn,
@@ -42,6 +49,7 @@ from .schemas import (
     EquipierProprietaire,
     FiltresEquipes,
     FiltresEquipiers,
+    JetonIn,
     MesAnnoncesParCourse,
     PageAnnoncesEquipes,
     PageAnnoncesEquipiers,
@@ -402,3 +410,42 @@ def supprimer_annonce_equipier(request, id: int):
 def supprimer_annonce_equipe(request, id: int):
     _mon_annonce(request, AnnonceEquipe, id).delete()
     return 204, None
+
+
+# --- Liens « toujours d'actualite ? » (fiche 2.8) : sans connexion, action par POST ---
+
+def _lire_jeton(valeur):
+    try:
+        return actualite.lire_jeton(valeur)
+    except actualite.JetonInvalide as erreur:
+        code = "jeton_expire" if erreur.expire else "jeton_invalide"
+        raise Conflit(code, _("Ce lien n'est plus valable."), statut=400) from erreur
+
+
+def _etat(annonce, action):
+    return {
+        "action": action, "type": actualite.type_annonce(annonce), "annonce_id": annonce.pk,
+        "course_uid": annonce.course.uid, "course_nom": annonce.course.nom,
+        "statut": annonce.statut, "publique": annonce.publique,
+        "inscriptions_ouvertes": annonce.course.inscriptions_ouvertes,
+    }
+
+
+@router.get("/annonces/actualite", response=ActualiteOut)
+def lire_lien_actualite(request, jeton: str):
+    """Page de confirmation : ce que le lien va faire, sans encore le faire."""
+    return _etat(*_lire_jeton(jeton))
+
+
+@router.post("/annonces/actualite", response=ActualiteOut)
+def executer_lien_actualite(request, donnees: JetonIn):
+    annonce, action = _lire_jeton(donnees.jeton)
+    try:
+        actualite.executer(annonce, action)
+    except TransitionInterdite as erreur:
+        if erreur.code == "inscriptions_closes":
+            raise erreur_champ("__all__", _("Les inscriptions de cette course sont closes."),
+                               type="inscriptions_closes") from erreur
+        raise
+    annonce.refresh_from_db()
+    return _etat(annonce, action)
