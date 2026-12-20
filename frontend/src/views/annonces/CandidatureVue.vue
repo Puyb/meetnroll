@@ -46,6 +46,7 @@ const introuvable = ref(false)
 
 const email = ref('')
 const majeur = ref(false)
+const accepteCgu = ref(false)
 const profilEquipier = ref(equipierVide())
 const profilEquipe = ref(equipeVide())
 const equipeChoisie = ref<number | 'nouvelle' | null>(null)
@@ -177,7 +178,13 @@ async function envoyer() {
     message: message.value,
     turnstile_token: turnstile.value,
   }
-  if (montrerCompte.value) corps.compte = { email: email.value, certifie_majeur: majeur.value }
+  if (montrerCompte.value) {
+    corps.compte = {
+      email: email.value,
+      certifie_majeur: majeur.value,
+      accepte_cgu: accepteCgu.value,
+    }
+  }
   if (montrerProfil.value) {
     if (cote === 'equipier') corps.profil_equipier = corpsEquipier(profilEquipier.value)
     else corps.profil_equipe = corpsEquipe(profilEquipe.value)
@@ -322,6 +329,22 @@ async function renvoyer() {
         <small v-if="erreurs['compte.certifie_majeur']" class="mnr-erreur">
           {{ erreurs['compte.certifie_majeur'] }}
         </small>
+        <label class="mnr-case-a-cocher">
+          <Checkbox v-model="accepteCgu" binary input-id="cand-cgu" data-test="accepte-cgu" />
+          <i18n-t keypath="legal.j_accepte" tag="span">
+            <template #cgu
+              ><RouterLink to="/cgu" target="_blank">{{ t('pied.cgu') }}</RouterLink></template
+            >
+            <template #confidentialite>
+              <RouterLink to="/confidentialite" target="_blank">{{
+                t('legal.politique')
+              }}</RouterLink>
+            </template>
+          </i18n-t>
+        </label>
+        <small v-if="erreurs['compte.accepte_cgu']" class="mnr-erreur">{{
+          erreurs['compte.accepte_cgu']
+        }}</small>
       </fieldset>
 
       <fieldset

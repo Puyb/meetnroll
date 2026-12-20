@@ -166,6 +166,34 @@
         ]
       }
     },
+    "/api/v1/moi/cgu": {
+      "post": {
+        "operationId": "comptes_api_accepter_cgu",
+        "summary": "Accepter Cgu",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MoiOut"
+                }
+              }
+            }
+          }
+        },
+        "description": "Nouvelle version des CGU (fiche 4.4) : acceptee depuis le bandeau.",
+        "tags": [
+          "comptes"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
     "/api/v1/courses": {
       "get": {
         "operationId": "courses_api_liste_courses",
@@ -3768,6 +3796,11 @@
             "default": false,
             "title": "Email Suspendu",
             "type": "boolean"
+          },
+          "cgu_a_accepter": {
+            "default": false,
+            "title": "Cgu A Accepter",
+            "type": "boolean"
           }
         },
         "required": [
@@ -7115,6 +7148,11 @@
           "certifie_majeur": {
             "default": false,
             "title": "Certifie Majeur",
+            "type": "boolean"
+          },
+          "accepte_cgu": {
+            "default": false,
+            "title": "Accepte Cgu",
             "type": "boolean"
           }
         },

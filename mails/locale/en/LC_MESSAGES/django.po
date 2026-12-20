@@ -64,3 +64,6 @@ msgstr "suspended address"
 
 msgid "adresses suspendues"
 msgstr "suspended addresses"
+
+msgid "Confidentialité"
+msgstr "Privacy"

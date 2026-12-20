@@ -357,6 +357,7 @@ class CibleIn(Schema):
 class CompteIn(Schema):
     email: str = ""
     certifie_majeur: bool = False
+    accepte_cgu: bool = False
 
 
 class AnnonceCandidatureIn(Schema):

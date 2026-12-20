@@ -15,6 +15,11 @@ class InscriptionForm(forms.Form):
         required=True,
         error_messages={"required": _("Meet and Roll est réservé aux personnes majeures.")},
     )
+    accepte_cgu = forms.BooleanField(
+        required=True,
+        error_messages={"required": _(
+            "Acceptez les CGU et la politique de confidentialité pour créer un compte.")},
+    )
     langue = forms.ChoiceField(choices=settings.LANGUAGES, required=False)
     turnstile = forms.CharField(required=False)
 
@@ -30,4 +35,6 @@ class InscriptionForm(forms.Form):
     def signup(self, request, user):
         user.majeur_certifie_le = timezone.now()
         user.langue = self.cleaned_data.get("langue") or settings.LANGUAGE_CODE
-        user.save(update_fields=["majeur_certifie_le", "langue"])
+        user.accepter_cgu(save=False)
+        user.save(update_fields=["majeur_certifie_le", "langue", "cgu_version",
+                                 "cgu_acceptees_le"])

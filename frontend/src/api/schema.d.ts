@@ -79,6 +79,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/moi/cgu": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Accepter Cgu
+         * @description Nouvelle version des CGU (fiche 4.4) : acceptee depuis le bandeau.
+         */
+        post: operations["comptes_api_accepter_cgu"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/courses": {
         parameters: {
             query?: never;
@@ -1238,6 +1258,11 @@ export interface components {
              * @default false
              */
             email_suspendu: boolean;
+            /**
+             * Cgu A Accepter
+             * @default false
+             */
+            cgu_a_accepter: boolean;
         };
         /** MoiIn */
         MoiIn: {
@@ -2582,6 +2607,11 @@ export interface components {
              * @default false
              */
             certifie_majeur: boolean;
+            /**
+             * Accepte Cgu
+             * @default false
+             */
+            accepte_cgu: boolean;
         };
         /** CodeOut */
         CodeOut: {
@@ -3032,6 +3062,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["OkOut"];
+                };
+            };
+        };
+    };
+    comptes_api_accepter_cgu: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MoiOut"];
                 };
             };
         };

@@ -18,6 +18,7 @@ const routeur = useRouter()
 
 const email = ref('')
 const majeur = ref(false)
+const accepteCgu = ref(false)
 const code = ref('')
 const etape = ref<'formulaire' | 'code'>('formulaire')
 const erreurs = ref<Record<string, string>>({})
@@ -33,7 +34,12 @@ async function inscrire() {
   }
   envoi.value = true
   try {
-    const reponse = await auth.inscrire(email.value, majeur.value, turnstile.value)
+    const reponse = await auth.inscrire(
+      email.value,
+      majeur.value,
+      turnstile.value,
+      accepteCgu.value,
+    )
     widget.value?.reinitialiser()
     if (reponse.status === 400) erreurs.value = erreursAllauth(reponse)
     else if (auth.verificationEnAttente) etape.value = 'code'
@@ -81,6 +87,22 @@ async function verifier() {
       <small v-if="erreurs.majeur" class="mnr-erreur" data-test="erreur-majeur">
         {{ erreurs.majeur }}
       </small>
+      <div class="mnr-champ mnr-case">
+        <Checkbox v-model="accepteCgu" input-id="accepte_cgu" binary data-test="accepte-cgu" />
+        <label for="accepte_cgu">
+          <i18n-t keypath="legal.j_accepte" tag="span">
+            <template #cgu
+              ><RouterLink to="/cgu" target="_blank">{{ t('pied.cgu') }}</RouterLink></template
+            >
+            <template #confidentialite>
+              <RouterLink to="/confidentialite" target="_blank">{{
+                t('legal.politique')
+              }}</RouterLink>
+            </template>
+          </i18n-t>
+        </label>
+      </div>
+      <small v-if="erreurs.accepte_cgu" class="mnr-erreur">{{ erreurs.accepte_cgu }}</small>
       <TurnstileWidget ref="widget" v-model="turnstile" />
       <small v-if="erreurs.turnstile" class="mnr-erreur">{{ erreurs.turnstile }}</small>
       <p v-if="erreurs.__all__" class="mnr-erreur">{{ erreurs.__all__ }}</p>

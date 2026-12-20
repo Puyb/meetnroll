@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import EnTete from '@/components/EnTete.vue'
+import BandeauCgu from '@/components/BandeauCgu.vue'
 import PiedDePage from '@/components/PiedDePage.vue'
 </script>
 
@@ -7,6 +8,7 @@ import PiedDePage from '@/components/PiedDePage.vue'
   <div class="mnr-app">
     <EnTete />
     <main class="mnr-principal mnr-conteneur">
+      <BandeauCgu />
       <RouterView />
     </main>
     <PiedDePage />

@@ -37,3 +37,19 @@ describe('App', () => {
     expect(wrapper.find('[data-test="page-introuvable"]').exists()).toBe(true)
   })
 })
+
+describe('pages légales', () => {
+  beforeEach(() => appliquerLangue('fr'))
+
+  it('rend le Markdown sans HTML brut, en FR et en EN', async () => {
+    const { wrapper } = await monterApp('/confidentialite')
+    await flushPromises()
+    const page = wrapper.find('[data-test="page-legale"]')
+    expect(page.find('h1').text()).toBe('Politique de confidentialité')
+    expect(page.text()).toContain('jamais affichée')
+    expect(page.text()).toContain('Dernière mise à jour')
+    appliquerLangue('en')
+    await flushPromises()
+    expect(wrapper.find('[data-test="page-legale"] h1').text()).toBe('Privacy policy')
+  })
+})

@@ -99,6 +99,10 @@ LANGUES_PROPOSEES = [
     "ar", "ca", "cs", "da", "el", "eu", "fi", "hr", "hu", "ja", "ko", "lb", "no", "pl",
     "ro", "ru", "sk", "sl", "sr", "sv", "tr", "uk", "zh",
 ]
+# Version des CGU et de la politique de confidentialite (fiche 4.4, frontend/src/legal) : la
+# changer fait accepter la nouvelle version a la connexion suivante.
+CGU_VERSION = "2026-12-20"
+
 # Messagerie (fiches 3.1 et 3.3)
 MESSAGE_LONGUEUR_MAX = 10_000
 NOTIFICATION_DELAI_REGROUPEMENT = datetime.timedelta(minutes=10)

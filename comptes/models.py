@@ -45,6 +45,10 @@ class User(AbstractUser):
         default=settings.LANGUAGE_CODE,
     )
 
+    # CGU et politique de confidentialite acceptees (fiche 4.4)
+    cgu_version = models.CharField(_("version des CGU acceptée"), max_length=20, blank=True)
+    cgu_acceptees_le = models.DateTimeField(_("CGU acceptées le"), null=True, blank=True)
+
     # Bannissement par l'admin (fiche 4.3)
     banni_le = models.DateTimeField(_("banni le"), null=True, blank=True)
     motif_bannissement = models.TextField(_("motif du bannissement"), blank=True)
@@ -63,3 +67,15 @@ class User(AbstractUser):
 
     def __str__(self):
         return self.email
+
+    def accepter_cgu(self, save=True):
+        from django.utils import timezone
+
+        self.cgu_version = settings.CGU_VERSION
+        self.cgu_acceptees_le = timezone.now()
+        if save:
+            self.save(update_fields=["cgu_version", "cgu_acceptees_le"])
+
+    @property
+    def cgu_a_accepter(self):
+        return self.cgu_version != settings.CGU_VERSION

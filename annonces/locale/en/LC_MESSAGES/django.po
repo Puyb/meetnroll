@@ -365,6 +365,9 @@ msgstr "Enter your email address."
 msgid "Équipe inconnue."
 msgstr "Unknown team."
 
+msgid "Acceptez les CGU et la politique de confidentialité."
+msgstr "Accept the terms of use and the privacy policy."
+
 msgid "%(nom)s cherche %(n)d équipier · %(course)s"
 msgid_plural "%(nom)s cherche %(n)d équipiers · %(course)s"
 msgstr[0] "%(nom)s is looking for %(n)d skater · %(course)s"

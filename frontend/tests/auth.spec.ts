@@ -56,6 +56,7 @@ describe('store auth', () => {
     expect(appels[0]!.corps).toEqual({
       email: 'alice@example.com',
       majeur: true,
+      accepte_cgu: false,
       langue: 'fr',
       turnstile: '',
     })

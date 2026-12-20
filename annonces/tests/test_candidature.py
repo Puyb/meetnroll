@@ -28,6 +28,10 @@ EQUIPE = {"nom": "Les Rapides", "pays": "FR", "langues_acceptees": ["fr"],
           "pratiques": ["endurance"], "niveau": "confirme"}
 
 
+def compte(email):
+    return {"email": email, "certifie_majeur": True, "accepte_cgu": True}
+
+
 def code_du_dernier_mail():
     return re.search(r"^\s{4}(\S+)\s*$", mail.outbox[-1].body, re.M).group(1)
 
@@ -63,7 +67,7 @@ class AnonymeTests(Base):
     def test_parcours_complet_nouveau_compte(self):
         self.assertEqual(self.etat()["etat"], "anonyme")
         reponse = self.candidater(
-            compte={"email": "zoe@example.com", "certifie_majeur": True},
+            compte=compte("zoe@example.com"),
             profil_equipier=PROFIL,
             annonce={"objectif": "fun", "categories": [self.ouverte.pk], "publique": True})
         self.assertEqual(reponse.status_code, 202, reponse.content)
@@ -93,13 +97,13 @@ class AnonymeTests(Base):
         self.assertEqual(reponse.status_code, 422)
         self.assertTrue({"compte.email", "compte.certifie_majeur"} <= erreurs)
         reponse = self.candidater(
-            compte={"email": "a@example.com", "certifie_majeur": True},
+            compte=compte("a@example.com"),
             profil_equipier={**PROFIL, "date_naissance": ans(17)},
             annonce={"objectif": "fun"})
         self.assertIn("profil_equipier.date_naissance",
                       {e["loc"][-1] for e in reponse.json()["detail"]})
         reponse = self.candidater(
-            compte={"email": "a@example.com", "certifie_majeur": True}, profil_equipier=PROFIL,
+            compte=compte("a@example.com"), profil_equipier=PROFIL,
             annonce={"objectif": "fun", "categories": [self.veteran.pk]})
         self.assertIn("annonce.categories", {e["loc"][-1] for e in reponse.json()["detail"]})
         self.assertFalse(ProfilEquipier.objects.exists())  # transaction annulee
@@ -108,7 +112,7 @@ class AnonymeTests(Base):
         existant = ProfilEquipierFactory(pseudo="Ancien", user=UserFactory(
             email="deja@example.com", verifie=True))
         reponse = self.candidater(
-            compte={"email": "DEJA@example.com", "certifie_majeur": True},
+            compte=compte("DEJA@example.com"),
             profil_equipier=PROFIL, annonce={"objectif": "fun"})
         self.assertEqual(reponse.status_code, 202)
         self.assertEqual(reponse.json(), {"conversation_id": None, "verification_requise": True})
@@ -124,7 +128,7 @@ class AnonymeTests(Base):
 
     def test_attente_d_un_tiers_jamais_envoyee_a_une_autre_connexion(self):
         victime = UserFactory(email="victime@example.com", verifie=True)
-        self.candidater(compte={"email": "victime@example.com", "certifie_majeur": True},
+        self.candidater(compte=compte("victime@example.com"),
                         profil_equipier=PROFIL, annonce={"objectif": "fun"})
         attente = MessageEnAttente.objects.get()
         # La victime se connecte plus tard, dans une autre session.
@@ -144,7 +148,7 @@ class AnonymeTests(Base):
         with self.captureOnCommitCallbacks(execute=True):
             reponse = self.client.post("/api/v1/candidatures", {
                 "cible": {"type": "annonce_equipier", "id": cible.pk},
-                "compte": {"email": "capitaine@example.com", "certifie_majeur": True},
+                "compte": compte("capitaine@example.com"),
                 "profil_equipe": EQUIPE,
                 "annonce": {"objectif": "fun", "places": 2}, "message": "Rejoins-nous"},
                 content_type="application/json")
@@ -182,7 +186,7 @@ class ConnecteTests(Base):
         self.assertEqual(conversation.messages.count(), 2)
 
     def test_compte_deja_connecte_refuse_le_bloc_compte(self):
-        reponse = self.candidater(compte={"email": "x@example.com", "certifie_majeur": True})
+        reponse = self.candidater(compte=compte("x@example.com"))
         self.assertEqual(reponse.status_code, 422)
 
     def test_refus(self):
@@ -213,7 +217,7 @@ class ConnecteTests(Base):
 
 class PurgeTests(Base):
     def test_compte_jamais_verifie_purge_avec_son_attente(self):
-        self.candidater(compte={"email": "fantome@example.com", "certifie_majeur": True},
+        self.candidater(compte=compte("fantome@example.com"),
                         profil_equipier=PROFIL, annonce={"objectif": "fun"})
         from django.contrib.auth import get_user_model
         get_user_model().objects.filter(email="fantome@example.com").update(
@@ -227,7 +231,7 @@ class PurgeTests(Base):
 class PurgeAttentesTests(Base):
     def test_attente_de_compte_existant_expiree(self):
         UserFactory(email="deja@example.com", verifie=True)
-        self.candidater(compte={"email": "deja@example.com", "certifie_majeur": True},
+        self.candidater(compte=compte("deja@example.com"),
                         profil_equipier=PROFIL, annonce={"objectif": "fun"})
         MessageEnAttente.objects.update(cree_le=timezone.now() - timezone.timedelta(days=2))
         from django.core.management import call_command

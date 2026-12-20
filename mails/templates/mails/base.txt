@@ -6,5 +6,6 @@
 --
 {% translate "Meet and Roll, la bourse aux équipiers des courses de roller" %}
 {{ SITE_URL }}
-{% translate "Proposé par les 24h Rollers" %}{% block desinscription %}{% endblock %}
+{% translate "Proposé par les 24h Rollers" %}
+{% translate "Confidentialité" %} : {{ SITE_URL }}/confidentialite{% block desinscription %}{% endblock %}
 {% endautoescape %}

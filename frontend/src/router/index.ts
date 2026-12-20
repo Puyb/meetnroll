@@ -16,6 +16,8 @@ declare module 'vue-router' {
     typeFiche?: 'equipier' | 'equipe'
     /** Candidature en une etape (fiche 2.9). */
     typeCandidature?: 'annonce_equipe' | 'annonce_equipier'
+    /** Pages legales (fiche 4.4). */
+    pageLegale?: 'mentions-legales' | 'confidentialite' | 'cgu'
   }
 }
 
@@ -198,6 +200,19 @@ export const routes: RouteRecordRaw[] = [
     component: () => import('@/views/annonces/CandidatureVue.vue'),
     meta: { titre: 'liste.contacter', typeCandidature: 'annonce_equipier' },
   },
+  ...(['mentions-legales', 'confidentialite', 'cgu'] as const).map((page) => ({
+    path: `/${page}`,
+    name: page,
+    component: () => import('@/views/PageLegaleVue.vue'),
+    meta: {
+      pageLegale: page,
+      titre: {
+        'mentions-legales': 'pied.mentions_legales',
+        confidentialite: 'pied.confidentialite',
+        cgu: 'pied.cgu',
+      }[page],
+    },
+  })),
   {
     // Lien d'un e-mail de rappel (fiche 2.8) : utilisable sans etre connecte.
     path: '/annonces/actualite/:jeton',

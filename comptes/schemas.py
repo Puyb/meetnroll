@@ -16,6 +16,7 @@ class MoiOut(Schema):
     langue: str
     est_admin: bool
     email_suspendu: bool = False
+    cgu_a_accepter: bool = False
 
 
 class MoiIn(Schema):

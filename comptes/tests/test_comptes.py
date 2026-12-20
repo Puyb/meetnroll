@@ -23,7 +23,7 @@ class InscriptionTests(TestCase):
 
     def test_inscription_puis_code_sur_la_meme_page(self):
         reponse = self.post("/auth/signup", {"email": "alice@example.com", "majeur": True,
-                                              "langue": "en"})
+                                              "accepte_cgu": True, "langue": "en"})
         self.assertEqual(reponse.status_code, 401)
         flux = {f["id"]: f for f in reponse.json()["data"]["flows"]}
         self.assertTrue(flux["verify_email"]["is_pending"])
@@ -45,14 +45,16 @@ class InscriptionTests(TestCase):
         self.assertTrue(moi["email_verifie"])
 
     def test_inscription_sans_majorite_refusee(self):
-        reponse = self.post("/auth/signup", {"email": "bob@example.com", "majeur": False})
+        reponse = self.post("/auth/signup", {"email": "bob@example.com", "majeur": False,
+                                            "accepte_cgu": True})
         self.assertEqual(reponse.status_code, 400)
         self.assertEqual(reponse.json()["errors"][0]["param"], "majeur")
         self.assertIn("majeures", reponse.json()["errors"][0]["message"])
         self.assertFalse(get_user_model().objects.exists())
 
     def test_aucun_champ_mot_de_passe_exige(self):
-        reponse = self.post("/auth/signup", {"email": "carol@example.com", "majeur": True})
+        reponse = self.post("/auth/signup", {"email": "carol@example.com", "majeur": True,
+                                            "accepte_cgu": True})
         self.assertEqual(reponse.status_code, 401)  # inscrit, verification en attente
 
 
@@ -138,3 +140,25 @@ class AdminTests(TestCase):
     def test_redirection_externe_refusee(self):
         reponse = self.client.get("/admin/login/?next=https://pirate.example/")
         self.assertEqual(reponse["Location"], "/connexion?next=%2Fadmin%2F")
+
+
+
+class CguTests(TestCase):
+    def test_cgu_obligatoires_et_enregistrees(self):
+        from django.conf import settings
+        reponse = self.client.post("/_allauth/browser/v1/auth/signup", {
+            "email": "dan@example.com", "majeur": True}, content_type="application/json")
+        self.assertEqual(reponse.json()["errors"][0]["param"], "accepte_cgu")
+        self.client.post("/_allauth/browser/v1/auth/signup", {
+            "email": "dan@example.com", "majeur": True, "accepte_cgu": True},
+            content_type="application/json")
+        user = get_user_model().objects.get(email="dan@example.com")
+        self.assertEqual(user.cgu_version, settings.CGU_VERSION)
+        self.assertIsNotNone(user.cgu_acceptees_le)
+
+    def test_nouvelle_version(self):
+        user = UserFactory(verifie=True)
+        self.client.force_login(user)
+        self.assertTrue(self.client.get("/api/v1/moi").json()["cgu_a_accepter"])
+        reponse = self.client.post("/api/v1/moi/cgu")
+        self.assertFalse(reponse.json()["cgu_a_accepter"])

@@ -23,6 +23,7 @@ def _moi(user):
         "langue": user.langue,
         "est_admin": user.is_superuser,
         "email_suspendu": AdresseSuspendue.est_suspendue(user.email),
+        "cgu_a_accepter": user.cgu_a_accepter,
     }
 
 
@@ -50,3 +51,10 @@ def reactiver_adresse(request):
 def confirmer_reactivation(request, donnees: CodeIn):
     ok = reactivation.confirmer(request, donnees.code)
     return (200 if ok else 400), {"ok": ok}
+
+
+@router.post("/moi/cgu", response=MoiOut, auth=session)
+def accepter_cgu(request):
+    """Nouvelle version des CGU (fiche 4.4) : acceptee depuis le bandeau."""
+    request.user.accepter_cgu()
+    return _moi(request.user)

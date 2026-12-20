@@ -517,5 +517,12 @@
     "par_vous": "by you",
     "par_admin": "by the admin",
     "tout_va_bien": "Nothing to handle."
+  },
+  "legal": {
+    "mise_a_jour": "Last updated: {date}",
+    "j_accepte": "I accept the {cgu} and the {confidentialite}",
+    "accepter": "I accept",
+    "nouvelle_version": "Our {cgu} and our {confidentialite} have changed. Please accept them.",
+    "politique": "privacy policy"
   }
 }

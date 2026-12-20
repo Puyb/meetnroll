@@ -81,3 +81,12 @@ msgstr "Ban"
 
 msgid "Cette adresse e-mail ne peut pas être utilisée sur Meet and Roll. Contactez-nous si vous pensez qu'il s'agit d'une erreur."
 msgstr "This email address cannot be used on Meet and Roll. Contact us if you think this is a mistake."
+
+msgid "version des CGU acceptée"
+msgstr "accepted terms version"
+
+msgid "CGU acceptées le"
+msgstr "terms accepted on"
+
+msgid "Acceptez les CGU et la politique de confidentialité pour créer un compte."
+msgstr "Accept the terms of use and the privacy policy to create an account."

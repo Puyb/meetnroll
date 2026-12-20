@@ -193,6 +193,9 @@ def traiter(request, cible_annonce, donnees) -> dict:
         if not compte.get("certifie_majeur"):
             erreurs["compte.certifie_majeur"] = [
                 _("Meet and Roll est réservé aux personnes majeures.")]
+        if not compte.get("accepte_cgu"):
+            erreurs["compte.accepte_cgu"] = [
+                _("Acceptez les CGU et la politique de confidentialité.")]
         if erreurs:
             raise ValidationError(erreurs)
 
@@ -254,6 +257,7 @@ def _pour_nouveau_compte(request, email, cible_annonce, cote_, profil, annonce, 
     user = User.objects.create_user(email=email, password=None,
                                     majeur_certifie_le=timezone.now(),
                                     langue=(getattr(request, "LANGUAGE_CODE", "fr") or "fr")[:2])
+    user.accepter_cgu()
     EmailAddress.objects.create(user=user, email=email, primary=True, verified=False)
     profil = _enregistrer(user, cote_, profil, annonce, categories)
     profil_equipe, profil_equipier = _profils(cote_, cible_annonce, profil)

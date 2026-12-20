@@ -12,6 +12,8 @@ export interface Moi {
   est_admin: boolean
   /** Adresse suspendue apres des bounces (fiche 3.5). */
   email_suspendu?: boolean
+  /** Nouvelle version des CGU a accepter (fiche 4.4). */
+  cgu_a_accepter?: boolean
 }
 
 /**
@@ -54,11 +56,12 @@ export const useAuthStore = defineStore('auth', () => {
     }
   }
 
-  const inscrire = async (email: string, majeur: boolean, turnstile = '') =>
+  const inscrire = async (email: string, majeur: boolean, turnstile = '', accepteCgu = false) =>
     appliquer(
       await appelAllauth('POST', '/auth/signup', {
         email,
         majeur,
+        accepte_cgu: accepteCgu,
         langue: langueCourante(),
         turnstile,
       }),
