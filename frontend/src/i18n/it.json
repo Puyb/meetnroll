@@ -37,20 +37,29 @@
     "retour_vers": "← {page}",
     "retour_course": "Torna alla gara"
   },
+  "acces": {
+    "titre": "Crea un account o accedi",
+    "intro": "Crea il tuo account in un minuto, oppure accedi se ne hai già uno.",
+    "intro_suivant": "Per continuare, crea il tuo account o accedi: tornerai poi direttamente alla pagina richiesta.",
+    "nouveau": "Nuovo su Meet and Roll?",
+    "deja_inscrit": "Hai già un account?",
+    "deja_un_compte": "Se questo indirizzo ha già un account, non hai ricevuto un codice ma un'e-mail per accedere.",
+    "se_connecter": "Accedi",
+    "autre_adresse": "Usa un altro indirizzo"
+  },
   "inscription": {
     "titre": "Crea un account",
     "intro": "Inserisci il tuo indirizzo e-mail: riceverai un codice per confermare la registrazione. Non serve alcuna password.",
     "majeur": "Dichiaro di avere almeno 18 anni",
     "majeur_requis": "Meet and Roll è riservato ai maggiorenni.",
     "envoyer": "Crea il mio account",
-    "deja_inscrit": "Sei già registrato? Accedi",
-    "code_envoye": "Abbiamo appena inviato un codice a {email}. Inseriscilo per confermare il tuo indirizzo."
+    "code_envoye": "Abbiamo appena inviato un codice a {email}. Inseriscilo per confermare il tuo indirizzo.",
+    "code_envoye_sans_email": "Ti abbiamo appena inviato un codice via e-mail. Inseriscilo per confermare il tuo indirizzo."
   },
   "connexion": {
     "titre": "Accedi",
     "intro": "Inserisci il tuo indirizzo e-mail: riceverai un codice di accesso. Non serve alcuna password.",
     "recevoir_code": "Ricevi un codice",
-    "pas_de_compte": "Non hai ancora un account? Registrati",
     "code_envoye": "Se esiste un account per questo indirizzo, ti abbiamo appena inviato un codice di accesso.",
     "nouveau_code": "Ricevi un nuovo codice",
     "code_expire": "Questo codice è scaduto: richiedine uno nuovo."
@@ -223,6 +232,7 @@
     "image_supprimer": "Rimuovi l'immagine",
     "image_aide": "JPEG, PNG o WebP, massimo 5 MB.",
     "image_erreur": "Impossibile caricare questo file.",
+    "image_non_enregistree": "Il profilo è stato salvato, ma non l'immagine ({erreur}). Potrai aggiungerla dalla scheda del profilo:",
     "aide": {
       "date_naissance": "La tua età non viene mai mostrata. Serve a sapere a quali categorie puoi partecipare."
     },

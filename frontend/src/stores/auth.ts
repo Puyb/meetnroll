@@ -56,7 +56,14 @@ export const useAuthStore = defineStore('auth', () => {
     }
   }
 
-  const inscrire = async (email: string, majeur: boolean, turnstile = '', accepteCgu = false) =>
+  /** `suivant` : page demandee, reprise dans l'e-mail envoye si l'adresse a deja un compte. */
+  const inscrire = async (
+    email: string,
+    majeur: boolean,
+    turnstile = '',
+    accepteCgu = false,
+    suivant = '',
+  ) =>
     appliquer(
       await appelAllauth('POST', '/auth/signup', {
         email,
@@ -64,14 +71,18 @@ export const useAuthStore = defineStore('auth', () => {
         accepte_cgu: accepteCgu,
         langue: langueCourante(),
         turnstile,
+        ...(suivant ? { suivant } : {}),
       }),
     )
 
   const verifierEmail = async (code: string) =>
     appliquer(await appelAllauth('POST', '/auth/email/verify', { key: code }))
 
-  const demanderCode = async (email: string) =>
-    appliquer(await appelAllauth('POST', '/auth/code/request', { email }))
+  /** `suivant` : page demandee, reprise dans l'e-mail envoye si l'adresse n'a pas de compte. */
+  const demanderCode = async (email: string, suivant = '') =>
+    appliquer(
+      await appelAllauth('POST', '/auth/code/request', { email, ...(suivant ? { suivant } : {}) }),
+    )
 
   const confirmerCode = async (code: string) =>
     appliquer(await appelAllauth('POST', '/auth/code/confirm', { code }))

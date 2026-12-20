@@ -37,20 +37,29 @@
     "retour_vers": "← {page}",
     "retour_course": "Zurück zum Rennen"
   },
+  "acces": {
+    "titre": "Konto erstellen oder anmelden",
+    "intro": "Erstellen Sie Ihr Konto in einer Minute oder melden Sie sich an, wenn Sie bereits eines haben.",
+    "intro_suivant": "Um fortzufahren, erstellen Sie Ihr Konto oder melden Sie sich an: Danach gelangen Sie direkt zur gewünschten Seite zurück.",
+    "nouveau": "Neu bei Meet and Roll?",
+    "deja_inscrit": "Bereits ein Konto?",
+    "deja_un_compte": "Wenn diese Adresse bereits ein Konto hat, haben Sie keinen Code, sondern eine E-Mail zum Anmelden erhalten.",
+    "se_connecter": "Anmelden",
+    "autre_adresse": "Andere Adresse verwenden"
+  },
   "inscription": {
     "titre": "Konto erstellen",
     "intro": "Geben Sie Ihre E-Mail-Adresse ein: Sie erhalten einen Code, um Ihre Registrierung zu bestätigen. Ein Passwort ist nicht nötig.",
     "majeur": "Ich bestätige, dass ich mindestens 18 Jahre alt bin",
     "majeur_requis": "Meet and Roll ist volljährigen Personen vorbehalten.",
     "envoyer": "Mein Konto erstellen",
-    "deja_inscrit": "Bereits registriert? Anmelden",
-    "code_envoye": "Soeben wurde ein Code an {email} gesendet. Geben Sie ihn ein, um Ihre Adresse zu bestätigen."
+    "code_envoye": "Soeben wurde ein Code an {email} gesendet. Geben Sie ihn ein, um Ihre Adresse zu bestätigen.",
+    "code_envoye_sans_email": "Soeben wurde Ihnen ein Code per E-Mail gesendet. Geben Sie ihn ein, um Ihre Adresse zu bestätigen."
   },
   "connexion": {
     "titre": "Anmelden",
     "intro": "Geben Sie Ihre E-Mail-Adresse ein: Sie erhalten einen Anmeldecode. Ein Passwort ist nicht nötig.",
     "recevoir_code": "Code anfordern",
-    "pas_de_compte": "Noch kein Konto? Registrieren",
     "code_envoye": "Falls für diese Adresse ein Konto existiert, wurde soeben ein Anmeldecode dorthin gesendet.",
     "nouveau_code": "Neuen Code anfordern",
     "code_expire": "Dieser Code ist abgelaufen: Fordern Sie bitte einen neuen an."
@@ -223,6 +232,7 @@
     "image_supprimer": "Bild entfernen",
     "image_aide": "JPEG, PNG oder WebP, höchstens 5 MB.",
     "image_erreur": "Diese Datei konnte nicht hochgeladen werden.",
+    "image_non_enregistree": "Ihr Profil wurde gespeichert, das Bild jedoch nicht ({erreur}). Sie können es auf der Profilseite hinzufügen:",
     "aide": {
       "date_naissance": "Ihr Alter wird nie angezeigt. Es dient dazu, festzustellen, in welchen Kategorien Sie starten können."
     },

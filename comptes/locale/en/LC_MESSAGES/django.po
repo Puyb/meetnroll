@@ -135,3 +135,16 @@ msgstr "last digest on"
 
 msgid "e-mails de retour d'une course"
 msgstr "race return e-mails"
+
+# Inscription avec une adresse deja inscrite
+msgid "Vous avez déjà un compte Meet and Roll"
+msgstr "You already have a Meet and Roll account"
+
+msgid "Quelqu'un, sans doute vous, a voulu créer un compte Meet and Roll avec cette adresse. Elle a déjà un compte : inutile d'en créer un autre."
+msgstr "Someone, probably you, tried to create a Meet and Roll account with this address. It already has an account: there is no need to create another one."
+
+msgid "Connectez-vous ici, vous recevrez un code de connexion :"
+msgstr "Log in here, you will receive a login code:"
+
+msgid "Me connecter"
+msgstr "Log me in"

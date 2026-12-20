@@ -1055,7 +1055,8 @@ export interface paths {
         put?: never;
         /**
          * Candidater
-         * @description Un seul jeton Turnstile pour tout l'envoi ; pas redemande a la saisie du code.
+         * @description ``multipart/form-data`` : partie JSON ``donnees``, et ``photo`` (equipier) ou ``logo``
+         *     (equipe) facultatif. Un seul jeton Turnstile pour tout l'envoi ; pas redemande au code.
          */
         post: operations["annonces_api_candidater"];
         delete?: never;
@@ -5825,7 +5826,19 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["CandidatureIn"];
+                "multipart/form-data": {
+                    /**
+                     * Photo
+                     * Format: binary
+                     */
+                    photo?: string;
+                    /**
+                     * Logo
+                     * Format: binary
+                     */
+                    logo?: string;
+                    donnees: components["schemas"]["CandidatureIn"];
+                };
             };
         };
         responses: {

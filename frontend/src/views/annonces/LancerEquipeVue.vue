@@ -12,6 +12,7 @@ import FormAnnonce from '@/components/annonces/FormAnnonce.vue'
 import FormProfilEquipe from '@/components/profils/FormProfilEquipe.vue'
 import type { CoursePublic } from '@/courses/types'
 import { messageModeration } from '@/moderation'
+import { envoyerLogoEquipe } from '@/profils/images'
 import { equipeVide, type FormulaireEquipe } from '@/profils/types'
 import PageIntrouvable from '@/views/PageIntrouvable.vue'
 
@@ -32,6 +33,9 @@ const existante = ref<number | null>(null)
 const introuvable = ref(false)
 const erreurs = ref<Record<string, string>>({})
 const envoi = ref(false)
+const logo = ref<File | null>(null)
+/** Equipe lancee mais logo refuse : on le signale au lieu de quitter la page. */
+const logoRefuse = ref<{ erreur: string; equipe: number } | null>(null)
 
 /** La course, reduite aux categories ou le membre est eligible. */
 const courseEligible = computed<CoursePublic | null>(() =>
@@ -110,6 +114,16 @@ async function lancer() {
       },
     )
     if (data) {
+      if (logo.value) {
+        const resultat = await envoyerLogoEquipe(data.profil.id, logo.value)
+        if (!resultat.ok) {
+          logoRefuse.value = {
+            erreur: resultat.erreur || t('profil.image_erreur'),
+            equipe: data.profil.id,
+          }
+          return
+        }
+      }
       await routeur.push({ path: '/moi/annonces', query: { lancee: String(data.id) } })
     } else if (response.status === 409 && conflit(error).code === 'annonce_equipe_existante') {
       existante.value = conflit(error).id ?? null
@@ -132,6 +146,10 @@ async function lancer() {
     <Message v-if="etat === 'close'" severity="warn" data-test="inscriptions-closes">
       {{ t('annonce.inscriptions_closes') }}
     </Message>
+    <Message v-else-if="logoRefuse" severity="warn" data-test="image-refusee">
+      {{ t('profil.image_non_enregistree', { erreur: logoRefuse.erreur }) }}
+      <RouterLink :to="`/moi/equipes/${logoRefuse.equipe}`">{{ profil.nom }}</RouterLink>
+    </Message>
     <Message v-else-if="existante" severity="info" data-test="equipe-existante">
       {{ t('formation.existante') }}
       <RouterLink :to="`/moi/annonces/equipe/${existante}`">
@@ -140,7 +158,7 @@ async function lancer() {
     </Message>
     <form v-else novalidate data-test="form-lancer" @submit.prevent="lancer">
       <p>{{ t('formation.intro', { course: courseEligible.nom }) }}</p>
-      <FormProfilEquipe v-model="profil" :erreurs="erreurs" integre />
+      <FormProfilEquipe v-model="profil" v-model:image="logo" :erreurs="erreurs" integre />
       <FormAnnonce
         v-model="annonce"
         :course="courseEligible"

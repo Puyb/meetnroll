@@ -130,9 +130,8 @@ class TurnstileTests(TestCase):
                          (400, "captcha_invalide"))
         cible = AnnonceEquipeFactory(course=course)
         self.client.logout()
-        reponse = self.client.post("/api/v1/candidatures", {
-            "cible": {"type": "annonce_equipe", "id": cible.pk}, "message": "x"},
-            content_type="application/json")
+        reponse = self.client.post("/api/v1/candidatures", {"donnees": json.dumps({
+            "cible": {"type": "annonce_equipe", "id": cible.pk}, "message": "x"})})
         self.assertEqual(reponse.status_code, 400)
 
     @override_settings(TURNSTILE_SECRET="secret")

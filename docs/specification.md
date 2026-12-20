@@ -422,6 +422,7 @@ Au départ, Meet and Roll tourne sur le serveur d'enduroller. Il doit pouvoir ê
 - **Connexion uniquement par code envoyé par e-mail** (« login by code »), **sans mot de passe**, ni à l'inscription ni ensuite : les membres se connectent quelques fois par an et oublieraient leur mot de passe. Les fonctions de changement et de réinitialisation du mot de passe sont désactivées.
 - Vérification obligatoire de l'e-mail avant toute publication : c'est la « double validation des e-mails » demandée dans le cahier.
 - Case obligatoire « Je certifie avoir 18 ans ou plus » à l'inscription (§9.2).
+- **Créer un compte et se connecter sur une même page** (Q30) : la plupart des visiteurs arrêtés par un bouton (« Publier mon annonce »…) n'ont pas de compte. La page montre les deux blocs côte à côte (empilés sur mobile), la création de compte en premier, sauf si l'on vient du lien « Se connecter » de l'en-tête. Après la saisie du code, on revient **directement à la page demandée**. C'est aussi le cas quand on se trompe de bloc : l'e-mail « cette adresse a déjà un compte » mène à la connexion, et celui « aucun compte pour cette adresse » à l'inscription, chacun avec la page demandée. Ces e-mails gardent la même réponse d'API qu'un cas normal, pour ne pas révéler quelles adresses ont un compte.
 - Turnstile sur l'inscription, la création d'annonce et le premier message d'une conversation.
 - **Pas de connexion par un compte externe** (Google, Facebook) : décision du 19/12/2026. allauth le permettrait plus tard sans refonte.
 
@@ -533,6 +534,8 @@ Sur la page d'une édition enduroller qui a une course Meet and Roll associée :
 | Q27 | Réinscription d'un banni | **Impossible avec la même adresse** (empreintes des adresses bannies) | §9.1 ; lot 4.3 |
 | Q28 | Catégories de test | **Catégories réelles d'enduroller** en attendant celles des 24h du Mans | Lot 1.1 |
 | Q29 | Statistiques globales de l'admin | **Ajoutées au lot 8** | Lot 8.5 |
+| Q30 | Connexion d'un visiteur sans compte | **Une seule page pour créer un compte ou se connecter**, puis retour direct à la page demandée (publication d'annonce…) | §8.3 ; lot 0.2 |
+| Q31 | Couleurs et sélecteur de langue | **Couleurs d'enduroller** pour la page (Bootstrap 3 : liens #337ab7, barre de navigation sombre), sans reprendre la charte des 24h Rollers. Composants PrimeVue : thème **Aura sans personnalisation** pour l'instant, sans mode sombre. Langues en **drapeaux** : le sélecteur d'interface montre les drapeaux des autres langues, les annonces ceux des langues parlées (Royaume-Uni pour l'anglais) | Lots 0.4, 2.5 et 8.2 ; précise Q13 |
 
 
 ---
@@ -548,7 +551,7 @@ Tailles relatives : **S** ≈ quelques heures, **M** ≈ 1 à 3 jours, **L** ≈
 | 0.1 | Dépôt, Docker Compose (django, worker, db, redis), settings sur le modèle d'enduroller avec les secrets dans `.env`, `scripts/test.sh` | M |
 | 0.2 | django-allauth headless : inscription, vérification de l'e-mail, connexion par code, mot de passe | M |
 | 0.3 | django-ninja : structure de l'API, génération OpenAPI, client TypeScript généré | S |
-| 0.4 | Projet Vue 3 + Vite + TS + Router + Pinia + vue-i18n (FR/EN) + PrimeVue, servi par Django via `django-vite`, gabarit avec balises meta par route, identité visuelle Meet and Roll neutre (Q13) | M |
+| 0.4 | Projet Vue 3 + Vite + TS + Router + Pinia + vue-i18n (FR/EN) + PrimeVue, servi par Django via `django-vite`, gabarit avec balises meta par route, identité Meet and Roll neutre aux couleurs d'enduroller (Q13, Q31) | M |
 | 0.5 | Envoi de mails asynchrone (canal `mail`, `MailConsumer`, `MailLog`), gabarits HTML et texte | S |
 | 0.6 | Intégration continue (tests backend, Vitest, lint) et déploiement | M |
 

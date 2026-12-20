@@ -8,9 +8,16 @@ import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { api, erreursDeChamps } from '@/api/client'
 import ChampsCourse from '@/components/courses/ChampsCourse.vue'
-import { anneeSuivante, formulaireVide, versApi } from '@/courses/outils'
+import ChampImage from '@/components/profils/ChampImage.vue'
+import {
+  anneeSuivante,
+  formulaireVide,
+  transmettreErreurLogo,
+  versApi,
+} from '@/courses/outils'
 import type { components } from '@/api/schema'
 import type { CourseProprietaire } from '@/courses/types'
+import { envoyerLogoCourse } from '@/profils/images'
 
 type Modele = components['schemas']['ModeleOut']
 
@@ -26,6 +33,10 @@ const sourceUid = ref<string | null>((route.query.source as string | undefined) 
 const formulaire = ref(formulaireVide())
 const erreurs = ref<Record<string, string>>({})
 const envoi = ref(false)
+/** Logo choisi avant la creation : envoye juste apres (l'API demande une course existante). */
+const logo = ref<File | null>(null)
+/** Duplication : le logo de la source est copie, sauf s'il est retire ici. */
+const garderLogoSource = ref(true)
 
 const source = computed(() => mesCourses.value.find((c) => c.uid === sourceUid.value) ?? null)
 const modele = computed(() => modeles.value.find((m) => m.uid === modeleUid.value) ?? null)
@@ -60,6 +71,29 @@ function preremplir() {
   }
 }
 watch([depart, sourceUid, modeleUid], preremplir)
+watch(sourceUid, () => (garderLogoSource.value = true))
+
+const apercuLogo = computed(() =>
+  depart.value === 'copie' && garderLogoSource.value ? (source.value?.logo ?? null) : null,
+)
+
+function retirerLogo() {
+  logo.value = null
+  garderLogoSource.value = false
+}
+
+/** Apres la creation : logo choisi, ou logo copie retire. Une erreur est montree sur la page de
+ * gestion, ou la course existe deja. */
+async function appliquerLogo(uid: string): Promise<string> {
+  if (logo.value) {
+    const resultat = await envoyerLogoCourse(uid, logo.value)
+    return resultat.ok ? '' : resultat.erreur || t('gestion.logo_erreur')
+  }
+  if (depart.value === 'copie' && !garderLogoSource.value && source.value?.logo) {
+    await api.DELETE('/api/v1/courses/{uid}/logo', { params: { path: { uid } } })
+  }
+  return ''
+}
 
 async function enregistrer() {
   erreurs.value = {}
@@ -84,8 +118,10 @@ async function enregistrer() {
               depuis_modele: depart.value === 'modele' && modele.value ? modele.value.uid : '',
             },
           })
-    if (data) await routeur.push(`/mes-courses/${data.uid}`)
-    else erreurs.value = erreursDeChamps(error)
+    if (data) {
+      transmettreErreurLogo(await appliquerLogo(data.uid))
+      await routeur.push(`/mes-courses/${data.uid}`)
+    } else erreurs.value = erreursDeChamps(error)
   } finally {
     envoi.value = false
   }
@@ -157,6 +193,10 @@ async function enregistrer() {
         :mode="depart === 'copie' ? 'duplication' : 'complet'"
         :uid-automatique="depart === 'zero'"
       />
+      <div class="mnr-champ" data-test="champ-logo">
+        <span class="mnr-libelle">{{ t('gestion.logo') }}</span>
+        <ChampImage :url="apercuLogo" @choisi="logo = $event" @supprime="retirerLogo" />
+      </div>
       <Message v-if="erreurs.__all__" severity="error">{{ erreurs.__all__ }}</Message>
       <p class="mnr-aide">{{ t('gestion.aide.activation') }}</p>
       <Button type="submit" :label="t('gestion.creer')" :loading="envoi" data-test="enregistrer" />
@@ -193,6 +233,9 @@ async function enregistrer() {
 }
 .mnr-aide {
   color: var(--mnr-texte-doux);
+}
+.mnr-libelle {
+  font-weight: 500;
 }
 .mnr-modele {
   align-items: flex-start;

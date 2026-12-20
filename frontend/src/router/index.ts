@@ -6,7 +6,8 @@ declare module 'vue-router' {
   interface RouteMeta {
     /** Cle i18n du titre de la page (document.title). */
     titre?: string
-    /** Reserve aux membres connectes (redirection vers /connexion?next=...). */
+    /** Reserve aux membres connectes (redirection vers /inscription?next=..., qui permet
+     * aussi de se connecter). */
     requiresAuth?: boolean
     /** Reserve aux comptes dont l'e-mail est verifie. */
     requiresVerifiedEmail?: boolean
@@ -31,14 +32,14 @@ export const routes: RouteRecordRaw[] = [
   {
     path: '/inscription',
     name: 'inscription',
-    component: () => import('@/views/comptes/InscriptionVue.vue'),
-    meta: { titre: 'inscription.titre' },
+    component: () => import('@/views/comptes/AccesCompteVue.vue'),
+    meta: { titre: 'acces.titre' },
   },
   {
     path: '/connexion',
     name: 'connexion',
-    component: () => import('@/views/comptes/ConnexionVue.vue'),
-    meta: { titre: 'connexion.titre' },
+    component: () => import('@/views/comptes/AccesCompteVue.vue'),
+    meta: { titre: 'acces.titre' },
   },
   {
     path: '/connexion/code',
@@ -273,7 +274,9 @@ export function installerGardes(routeur: Router): void {
     const auth = useAuthStore()
     if (!auth.charge) await auth.chargerSession()
     if ((to.meta.requiresAuth || to.meta.requiresVerifiedEmail) && !auth.connecte) {
-      return { path: '/connexion', query: { next: to.fullPath } }
+      // La plupart des visiteurs arretes ici (« Publier mon annonce »…) n'ont pas encore de
+      // compte : la page montre la creation de compte en premier, et la connexion a cote.
+      return { path: '/inscription', query: { next: to.fullPath } }
     }
     if (to.meta.requiresVerifiedEmail && !auth.emailVerifie) {
       return { path: '/compte/verification', query: { next: to.fullPath } }

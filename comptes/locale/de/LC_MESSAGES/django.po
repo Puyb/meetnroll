@@ -136,3 +136,16 @@ msgstr "letzte Zusammenfassung am"
 
 msgid "e-mails de retour d'une course"
 msgstr "E-Mails zur Rückkehr eines Rennens"
+
+# Inscription avec une adresse deja inscrite
+msgid "Vous avez déjà un compte Meet and Roll"
+msgstr "Sie haben bereits ein Meet-and-Roll-Konto"
+
+msgid "Quelqu'un, sans doute vous, a voulu créer un compte Meet and Roll avec cette adresse. Elle a déjà un compte : inutile d'en créer un autre."
+msgstr "Jemand, vermutlich Sie, wollte mit dieser Adresse ein Meet-and-Roll-Konto erstellen. Für diese Adresse besteht bereits ein Konto: Sie brauchen kein weiteres zu erstellen."
+
+msgid "Connectez-vous ici, vous recevrez un code de connexion :"
+msgstr "Melden Sie sich hier an, Sie erhalten einen Anmeldecode:"
+
+msgid "Me connecter"
+msgstr "Anmelden"

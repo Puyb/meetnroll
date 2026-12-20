@@ -526,13 +526,16 @@ def etat_candidature(request, annonce_equipe: int | None = None,
 
 
 @router.post("/candidatures", response={201: CandidatureOut, 202: CandidatureOut})
-def candidater(request, donnees: CandidatureIn):
-    """Un seul jeton Turnstile pour tout l'envoi ; pas redemande a la saisie du code."""
+def candidater(request, donnees: CandidatureIn, photo: File[UploadedFile] = None,
+               logo: File[UploadedFile] = None):
+    """``multipart/form-data`` : partie JSON ``donnees``, et ``photo`` (equipier) ou ``logo``
+    (equipe) facultatif. Un seul jeton Turnstile pour tout l'envoi ; pas redemande au code."""
     turnstile.exiger(request, donnees.turnstile_token)
     annonce = _cible(*((donnees.cible.id, None) if donnees.cible.type == "annonce_equipe"
                        else (None, donnees.cible.id)))
+    image = photo if candidature.cote(annonce) == "equipier" else logo
     with erreurs_en_422():
-        resultat = candidature.traiter(request, annonce, donnees.model_dump(mode="json"))
+        resultat = candidature.traiter(request, annonce, donnees.model_dump(mode="json"), image)
     if resultat["statut"] == 201:
         return 201, {"conversation_id": resultat["conversation_id"]}
     return 202, {"verification_requise": True}

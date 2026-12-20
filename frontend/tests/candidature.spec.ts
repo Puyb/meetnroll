@@ -1,7 +1,7 @@
 import { flushPromises } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { appliquerLangue } from '@/i18n'
-import { monterApp, simulerFetch, type Reponse } from './aides'
+import { choisirFichier, monterApp, simulerFetch, type Reponse } from './aides'
 import { REFERENTIELS } from './profils.spec'
 
 const COURSE = {
@@ -86,10 +86,12 @@ describe('candidature en une étape', () => {
     await wrapper.find('[data-test="message"]').setValue('Bonjour !')
     await wrapper.find('form').trigger('submit')
     await flushPromises()
-    const corps = appels.find((a) => a.cle === 'POST /api/v1/candidatures')!.corps as Record<
+    const envoi = appels.find((a) => a.cle === 'POST /api/v1/candidatures')!.corps as Record<
       string,
       unknown
     >
+    const corps = envoi.donnees as Record<string, unknown>
+    expect(envoi.photo).toBeUndefined()
     expect(corps).toMatchObject({ compte: { email: 'zoe@example.com' }, message: 'Bonjour !' })
     expect(corps).toHaveProperty('profil_equipier')
     expect(wrapper.find('[data-test="etape-code"]').exists()).toBe(true)
@@ -112,6 +114,36 @@ describe('candidature en une étape', () => {
       code: 'ABC123',
     })
     expect(wrapper.find('[data-test="envoye"]').text()).toContain('Les Rapides')
+  })
+
+  it('anonyme : la photo du profil part dans le multipart', async () => {
+    const appels = monter(etat('anonyme'))
+    const { wrapper } = await monterApp('/courses/roller/equipes/4/candidater')
+    await flushPromises()
+    const champ = wrapper.find('[data-test="form-equipier"] [data-test="fichier-image"]')
+    await choisirFichier(champ)
+    await wrapper.find('form').trigger('submit')
+    await flushPromises()
+    const envoi = appels.find((a) => a.cle === 'POST /api/v1/candidatures')!.corps as Record<
+      string,
+      unknown
+    >
+    expect(envoi.photo).toMatchObject({ type: 'image/jpeg' }) // fichier (nom perdu dans jsdom)
+    expect(envoi).not.toHaveProperty('logo')
+    expect(envoi.donnees).toHaveProperty('profil_equipier')
+  })
+
+  it('erreur sur la photo affichee sous le champ', async () => {
+    monter(etat('anonyme'), {
+      status: 422,
+      body: { detail: [{ loc: ['body', 'profil_equipier.photo'], msg: 'Format refusé', type: 'x' }] },
+    })
+    const { wrapper } = await monterApp('/courses/roller/equipes/4/candidater')
+    await flushPromises()
+    await choisirFichier(wrapper.find('[data-test="fichier-image"]'))
+    await wrapper.find('form').trigger('submit')
+    await flushPromises()
+    expect(wrapper.find('[data-test="champ-image"]').text()).toContain('Format refusé')
   })
 
   it('pret : message seul et ouverture immediate (201)', async () => {

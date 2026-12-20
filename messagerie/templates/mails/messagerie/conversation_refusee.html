@@ -1,3 +1,3 @@
 {% extends "mails/base.html" %}{% load i18n %}{% block contenu %}<p>{% blocktranslate with nom=nom_autre course=course.nom %}Votre conversation avec {{ nom }} pour « {{ course }} » est close.{% endblocktranslate %}</p>
 <p>{% translate "D'autres équipes et équipiers cherchent encore : jetez un œil à la course." %}</p>
-<p><a href="{{ lien_course }}" style="display:inline-block;padding:10px 18px;background:#0f766e;color:#ffffff;border-radius:6px;text-decoration:none;">{{ course.nom }}</a></p>{% endblock %}
+<p><a href="{{ lien_course }}" style="display:inline-block;padding:10px 18px;background:#337ab7;color:#ffffff;border-radius:6px;text-decoration:none;">{{ course.nom }}</a></p>{% endblock %}

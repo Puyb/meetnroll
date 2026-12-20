@@ -87,10 +87,10 @@ const LARGEUR = 600
 const HAUTEUR = 180
 const MARGE = 24
 const series = computed<{ cle: Serie; libelle: string; couleur: string }[]>(() => [
-  { cle: 'annonces_equipiers', libelle: t('stats.serie.equipiers'), couleur: '#002cbd' },
-  { cle: 'annonces_equipes', libelle: t('stats.serie.equipes'), couleur: '#8d06c1' },
-  { cle: 'conversations', libelle: t('stats.serie.conversations'), couleur: '#0f766e' },
-  { cle: 'conclues', libelle: t('stats.serie.conclues'), couleur: '#f40754' },
+  { cle: 'annonces_equipiers', libelle: t('stats.serie.equipiers'), couleur: '#337ab7' },
+  { cle: 'annonces_equipes', libelle: t('stats.serie.equipes'), couleur: '#f0ad4e' },
+  { cle: 'conversations', libelle: t('stats.serie.conversations'), couleur: '#5bc0de' },
+  { cle: 'conclues', libelle: t('stats.serie.conclues'), couleur: '#5cb85c' },
 ])
 const maximum = computed(() =>
   Math.max(1, ...(stats.value?.evolution ?? []).flatMap((s) => series.value.map((x) => s[x.cle]))),

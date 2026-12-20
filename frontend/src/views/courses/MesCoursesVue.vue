@@ -128,7 +128,7 @@ onMounted(async () => {
   min-width: 18px;
   padding: 0 5px;
   border-radius: 9px;
-  background: #d92d20;
+  background: #d9534f;
   color: #fff;
   font-size: 0.75rem;
   text-align: center;

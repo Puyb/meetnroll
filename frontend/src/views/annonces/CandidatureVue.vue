@@ -49,6 +49,9 @@ const majeur = ref(false)
 const accepteCgu = ref(false)
 const profilEquipier = ref(equipierVide())
 const profilEquipe = ref(equipeVide())
+/** Photo (equipier) ou logo (equipe) du profil cree par la candidature. */
+const photo = ref<File | null>(null)
+const logo = ref<File | null>(null)
 const equipeChoisie = ref<number | 'nouvelle' | null>(null)
 const annonce = ref<FormulaireAnnonce>({ ...annonceVide(), publique: false })
 const message = ref('')
@@ -198,9 +201,16 @@ async function envoyer() {
       participations_course: annonce.value.participations_course ?? '',
     }
   }
+  // multipart : une partie JSON « donnees » et l'image facultative (fiche 2.9)
+  const formulaire = new FormData()
+  formulaire.append('donnees', JSON.stringify(corps))
+  if (montrerProfil.value) {
+    if (cote === 'equipier' && photo.value) formulaire.append('photo', photo.value)
+    if (cote === 'equipe' && logo.value) formulaire.append('logo', logo.value)
+  }
   try {
     const { data, error, response } = await api.POST('/api/v1/candidatures', {
-      body: corps as components['schemas']['CandidatureIn'],
+      body: formulaire as unknown as { donnees: components['schemas']['CandidatureIn'] },
     })
     if (response.status === 201 && data) {
       conversationId.value = data.conversation_id ?? null
@@ -366,13 +376,17 @@ async function renvoyer() {
         <FormProfilEquipier
           v-if="etat.cote === 'equipier'"
           v-model="profilEquipier"
+          v-model:image="photo"
           :erreurs="erreursDe('profil_equipier')"
+          :erreur-image="erreursDe('profil_equipier').photo"
           integre
         />
         <FormProfilEquipe
           v-else
           v-model="profilEquipe"
+          v-model:image="logo"
           :erreurs="erreursDe('profil_equipe')"
+          :erreur-image="erreursDe('profil_equipe').logo"
           integre
         />
       </template>

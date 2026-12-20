@@ -1,10 +1,17 @@
 :root {
   --mnr-gouttiere: 16px;
   --mnr-largeur-max: 1100px;
-  --mnr-texte: #1f2933;
-  --mnr-texte-doux: #616e7c;
+  /* Couleurs d'enduroller (Bootstrap 3) */
+  --mnr-texte: #333333;
+  --mnr-texte-doux: #777777;
   --mnr-fond: #ffffff;
-  --mnr-bordure: #e4e7eb;
+  --mnr-bordure: #dddddd;
+  --mnr-lien: #337ab7;
+  --mnr-lien-survol: #23527c;
+  --mnr-navigation-fond: #222222;
+  --mnr-navigation-bordure: #080808;
+  --mnr-navigation-texte: #9d9d9d;
+  --mnr-navigation-actif: #ffffff;
 }
 
 *,
@@ -25,6 +32,13 @@ body {
     Roboto,
     sans-serif;
   overflow-x: hidden;
+}
+
+a {
+  color: var(--mnr-lien);
+}
+a:hover {
+  color: var(--mnr-lien-survol);
 }
 
 .mnr-conteneur {
@@ -58,10 +72,10 @@ body {
   align-items: center;
 }
 .mnr-erreur {
-  color: #b42318;
+  color: #a94442;
 }
 .mnr-succes {
-  color: #067647;
+  color: #3c763d;
 }
 
 /* Cartes d'annonces (listes 2.5, suggestions 5.4) */

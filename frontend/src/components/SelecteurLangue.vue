@@ -1,38 +1,54 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { changerLangue, LANGUES, nomNatif, type Langue } from '@/i18n'
+import { drapeau } from '@/drapeaux'
+import { changerLangue, LANGUES, nomNatif } from '@/i18n'
 
+/** Drapeaux des langues autres que la langue courante (Q31). */
 const { t, locale } = useI18n()
-
-function choisir(evenement: Event) {
-  void changerLangue((evenement.target as HTMLSelectElement).value as Langue)
-}
+const autres = computed(() => LANGUES.filter((langue) => langue !== locale.value))
 </script>
 
 <template>
-  <label class="mnr-langue">
-    <span class="mnr-visuellement-cache">{{ t('entete.langue') }}</span>
-    <select :value="locale" data-test="selecteur-langue" @change="choisir">
-      <option v-for="langue in LANGUES" :key="langue" :value="langue">
-        {{ nomNatif(langue) }}
-      </option>
-    </select>
-  </label>
+  <div class="mnr-langue" role="group" :aria-label="t('entete.langue')" data-test="selecteur-langue">
+    <button
+      v-for="langue in autres"
+      :key="langue"
+      type="button"
+      :lang="langue"
+      :title="nomNatif(langue)"
+      :data-langue="langue"
+      @click="changerLangue(langue)"
+    >
+      <img :src="drapeau(langue)!" :alt="nomNatif(langue)" />
+    </button>
+  </div>
 </template>
 
 <style scoped>
-.mnr-visuellement-cache {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
+.mnr-langue {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
-select {
-  font: inherit;
-  padding: 4px 6px;
-  border: 1px solid var(--mnr-bordure);
-  border-radius: 6px;
-  background: var(--mnr-fond);
+button {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: none;
+  cursor: pointer;
+  opacity: 0.85;
+}
+button:hover,
+button:focus-visible {
+  border-color: var(--mnr-navigation-actif);
+  opacity: 1;
+}
+img {
+  display: block;
+  width: 24px;
+  height: 18px;
+  object-fit: cover;
 }
 </style>

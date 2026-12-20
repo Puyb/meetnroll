@@ -2,7 +2,7 @@ import { flushPromises } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { anneeSuivante, proposerCode, slugifier } from '@/courses/outils'
 import { appliquerLangue } from '@/i18n'
-import { monterApp, simulerFetch } from './aides'
+import { choisirFichier, monterApp, simulerFetch } from './aides'
 
 function categorie(id: number, epreuve: string, ordre: number, extra = {}) {
   return {
@@ -112,6 +112,57 @@ describe('création et duplication', () => {
     expect((wrapper.find('[data-test="uid"]').element as HTMLInputElement).value).toBe(
       '6h-de-paris-2027',
     )
+  })
+})
+
+describe('logo à la création', () => {
+  beforeEach(() => appliquerLangue('fr'))
+  afterEach(() => vi.unstubAllGlobals())
+
+  function reponses(logo: { status: number; body: unknown }) {
+    return simulerFetch({
+      'GET /api/v1/mes-courses': [{ status: 200, body: [] }],
+      'GET /api/v1/courses/modeles': [{ status: 200, body: [] }],
+      'POST /api/v1/courses': [{ status: 201, body: COURSE }],
+      'POST /api/v1/courses/roller-2027/logo': [logo],
+      'GET /api/v1/courses/roller-2027/gestion': [{ status: 200, body: COURSE }],
+      'GET /api/v1/courses/roller-2027/alias': [{ status: 200, body: [] }],
+    })
+  }
+
+  it('envoie le logo choisi juste apres la creation', async () => {
+    const appels = reponses({ status: 200, body: COURSE })
+    const { wrapper, routeur } = await monterApp('/mes-courses/nouvelle')
+    await flushPromises()
+    await choisirFichier(wrapper.find('[data-test="champ-logo"] [data-test="fichier-image"]'))
+    await wrapper.find('form').trigger('submit')
+    await flushPromises()
+    const envoi = appels.find((a) => a.cle === 'POST /api/v1/courses/roller-2027/logo')!
+    expect((envoi.corps as Record<string, unknown>).fichier).toMatchObject({ type: 'image/jpeg' })
+    await vi.waitFor(() => expect(routeur.currentRoute.value.path).toBe('/mes-courses/roller-2027'))
+  })
+
+  it('logo refuse : la course est creee et l erreur montree sur la page de gestion', async () => {
+    reponses({
+      status: 422,
+      body: { detail: [{ loc: ['body', 'fichier'], msg: 'Format refusé', type: 'x' }] },
+    })
+    const { wrapper, routeur } = await monterApp('/mes-courses/nouvelle')
+    await flushPromises()
+    await choisirFichier(wrapper.find('[data-test="fichier-image"]'))
+    await wrapper.find('form').trigger('submit')
+    await flushPromises()
+    await vi.waitFor(() => expect(routeur.currentRoute.value.path).toBe('/mes-courses/roller-2027'))
+    await vi.waitFor(() => expect(wrapper.text()).toContain('Format refusé'))
+  })
+
+  it('sans logo choisi : aucun envoi', async () => {
+    const appels = reponses({ status: 200, body: COURSE })
+    const { wrapper } = await monterApp('/mes-courses/nouvelle')
+    await flushPromises()
+    await wrapper.find('form').trigger('submit')
+    await flushPromises()
+    expect(appels.some((a) => a.cle.endsWith('/logo'))).toBe(false)
   })
 })
 

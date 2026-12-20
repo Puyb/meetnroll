@@ -1,4 +1,4 @@
 {% extends "mails/base.html" %}{% load i18n %}{% block contenu %}{% if role_acceptant == "equipe" %}<p>{% blocktranslate with nom=nom_autre course=course.nom %}{{ nom }} vous propose de rejoindre l'équipe pour « {{ course }} ».{% endblocktranslate %}</p>
 <p>{% translate "Si vous acceptez aussi, vous faites équipe : l'équipe aura une place de moins et votre annonce sera retirée." %}</p>{% else %}<p>{% blocktranslate with nom=nom_autre course=course.nom %}{{ nom }} souhaite rejoindre votre équipe pour « {{ course }} ».{% endblocktranslate %}</p>
 <p>{% translate "Si vous acceptez aussi, vous faites équipe : votre annonce aura une place de moins (retirée s'il n'en reste plus) et l'annonce de l'équipier sera retirée." %}</p>{% endif %}
-<p><a href="{{ lien }}" style="display:inline-block;padding:10px 18px;background:#0f766e;color:#ffffff;border-radius:6px;text-decoration:none;">{% translate "Voir la conversation et répondre" %}</a></p>{% endblock %}
+<p><a href="{{ lien }}" style="display:inline-block;padding:10px 18px;background:#337ab7;color:#ffffff;border-radius:6px;text-decoration:none;">{% translate "Voir la conversation et répondre" %}</a></p>{% endblock %}

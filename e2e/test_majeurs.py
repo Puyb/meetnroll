@@ -7,7 +7,7 @@ from playwright.sync_api import expect
 
 def test_inscription_sans_case_majeur(page):
     page.goto("/inscription")
-    page.fill("[data-test=email]", "mineur@e2e.test")
+    page.fill("[data-test=email-inscription]", "mineur@e2e.test")
     page.locator("[data-test=accepte-cgu] input").check()
     page.get_by_role("button", name="Créer mon compte").click()
     expect(page.locator("[data-test=erreur-majeur]")).to_contain_text("majeures")

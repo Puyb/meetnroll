@@ -6,7 +6,7 @@ import Tag from 'primevue/tag'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
-import { nomLangue } from '@/annonces/affichage'
+import DrapeauxLangues from '@/components/DrapeauxLangues.vue'
 import { api } from '@/api/client'
 import type { components } from '@/api/schema'
 import LogoCourse from '@/components/courses/LogoCourse.vue'
@@ -64,9 +64,6 @@ const lienContact = computed(() =>
       : `/courses/${annonce.value.course_uid}/equipes/${annonce.value.id}/candidater`
     : '',
 )
-function langues(codes: string[]) {
-  return codes.map((c) => nomLangue(c, locale.value)).join(', ')
-}
 </script>
 
 <template>
@@ -88,7 +85,7 @@ function langues(codes: string[]) {
         <div>
           <h1>{{ equipier.profil.pseudo }}</h1>
           <p>{{ referentiels.libelle('sexes', equipier.profil.sexe) }}</p>
-          <p>{{ langues(equipier.profil.langues) }}</p>
+          <p><DrapeauxLangues :codes="equipier.profil.langues" /></p>
         </div>
       </template>
       <template v-else-if="equipe">
@@ -224,7 +221,7 @@ function langues(codes: string[]) {
       </dl>
       <dl v-else-if="equipe">
         <dt>{{ t('profil.champ.langues_acceptees') }}</dt>
-        <dd>{{ langues(equipe.profil.langues_acceptees) }}</dd>
+        <dd><DrapeauxLangues :codes="equipe.profil.langues_acceptees" /></dd>
         <dt>{{ t('profil.champ.pratiques') }}</dt>
         <dd>
           {{ equipe.profil.pratiques.map((p) => referentiels.libelle('pratiques', p)).join(', ') }}

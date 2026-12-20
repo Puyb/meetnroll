@@ -73,7 +73,7 @@ const ANNONCE = {
     id: 1,
     pseudo: 'Zoé',
     sexe: 'F',
-    langues: ['fr'],
+    langues: ['fr', 'en', 'xx'],
     pratiques: ['endurance'],
     niveau: 'confirme',
     patins: 'quad',
@@ -106,6 +106,11 @@ describe('liste des équipiers', () => {
     expect(liste).toContain('niveau=confirme')
     expect(liste).toContain('q=zoe')
     expect(wrapper.find('[data-test="carte-equipier"]').text()).toContain('Zoé')
+    // Langues en drapeaux (Q31), Royaume-Uni pour l'anglais ; le code si la langue n'a pas de drapeau
+    const langues = wrapper.find('[data-test="carte-equipier"] [data-test="drapeaux-langues"]')
+    expect(langues.findAll('img').map((i) => i.attributes('alt'))).toEqual(['Français', 'Anglais'])
+    expect(langues.find('[data-langue="en"]').attributes('src')).toContain('gb')
+    expect(langues.find('abbr[data-langue="xx"]').text()).toBe('XX')
     expect(wrapper.find('[data-test="total"]').text()).toBe('1 équipier')
     expect((wrapper.find('[data-test="filtre-q"]').element as HTMLInputElement).value).toBe('zoe')
 

@@ -119,10 +119,10 @@ describe('gardes de route', () => {
     return routeur
   }
 
-  it('redirige un visiteur vers la connexion avec next', async () => {
+  it('redirige un visiteur vers la page inscription/connexion avec next', async () => {
     simulerFetch({ 'GET /_allauth/browser/v1/auth/session': [NON_CONNECTE] })
     const routeur = await monter('/compte')
-    expect(routeur.currentRoute.value.path).toBe('/connexion')
+    expect(routeur.currentRoute.value.path).toBe('/inscription')
     expect(routeur.currentRoute.value.query.next).toBe('/compte')
   })
 

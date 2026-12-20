@@ -59,8 +59,10 @@ watch(
 </template>
 
 <style scoped>
+/* Barre de navigation sombre, comme celle d'enduroller (Bootstrap 3, navbar-inverse) */
 .mnr-entete {
-  border-bottom: 1px solid var(--mnr-bordure);
+  background: var(--mnr-navigation-fond);
+  border-bottom: 1px solid var(--mnr-navigation-bordure);
 }
 .mnr-entete-contenu {
   display: flex;
@@ -73,20 +75,25 @@ watch(
 .mnr-marque {
   font-weight: 700;
   font-size: 1.2rem;
-  color: var(--mnr-texte);
+  color: var(--mnr-navigation-actif);
   text-decoration: none;
 }
 .mnr-navigation {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 12px;
+  gap: 6px 16px;
 }
 .mnr-navigation a {
   white-space: nowrap;
 }
 .mnr-connexion {
-  color: var(--p-primary-color);
+  color: var(--mnr-navigation-texte);
+  text-decoration: none;
+}
+.mnr-connexion:hover,
+.mnr-connexion:focus-visible {
+  color: var(--mnr-navigation-actif);
 }
 .mnr-badge {
   display: inline-block;
@@ -94,7 +101,7 @@ watch(
   margin-left: 4px;
   padding: 0 5px;
   border-radius: 9px;
-  background: #d92d20;
+  background: #d9534f;
   color: #fff;
   font-size: 0.75rem;
   text-align: center;

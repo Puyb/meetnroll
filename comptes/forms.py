@@ -22,6 +22,9 @@ class InscriptionForm(forms.Form):
     )
     langue = forms.ChoiceField(choices=settings.LANGUAGES, required=False)
     turnstile = forms.CharField(required=False)
+    # Page demandee avant l'inscription (« next ») : reprise dans l'e-mail envoye quand
+    # l'adresse a deja un compte (AccountAdapter.send_account_already_exists_mail).
+    suivant = forms.CharField(required=False, max_length=500)
 
     def clean_turnstile(self):
         from moderation.turnstile import verifier_jeton

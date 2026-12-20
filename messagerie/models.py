@@ -1,7 +1,9 @@
 """Messagerie relayee : conversations entre un profil d'equipe et un profil d'equipier pour une
 course, avec double acceptation (fiche 3.1). Le corps des messages n'est jamais montre dans
 l'admin Django."""
+import os
 import secrets
+import uuid
 
 from django.conf import settings
 from django.core.exceptions import ValidationError
@@ -174,6 +176,11 @@ class Message(models.Model):
         ordering = ["cree_le", "pk"]
 
 
+def chemin_image_en_attente(instance, nom_fichier):
+    extension = os.path.splitext(nom_fichier)[1].lower()[:5]
+    return f"candidatures/{uuid.uuid4().hex}{extension}"
+
+
 class MessageEnAttente(models.Model):
     """Premier message en attente de la verification de l'adresse (fiche 2.9).
 
@@ -195,6 +202,9 @@ class MessageEnAttente(models.Model):
     sens = models.CharField(max_length=20, choices=Sens.choices)
     corps = models.TextField()
     donnees = models.JSONField(null=True, blank=True)
+    # Adresse deja inscrite : photo ou logo du profil a creer, gardee jusqu'au code (fiche 2.9).
+    # Le fichier est supprime avec l'attente (recepteurs._supprimer_image_en_attente).
+    image = models.FileField(_("image"), upload_to=chemin_image_en_attente, blank=True)
     cree_le = models.DateTimeField(auto_now_add=True)
 
     class Meta:

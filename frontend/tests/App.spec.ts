@@ -23,8 +23,17 @@ describe('App', () => {
   it('change de langue sans rechargement et la retient', async () => {
     const { wrapper } = await monterApp('/')
     await flushPromises()
-    await wrapper.find('[data-test="selecteur-langue"]').setValue('en')
+    const selecteur = () => wrapper.find('[data-test="selecteur-langue"]')
+    const proposees = () =>
+      selecteur()
+        .findAll('button')
+        .map((b) => b.attributes('data-langue'))
+    // Drapeaux des autres langues seulement
+    expect(proposees()).toEqual(['en', 'de', 'it'])
+    expect(selecteur().find('[data-langue="en"] img').attributes('alt')).toBe('English')
+    await selecteur().find('[data-langue="en"]').trigger('click')
     await flushPromises()
+    expect(proposees()).toEqual(['fr', 'de', 'it'])
     expect(wrapper.find('[data-test="propose-par"]').text()).toBe('Brought to you by 24h Rollers')
     expect(document.documentElement.lang).toBe('en')
     expect(localStorage.getItem('mnr_langue')).toBe('en')

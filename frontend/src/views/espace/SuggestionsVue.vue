@@ -8,7 +8,7 @@ import { useI18n } from 'vue-i18n'
 import { api } from '@/api/client'
 import type { components } from '@/api/schema'
 import LogoCourse from '@/components/courses/LogoCourse.vue'
-import { nomLangue } from '@/annonces/affichage'
+import DrapeauxLangues from '@/components/DrapeauxLangues.vue'
 import { useReferentielsStore } from '@/stores/referentiels'
 import { useSuggestionsStore } from '@/stores/suggestions'
 
@@ -16,7 +16,7 @@ import { useSuggestionsStore } from '@/stores/suggestions'
 type Groupe = components['schemas']['GroupeSuggestionsOut']
 type Suggestion = components['schemas']['SuggestionOut']
 
-const { t, locale } = useI18n()
+const { t } = useI18n()
 const referentiels = useReferentielsStore()
 const badge = useSuggestionsStore()
 const groupes = ref<Groupe[]>([])
@@ -83,10 +83,6 @@ function lienFiche(s: Suggestion) {
   if (s.cible.equipe) return `/courses/${s.cible.equipe.course_uid}/equipes/${s.cible.equipe.id}`
   const a = s.cible.equipier!
   return `/courses/${a.course_uid}/equipiers/${a.id}`
-}
-
-function langues(codes: string[]) {
-  return codes.map((c) => nomLangue(c, locale.value)).join(', ')
 }
 
 async function ecarter(g: Groupe, s: Suggestion) {
@@ -227,7 +223,7 @@ onBeforeUnmount(() => {
             <dd>{{ s.explication.categories_communes.map((c) => c.nom).join(', ') }}</dd>
           </template>
           <dt>{{ t('suggestions.langues_communes') }}</dt>
-          <dd>{{ langues(s.explication.langues_communes) }}</dd>
+          <dd><DrapeauxLangues :codes="s.explication.langues_communes" /></dd>
           <dt>{{ t('annonce.champ.objectif') }}</dt>
           <dd>
             {{ referentiels.libelle('objectifs', (s.cible.equipe ?? s.cible.equipier)!.objectif) }}

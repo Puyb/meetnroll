@@ -1,4 +1,8 @@
+import json
+import os
 import re
+import shutil
+import tempfile
 
 from allauth.account.models import EmailAddress
 from django.core import mail
@@ -12,6 +16,7 @@ from annonces.factories import (
     ProfilEquipierFactory,
 )
 from annonces.models import AnnonceEquipe, AnnonceEquipier, ProfilEquipe, ProfilEquipier
+from annonces.tests.test_api_profils import image
 from comptes.factories import UserFactory
 from courses.factories import CategorieFactory, CourseFactory
 from messagerie.models import Blocage, Conversation, MessageEnAttente
@@ -32,6 +37,11 @@ def compte(email):
     return {"email": email, "certifie_majeur": True, "accepte_cgu": True}
 
 
+def poster(client, corps, **fichiers):
+    """multipart : partie JSON « donnees », plus « photo » ou « logo » facultatif."""
+    return client.post("/api/v1/candidatures", {"donnees": json.dumps(corps), **fichiers})
+
+
 def code_du_dernier_mail():
     return re.search(r"^\s{4}(\S+)\s*$", mail.outbox[-1].body, re.M).group(1)
 
@@ -43,6 +53,11 @@ class Base(TestCase):
         self.veteran = CategorieFactory(course=self.course, code="VEX", min_age=40)
         self.ouverte = CategorieFactory(course=self.course, code="OPN")
         self.cible = AnnonceEquipeFactory(course=self.course, places=2)
+        self.medias = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.medias, ignore_errors=True)
+        reglage = override_settings(MEDIA_ROOT=self.medias)
+        reglage.enable()
+        self.addCleanup(reglage.disable)
 
     def etat(self, **params):
         params = params or {"annonce_equipe": self.cible.pk}
@@ -50,12 +65,15 @@ class Base(TestCase):
         self.assertEqual(reponse.status_code, 200, reponse.content)
         return reponse.json()
 
-    def candidater(self, **donnees):
+    def candidater(self, fichiers=None, **donnees):
         corps = {"cible": {"type": "annonce_equipe", "id": self.cible.pk},
                  "message": "Bonjour, je suis motivée !", **donnees}
         with self.captureOnCommitCallbacks(execute=True):
-            return self.client.post("/api/v1/candidatures", corps,
-                                    content_type="application/json")
+            return poster(self.client, corps, **(fichiers or {}))
+
+    def fichiers_en_attente(self):
+        dossier = os.path.join(self.medias, "candidatures")
+        return os.listdir(dossier) if os.path.isdir(dossier) else []
 
     def code(self, valeur):
         with self.captureOnCommitCallbacks(execute=True):
@@ -141,19 +159,60 @@ class AnonymeTests(Base):
         self.assertTrue(MessageEnAttente.objects.filter(pk=attente.pk).exists())
         self.assertFalse(Conversation.objects.exists())
 
+    def test_photo_nouveau_compte(self):
+        reponse = self.candidater(fichiers={"photo": image(exif=True)},
+                                  compte=compte("zoe@example.com"), profil_equipier=PROFIL,
+                                  annonce={"objectif": "fun"})
+        self.assertEqual(reponse.status_code, 202, reponse.content)
+        photo = ProfilEquipier.objects.get().photo
+        self.assertTrue(photo.name.startswith("profils/photos/"))
+        self.assertTrue(os.path.exists(photo.path))
+        self.assertEqual(self.fichiers_en_attente(), [])
+
+    def test_image_invalide_avec_les_autres_erreurs(self):
+        reponse = self.candidater(fichiers={"photo": image("GIF")},
+                                  compte=compte("zoe@example.com"),
+                                  profil_equipier={**PROFIL, "date_naissance": ans(17)},
+                                  annonce={"objectif": "fun"})
+        self.assertEqual(reponse.status_code, 422)
+        erreurs = {e["loc"][-1] for e in reponse.json()["detail"]}
+        self.assertTrue({"profil_equipier.photo", "profil_equipier.date_naissance"} <= erreurs)
+        reponse = self.candidater(fichiers={"photo": image("GIF")},
+                                  compte=compte("zoe@example.com"), profil_equipier=PROFIL,
+                                  annonce={"objectif": "fun"})
+        self.assertEqual({e["loc"][-1] for e in reponse.json()["detail"]},
+                         {"profil_equipier.photo"})
+        self.assertFalse(ProfilEquipier.objects.exists())
+
+    def test_photo_adresse_deja_inscrite_sans_profil(self):
+        UserFactory(email="deja@example.com", verifie=True)
+        reponse = self.candidater(fichiers={"photo": image()}, compte=compte("deja@example.com"),
+                                  profil_equipier=PROFIL, annonce={"objectif": "fun"})
+        self.assertEqual(reponse.status_code, 202, reponse.content)
+        self.assertFalse(ProfilEquipier.objects.exists())
+        self.assertEqual(len(self.fichiers_en_attente()), 1)  # gardee jusqu'au code
+        self.assertEqual(self.code(code_du_dernier_mail()).status_code, 200)
+        profil = ProfilEquipier.objects.get()
+        self.assertTrue(profil.photo.name.startswith("profils/photos/"))
+        self.assertTrue(os.path.exists(profil.photo.path))
+        self.assertTrue(Conversation.objects.exists())
+        self.assertEqual(self.fichiers_en_attente(), [])  # supprimee avec l'attente
+
     def test_cote_equipe(self):
         cible = AnnonceEquipierFactory(course=self.course)
         reponse = self.client.get("/api/v1/candidatures/etat", {"annonce_equipier": cible.pk})
         self.assertEqual(reponse.json()["cote"], "equipe")
         with self.captureOnCommitCallbacks(execute=True):
-            reponse = self.client.post("/api/v1/candidatures", {
+            reponse = poster(self.client, {
                 "cible": {"type": "annonce_equipier", "id": cible.pk},
                 "compte": compte("capitaine@example.com"),
                 "profil_equipe": EQUIPE,
                 "annonce": {"objectif": "fun", "places": 2}, "message": "Rejoins-nous"},
-                content_type="application/json")
+                logo=image("PNG"), photo=image())
         self.assertEqual(reponse.status_code, 202, reponse.content)
-        self.assertFalse(AnnonceEquipe.objects.get(profil__nom="Les Rapides").publique)
+        equipe = ProfilEquipe.objects.get(nom="Les Rapides")
+        self.assertFalse(AnnonceEquipe.objects.get(profil=equipe).publique)
+        self.assertTrue(equipe.logo.name.startswith("equipes/logos/"))  # la photo est ignoree
         self.assertEqual(self.code(code_du_dernier_mail()).status_code, 200)
         self.assertEqual(Conversation.objects.get().sens_initial, "equipe_vers_equipier")
 
@@ -207,12 +266,14 @@ class ConnecteTests(Base):
                                {"annonce_equipier": cible.pk}).json()
         self.assertEqual(etat["etat"], "sans_annonce")
         self.assertEqual([p["id"] for p in etat["profils_equipe"]], [equipe.pk])
-        reponse = self.client.post("/api/v1/candidatures", {
+        reponse = poster(self.client, {
             "cible": {"type": "annonce_equipier", "id": cible.pk}, "profil_equipe_id": equipe.pk,
             "annonce": {"objectif": "fun", "places": 1}, "message": "Viens !"},
-            content_type="application/json")
+            logo=image("PNG"))
         self.assertEqual(reponse.status_code, 201, reponse.content)
         self.assertEqual(ProfilEquipe.objects.count(), 2)  # la cible + la mienne
+        equipe.refresh_from_db()
+        self.assertFalse(equipe.logo)  # profil existant : l'image est ignoree
 
 
 class PurgeTests(Base):
@@ -237,3 +298,14 @@ class PurgeAttentesTests(Base):
         from django.core.management import call_command
         call_command("purge_comptes_non_verifies", stdout=open("/dev/null", "w"))
         self.assertFalse(MessageEnAttente.objects.exists())
+
+    def test_image_supprimee_avec_l_attente(self):
+        UserFactory(email="deja@example.com", verifie=True)
+        self.candidater(fichiers={"photo": image()}, compte=compte("deja@example.com"),
+                        profil_equipier=PROFIL, annonce={"objectif": "fun"})
+        self.assertEqual(len(self.fichiers_en_attente()), 1)
+        MessageEnAttente.objects.update(cree_le=timezone.now() - timezone.timedelta(days=2))
+        from django.core.management import call_command
+        with self.captureOnCommitCallbacks(execute=True):
+            call_command("purge_comptes_non_verifies", stdout=open("/dev/null", "w"))
+        self.assertEqual(self.fichiers_en_attente(), [])

@@ -95,3 +95,16 @@ export function formulaireDepuis(
 export function versApi(f: FormulaireCourse) {
   return { ...f, date_age: f.date_age || null }
 }
+
+/** Logo refuse juste apres la creation d'une course : montre une fois par la page de gestion. */
+let erreurLogoCreation = ''
+
+export function transmettreErreurLogo(erreur: string) {
+  erreurLogoCreation = erreur
+}
+
+export function reprendreErreurLogo(): string {
+  const erreur = erreurLogoCreation
+  erreurLogoCreation = ''
+  return erreur
+}

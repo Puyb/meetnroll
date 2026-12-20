@@ -22,3 +22,11 @@ export async function envoyerLogoEquipe(id: number, fichier: File): Promise<Resu
   })
   return response.ok ? { ok: true } : { ok: false, erreur: erreursDeChamps(error).logo ?? '' }
 }
+
+export async function envoyerLogoCourse(uid: string, fichier: File): Promise<Resultat> {
+  const { error, response } = await api.POST('/api/v1/courses/{uid}/logo', {
+    params: { path: { uid } },
+    body: formulaire('fichier', fichier) as unknown as { fichier: string },
+  })
+  return response.ok ? { ok: true } : { ok: false, erreur: erreursDeChamps(error).fichier ?? '' }
+}

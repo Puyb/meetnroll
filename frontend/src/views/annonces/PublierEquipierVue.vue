@@ -18,6 +18,7 @@ import TurnstileWidget from '@/components/TurnstileWidget.vue'
 import { messageModeration } from '@/moderation'
 import ResultatPublication from '@/components/annonces/ResultatPublication.vue'
 import FormProfilEquipier from '@/components/profils/FormProfilEquipier.vue'
+import { envoyerPhoto } from '@/profils/images'
 import { corpsEquipier, equipierVide } from '@/profils/types'
 import PageIntrouvable from '@/views/PageIntrouvable.vue'
 
@@ -28,6 +29,9 @@ const { course, etat, chargerCourse } = useCoursePublication()
 
 const aProfil = ref<boolean | null>(null)
 const profil = ref(equipierVide())
+const photo = ref<File | null>(null)
+/** Photo refusee apres la creation du profil : le profil existe, on le signale seulement. */
+const photoRefusee = ref('')
 const eligibilite = ref<Eligibilite[] | null>(null)
 const formulaire = ref<FormulaireAnnonce>(annonceVide())
 const erreurs = ref<Record<string, string>>({})
@@ -68,6 +72,11 @@ async function creerProfil() {
       return
     }
     aProfil.value = true
+    if (photo.value) {
+      const resultat = await envoyerPhoto(photo.value)
+      if (!resultat.ok) photoRefusee.value = resultat.erreur || t('profil.image_erreur')
+      photo.value = null
+    }
     await preparerAnnonce()
   } finally {
     envoi.value = false
@@ -118,6 +127,7 @@ async function publier() {
       <p>{{ t('annonce.profil_requis') }}</p>
       <FormProfilEquipier
         v-model="profil"
+        v-model:image="photo"
         :erreurs="erreurs"
         :envoi="envoi"
         :libelle-envoi="t('annonce.creer_profil_continuer')"
@@ -126,6 +136,10 @@ async function publier() {
     </template>
     <ProgressSpinner v-else-if="eligibilite === null" class="mnr-chargement" />
     <template v-else>
+      <Message v-if="photoRefusee" severity="warn" data-test="image-refusee">
+        {{ t('profil.image_non_enregistree', { erreur: photoRefusee }) }}
+        <RouterLink to="/moi/profil-equipier">{{ t('profil.mon_profil') }}</RouterLink>
+      </Message>
       <p>{{ t('annonce.intro') }}</p>
       <Message v-if="existante" severity="info" data-test="annonce-existante">
         {{ t('annonce.deja_une') }}

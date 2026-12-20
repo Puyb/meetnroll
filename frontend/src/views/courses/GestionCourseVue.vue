@@ -10,7 +10,12 @@ import { api, erreursDeChamps } from '@/api/client'
 import BadgeEtat from '@/components/courses/BadgeEtat.vue'
 import ChampsCourse from '@/components/courses/ChampsCourse.vue'
 import LogoCourse from '@/components/courses/LogoCourse.vue'
-import { formulaireDepuis, versApi, type FormulaireCourse } from '@/courses/outils'
+import {
+  formulaireDepuis,
+  reprendreErreurLogo,
+  versApi,
+  type FormulaireCourse,
+} from '@/courses/outils'
 import type { CourseProprietaire } from '@/courses/types'
 import PageIntrouvable from '@/views/PageIntrouvable.vue'
 
@@ -22,7 +27,7 @@ const course = ref<CourseProprietaire | null>(null)
 const introuvable = ref(false)
 const formulaire = ref<FormulaireCourse | null>(null)
 const erreurs = ref<Record<string, string>>({})
-const erreurLogo = ref('')
+const erreurLogo = ref(reprendreErreurLogo()) // logo refuse a la creation (NouvelleCourseVue)
 const enregistre = ref(false)
 const envoi = ref(false)
 const champFichier = ref<HTMLInputElement | null>(null)

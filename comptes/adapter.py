@@ -1,9 +1,14 @@
+import json
+from urllib.parse import urlencode
+
 from allauth.account.adapter import DefaultAccountAdapter
 from allauth.core import context as contexte_allauth
+from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.template import TemplateDoesNotExist
 from django.template.loader import get_template, render_to_string
 from django.utils import translation
+from django.utils.http import url_has_allowed_host_and_scheme
 
 import mails
 
@@ -33,6 +38,13 @@ class AccountAdapter(DefaultAccountAdapter):
                 "Contactez-nous si vous pensez qu'il s'agit d'une erreur."))
         return email
 
+    def send_account_already_exists_mail(self, email):
+        """Inscription avec une adresse qui a deja un compte. La reponse de l'API reste celle
+        d'une inscription (pas d'enumeration des comptes) ; l'e-mail invite a se connecter et
+        ramene a la page demandee (« suivant »), par exemple la publication d'une annonce."""
+        lien = _avec_suivant(f"{settings.SITE_URL}/connexion", contexte_allauth.request)
+        self.send_mail("account/email/compte_existant", email, {"lien_connexion": lien})
+
     def _langue(self, email, contexte):
         user = contexte.get("user")
         if user is None:
@@ -42,6 +54,11 @@ class AccountAdapter(DefaultAccountAdapter):
     def send_mail(self, template_prefix, email, context):
         langue, user = self._langue(email, context)
         nom = template_prefix.rsplit("/", 1)[-1]
+        if nom == "unknown_account" and context.get("signup_url"):
+            # Demande de code pour une adresse sans compte : le lien d'inscription ramene
+            # aussi a la page demandee.
+            context = {**context, "signup_url": _avec_suivant(context["signup_url"],
+                                                              contexte_allauth.request)}
         contexte = {"email": email, **context}
         contexte.pop("request", None)
         try:
@@ -67,3 +84,21 @@ class AccountAdapter(DefaultAccountAdapter):
             langue=langue,
             utilisateur=user if getattr(user, "pk", None) else None,
         )
+
+
+def _avec_suivant(url, requete):
+    suivant = _suivant_de_la_requete(requete)
+    return f"{url}?{urlencode({'next': suivant})}" if suivant else url
+
+
+def _suivant_de_la_requete(requete):
+    """« suivant » du corps JSON (inscription ou demande de code headless), seulement si c'est
+    un chemin local."""
+    try:
+        suivant = json.loads(requete.body or b"{}").get("suivant")
+    except (ValueError, AttributeError):
+        return ""
+    if (not isinstance(suivant, str) or not suivant.startswith("/")
+            or not url_has_allowed_host_and_scheme(suivant, allowed_hosts=None)):
+        return ""
+    return suivant

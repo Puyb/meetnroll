@@ -3,13 +3,20 @@ formulaire ; l'adresse est verifiee par un code saisi sur la meme page.
 
 Une adresse deja inscrite recoit la meme reponse qu'une nouvelle (pas d'enumeration des
 comptes) : un code de connexion lui est envoye, et rien n'est cree avant cette connexion.
+
+La photo (equipier) ou le logo (equipe) facultatif ne sert que si la candidature cree le
+profil ; pour une adresse deja inscrite, il est garde sur le ``MessageEnAttente``.
 """
+import os
+
 from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
+from django.core.files.base import ContentFile
 from django.db import transaction
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
+from meetnroll.images import valider_image
 from messagerie.models import Conversation, MessageEnAttente, Sens
 from messagerie.recepteurs import CLE_SESSION
 from messagerie.services import (
@@ -149,7 +156,12 @@ def valider_blocs(cote_, course, profil_existant, donnees_profil, donnees_annonc
 
 # --- Traitement ---
 
-def _enregistrer(user, cote_, profil, annonce, categories):
+def champ_image(cote_):
+    return "photo" if cote_ == "equipier" else "logo"
+
+
+def _enregistrer(user, cote_, profil, annonce, categories, image=None):
+    """``image`` (deja validee) n'est utilisee que si le profil est cree ici."""
     from moderation import limites
 
     if annonce is not None:
@@ -159,6 +171,9 @@ def _enregistrer(user, cote_, profil, annonce, categories):
             profil.user = user
         else:
             profil.responsable = user
+        if image is not None:
+            getattr(profil, champ_image(cote_)).save(os.path.basename(image.name), image,
+                                                     save=False)
         profil.save()
     if annonce is not None:
         annonce.profil = profil
@@ -181,40 +196,30 @@ def _sens(cote_):
 
 
 @transaction.atomic
-def traiter(request, cible_annonce, donnees) -> dict:
-    """-> {"statut": 201, "conversation_id"} ou {"statut": 202} (code envoye)."""
+def traiter(request, cible_annonce, donnees, image=None) -> dict:
+    """-> {"statut": 201, "conversation_id"} ou {"statut": 202} (code envoye).
+
+    ``image`` : photo ou logo du profil, ignoree si le profil existe deja."""
     course = cible_annonce.course
     cote_ = cote(cible_annonce)
     if not course.inscriptions_ouvertes:
         raise ContactRefuse("course_fermee")
     user = request.user if request.user.is_authenticated else None
-    if user is not None and donnees.get("compte"):
-        raise ValidationError({"compte": _("Vous êtes déjà connecté.")})
-    if user is None:
-        compte = donnees.get("compte") or {}
-        erreurs = {}
-        if not (compte.get("email") or "").strip():
-            erreurs["compte.email"] = [_("Indiquez votre adresse e-mail.")]
-        if not compte.get("certifie_majeur"):
-            erreurs["compte.certifie_majeur"] = [
-                _("Meet and Roll est réservé aux personnes majeures.")]
-        if not compte.get("accepte_cgu"):
-            erreurs["compte.accepte_cgu"] = [
-                _("Acceptez les CGU et la politique de confidentialité.")]
-        if erreurs:
-            raise ValidationError(erreurs)
+    _verifier_compte(user, donnees.get("compte"))
 
     profil_existant = _profil_existant(user, cote_, donnees.get("profil_equipe_id"))
     modele = AnnonceEquipier if cote_ == "equipier" else AnnonceEquipe
     annonce_existante = (profil_existant is not None and modele.objects.non_closes().filter(
         profil=profil_existant, course=course).exists())
     donnees_annonce = None if annonce_existante else (donnees.get("annonce") or {})
-    profil, annonce, categories = valider_blocs(
-        cote_, course, profil_existant, donnees.get(f"profil_{cote_}"), donnees_annonce)
+    if profil_existant is not None:
+        image = None
+    profil, annonce, categories = _valider_avec_image(
+        cote_, course, profil_existant, donnees.get(f"profil_{cote_}"), donnees_annonce, image)
     corps = donnees.get("message") or ""
 
     if user is not None:
-        profil = _enregistrer(user, cote_, profil, annonce, categories)
+        profil = _enregistrer(user, cote_, profil, annonce, categories, image)
         profil_equipe, profil_equipier = _profils(cote_, cible_annonce, profil)
         conversation = ouvrir_conversation(user, course, profil_equipe, profil_equipier,
                                            _sens(cote_), corps)
@@ -223,11 +228,49 @@ def traiter(request, cible_annonce, donnees) -> dict:
     email = get_user_model().objects.normalize_email(donnees["compte"]["email"].strip())
     existant = _compte_existant(email)
     if existant is not None:
-        _pour_compte_existant(request, existant, cible_annonce, cote_, donnees, corps)
+        _pour_compte_existant(request, existant, cible_annonce, cote_, donnees, corps, image)
     else:
         _pour_nouveau_compte(request, email, cible_annonce, cote_, profil, annonce, categories,
-                             corps)
+                             corps, image)
     return {"statut": 202}
+
+
+def _verifier_compte(user, compte):
+    """Bloc « compte » : obligatoire et complet sans session, interdit avec."""
+    if user is not None:
+        if compte:
+            raise ValidationError({"compte": _("Vous êtes déjà connecté.")})
+        return
+    compte = compte or {}
+    erreurs = {}
+    if not (compte.get("email") or "").strip():
+        erreurs["compte.email"] = [_("Indiquez votre adresse e-mail.")]
+    if not compte.get("certifie_majeur"):
+        erreurs["compte.certifie_majeur"] = [
+            _("Meet and Roll est réservé aux personnes majeures.")]
+    if not compte.get("accepte_cgu"):
+        erreurs["compte.accepte_cgu"] = [
+            _("Acceptez les CGU et la politique de confidentialité.")]
+    if erreurs:
+        raise ValidationError(erreurs)
+
+
+def _valider_avec_image(cote_, course, profil_existant, donnees_profil, donnees_annonce, image):
+    """valider_blocs, plus l'image : toutes les erreurs en une seule reponse."""
+    erreurs_image = {}
+    if image is not None:
+        try:
+            valider_image(image, f"profil_{cote_}.{champ_image(cote_)}")
+        except ValidationError as erreur:
+            erreurs_image = erreur.message_dict
+    try:
+        resultat = valider_blocs(cote_, course, profil_existant, donnees_profil,
+                                 donnees_annonce)
+    except ValidationError as erreur:
+        raise ValidationError({**erreurs_image, **erreur.message_dict}) from erreur
+    if erreurs_image:
+        raise ValidationError(erreurs_image)
+    return resultat
 
 
 def _profil_existant(user, cote_, profil_equipe_id):
@@ -254,7 +297,7 @@ def _compte_existant(email):
 
 
 def _pour_nouveau_compte(request, email, cible_annonce, cote_, profil, annonce, categories,
-                         corps):
+                         corps, image=None):
     from allauth.account.internal.flows.signup import complete_signup
     from allauth.account.models import EmailAddress
 
@@ -264,7 +307,7 @@ def _pour_nouveau_compte(request, email, cible_annonce, cote_, profil, annonce, 
                                     langue=(getattr(request, "LANGUAGE_CODE", "fr") or "fr")[:2])
     user.accepter_cgu()
     EmailAddress.objects.create(user=user, email=email, primary=True, verified=False)
-    profil = _enregistrer(user, cote_, profil, annonce, categories)
+    profil = _enregistrer(user, cote_, profil, annonce, categories, image)
     profil_equipe, profil_equipier = _profils(cote_, cible_annonce, profil)
     creer_message_en_attente(user, cible_annonce.course, profil_equipe, profil_equipier,
                              _sens(cote_), corps)
@@ -273,7 +316,7 @@ def _pour_nouveau_compte(request, email, cible_annonce, cote_, profil, annonce, 
     complete_signup(request, user=user)
 
 
-def _pour_compte_existant(request, user, cible_annonce, cote_, donnees, corps):
+def _pour_compte_existant(request, user, cible_annonce, cote_, donnees, corps, image=None):
     from allauth.account.internal.flows.login_by_code import LoginCodeVerificationProcess
 
     # Controles de la cible des maintenant (blocage, soi-meme...), avec les profils existants.
@@ -298,6 +341,8 @@ def _pour_compte_existant(request, user, cible_annonce, cote_, donnees, corps):
         donnees={"cote": cote_, "profil": donnees.get(f"profil_{cote_}"),
                  "annonce": donnees.get("annonce")},
     )
+    if image is not None:
+        attente.image.save(os.path.basename(image.name), image, save=True)
     ids = request.session.get(CLE_SESSION, [])
     request.session[CLE_SESSION] = [*ids, attente.pk]
     LoginCodeVerificationProcess.initiate(request=request, user=user, email=user.email)
@@ -320,7 +365,14 @@ def materialiser(attente):
     profil, annonce, categories = valider_blocs(
         cote_, course, profil, donnees.get("profil"),
         None if annonce_existante else (donnees.get("annonce") or {}))
-    profil = _enregistrer(user, cote_, profil, annonce, categories)
+    image = None
+    if attente.image:
+        try:
+            with attente.image.open("rb") as fichier:
+                image = ContentFile(fichier.read(), name=os.path.basename(attente.image.name))
+        except OSError:
+            pass  # fichier perdu : le profil est cree sans image
+    profil = _enregistrer(user, cote_, profil, annonce, categories, image)
     # En memoire seulement : l'attente est supprimee juste apres (convertir_messages_en_attente).
     if cote_ == "equipier":
         attente.profil_equipier = profil

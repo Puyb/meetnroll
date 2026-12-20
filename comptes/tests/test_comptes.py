@@ -57,6 +57,34 @@ class InscriptionTests(TestCase):
                                             "accepte_cgu": True})
         self.assertEqual(reponse.status_code, 401)  # inscrit, verification en attente
 
+    def test_adresse_deja_inscrite_invitee_a_se_connecter(self):
+        """Meme reponse qu'une inscription (pas d'enumeration) ; l'e-mail, dans la langue du
+        compte, mene a la connexion puis a la page demandee."""
+        UserFactory(email="erin@example.com", langue="en")
+        reponse = self.post("/auth/signup", {
+            "email": "erin@example.com", "majeur": True, "accepte_cgu": True,
+            "suivant": "/courses/abc/publier/equipier"})
+        self.assertEqual(reponse.status_code, 401)
+        flux = {f["id"]: f for f in reponse.json()["data"]["flows"]}
+        self.assertTrue(flux["verify_email"]["is_pending"])
+        self.assertEqual(get_user_model().objects.count(), 1)
+
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertEqual(mail.outbox[0].subject, "You already have a Meet and Roll account")
+        self.assertIn("/connexion?next=%2Fcourses%2Fabc%2Fpublier%2Fequipier",
+                      mail.outbox[0].body)
+        self.assertNotIn("password", mail.outbox[0].body.lower())
+
+    def test_adresse_deja_inscrite_suivant_externe_ignore(self):
+        # (une adresse par essai : allauth limite les e-mails envoyes a une meme adresse)
+        for n, suivant in enumerate(("https://pirate.example/", "//pirate.example", 42)):
+            UserFactory(email=f"fred{n}@example.com")
+            mail.outbox.clear()
+            self.post("/auth/signup", {"email": f"fred{n}@example.com", "majeur": True,
+                                       "accepte_cgu": True, "suivant": suivant})
+            self.assertRegex(mail.outbox[0].body, r"/connexion\s")
+            self.assertNotIn("pirate", mail.outbox[0].body)
+
 
 class ConnexionParCodeTests(TestCase):
     def setUp(self):
@@ -78,6 +106,14 @@ class ConnexionParCodeTests(TestCase):
         reponse = self.post("/auth/code/confirm", {"code": code_dans(mail.outbox[0])})
         self.assertEqual(reponse.status_code, 200)
         self.assertEqual(self.client.get("/api/v1/moi").json()["email"], "dan@example.com")
+
+    def test_adresse_inconnue_invitee_a_s_inscrire(self):
+        reponse = self.post("/auth/code/request", {"email": "zoe@example.com",
+                                                    "suivant": "/courses/abc/publier/equipe"})
+        self.assertEqual(reponse.status_code, 401)
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertIn("/inscription?next=%2Fcourses%2Fabc%2Fpublier%2Fequipe",
+                      mail.outbox[0].body)
 
     def test_mauvais_code(self):
         self.post("/auth/code/request", {"email": "dan@example.com"})

@@ -51,7 +51,7 @@ def jeton_reponse(mail):
 def connexion_par_code(page, email, suite="/"):
     debut = maintenant_mailpit()
     page.goto(f"/connexion?next={urllib.parse.quote(suite)}")
-    page.fill("[data-test=email]", email)
+    page.fill("[data-test=email-connexion]", email)
     page.get_by_role("button", name="Recevoir un code").click()
     expect(page).to_have_url(re.compile(r".*/connexion/code.*"))
     mail = dernier_mail(email, "code de connexion", apres=debut)

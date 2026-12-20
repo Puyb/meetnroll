@@ -3320,15 +3320,34 @@
             }
           }
         },
-        "description": "Un seul jeton Turnstile pour tout l'envoi ; pas redemande a la saisie du code.",
+        "description": "``multipart/form-data`` : partie JSON ``donnees``, et ``photo`` (equipier) ou ``logo``\n(equipe) facultatif. Un seul jeton Turnstile pour tout l'envoi ; pas redemande au code.",
         "tags": [
           "annonces"
         ],
         "requestBody": {
           "content": {
-            "application/json": {
+            "multipart/form-data": {
               "schema": {
-                "$ref": "#/components/schemas/CandidatureIn"
+                "properties": {
+                  "photo": {
+                    "format": "binary",
+                    "title": "Photo",
+                    "type": "string"
+                  },
+                  "logo": {
+                    "format": "binary",
+                    "title": "Logo",
+                    "type": "string"
+                  },
+                  "donnees": {
+                    "$ref": "#/components/schemas/CandidatureIn"
+                  }
+                },
+                "title": "MultiPartBodyParams",
+                "type": "object",
+                "required": [
+                  "donnees"
+                ]
               }
             }
           },

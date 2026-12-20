@@ -10,6 +10,7 @@ import { nomPays } from '@/courses/format'
 import { CODES_PAYS } from '@/courses/outils'
 import type { FormulaireEquipe } from '@/profils/types'
 import { useReferentielsStore } from '@/stores/referentiels'
+import ChampImage from './ChampImage.vue'
 import ChampLangues from './ChampLangues.vue'
 import ChampPratiques from './ChampPratiques.vue'
 
@@ -19,8 +20,11 @@ defineProps<{
   integre?: boolean
   envoi?: boolean
   libelleEnvoi?: string
+  erreurImage?: string
 }>()
 const formulaire = defineModel<FormulaireEquipe>({ required: true })
+/** Image choisie avant la creation du profil (envoyee par le parent ensuite). */
+const image = defineModel<File | null>('image', { default: null })
 const emit = defineEmits<{ envoyer: [] }>()
 const { t, locale } = useI18n()
 const referentiels = useReferentielsStore()
@@ -144,7 +148,17 @@ const pays = computed(() =>
         <label for="ep-presentation">{{ t('profil.champ.presentation') }}</label>
         <Textarea id="ep-presentation" v-model="formulaire.presentation" rows="4" auto-resize />
       </div>
-      <slot name="image" />
+      <slot name="image">
+        <div class="mnr-champ" data-test="champ-image">
+          <span class="mnr-libelle">{{ t('profil.champ.logo') }}</span>
+          <ChampImage
+            :url="null"
+            :erreur="erreurImage"
+            @choisi="image = $event"
+            @supprime="image = null"
+          />
+        </div>
+      </slot>
     </fieldset>
     <p v-if="erreurs.__all__" class="mnr-erreur">{{ erreurs.__all__ }}</p>
     <Button

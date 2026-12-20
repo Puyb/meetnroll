@@ -1,6 +1,7 @@
 """Les messages en attente partent des que l'adresse est verifiee (fiches 3.1 et 2.9)."""
 from allauth.account.signals import email_confirmed, user_logged_in
 from django.db import transaction
+from django.db.models.signals import post_delete
 from django.dispatch import receiver
 
 from comptes.verification import email_verifie
@@ -64,3 +65,11 @@ def _acceptation_annulee(sender, conversation, role, motif, **kwargs):
     from .notifications import acceptation_annulee
 
     acceptation_annulee(conversation, role, motif)
+
+
+@receiver(post_delete, sender="messagerie.MessageEnAttente")
+def _supprimer_image_en_attente(sender, instance, **kwargs):
+    """Toute suppression (conversion, purge, compte supprime) emporte le fichier de l'image."""
+    if instance.image:
+        nom, stockage = instance.image.name, instance.image.storage
+        transaction.on_commit(lambda: stockage.delete(nom))

@@ -37,20 +37,29 @@
     "retour_vers": "← {page}",
     "retour_course": "Retour à la course"
   },
+  "acces": {
+    "titre": "Créer un compte ou se connecter",
+    "intro": "Créez votre compte en une minute, ou connectez-vous si vous en avez déjà un.",
+    "intro_suivant": "Pour continuer, créez votre compte ou connectez-vous : vous reviendrez ensuite directement à la page demandée.",
+    "nouveau": "Nouveau sur Meet and Roll ?",
+    "deja_inscrit": "Déjà un compte ?",
+    "deja_un_compte": "Si cette adresse a déjà un compte, vous n'avez pas reçu de code, mais un e-mail pour vous connecter.",
+    "se_connecter": "Se connecter",
+    "autre_adresse": "Utiliser une autre adresse"
+  },
   "inscription": {
     "titre": "Créer un compte",
     "intro": "Indiquez votre adresse e-mail : vous recevrez un code pour confirmer votre inscription. Aucun mot de passe n'est nécessaire.",
     "majeur": "Je certifie avoir 18 ans ou plus",
     "majeur_requis": "Meet and Roll est réservé aux personnes majeures.",
     "envoyer": "Créer mon compte",
-    "deja_inscrit": "Déjà inscrit ? Se connecter",
-    "code_envoye": "Un code vient d'être envoyé à {email}. Saisissez-le pour confirmer votre adresse."
+    "code_envoye": "Un code vient d'être envoyé à {email}. Saisissez-le pour confirmer votre adresse.",
+    "code_envoye_sans_email": "Un code vient de vous être envoyé par e-mail. Saisissez-le pour confirmer votre adresse."
   },
   "connexion": {
     "titre": "Connexion",
     "intro": "Indiquez votre adresse e-mail : vous recevrez un code de connexion. Aucun mot de passe n'est nécessaire.",
     "recevoir_code": "Recevoir un code",
-    "pas_de_compte": "Pas encore de compte ? S'inscrire",
     "code_envoye": "Si un compte existe pour cette adresse, un code de connexion vient d'y être envoyé.",
     "nouveau_code": "Recevoir un nouveau code",
     "code_expire": "Ce code a expiré : demandez-en un nouveau."
@@ -223,6 +232,7 @@
     "image_supprimer": "Supprimer l'image",
     "image_aide": "JPEG, PNG ou WebP, 5 Mo au maximum.",
     "image_erreur": "Impossible d'envoyer ce fichier.",
+    "image_non_enregistree": "Votre profil est enregistré, mais pas l'image ({erreur}). Vous pourrez l'ajouter depuis la fiche :",
     "aide": {
       "date_naissance": "Votre âge n'est jamais affiché. Il sert à savoir à quelles catégories vous pouvez participer."
     },

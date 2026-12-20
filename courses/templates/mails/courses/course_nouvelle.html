@@ -1,11 +1,11 @@
 {% extends "mails/base.html" %}{% load i18n %}{% block contenu %}<p>{% translate "Une nouvelle course attend votre activation." %}</p>
 <table role="presentation" cellpadding="0" cellspacing="0" style="font-size:14px;line-height:1.6;">
-<tr><td style="padding-right:12px;color:#616e7c;">{% translate "Course" %}</td><td><strong>{{ course.nom }}</strong> ({{ course.uid }})</td></tr>
-<tr><td style="padding-right:12px;color:#616e7c;">{% translate "Organisateur" %}</td><td>{{ course.organisateur }}</td></tr>
-<tr><td style="padding-right:12px;color:#616e7c;">{% translate "Lien avec l'organisation" %}</td><td>{{ course.get_lien_organisation_display }}</td></tr>
-<tr><td style="padding-right:12px;color:#616e7c;">{% translate "Propriétaire" %}</td><td>{{ proprietaire.email|default:"—" }}</td></tr>
-<tr><td style="padding-right:12px;color:#616e7c;">{% translate "Date de la course" %}</td><td>{{ course.date_course|date:"d/m/Y" }}</td></tr>
-<tr><td style="padding-right:12px;color:#616e7c;">{% translate "Fermeture des inscriptions" %}</td><td>{{ course.date_fermeture_inscriptions|date:"d/m/Y" }}</td></tr>
-<tr><td style="padding-right:12px;color:#616e7c;">{% translate "Site web" %}</td><td><a href="{{ course.url }}">{{ course.url }}</a></td></tr>
+<tr><td style="padding-right:12px;color:#777777;">{% translate "Course" %}</td><td><strong>{{ course.nom }}</strong> ({{ course.uid }})</td></tr>
+<tr><td style="padding-right:12px;color:#777777;">{% translate "Organisateur" %}</td><td>{{ course.organisateur }}</td></tr>
+<tr><td style="padding-right:12px;color:#777777;">{% translate "Lien avec l'organisation" %}</td><td>{{ course.get_lien_organisation_display }}</td></tr>
+<tr><td style="padding-right:12px;color:#777777;">{% translate "Propriétaire" %}</td><td>{{ proprietaire.email|default:"—" }}</td></tr>
+<tr><td style="padding-right:12px;color:#777777;">{% translate "Date de la course" %}</td><td>{{ course.date_course|date:"d/m/Y" }}</td></tr>
+<tr><td style="padding-right:12px;color:#777777;">{% translate "Fermeture des inscriptions" %}</td><td>{{ course.date_fermeture_inscriptions|date:"d/m/Y" }}</td></tr>
+<tr><td style="padding-right:12px;color:#777777;">{% translate "Site web" %}</td><td><a href="{{ course.url }}">{{ course.url }}</a></td></tr>
 </table>
-<p><a href="{{ lien_admin }}" style="display:inline-block;padding:10px 18px;background:#0f766e;color:#ffffff;border-radius:6px;text-decoration:none;">{% translate "Ouvrir dans l'admin" %}</a></p>{% endblock %}
+<p><a href="{{ lien_admin }}" style="display:inline-block;padding:10px 18px;background:#337ab7;color:#ffffff;border-radius:6px;text-decoration:none;">{% translate "Ouvrir dans l'admin" %}</a></p>{% endblock %}

@@ -37,20 +37,29 @@
     "retour_vers": "← {page}",
     "retour_course": "Back to the race"
   },
+  "acces": {
+    "titre": "Create an account or log in",
+    "intro": "Create your account in a minute, or log in if you already have one.",
+    "intro_suivant": "To continue, create your account or log in: you will then go straight back to the page you asked for.",
+    "nouveau": "New to Meet and Roll?",
+    "deja_inscrit": "Already have an account?",
+    "deja_un_compte": "If this address already has an account, you did not receive a code but an email to log in.",
+    "se_connecter": "Log in",
+    "autre_adresse": "Use another address"
+  },
   "inscription": {
     "titre": "Create an account",
     "intro": "Enter your email address: you will receive a code to confirm your sign-up. No password is needed.",
     "majeur": "I certify that I am 18 or older",
     "majeur_requis": "Meet and Roll is only open to adults (18 and over).",
     "envoyer": "Create my account",
-    "deja_inscrit": "Already have an account? Log in",
-    "code_envoye": "A code has just been sent to {email}. Enter it to confirm your address."
+    "code_envoye": "A code has just been sent to {email}. Enter it to confirm your address.",
+    "code_envoye_sans_email": "A code has just been sent to you by email. Enter it to confirm your address."
   },
   "connexion": {
     "titre": "Log in",
     "intro": "Enter your email address: you will receive a login code. No password is needed.",
     "recevoir_code": "Get a code",
-    "pas_de_compte": "No account yet? Sign up",
     "code_envoye": "If an account exists for this address, a login code has just been sent to it.",
     "nouveau_code": "Get a new code",
     "code_expire": "This code has expired: please request a new one."
@@ -223,6 +232,7 @@
     "image_supprimer": "Remove the image",
     "image_aide": "JPEG, PNG or WebP, 5 MB maximum.",
     "image_erreur": "This file could not be uploaded.",
+    "image_non_enregistree": "Your profile has been saved, but not the image ({erreur}). You can add it from the profile page:",
     "aide": {
       "date_naissance": "Your age is never shown. It is used to work out which categories you can enter."
     },

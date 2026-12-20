@@ -18,6 +18,27 @@ export async function monterApp(chemin = '/') {
 
 export type Reponse = { status: number; body: unknown }
 
+/** Corps JSON, ou multipart : chaque partie texte decodee en JSON si possible, fichiers gardes. */
+async function lireCorps(requete: Request): Promise<unknown> {
+  if (requete.method === 'GET') return undefined
+  if ((requete.headers.get('content-type') ?? '').startsWith('multipart/form-data')) {
+    const corps: Record<string, unknown> = {}
+    for (const [cle, valeur] of (await requete.clone().formData()).entries()) {
+      if (typeof valeur !== 'string') corps[cle] = valeur
+      else {
+        try {
+          corps[cle] = JSON.parse(valeur)
+        } catch {
+          corps[cle] = valeur
+        }
+      }
+    }
+    return corps
+  }
+  const texte = await requete.clone().text()
+  return texte ? JSON.parse(texte) : undefined
+}
+
 /** Simule fetch : une file de reponses par « METHODE chemin ». */
 export function simulerFetch(reponses: Record<string, Reponse[]>) {
   const appels: { cle: string; corps?: unknown; entetes: Record<string, string> }[] = []
@@ -25,10 +46,9 @@ export function simulerFetch(reponses: Record<string, Reponse[]>) {
     const requete = url instanceof Request ? url : new Request(`http://localhost${url}`, options)
     const chemin = new URL(requete.url).pathname
     const cle = `${requete.method} ${chemin}`
-    const texte = requete.method === 'GET' ? '' : await requete.clone().text()
     appels.push({
       cle,
-      corps: texte ? JSON.parse(texte) : undefined,
+      corps: await lireCorps(requete),
       entetes: Object.fromEntries(requete.headers.entries()),
     })
     const file = reponses[cle] ?? []
@@ -41,4 +61,15 @@ export function simulerFetch(reponses: Record<string, Reponse[]>) {
   })
   vi.stubGlobal('fetch', espion)
   return appels
+}
+
+/** Choisit un fichier dans un champ <input type="file"> (jsdom ne sait pas le faire seul). */
+export async function choisirFichier(
+  champ: { element: Element; trigger: (e: string) => Promise<void> },
+  nom = 'photo.jpg',
+) {
+  const fichier = new File(['x'], nom, { type: 'image/jpeg' })
+  Object.defineProperty(champ.element, 'files', { value: [fichier], configurable: true })
+  await champ.trigger('change')
+  return fichier
 }

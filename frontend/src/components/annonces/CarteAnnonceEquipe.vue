@@ -6,10 +6,11 @@ import type { components } from '@/api/schema'
 import LogoCourse from '@/components/courses/LogoCourse.vue'
 import BoutonSignaler from '@/components/moderation/BoutonSignaler.vue'
 import { useReferentielsStore } from '@/stores/referentiels'
-import { nomLangue, resume } from '@/annonces/affichage'
+import { resume } from '@/annonces/affichage'
+import DrapeauxLangues from '@/components/DrapeauxLangues.vue'
 
 defineProps<{ annonce: components['schemas']['AnnonceEquipePublic'] }>()
-const { t, locale } = useI18n()
+const { t } = useI18n()
 const referentiels = useReferentielsStore()
 </script>
 
@@ -44,7 +45,7 @@ const referentiels = useReferentielsStore()
     </p>
     <dl>
       <dt>{{ t('liste.langues') }}</dt>
-      <dd>{{ annonce.profil.langues_acceptees.map((l) => nomLangue(l, locale)).join(', ') }}</dd>
+      <dd><DrapeauxLangues :codes="annonce.profil.langues_acceptees" /></dd>
       <dt>{{ t('profil.champ.niveau') }}</dt>
       <dd>{{ referentiels.libelle('niveaux', annonce.profil.niveau) }}</dd>
       <dt>{{ t('annonce.champ.objectif') }}</dt>
