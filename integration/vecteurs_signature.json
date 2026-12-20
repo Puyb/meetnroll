@@ -1,0 +1,29 @@
+{
+  "description": "Vecteurs de test des liens signes (fiche 7.1). Fichier copie a l'identique dans enduroller (inscriptions/vecteurs_signature.json) : les deux depots doivent produire et accepter ces jetons.",
+  "vecteurs": [
+    {
+      "usage": "prefill-equipe",
+      "sel": "meetnroll.prefill-equipe",
+      "secret": "vecteur-de-test-0123456789abcdefghijklmnopqrstuvwxyz",
+      "horodatage": 1798761600,
+      "payload": {
+        "v": 1,
+        "course": "24h-du-mans-2027",
+        "equipe": 42
+      },
+      "jeton": "eyJ2IjoxLCJjb3Vyc2UiOiIyNGgtZHUtbWFucy0yMDI3IiwiZXF1aXBlIjo0Mn0:1xjQ3s:g3vEgiDJsOijDYyReLvcDXrfxnnCDGHI8rYgkwTds1I"
+    },
+    {
+      "usage": "transfert-equipier",
+      "sel": "meetnroll.transfert-equipier",
+      "secret": "vecteur-de-test-0123456789abcdefghijklmnopqrstuvwxyz",
+      "horodatage": 1798761600,
+      "payload": {
+        "v": 1,
+        "course": "24h-du-mans-2027",
+        "reference": "a1b2c3"
+      },
+      "jeton": "eyJ2IjoxLCJjb3Vyc2UiOiIyNGgtZHUtbWFucy0yMDI3IiwicmVmZXJlbmNlIjoiYTFiMmMzIn0:1xjQ3s:cVysmuCzj4ARCHTifta1C8j_socel_j_fLnTO7m2AJQ"
+    }
+  ]
+}

@@ -4,6 +4,7 @@ from ninja import NinjaAPI
 from ninja.errors import ValidationError
 
 from annonces.models import TransitionInterdite
+from integration.api import ErreurIntegration
 from messagerie.services import ContactRefuse
 from moderation.limites import LimiteAtteinte
 from moderation.turnstile import CaptchaInvalide
@@ -24,6 +25,7 @@ api.add_router("/", "annonces.api.router")
 api.add_router("/", "messagerie.api.router")
 api.add_router("/", "moderation.api.router")
 api.add_router("/", "matchmaking.api.router")
+api.add_router("/", "integration.api.router")
 
 
 @api.exception_handler(Conflit)
@@ -83,3 +85,10 @@ def _validation(request, erreur):
         detail["msg"] = TYPES_PYDANTIC.get(detail.get("type"), lambda: _("Valeur invalide."))()
         details.append(detail)
     return api.create_response(request, {"detail": details}, status=422)
+
+
+@api.exception_handler(ErreurIntegration)
+def _integration(request, erreur):
+    """API d'integration (fiche 7.1) : {"erreur": code, "detail": ...}."""
+    return api.create_response(request, {"erreur": erreur.code, "detail": erreur.detail},
+                               status=erreur.statut)

@@ -4217,6 +4217,27 @@
           "suggestions"
         ]
       }
+    },
+    "/api/v1/integration/ping": {
+      "get": {
+        "operationId": "integration_api_ping",
+        "summary": "Ping",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "description": "Verification de la configuration depuis enduroller.",
+        "tags": [
+          "integration"
+        ],
+        "security": [
+          {
+            "CleIntegration": []
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -9181,6 +9202,10 @@
         "type": "apiKey",
         "in": "cookie",
         "name": "__Host-mnr_csrf"
+      },
+      "CleIntegration": {
+        "type": "http",
+        "scheme": "bearer"
       }
     }
   },

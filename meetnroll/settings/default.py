@@ -40,6 +40,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "integration.middleware.JournalIntegration",  # fiche 7.1
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.locale.LocaleMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -216,5 +217,7 @@ MAILS_SYNCHRONES = False
 
 # Integration enduroller (lot 7), vide par defaut
 ENDUROLLER_URL = ""
-ENDUROLLER_SECRET = ""
-ENDUROLLER_API_KEY = ""
+INTEGRATION_SECRET = ""
+INTEGRATION_SECRET_ANCIENS = []
+INTEGRATION_API_KEY = ""
+INTEGRATION_LIMITE_PAR_MINUTE = 120

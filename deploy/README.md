@@ -107,3 +107,13 @@ Procédure testée le 19/12/2026 sur des volumes neufs (projet Compose séparé)
 6. Vérifications (§5).
 
 Les sessions en cours sont perdues lors d'un changement de domaine : les cookies sont liés au nom d'hôte. Les membres se reconnectent par code.
+
+## 8. Intégration avec enduroller (facultative, lot 7)
+
+Meet and Roll fonctionne sans enduroller. L'intégration ne s'active que si `ENDUROLLER_URL`, `INTEGRATION_SECRET` et `INTEGRATION_API_KEY` sont définis dans `.env` ; sinon ses routes (`/api/v1/integration/…`) répondent 404 et aucun lien n'est affiché.
+
+- `INTEGRATION_SECRET` : secret partagé de signature des liens, au moins 32 octets aléatoires, identique des deux côtés.
+- `INTEGRATION_SECRET_ANCIENS` : secrets précédents, séparés par des virgules, encore acceptés en vérification. Pour changer de secret : placer l'ancien ici, mettre le nouveau dans `INTEGRATION_SECRET` des deux côtés, puis retirer l'ancien une fois les liens en circulation expirés (30 jours au plus).
+- `INTEGRATION_API_KEY` : clé qu'enduroller envoie (`Authorization: Bearer …`), distincte du secret.
+
+Vérification : `curl -H "Authorization: Bearer $INTEGRATION_API_KEY" https://<domaine>/api/v1/integration/ping` répond `{"ok": true}`. Les appels sont journalisés dans l'admin (« Appels d'intégration »), sans données personnelles.
