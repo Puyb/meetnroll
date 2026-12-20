@@ -2799,6 +2799,595 @@
           }
         ]
       }
+    },
+    "/api/v1/messagerie/conversations": {
+      "get": {
+        "operationId": "messagerie_api_liste",
+        "summary": "Liste",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "archivees",
+            "schema": {
+              "default": false,
+              "title": "Archivees",
+              "type": "boolean"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "course",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Course"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "default": 1,
+              "title": "Page",
+              "type": "integer"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageConversations"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "messagerie"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "messagerie_api_ouvrir",
+        "summary": "Ouvrir",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IdOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "messagerie"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NouvelleConversationIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/messagerie/conversations/{id}": {
+      "get": {
+        "operationId": "messagerie_api_detail",
+        "summary": "Detail",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConversationDetail"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "messagerie"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/messagerie/conversations/{id}/messages": {
+      "get": {
+        "operationId": "messagerie_api_messages",
+        "summary": "Messages",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            },
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "avant",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Avant"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "limite",
+            "schema": {
+              "default": 50,
+              "title": "Limite",
+              "type": "integer"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/MessageOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "description": "Du plus recent au plus ancien, pagination par curseur (``avant`` = id d'un message).",
+        "tags": [
+          "messagerie"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "messagerie_api_ecrire",
+        "summary": "Ecrire",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IdOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "messagerie"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CorpsIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/messagerie/conversations/{id}/lu": {
+      "post": {
+        "operationId": "messagerie_api_lu",
+        "summary": "Lu",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "tags": [
+          "messagerie"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/messagerie/conversations/{id}/archiver": {
+      "post": {
+        "operationId": "messagerie_api_archiver",
+        "summary": "Archiver",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConversationDetail"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "messagerie"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/messagerie/conversations/{id}/desarchiver": {
+      "post": {
+        "operationId": "messagerie_api_desarchiver",
+        "summary": "Desarchiver",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConversationDetail"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "messagerie"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/messagerie/conversations/{id}/bloquer": {
+      "post": {
+        "operationId": "messagerie_api_bloquer",
+        "summary": "Bloquer",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConversationDetail"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "messagerie"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/messagerie/conversations/{id}/accepter": {
+      "post": {
+        "operationId": "messagerie_api_accepter",
+        "summary": "Accepter",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConversationDetail"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "messagerie"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/messagerie/conversations/{id}/annuler-acceptation": {
+      "post": {
+        "operationId": "messagerie_api_annuler_acceptation",
+        "summary": "Annuler Acceptation",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConversationDetail"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "messagerie"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/messagerie/conversations/{id}/refuser": {
+      "post": {
+        "operationId": "messagerie_api_refuser",
+        "summary": "Refuser",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConversationDetail"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "messagerie"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/messagerie/blocages": {
+      "get": {
+        "operationId": "messagerie_api_blocages",
+        "summary": "Blocages",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/BlocageOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "messagerie"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/messagerie/blocages/{id}": {
+      "delete": {
+        "operationId": "messagerie_api_debloquer",
+        "summary": "Debloquer",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "tags": [
+          "messagerie"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/messagerie/non-lus": {
+      "get": {
+        "operationId": "messagerie_api_nombre_non_lus",
+        "summary": "Nombre Non Lus",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NonLusOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "messagerie"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -6174,6 +6763,659 @@
           "code"
         ],
         "title": "CodeIn",
+        "type": "object"
+      },
+      "AutrePartieResume": {
+        "properties": {
+          "nom": {
+            "title": "Nom",
+            "type": "string"
+          },
+          "image": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image"
+          },
+          "membre_supprime": {
+            "title": "Membre Supprime",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "nom",
+          "image",
+          "membre_supprime"
+        ],
+        "title": "AutrePartieResume",
+        "type": "object"
+      },
+      "ConversationLigne": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "course": {
+            "$ref": "#/components/schemas/CourseResume"
+          },
+          "mon_role": {
+            "title": "Mon Role",
+            "type": "string"
+          },
+          "autre": {
+            "$ref": "#/components/schemas/AutrePartieResume"
+          },
+          "extrait": {
+            "title": "Extrait",
+            "type": "string"
+          },
+          "dernier_message_le": {
+            "format": "date-time",
+            "title": "Dernier Message Le",
+            "type": "string"
+          },
+          "non_lus": {
+            "title": "Non Lus",
+            "type": "integer"
+          },
+          "archivee": {
+            "title": "Archivee",
+            "type": "boolean"
+          },
+          "lecture_seule": {
+            "title": "Lecture Seule",
+            "type": "boolean"
+          },
+          "statut": {
+            "title": "Statut",
+            "type": "string"
+          },
+          "en_attente_de_moi": {
+            "title": "En Attente De Moi",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "course",
+          "mon_role",
+          "autre",
+          "extrait",
+          "dernier_message_le",
+          "non_lus",
+          "archivee",
+          "lecture_seule",
+          "statut",
+          "en_attente_de_moi"
+        ],
+        "title": "ConversationLigne",
+        "type": "object"
+      },
+      "CourseResume": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "nom": {
+            "title": "Nom",
+            "type": "string"
+          },
+          "uid": {
+            "title": "Uid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "nom",
+          "uid"
+        ],
+        "title": "CourseResume",
+        "type": "object"
+      },
+      "PageConversations": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ConversationLigne"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          },
+          "page": {
+            "title": "Page",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "page"
+        ],
+        "title": "PageConversations",
+        "type": "object"
+      },
+      "IdOut": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "title": "IdOut",
+        "type": "object"
+      },
+      "NouvelleConversationIn": {
+        "properties": {
+          "course_id": {
+            "title": "Course Id",
+            "type": "integer"
+          },
+          "profil_equipe_id": {
+            "title": "Profil Equipe Id",
+            "type": "integer"
+          },
+          "profil_equipier_id": {
+            "title": "Profil Equipier Id",
+            "type": "integer"
+          },
+          "corps": {
+            "title": "Corps",
+            "type": "string"
+          }
+        },
+        "required": [
+          "course_id",
+          "profil_equipe_id",
+          "profil_equipier_id",
+          "corps"
+        ],
+        "title": "NouvelleConversationIn",
+        "type": "object"
+      },
+      "AutrePartie": {
+        "properties": {
+          "membre_supprime": {
+            "title": "Membre Supprime",
+            "type": "boolean"
+          },
+          "equipier": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EquipierConversation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "equipe": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EquipeConversation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "annonce_equipier": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AnnonceEquipierPublic"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "annonce_equipe": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AnnonceEquipePublic"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "membre_supprime"
+        ],
+        "title": "AutrePartie",
+        "type": "object"
+      },
+      "ConversationDetail": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "course": {
+            "$ref": "#/components/schemas/CourseResume"
+          },
+          "mon_role": {
+            "title": "Mon Role",
+            "type": "string"
+          },
+          "sens_initial": {
+            "title": "Sens Initial",
+            "type": "string"
+          },
+          "statut": {
+            "title": "Statut",
+            "type": "string"
+          },
+          "autre": {
+            "$ref": "#/components/schemas/AutrePartie"
+          },
+          "peut_ecrire": {
+            "$ref": "#/components/schemas/Droit"
+          },
+          "peut_accepter": {
+            "$ref": "#/components/schemas/Droit"
+          },
+          "peut_annuler_acceptation": {
+            "$ref": "#/components/schemas/Droit"
+          },
+          "peut_refuser": {
+            "$ref": "#/components/schemas/Droit"
+          },
+          "j_ai_accepte": {
+            "title": "J Ai Accepte",
+            "type": "boolean"
+          },
+          "l_autre_a_accepte": {
+            "title": "L Autre A Accepte",
+            "type": "boolean"
+          },
+          "conclue_le": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Conclue Le"
+          },
+          "refusee_le": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Refusee Le"
+          },
+          "refusee_par_moi": {
+            "title": "Refusee Par Moi",
+            "type": "boolean"
+          },
+          "places_restantes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Places Restantes"
+          },
+          "archivee": {
+            "title": "Archivee",
+            "type": "boolean"
+          },
+          "a_bloque": {
+            "title": "A Bloque",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "course",
+          "mon_role",
+          "sens_initial",
+          "statut",
+          "autre",
+          "peut_ecrire",
+          "peut_accepter",
+          "peut_annuler_acceptation",
+          "peut_refuser",
+          "j_ai_accepte",
+          "l_autre_a_accepte",
+          "conclue_le",
+          "refusee_le",
+          "refusee_par_moi",
+          "places_restantes",
+          "archivee",
+          "a_bloque"
+        ],
+        "title": "ConversationDetail",
+        "type": "object"
+      },
+      "Droit": {
+        "properties": {
+          "possible": {
+            "title": "Possible",
+            "type": "boolean"
+          },
+          "code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Code"
+          }
+        },
+        "required": [
+          "possible"
+        ],
+        "title": "Droit",
+        "type": "object"
+      },
+      "EquipeConversation": {
+        "description": "Identique au public (fiche 2.3 bis).",
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "nom_capitaine_public": {
+            "title": "Nom Capitaine Public",
+            "type": "string"
+          },
+          "ville": {
+            "title": "Ville",
+            "type": "string"
+          },
+          "region": {
+            "title": "Region",
+            "type": "string"
+          },
+          "langues_acceptees": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Langues Acceptees",
+            "type": "array"
+          },
+          "site_web": {
+            "title": "Site Web",
+            "type": "string"
+          },
+          "pratiques": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Pratiques",
+            "type": "array"
+          },
+          "experience_endurance": {
+            "title": "Experience Endurance",
+            "type": "string"
+          },
+          "courses_passees": {
+            "title": "Courses Passees",
+            "type": "string"
+          },
+          "presentation": {
+            "title": "Presentation",
+            "type": "string"
+          },
+          "logo_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Logo Url"
+          },
+          "pays": {
+            "title": "Pays",
+            "type": "string"
+          },
+          "nom": {
+            "maxLength": 200,
+            "title": "Nom De L'Équipe",
+            "type": "string"
+          },
+          "niveau": {
+            "maxLength": 20,
+            "title": "Niveau",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "nom_capitaine_public",
+          "ville",
+          "region",
+          "langues_acceptees",
+          "site_web",
+          "pratiques",
+          "experience_endurance",
+          "courses_passees",
+          "presentation",
+          "logo_url",
+          "pays",
+          "nom",
+          "niveau"
+        ],
+        "title": "EquipeConversation",
+        "type": "object"
+      },
+      "EquipierConversation": {
+        "description": "Identique au public : la conversation donne seulement acces a l'annonce privee.",
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "langues": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Langues",
+            "type": "array"
+          },
+          "pratiques": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Pratiques",
+            "type": "array"
+          },
+          "club": {
+            "title": "Club",
+            "type": "string"
+          },
+          "experience_endurance": {
+            "title": "Experience Endurance",
+            "type": "string"
+          },
+          "courses_passees": {
+            "title": "Courses Passees",
+            "type": "string"
+          },
+          "presentation": {
+            "title": "Presentation",
+            "type": "string"
+          },
+          "photo_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Photo Url"
+          },
+          "pseudo": {
+            "maxLength": 30,
+            "title": "Pseudo",
+            "type": "string"
+          },
+          "sexe": {
+            "maxLength": 1,
+            "title": "Sexe (Au Sens Du Règlement Sportif)",
+            "type": "string"
+          },
+          "niveau": {
+            "maxLength": 20,
+            "title": "Niveau",
+            "type": "string"
+          },
+          "patins": {
+            "maxLength": 10,
+            "title": "Patins",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "langues",
+          "pratiques",
+          "club",
+          "experience_endurance",
+          "courses_passees",
+          "presentation",
+          "photo_url",
+          "pseudo",
+          "sexe",
+          "niveau",
+          "patins"
+        ],
+        "title": "EquipierConversation",
+        "type": "object"
+      },
+      "MessageOut": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "moi": {
+            "title": "Moi",
+            "type": "boolean"
+          },
+          "role_auteur": {
+            "title": "Role Auteur",
+            "type": "string"
+          },
+          "auteur_supprime": {
+            "title": "Auteur Supprime",
+            "type": "boolean"
+          },
+          "corps": {
+            "title": "Corps",
+            "type": "string"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "piece_jointe_ignoree": {
+            "title": "Piece Jointe Ignoree",
+            "type": "boolean"
+          },
+          "cree_le": {
+            "format": "date-time",
+            "title": "Cree Le",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "moi",
+          "role_auteur",
+          "auteur_supprime",
+          "corps",
+          "source",
+          "piece_jointe_ignoree",
+          "cree_le"
+        ],
+        "title": "MessageOut",
+        "type": "object"
+      },
+      "CorpsIn": {
+        "properties": {
+          "corps": {
+            "title": "Corps",
+            "type": "string"
+          }
+        },
+        "required": [
+          "corps"
+        ],
+        "title": "CorpsIn",
+        "type": "object"
+      },
+      "BlocageOut": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "nom": {
+            "title": "Nom",
+            "type": "string"
+          },
+          "cree_le": {
+            "format": "date-time",
+            "title": "Cree Le",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "nom",
+          "cree_le"
+        ],
+        "title": "BlocageOut",
+        "type": "object"
+      },
+      "NonLusOut": {
+        "properties": {
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "total"
+        ],
+        "title": "NonLusOut",
         "type": "object"
       }
     },

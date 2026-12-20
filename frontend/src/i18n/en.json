@@ -8,7 +8,8 @@
     "connexion": "Log in",
     "langue": "Language",
     "mon_compte": "My account",
-    "mon_espace": "My space"
+    "mon_espace": "My space",
+    "messages": "Messages"
   },
   "pied": {
     "confidentialite": "Privacy",
@@ -371,7 +372,8 @@
       "fait": "Done.",
       "pourvue": "Noted. If needed, you can create a new listing later.",
       "erreur": "This action is not possible."
-    }
+    },
+    "messages": "My messages"
   },
   "actualite": {
     "titre": "Your listing",
@@ -406,6 +408,63 @@
       "conversation_refusee": "This conversation has been closed: you can no longer write.",
       "limite": "You have reached today's limit of new contacts. Try again tomorrow.",
       "impossible": "Contact is not possible."
+    }
+  },
+  "messagerie": {
+    "titre": "My messages",
+    "onglet": {
+      "conversations": "Conversations",
+      "archivees": "Archived",
+      "bloques": "Blocked"
+    },
+    "vide": "No conversations yet. Contact a team or a skater from a race page.",
+    "aucun_blocage": "You have not blocked anyone.",
+    "membre": "Member",
+    "membre_supprime": "Deleted member",
+    "debloquer": "Unblock",
+    "confirmer_deblocage": "Unblock {nom}? You will be able to exchange messages again.",
+    "badge": {
+      "a_vous": "Your turn",
+      "conclue": "Concluded",
+      "refusee": "Declined",
+      "lecture_seule": "Read only"
+    },
+    "contexte": "About",
+    "archiver": "Archive",
+    "desarchiver": "Unarchive",
+    "bloquer": "Block",
+    "conclue": "You're a team!",
+    "aide_correction": "If this is a mistake, raise your spots again or reactivate your listing from “My space”.",
+    "refusee": "This conversation is closed.",
+    "proposition_equipe": "{nom} invites you to join the team.",
+    "proposition_equipier": "{nom} wants to join your team.",
+    "vous_avez_accepte": "You accepted. Waiting for {nom}'s answer.",
+    "annuler_acceptation": "Cancel my acceptance",
+    "accepter_equipe": "Accept into the team",
+    "accepter_equipier": "Join this team",
+    "refuser": "Decline",
+    "confirmer": {
+      "accepter": "If the other party also accepts, the team will have one spot less (its listing is withdrawn if none remain) and the skater's listing will be withdrawn. Continue?",
+      "refuser": "Declining closes the conversation: no more messages can be exchanged. Continue?",
+      "bloquer": "This person will no longer be able to write to you or be suggested to you. Continue?"
+    },
+    "piece_jointe": "(attachment not forwarded)",
+    "par_email": "Sent by email",
+    "votre_message": "Your message",
+    "aide_email": "You can also reply directly from the notification email. Ctrl+Enter to send.",
+    "envoyer": "Send",
+    "code": {
+      "plus_de_place": "No spots left in the team.",
+      "annonce_close": "The listing is no longer active.",
+      "annonce_equipe_requise": "First post your team's listing for this race (private is enough).",
+      "annonce_suspendue": "The listing is suspended.",
+      "lecture_seule": "The race is over: the conversation is read only.",
+      "refusee": "This conversation is closed.",
+      "close": "The decision has already been made.",
+      "bloque": "Messages are no longer possible in this conversation.",
+      "limite": "Limit reached: try again later.",
+      "corps_vide": "Write a message.",
+      "impossible": "Action not possible."
     }
   }
 }

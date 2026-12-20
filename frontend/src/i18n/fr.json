@@ -8,7 +8,8 @@
     "connexion": "Connexion",
     "langue": "Langue",
     "mon_compte": "Mon compte",
-    "mon_espace": "Mon espace"
+    "mon_espace": "Mon espace",
+    "messages": "Messages"
   },
   "pied": {
     "confidentialite": "Confidentialité",
@@ -371,7 +372,8 @@
       "fait": "C'est fait.",
       "pourvue": "C'est noté. Si besoin, vous pourrez créer une nouvelle annonce plus tard.",
       "erreur": "Action impossible."
-    }
+    },
+    "messages": "Mes messages"
   },
   "actualite": {
     "titre": "Votre annonce",
@@ -406,6 +408,63 @@
       "conversation_refusee": "Cette conversation a été close : il n'est plus possible d'écrire.",
       "limite": "Vous avez atteint la limite de nouveaux contacts pour aujourd'hui. Réessayez demain.",
       "impossible": "Le contact n'est pas possible."
+    }
+  },
+  "messagerie": {
+    "titre": "Mes messages",
+    "onglet": {
+      "conversations": "Conversations",
+      "archivees": "Archivées",
+      "bloques": "Bloqués"
+    },
+    "vide": "Aucune conversation pour l'instant. Contactez une équipe ou un équipier depuis la page d'une course.",
+    "aucun_blocage": "Vous n'avez bloqué personne.",
+    "membre": "Membre",
+    "membre_supprime": "Membre supprimé",
+    "debloquer": "Débloquer",
+    "confirmer_deblocage": "Débloquer {nom} ? Vous pourrez de nouveau échanger des messages.",
+    "badge": {
+      "a_vous": "À vous de répondre",
+      "conclue": "Conclue",
+      "refusee": "Refusée",
+      "lecture_seule": "Lecture seule"
+    },
+    "contexte": "À propos",
+    "archiver": "Archiver",
+    "desarchiver": "Désarchiver",
+    "bloquer": "Bloquer",
+    "conclue": "Vous faites équipe !",
+    "aide_correction": "En cas d'erreur, remontez vos places ou réactivez votre annonce depuis « Mon espace ».",
+    "refusee": "Cette conversation est close.",
+    "proposition_equipe": "{nom} vous propose de rejoindre l'équipe.",
+    "proposition_equipier": "{nom} souhaite rejoindre votre équipe.",
+    "vous_avez_accepte": "Vous avez accepté. En attente de la réponse de {nom}.",
+    "annuler_acceptation": "Annuler mon acceptation",
+    "accepter_equipe": "Accepter dans l'équipe",
+    "accepter_equipier": "Rejoindre cette équipe",
+    "refuser": "Refuser",
+    "confirmer": {
+      "accepter": "Si l'autre partie accepte aussi, l'équipe aura une place de moins (son annonce sera retirée s'il n'en reste plus) et l'annonce de l'équipier sera retirée. Continuer ?",
+      "refuser": "Refuser close la conversation : plus aucun message ne pourra être échangé. Continuer ?",
+      "bloquer": "Cette personne ne pourra plus vous écrire et ne vous sera plus suggérée. Continuer ?"
+    },
+    "piece_jointe": "(pièce jointe non transmise)",
+    "par_email": "Envoyé par e-mail",
+    "votre_message": "Votre message",
+    "aide_email": "Vous pouvez aussi répondre directement depuis l'e-mail de notification. Ctrl+Entrée pour envoyer.",
+    "envoyer": "Envoyer",
+    "code": {
+      "plus_de_place": "Plus de place dans l'équipe.",
+      "annonce_close": "L'annonce n'est plus active.",
+      "annonce_equipe_requise": "Publiez d'abord l'annonce de votre équipe pour cette course (privée suffit).",
+      "annonce_suspendue": "L'annonce est suspendue.",
+      "lecture_seule": "La course est passée : la conversation est en lecture seule.",
+      "refusee": "Cette conversation est close.",
+      "close": "La décision est déjà prise.",
+      "bloque": "Les messages ne sont plus possibles dans cette conversation.",
+      "limite": "Limite atteinte : réessayez plus tard.",
+      "corps_vide": "Écrivez un message.",
+      "impossible": "Action impossible."
     }
   }
 }

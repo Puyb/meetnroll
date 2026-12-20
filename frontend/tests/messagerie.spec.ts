@@ -1,0 +1,148 @@
+import { flushPromises } from '@vue/test-utils'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { appliquerLangue } from '@/i18n'
+import { segments } from '@/messagerie/textes'
+import { monterApp, simulerFetch } from './aides'
+import { REFERENTIELS } from './profils.spec'
+
+describe('segments', () => {
+  it('rend les URL cliquables sans HTML', () => {
+    expect(segments('Voir https://exemple.org/a. Merci <b>')).toEqual([
+      { texte: 'Voir ' },
+      { texte: 'https://exemple.org/a', lien: 'https://exemple.org/a' },
+      { texte: '. Merci <b>' },
+    ])
+  })
+})
+
+function detail(extra = {}) {
+  return {
+    id: 5,
+    course: { id: 1, nom: 'Roller 6h', uid: 'roller' },
+    mon_role: 'equipier',
+    sens_initial: 'equipier_vers_equipe',
+    statut: 'ouverte',
+    autre: {
+      membre_supprime: false,
+      equipe: { id: 2, nom: 'Les Rapides', niveau: 'confirme', logo_url: null },
+    },
+    peut_ecrire: { possible: true, code: null },
+    peut_accepter: { possible: true, code: null },
+    peut_annuler_acceptation: { possible: false, code: 'conversation_close' },
+    peut_refuser: { possible: true, code: null },
+    j_ai_accepte: false,
+    l_autre_a_accepte: false,
+    conclue_le: null,
+    refusee_le: null,
+    refusee_par_moi: false,
+    places_restantes: 2,
+    archivee: false,
+    a_bloque: false,
+    ...extra,
+  }
+}
+
+const MESSAGES = [
+  {
+    id: 2,
+    moi: true,
+    role_auteur: 'equipier',
+    auteur_supprime: false,
+    corps: 'Merci',
+    source: 'web',
+    piece_jointe_ignoree: false,
+    cree_le: '2027-01-02T10:00:00Z',
+  },
+  {
+    id: 1,
+    moi: false,
+    role_auteur: 'equipe',
+    auteur_supprime: false,
+    corps: 'Salut https://x.org',
+    source: 'email',
+    piece_jointe_ignoree: true,
+    cree_le: '2027-01-01T10:00:00Z',
+  },
+]
+
+async function monter(
+  valeur: object,
+  extra: Record<string, { status: number; body: unknown }[]> = {},
+) {
+  const appels = simulerFetch({
+    'GET /api/v1/referentiels': [{ status: 200, body: REFERENTIELS }],
+    'GET /api/v1/messagerie/conversations/5': [{ status: 200, body: valeur }],
+    'GET /api/v1/messagerie/conversations/5/messages': [{ status: 200, body: MESSAGES }],
+    'POST /api/v1/messagerie/conversations/5/lu': [{ status: 204, body: null }],
+    'GET /api/v1/messagerie/non-lus': [{ status: 200, body: { total: 0 } }],
+    ...extra,
+  })
+  const { wrapper } = await monterApp('/moi/messages/5')
+  await flushPromises()
+  return { wrapper, appels }
+}
+
+describe('fil de conversation', () => {
+  beforeEach(() => appliquerLangue('fr'))
+  afterEach(() => {
+    vi.unstubAllGlobals()
+    vi.restoreAllMocks()
+  })
+
+  it('affiche les messages dans l ordre et marque lu', async () => {
+    const { wrapper, appels } = await monter(detail())
+    const messages = wrapper.findAll('[data-test="message"]')
+    expect(messages.map((m) => m.find('.mnr-texte').text())).toEqual([
+      'Salut https://x.org',
+      'Merci',
+    ])
+    expect(messages[0]!.find('a').attributes('rel')).toBe('nofollow noopener')
+    expect(messages[0]!.text()).toContain('(pièce jointe non transmise)')
+    expect(appels.some((a) => a.cle.endsWith('/lu'))).toBe(true)
+    expect(wrapper.find('[data-test="accepter"]').text()).toBe('Rejoindre cette équipe')
+  })
+
+  it('proposition de l autre partie mise en avant, puis conclusion', async () => {
+    vi.spyOn(window, 'confirm').mockReturnValue(true)
+    const { wrapper } = await monter(detail({ l_autre_a_accepte: true }), {
+      'POST /api/v1/messagerie/conversations/5/accepter': [
+        {
+          status: 200,
+          body: detail({
+            statut: 'conclue',
+            places_restantes: 1,
+            peut_refuser: { possible: false, code: 'conversation_close' },
+          }),
+        },
+      ],
+    })
+    expect(wrapper.find('[data-test="proposition"]').text()).toContain('Les Rapides vous propose')
+    await wrapper.find('[data-test="accepter"]').trigger('click')
+    await flushPromises()
+    expect(wrapper.find('[data-test="conclue"]').text()).toContain('Vous faites équipe !')
+  })
+
+  it('acceptation impossible : bouton desactive avec la raison', async () => {
+    const { wrapper } = await monter(
+      detail({ peut_accepter: { possible: false, code: 'plus_de_place' } }),
+    )
+    expect(wrapper.find('[data-test="accepter"]').attributes('disabled')).toBeDefined()
+    expect(wrapper.find('[data-test="raison-accepter"]').text()).toBe(
+      "Plus de place dans l'équipe.",
+    )
+  })
+
+  it('refusee : saisie masquee ; lecture seule : saisie desactivee', async () => {
+    const refusee = await monter(
+      detail({ statut: 'refusee', peut_ecrire: { possible: false, code: 'conversation_refusee' } }),
+    )
+    expect(refusee.wrapper.find('[data-test="refusee"]').exists()).toBe(true)
+    expect(refusee.wrapper.find('[data-test="saisie"]').exists()).toBe(false)
+    vi.unstubAllGlobals()
+    const seule = await monter(
+      detail({ peut_ecrire: { possible: false, code: 'conversation_lecture_seule' } }),
+    )
+    expect(seule.wrapper.find('[data-test="envoyer"]').attributes('disabled')).toBeDefined()
+    expect(seule.wrapper.text()).toContain('lecture seule')
+  })
+})

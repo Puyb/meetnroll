@@ -4,11 +4,12 @@ import { useI18n } from 'vue-i18n'
 
 /**
  * « Mon espace » (fiche 2.7) : navigation laterale, onglets sur mobile. Entrees des taches
- * suivantes (messages 3.2, suggestions 5.4, preferences 5.5) ajoutees a leur livraison.
+ * suivantes (suggestions 5.4, preferences 5.5) ajoutees a leur livraison.
  */
 const { t } = useI18n()
 const entrees = computed(() => [
   { to: '/moi/annonces', libelle: t('espace.annonces') },
+  { to: '/moi/messages', libelle: t('espace.messages') },
   { to: '/moi/profil-equipier', libelle: t('espace.profil') },
   { to: '/moi/equipes', libelle: t('espace.equipes') },
   { to: '/mes-courses', libelle: t('espace.courses') },

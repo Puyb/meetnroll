@@ -19,6 +19,7 @@ api = NinjaAPI(
 api.add_router("/", "comptes.api.router")
 api.add_router("/", "courses.api.router")
 api.add_router("/", "annonces.api.router")
+api.add_router("/", "messagerie.api.router")
 
 
 @api.exception_handler(Conflit)

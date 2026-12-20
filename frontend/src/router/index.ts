@@ -56,6 +56,7 @@ export const routes: RouteRecordRaw[] = [
     component: () => import('@/views/comptes/CompteVue.vue'),
     meta: { titre: 'compte.titre', requiresAuth: true },
   },
+  { path: '/messages', redirect: '/moi/messages' },
   {
     // « Mon espace » (fiche 2.7) : navigation commune autour des pages du membre.
     path: '/moi',
@@ -74,6 +75,18 @@ export const routes: RouteRecordRaw[] = [
         name: 'modifier-annonce',
         component: () => import('@/views/annonces/ModifierAnnonceVue.vue'),
         meta: { titre: 'annonce.modifier' },
+      },
+      {
+        path: 'messages',
+        name: 'messages',
+        component: () => import('@/views/messagerie/MessagesVue.vue'),
+        meta: { titre: 'messagerie.titre' },
+      },
+      {
+        path: 'messages/:id(\\d+)',
+        name: 'conversation',
+        component: () => import('@/views/messagerie/FilVue.vue'),
+        meta: { titre: 'messagerie.titre' },
       },
       {
         path: 'profil-equipier',

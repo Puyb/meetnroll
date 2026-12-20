@@ -852,6 +852,232 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/messagerie/conversations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Liste */
+        get: operations["messagerie_api_liste"];
+        put?: never;
+        /** Ouvrir */
+        post: operations["messagerie_api_ouvrir"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/messagerie/conversations/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Detail */
+        get: operations["messagerie_api_detail"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/messagerie/conversations/{id}/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Messages
+         * @description Du plus recent au plus ancien, pagination par curseur (``avant`` = id d'un message).
+         */
+        get: operations["messagerie_api_messages"];
+        put?: never;
+        /** Ecrire */
+        post: operations["messagerie_api_ecrire"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/messagerie/conversations/{id}/lu": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Lu */
+        post: operations["messagerie_api_lu"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/messagerie/conversations/{id}/archiver": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Archiver */
+        post: operations["messagerie_api_archiver"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/messagerie/conversations/{id}/desarchiver": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Desarchiver */
+        post: operations["messagerie_api_desarchiver"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/messagerie/conversations/{id}/bloquer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Bloquer */
+        post: operations["messagerie_api_bloquer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/messagerie/conversations/{id}/accepter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Accepter */
+        post: operations["messagerie_api_accepter"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/messagerie/conversations/{id}/annuler-acceptation": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Annuler Acceptation */
+        post: operations["messagerie_api_annuler_acceptation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/messagerie/conversations/{id}/refuser": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Refuser */
+        post: operations["messagerie_api_refuser"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/messagerie/blocages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Blocages */
+        get: operations["messagerie_api_blocages"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/messagerie/blocages/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Debloquer */
+        delete: operations["messagerie_api_debloquer"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/messagerie/non-lus": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Nombre Non Lus */
+        get: operations["messagerie_api_nombre_non_lus"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -2205,6 +2431,232 @@ export interface components {
         CodeIn: {
             /** Code */
             code: string;
+        };
+        /** AutrePartieResume */
+        AutrePartieResume: {
+            /** Nom */
+            nom: string;
+            /** Image */
+            image: string | null;
+            /** Membre Supprime */
+            membre_supprime: boolean;
+        };
+        /** ConversationLigne */
+        ConversationLigne: {
+            /** Id */
+            id: number;
+            course: components["schemas"]["CourseResume"];
+            /** Mon Role */
+            mon_role: string;
+            autre: components["schemas"]["AutrePartieResume"];
+            /** Extrait */
+            extrait: string;
+            /**
+             * Dernier Message Le
+             * Format: date-time
+             */
+            dernier_message_le: string;
+            /** Non Lus */
+            non_lus: number;
+            /** Archivee */
+            archivee: boolean;
+            /** Lecture Seule */
+            lecture_seule: boolean;
+            /** Statut */
+            statut: string;
+            /** En Attente De Moi */
+            en_attente_de_moi: boolean;
+        };
+        /** CourseResume */
+        CourseResume: {
+            /** Id */
+            id: number;
+            /** Nom */
+            nom: string;
+            /** Uid */
+            uid: string;
+        };
+        /** PageConversations */
+        PageConversations: {
+            /** Items */
+            items: components["schemas"]["ConversationLigne"][];
+            /** Total */
+            total: number;
+            /** Page */
+            page: number;
+        };
+        /** IdOut */
+        IdOut: {
+            /** Id */
+            id: number;
+        };
+        /** NouvelleConversationIn */
+        NouvelleConversationIn: {
+            /** Course Id */
+            course_id: number;
+            /** Profil Equipe Id */
+            profil_equipe_id: number;
+            /** Profil Equipier Id */
+            profil_equipier_id: number;
+            /** Corps */
+            corps: string;
+        };
+        /** AutrePartie */
+        AutrePartie: {
+            /** Membre Supprime */
+            membre_supprime: boolean;
+            equipier?: components["schemas"]["EquipierConversation"] | null;
+            equipe?: components["schemas"]["EquipeConversation"] | null;
+            annonce_equipier?: components["schemas"]["AnnonceEquipierPublic"] | null;
+            annonce_equipe?: components["schemas"]["AnnonceEquipePublic"] | null;
+        };
+        /** ConversationDetail */
+        ConversationDetail: {
+            /** Id */
+            id: number;
+            course: components["schemas"]["CourseResume"];
+            /** Mon Role */
+            mon_role: string;
+            /** Sens Initial */
+            sens_initial: string;
+            /** Statut */
+            statut: string;
+            autre: components["schemas"]["AutrePartie"];
+            peut_ecrire: components["schemas"]["Droit"];
+            peut_accepter: components["schemas"]["Droit"];
+            peut_annuler_acceptation: components["schemas"]["Droit"];
+            peut_refuser: components["schemas"]["Droit"];
+            /** J Ai Accepte */
+            j_ai_accepte: boolean;
+            /** L Autre A Accepte */
+            l_autre_a_accepte: boolean;
+            /** Conclue Le */
+            conclue_le: string | null;
+            /** Refusee Le */
+            refusee_le: string | null;
+            /** Refusee Par Moi */
+            refusee_par_moi: boolean;
+            /** Places Restantes */
+            places_restantes: number | null;
+            /** Archivee */
+            archivee: boolean;
+            /** A Bloque */
+            a_bloque: boolean;
+        };
+        /** Droit */
+        Droit: {
+            /** Possible */
+            possible: boolean;
+            /** Code */
+            code?: string | null;
+        };
+        /**
+         * EquipeConversation
+         * @description Identique au public (fiche 2.3 bis).
+         */
+        EquipeConversation: {
+            /** Id */
+            id: number;
+            /** Nom Capitaine Public */
+            nom_capitaine_public: string;
+            /** Ville */
+            ville: string;
+            /** Region */
+            region: string;
+            /** Langues Acceptees */
+            langues_acceptees: string[];
+            /** Site Web */
+            site_web: string;
+            /** Pratiques */
+            pratiques: string[];
+            /** Experience Endurance */
+            experience_endurance: string;
+            /** Courses Passees */
+            courses_passees: string;
+            /** Presentation */
+            presentation: string;
+            /** Logo Url */
+            logo_url: string | null;
+            /** Pays */
+            pays: string;
+            /** Nom De L'Équipe */
+            nom: string;
+            /** Niveau */
+            niveau: string;
+        };
+        /**
+         * EquipierConversation
+         * @description Identique au public : la conversation donne seulement acces a l'annonce privee.
+         */
+        EquipierConversation: {
+            /** Id */
+            id: number;
+            /** Langues */
+            langues: string[];
+            /** Pratiques */
+            pratiques: string[];
+            /** Club */
+            club: string;
+            /** Experience Endurance */
+            experience_endurance: string;
+            /** Courses Passees */
+            courses_passees: string;
+            /** Presentation */
+            presentation: string;
+            /** Photo Url */
+            photo_url: string | null;
+            /** Pseudo */
+            pseudo: string;
+            /** Sexe (Au Sens Du Règlement Sportif) */
+            sexe: string;
+            /** Niveau */
+            niveau: string;
+            /** Patins */
+            patins: string;
+        };
+        /** MessageOut */
+        MessageOut: {
+            /** Id */
+            id: number;
+            /** Moi */
+            moi: boolean;
+            /** Role Auteur */
+            role_auteur: string;
+            /** Auteur Supprime */
+            auteur_supprime: boolean;
+            /** Corps */
+            corps: string;
+            /** Source */
+            source: string;
+            /** Piece Jointe Ignoree */
+            piece_jointe_ignoree: boolean;
+            /**
+             * Cree Le
+             * Format: date-time
+             */
+            cree_le: string;
+        };
+        /** CorpsIn */
+        CorpsIn: {
+            /** Corps */
+            corps: string;
+        };
+        /** BlocageOut */
+        BlocageOut: {
+            /** Id */
+            id: number;
+            /** Nom */
+            nom: string;
+            /**
+             * Cree Le
+             * Format: date-time
+             */
+            cree_le: string;
+        };
+        /** NonLusOut */
+        NonLusOut: {
+            /** Total */
+            total: number;
         };
     };
     responses: never;
@@ -3776,6 +4228,339 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CodeOut"];
+                };
+            };
+        };
+    };
+    messagerie_api_liste: {
+        parameters: {
+            query?: {
+                archivees?: boolean;
+                course?: number | null;
+                page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PageConversations"];
+                };
+            };
+        };
+    };
+    messagerie_api_ouvrir: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NouvelleConversationIn"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IdOut"];
+                };
+            };
+        };
+    };
+    messagerie_api_detail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConversationDetail"];
+                };
+            };
+        };
+    };
+    messagerie_api_messages: {
+        parameters: {
+            query?: {
+                avant?: number | null;
+                limite?: number;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MessageOut"][];
+                };
+            };
+        };
+    };
+    messagerie_api_ecrire: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CorpsIn"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IdOut"];
+                };
+            };
+        };
+    };
+    messagerie_api_lu: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    messagerie_api_archiver: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConversationDetail"];
+                };
+            };
+        };
+    };
+    messagerie_api_desarchiver: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConversationDetail"];
+                };
+            };
+        };
+    };
+    messagerie_api_bloquer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConversationDetail"];
+                };
+            };
+        };
+    };
+    messagerie_api_accepter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConversationDetail"];
+                };
+            };
+        };
+    };
+    messagerie_api_annuler_acceptation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConversationDetail"];
+                };
+            };
+        };
+    };
+    messagerie_api_refuser: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConversationDetail"];
+                };
+            };
+        };
+    };
+    messagerie_api_blocages: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BlocageOut"][];
+                };
+            };
+        };
+    };
+    messagerie_api_debloquer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    messagerie_api_nombre_non_lus: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NonLusOut"];
                 };
             };
         };

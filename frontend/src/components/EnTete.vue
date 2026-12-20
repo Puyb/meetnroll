@@ -1,10 +1,28 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
+import { watch } from 'vue'
+import { useRoute } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
+import { useMessagerieStore } from '@/stores/messagerie'
 import SelecteurLangue from './SelecteurLangue.vue'
 
 const { t } = useI18n()
 const auth = useAuthStore()
+const messagerie = useMessagerieStore()
+const route = useRoute()
+
+// Badge des non-lus : interrogation periodique quand connecte, et a chaque changement de route.
+watch(
+  () => auth.connecte,
+  (connecte) => (connecte ? messagerie.demarrer() : messagerie.arreter()),
+  { immediate: true },
+)
+watch(
+  () => route.fullPath,
+  () => {
+    if (auth.connecte) void messagerie.rafraichir()
+  },
+)
 </script>
 
 <template>
@@ -14,7 +32,17 @@ const auth = useAuthStore()
         Meet and Roll
       </RouterLink>
       <nav class="mnr-navigation">
-        <!-- Lien « Mes messages » ajouté avec la messagerie (fiche 3.2) -->
+        <RouterLink
+          v-if="auth.connecte"
+          to="/moi/messages"
+          class="mnr-connexion"
+          data-test="mes-messages"
+        >
+          {{ t('entete.messages') }}
+          <span v-if="messagerie.nonLus" class="mnr-badge" data-test="badge-non-lus">{{
+            messagerie.nonLus
+          }}</span>
+        </RouterLink>
         <RouterLink v-if="auth.connecte" to="/moi" class="mnr-connexion" data-test="mon-espace">
           {{ t('entete.mon_espace') }}
         </RouterLink>
@@ -50,10 +78,25 @@ const auth = useAuthStore()
 }
 .mnr-navigation {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 6px 12px;
+}
+.mnr-navigation a {
+  white-space: nowrap;
 }
 .mnr-connexion {
   color: var(--p-primary-color);
+}
+.mnr-badge {
+  display: inline-block;
+  min-width: 18px;
+  margin-left: 4px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: #d92d20;
+  color: #fff;
+  font-size: 0.75rem;
+  text-align: center;
 }
 </style>
