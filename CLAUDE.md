@@ -29,7 +29,7 @@ scripts/test.sh comptes.tests.test_comptes        # un module, une classe ou une
 scripts/node.sh npm run test                      # Vitest (Node tourne dans un conteneur : rien à installer sur l'hôte)
 scripts/node.sh npm run lint                      # ESLint ; aussi : type-check, build
 scripts/api-check.sh --ecrire                     # après toute modification d'API : regénère frontend/openapi.json et src/api/schema.d.ts (à committer)
-scripts/test-e2e.sh                               # Playwright (fiche 4.6, pas encore livrée)
+scripts/test-e2e.sh                               # Playwright + Mailpit dans Docker (base meetnroll_e2e neuve) ; options de pytest acceptées (-k, -x)
 ```
 
 Lint Python : `ruff check .` (config `ruff.toml`). La CI (`.github/workflows/ci.yml`) lance backend, frontend, `api-check` et le build de l'image. Production : `docker-compose.prod.yml` et `deploy/README.md`.

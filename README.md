@@ -28,6 +28,8 @@ scripts/test.sh comptes.tests.test_user      # un module, une classe ou une mét
 
 Le script échoue aussi si une migration manque.
 
+Parcours de bout en bout (Playwright, Mailpit, base `meetnroll_e2e` recréée à chaque passage) : `scripts/test-e2e.sh` (options de pytest acceptées, par exemple `-k parcours`). Captures et traces des échecs dans `e2e/resultats/`.
+
 ## Frontend (Vue 3)
 
 La SPA (`frontend/`) est servie par Django via django-vite. En développement, le service `vite` de l'override assure le rechargement à chaud (`VITE_DEV=True` dans `.env`). En production, l'image contient les fichiers construits. Node n'est pas nécessaire sur la machine : `scripts/node.sh` lance les commandes dans un conteneur Node 20.

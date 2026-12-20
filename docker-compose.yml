@@ -73,6 +73,51 @@ services:
       DEBUG: "True"
     profiles: ["test"]
 
+  # --- Tests de bout en bout (fiche 4.6, scripts/test-e2e.sh) ---
+  mailpit:
+    image: axllent/mailpit:v1.21.8
+    profiles: ["e2e"]
+
+  django-e2e:
+    <<: *app
+    image: meetnroll
+    profiles: ["e2e"]
+    environment:
+      DB_NAME: meetnroll_e2e
+      DEBUG: "True"
+      DEV_SERVER: "True"
+      VITE_DEV: "False"
+      HTTPS: "False"
+      SITE_URL: http://django-e2e:8000
+      ALLOWED_HOSTS: django-e2e,localhost
+      REPLY_DOMAIN: reply.e2e.test
+      EMAIL_HOST: mailpit
+      EMAIL_PORT: "1025"
+      EMAIL_USE_TLS: "False"
+      EMAIL_HOST_USER: ""
+      EMAIL_HOST_PASSWORD: ""
+      TURNSTILE_SECRET: ""
+      TURNSTILE_SITEKEY: ""
+      ADMIN_EMAILS: e2e-admin@e2e.test
+    command: ./scripts/e2e-serveur.sh
+    volumes:
+      - echanges-e2e:/echanges
+
+  e2e:
+    build: e2e
+    profiles: ["e2e"]
+    environment:
+      BASE_URL: http://django-e2e:8000
+      MAILPIT_URL: http://mailpit:8025
+    volumes:
+      - ./e2e:/e2e
+      - echanges-e2e:/echanges
+    working_dir: /e2e
+    depends_on:
+      - django-e2e
+      - mailpit
+
 volumes:
   db-data:
   media:
+  echanges-e2e:

@@ -4,6 +4,8 @@ name: CI
 on:
   push:
   pull_request:
+  schedule:
+    - cron: "30 2 * * *"  # chaque nuit : tests de bout en bout (fiche 4.6)
 
 env:
   # Reglages lus par meetnroll/settings/docker.py
@@ -96,3 +98,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker build -t meetnroll .
+
+  e2e:
+    # Parcours de bout en bout (Playwright, Mailpit) : branche principale et chaque nuit.
+    if: github.event_name == 'schedule' || github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    env:
+      LOCAL_SETTINGS: ""
+    steps:
+      - uses: actions/checkout@v4
+      - name: Environnement
+        run: |
+          cp .env.example .env
+          sed -i 's/^VITE_DEV=.*/VITE_DEV=False/' .env
+      - name: Tests de bout en bout
+        run: scripts/test-e2e.sh
+      - name: Captures et traces en cas d'echec
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-resultats
+          path: e2e/resultats

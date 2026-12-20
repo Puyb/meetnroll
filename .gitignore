@@ -8,3 +8,4 @@ media/
 frontend_dist/
 node_modules/
 .venv/
+e2e/resultats/
