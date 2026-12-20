@@ -1,0 +1,6 @@
+{% extends "mails/base.txt" %}{% block contenu %}Les Rouleurs vous a écrit à propos de « Course de test » :
+
+--- Les Rouleurs ---
+Bonjour ! Ceci est un message de test de Meet and Roll, sans donnée réelle.
+
+Voir la conversation : {{ SITE_URL }}{% endblock %}
