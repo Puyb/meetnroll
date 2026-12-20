@@ -74,3 +74,16 @@ msgid "et %(n)s autre"
 msgid_plural "et %(n)s autres"
 msgstr[0] "and %(n)s other"
 msgstr[1] "and %(n)s others"
+
+msgid "Ils cherchent une équipe"
+msgstr "They are looking for a team"
+
+msgid "%(n)s équipier cherche en %(categorie)s"
+msgid_plural "%(n)s équipiers cherchent en %(categorie)s"
+msgstr[0] "%(n)s skater is looking in %(categorie)s"
+msgstr[1] "%(n)s skaters are looking in %(categorie)s"
+
+msgid " (dont %(m)s parle %(langue)s)"
+msgid_plural " (dont %(m)s parlent %(langue)s)"
+msgstr[0] " (%(m)s of whom speaks %(langue)s)"
+msgstr[1] " (%(m)s of whom speak %(langue)s)"

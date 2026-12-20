@@ -593,5 +593,19 @@
     "ok": "Done: you will no longer receive these e-mails. You can change your mind from your account.",
     "invalide": "Invalid link, manage your preferences from your account.",
     "compte": "My account"
+  },
+  "groupes": {
+    "titre": "They are looking for a team",
+    "ligne": "{n} skater is looking in {categorie} | {n} skaters are looking in {categorie}",
+    "dont": "({n} of them {qui})",
+    "parlant": "speak {langue}",
+    "locuteurs": {
+      "fr": "speak French",
+      "en": "speak English",
+      "de": "speak German",
+      "it": "speak Italian",
+      "es": "speak Spanish",
+      "pt": "speak Portuguese"
+    }
   }
 }

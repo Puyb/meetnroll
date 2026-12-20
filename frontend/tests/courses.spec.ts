@@ -121,8 +121,11 @@ describe('page de course', () => {
   beforeEach(() => appliquerLangue('fr'))
   afterEach(() => vi.unstubAllGlobals())
 
-  async function monter(reponse: { status: number; body: unknown }) {
-    simulerFetch({ 'GET /api/v1/courses/roller-6h': [reponse] })
+  async function monter(reponse: { status: number; body: unknown }, groupes: unknown[] = []) {
+    simulerFetch({
+      'GET /api/v1/courses/roller-6h': [reponse],
+      'GET /api/v1/courses/roller-6h/groupes': [{ status: 200, body: groupes }],
+    })
     const { wrapper } = await monterApp('/courses/roller-6h')
     await flushPromises()
     return wrapper
@@ -141,6 +144,29 @@ describe('page de course', () => {
     expect(categories).toContain('Vétéran — 3 à 5 équipiers · 35 ans et plus')
     expect(categories).toContain('Duo femme — 2 équipiers · 18 ans et plus · Femmes · Quad')
     expect(categories).toContain('Règle en plus')
+  })
+
+  it('course ouverte : equipiers qui cherchent, par categorie', async () => {
+    const wrapper = await monter({ status: 200, body: DETAIL }, [
+      {
+        categorie: { id: 12, code: 'PX', nom: 'Prestige mixte', epreuve: '24h' },
+        nb_equipiers: 9,
+        langue_principale: 'fr',
+        nb_langue_principale: 6,
+      },
+      {
+        categorie: { id: 13, code: 'PF', nom: 'Prestige femmes', epreuve: '24h' },
+        nb_equipiers: 3,
+        langue_principale: 'nl',
+        nb_langue_principale: 2,
+      },
+    ])
+    const lignes = wrapper.findAll('[data-test="groupe"]').map((l) => l.text())
+    expect(lignes[0]).toBe('9 équipiers cherchent en Prestige mixte (dont 6 francophones)')
+    expect(lignes[1]).toBe('3 équipiers cherchent en Prestige femmes (dont 2 parlant néerlandais)')
+    expect(wrapper.find('[data-test="groupe"] a').attributes('href')).toBe(
+      '/courses/roller-6h/equipiers?categorie=12',
+    )
   })
 
   it('course close : bandeau et aucun lien de publication', async () => {

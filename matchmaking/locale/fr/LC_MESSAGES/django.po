@@ -14,3 +14,13 @@ msgid "et %(n)s autre"
 msgid_plural "et %(n)s autres"
 msgstr[0] "et %(n)s autre"
 msgstr[1] "et %(n)s autres"
+
+msgid "%(n)s équipier cherche en %(categorie)s"
+msgid_plural "%(n)s équipiers cherchent en %(categorie)s"
+msgstr[0] "%(n)s équipier cherche en %(categorie)s"
+msgstr[1] "%(n)s équipiers cherchent en %(categorie)s"
+
+msgid " (dont %(m)s parle %(langue)s)"
+msgid_plural " (dont %(m)s parlent %(langue)s)"
+msgstr[0] " (dont %(m)s parle %(langue)s)"
+msgstr[1] " (dont %(m)s parlent %(langue)s)"

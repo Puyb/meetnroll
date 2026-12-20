@@ -4082,6 +4082,43 @@
           }
         ]
       }
+    },
+    "/api/v1/courses/{uid}/groupes": {
+      "get": {
+        "operationId": "matchmaking_api_groupes",
+        "summary": "Groupes",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "uid",
+            "schema": {
+              "title": "Uid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CompteurGroupeOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "description": "Compteurs publics par categorie (fiche 6.1), course visible seulement.",
+        "tags": [
+          "suggestions"
+        ]
+      }
     }
   },
   "components": {
@@ -8824,6 +8861,41 @@
           "ids"
         ],
         "title": "SuggestionsVuesIn",
+        "type": "object"
+      },
+      "CompteurGroupeOut": {
+        "description": "Agregats seulement : aucune liste de personnes (fiche 6.1).",
+        "properties": {
+          "categorie": {
+            "$ref": "#/components/schemas/CategorieResume"
+          },
+          "nb_equipiers": {
+            "title": "Nb Equipiers",
+            "type": "integer"
+          },
+          "langue_principale": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Langue Principale"
+          },
+          "nb_langue_principale": {
+            "title": "Nb Langue Principale",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "categorie",
+          "nb_equipiers",
+          "langue_principale",
+          "nb_langue_principale"
+        ],
+        "title": "CompteurGroupeOut",
         "type": "object"
       }
     },

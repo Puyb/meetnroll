@@ -106,8 +106,38 @@ def contenu(user, suggestions):
             groupe["suggestions"].append(_element(s, camp, course["categories"]))
         else:
             groupe["autres"] += 1
-    return [{"course": c["course"], "annonces": list(c["annonces"].values())}
-            for c in courses.values()]
+    resultat = []
+    for c in courses.values():
+        equipier = any(camp == "equipier" for camp, _pk in c["annonces"])
+        resultat.append({"course": c["course"], "annonces": list(c["annonces"].values()),
+                         "groupes": resume_groupes(c["course"]) if equipier else []})
+    return resultat
+
+
+def _nom_langue(code):
+    try:
+        return str(translation.get_language_info(code)["name_translated"]).lower()
+    except KeyError:
+        return code
+
+
+def resume_groupes(course, nombre=3):
+    """Lignes « 9 equipiers cherchent en Prestige mixte (dont 6 parlent francais) » (fiche
+    6.1), pour les equipiers seulement ; n'est jamais a lui seul une raison d'ecrire."""
+    from .groupes import compteurs_affiches
+
+    compteurs = sorted(compteurs_affiches(course), key=lambda x: -x[1].nb_equipiers)[:nombre]
+    lignes = []
+    for categorie, c in compteurs:
+        ligne = ngettext("%(n)s équipier cherche en %(categorie)s",
+                         "%(n)s équipiers cherchent en %(categorie)s", c.nb_equipiers) % {
+            "n": c.nb_equipiers, "categorie": categorie.nom}
+        if c.langue_principale:
+            ligne += ngettext(" (dont %(m)s parle %(langue)s)",
+                              " (dont %(m)s parlent %(langue)s)", c.nb_langue_principale) % {
+                "m": c.nb_langue_principale, "langue": _nom_langue(c.langue_principale)}
+        lignes.append(ligne)
+    return lignes
 
 
 def sujet(n, courses):

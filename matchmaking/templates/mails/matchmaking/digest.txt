@@ -6,7 +6,10 @@
   {{ s.explication|join:" · " }}{% endif %}
   {% translate "Voir la fiche" %} : {{ s.lien }}
 {% endfor %}{% if a.autres %}{% blocktranslate count n=a.autres %}et {{ n }} autre{% plural %}et {{ n }} autres{% endblocktranslate %} : {{ lien_suggestions }}
-{% endif %}{% endfor %}
+{% endif %}{% endfor %}{% if c.groupes %}
+{% translate "Ils cherchent une équipe" %} :
+{% for ligne in c.groupes %}- {{ ligne }}
+{% endfor %}{% endif %}
 {% endfor %}{% translate "Voir toutes mes suggestions" %} : {{ lien_suggestions }}{% endblock %}{% block desinscription %}
 
 {% if frequence == "quotidienne" %}{% translate "Vous recevez cet e-mail chaque jour." %}{% else %}{% translate "Vous recevez cet e-mail chaque semaine." %}{% endif %}

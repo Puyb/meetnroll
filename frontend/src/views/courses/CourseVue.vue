@@ -6,6 +6,7 @@ import { ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 import { api } from '@/api/client'
+import BlocGroupes from '@/components/courses/BlocGroupes.vue'
 import LogoCourse from '@/components/courses/LogoCourse.vue'
 import PageIntrouvable from '@/views/PageIntrouvable.vue'
 import { conditionsCategorie, formaterDate, lieu } from '@/courses/format'
@@ -128,6 +129,8 @@ watch(
         </RouterLink>
       </p>
     </section>
+
+    <BlocGroupes v-if="etat.course.periode === 'ouverte'" :uid="etat.course.uid" />
 
     <section v-if="etat.course.epreuves.length" data-test="categories">
       <h2>{{ t('course.categories') }}</h2>

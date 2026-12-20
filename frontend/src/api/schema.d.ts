@@ -1376,6 +1376,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/courses/{uid}/groupes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Groupes
+         * @description Compteurs publics par categorie (fiche 6.1), course visible seulement.
+         */
+        get: operations["matchmaking_api_groupes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -3199,6 +3219,19 @@ export interface components {
         SuggestionsVuesIn: {
             /** Ids */
             ids: number[];
+        };
+        /**
+         * CompteurGroupeOut
+         * @description Agregats seulement : aucune liste de personnes (fiche 6.1).
+         */
+        CompteurGroupeOut: {
+            categorie: components["schemas"]["CategorieResume"];
+            /** Nb Equipiers */
+            nb_equipiers: number;
+            /** Langue Principale */
+            langue_principale: string | null;
+            /** Nb Langue Principale */
+            nb_langue_principale: number;
         };
     };
     responses: never;
@@ -5538,6 +5571,28 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    matchmaking_api_groupes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                uid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CompteurGroupeOut"][];
+                };
             };
         };
     };

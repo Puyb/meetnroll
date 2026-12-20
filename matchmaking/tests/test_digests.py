@@ -132,3 +132,28 @@ class DesinscriptionTests(TestCase):
                               {"frequence_suggestions": "quotidienne"},
                               content_type="application/json")
         self.assertEqual(r.json()["frequence_suggestions"], "quotidienne")
+
+
+@override_settings(MAILS_SYNCHRONES=True)
+class ResumeGroupesTests(TestCase):
+    def test_resume_pour_les_equipiers(self):
+        from annonces.factories import ProfilEquipierFactory
+        from courses.factories import CategorieFactory
+
+        course = CourseFactory(uid="roller", nom="24h du Mans 2027")
+        CategorieFactory(course=course, nom="Prestige mixte", sexe="X")
+        equipe = AnnonceEquipeFactory(course=course)
+        moi = AnnonceEquipierFactory(course=course)
+        for _i in range(2):
+            AnnonceEquipierFactory(course=course, profil=ProfilEquipierFactory(langues=["fr"]))
+        recalculer_course(course)
+        verifier(moi.profil.user)
+        verifier(equipe.profil.responsable)
+        with self.captureOnCommitCallbacks(execute=True):
+            envoyer_digest(moi.profil.user)
+        corps = mail.outbox[-1].body
+        self.assertIn("Ils cherchent une équipe", corps)
+        self.assertIn("3 équipiers cherchent en Prestige mixte (dont 3 parlent français)", corps)
+        with self.captureOnCommitCallbacks(execute=True):
+            envoyer_digest(equipe.profil.responsable)
+        self.assertNotIn("Ils cherchent une équipe", mail.outbox[-1].body)

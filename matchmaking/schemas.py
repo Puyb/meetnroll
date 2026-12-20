@@ -51,3 +51,12 @@ class SuggestionsVuesIn(Schema):
 
 class SuggestionsNouvellesOut(Schema):
     total: int
+
+
+class CompteurGroupeOut(Schema):
+    """Agregats seulement : aucune liste de personnes (fiche 6.1)."""
+
+    categorie: CategorieResume
+    nb_equipiers: int
+    langue_principale: str | None
+    nb_langue_principale: int

@@ -593,5 +593,19 @@
     "ok": "C'est fait : vous ne recevrez plus ces e-mails. Vous pouvez changer d'avis depuis votre compte.",
     "invalide": "Lien invalide, gérez vos préférences depuis votre compte.",
     "compte": "Mon compte"
+  },
+  "groupes": {
+    "titre": "Ils cherchent une équipe",
+    "ligne": "{n} équipier cherche en {categorie} | {n} équipiers cherchent en {categorie}",
+    "dont": "(dont {n} {qui})",
+    "parlant": "parlant {langue}",
+    "locuteurs": {
+      "fr": "francophones",
+      "en": "anglophones",
+      "de": "germanophones",
+      "it": "italophones",
+      "es": "hispanophones",
+      "pt": "lusophones"
+    }
   }
 }

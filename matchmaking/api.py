@@ -1,5 +1,6 @@
 """API de l'onglet Suggestions (fiche 5.4). Suggestion d'un autre membre : 404, jamais 403."""
 from django.http import Http404
+from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from ninja import Router
 
@@ -8,7 +9,12 @@ from annonces.models import AnnonceEquipe, AnnonceEquipier
 from meetnroll.api_outils import session
 
 from .models import Suggestion
-from .schemas import GroupeSuggestionsOut, SuggestionsNouvellesOut, SuggestionsVuesIn
+from .schemas import (
+    CompteurGroupeOut,
+    GroupeSuggestionsOut,
+    SuggestionsNouvellesOut,
+    SuggestionsVuesIn,
+)
 from .services import courses_a_calculer, suggestions_visibles
 
 router = Router(tags=["suggestions"], auth=session)
@@ -129,3 +135,17 @@ def ecarter(request, id: int):
 @router.delete("/suggestions/{id}/ecarter", response={204: None})
 def annuler_ecart(request, id: int):
     return _ecarter(request, id, False)
+
+
+@router.get("/courses/{uid}/groupes", response=list[CompteurGroupeOut], auth=None)
+def groupes(request, uid: str):
+    """Compteurs publics par categorie (fiche 6.1), course visible seulement."""
+    from courses.models import Course
+
+    from .groupes import compteurs_affiches
+
+    course = get_object_or_404(Course.objects.visibles(), uid=uid)
+    return [{"categorie": categorie, "nb_equipiers": c.nb_equipiers,
+             "langue_principale": c.langue_principale,
+             "nb_langue_principale": c.nb_langue_principale}
+            for categorie, c in compteurs_affiches(course)]
