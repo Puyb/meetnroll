@@ -10,6 +10,11 @@
 {% translate "Ils cherchent une équipe" %} :
 {% for ligne in c.groupes %}- {{ ligne }}
 {% endfor %}{% endif %}
+{% endfor %}{% for i in invitations %}{{ i.annonce.course.nom }}
+{{ i.phrase }}
+{% translate "Il ne manque peut-être qu'un capitaine. Lancez une équipe en formation : elle sera proposée à ces équipiers." %}
+{% translate "Lancer mon équipe" %} : {{ i.lien }}
+
 {% endfor %}{% translate "Voir toutes mes suggestions" %} : {{ lien_suggestions }}{% endblock %}{% block desinscription %}
 
 {% if frequence == "quotidienne" %}{% translate "Vous recevez cet e-mail chaque jour." %}{% else %}{% translate "Vous recevez cet e-mail chaque semaine." %}{% endif %}

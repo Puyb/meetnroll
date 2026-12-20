@@ -24,3 +24,8 @@ msgid " (dont %(m)s parle %(langue)s)"
 msgid_plural " (dont %(m)s parlent %(langue)s)"
 msgstr[0] " (dont %(m)s parle %(langue)s)"
 msgstr[1] " (dont %(m)s parlent %(langue)s)"
+
+msgid "%(n)s équipier comme vous cherche en %(categorie)s et parle %(langue)s."
+msgid_plural "%(n)s équipiers comme vous cherchent en %(categorie)s et parlent %(langue)s."
+msgstr[0] "%(n)s équipier comme vous cherche en %(categorie)s et parle %(langue)s."
+msgstr[1] "%(n)s équipiers comme vous cherchent en %(categorie)s et parlent %(langue)s."

@@ -17,10 +17,11 @@ class Command(BaseCommand):
         if user:
             membres = [m for m in membres if m.email == User.objects.normalize_email(user)]
         destinataires = annoncees = 0
+        cache = {}  # groupes compatibles par course, calcules une fois
         for membre in membres:
-            n = envoyer_digest(membre, dry_run=dry_run)
+            n = envoyer_digest(membre, dry_run=dry_run, cache=cache)
             if n:
                 destinataires += 1
                 annoncees += n
-        self.stdout.write(f"{destinataires} destinataire(s), {annoncees} suggestion(s) "
-                          f"annoncee(s){' (dry-run)' if dry_run else ''}")
+        self.stdout.write(f"{destinataires} destinataire(s), {annoncees} suggestion(s) ou "
+                          f"invitation(s) annoncee(s){' (dry-run)' if dry_run else ''}")

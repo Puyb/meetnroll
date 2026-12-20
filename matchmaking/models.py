@@ -28,3 +28,21 @@ class Suggestion(models.Model):
                                                name="suggestion_unique")]
         indexes = [models.Index(fields=["annonce_equipe", "compatible"]),
                    models.Index(fields=["annonce_equipier", "compatible"])]
+
+
+class InvitationFormation(models.Model):
+    """Invitation a lancer une equipe en formation envoyee dans un digest (fiche 6.3) : une
+    seule par annonce et par categorie."""
+
+    annonce_equipier = models.ForeignKey("annonces.AnnonceEquipier", on_delete=models.CASCADE,
+                                         related_name="invitations_formation")
+    categorie = models.ForeignKey("courses.Categorie", on_delete=models.CASCADE,
+                                  related_name="+")
+    langue = models.CharField(_("langue"), max_length=5)
+    envoyee_le = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = _("invitation à lancer une équipe")
+        verbose_name_plural = _("invitations à lancer une équipe")
+        constraints = [models.UniqueConstraint(fields=["annonce_equipier", "categorie"],
+                                               name="invitation_formation_unique")]

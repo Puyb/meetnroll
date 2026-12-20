@@ -59,11 +59,14 @@ def candidats(maintenant=None):
     for frequence, intervalle in INTERVALLES.items():
         echeance |= Q(frequence_suggestions=frequence,
                       dernier_digest_le__lte=maintenant - intervalle)
+    from .invitations import annonces_concernees
+
     verifies = EmailAddress.objects.filter(verified=True).values("user")
+    invitables = annonces_concernees().values("profil__user")  # fiche 6.3
     qs = (User.objects.filter(is_active=True, banni_le__isnull=True, pk__in=verifies)
           .exclude(frequence_suggestions=User.Frequence.JAMAIS)
           .filter(echeance)
-          .filter(Q(pk__in=cote_equipe) | Q(pk__in=cote_equipier)))
+          .filter(Q(pk__in=cote_equipe) | Q(pk__in=cote_equipier) | Q(pk__in=invitables)))
     return [u for u in qs if not AdresseSuspendue.est_suspendue(u.email)]
 
 
@@ -148,24 +151,43 @@ def sujet(n, courses):
     return str(_("Nouvelles suggestions sur Meet and Roll"))
 
 
-def envoyer_digest(user, dry_run=False) -> int:
-    """Envoie le digest du membre ; renvoie le nombre de suggestions annoncees (0 : rien)."""
+def _phrase_invitation(invitation):
+    return ngettext(
+        "%(n)s équipier comme vous cherche en %(categorie)s et parle %(langue)s.",
+        "%(n)s équipiers comme vous cherchent en %(categorie)s et parlent %(langue)s.",
+        invitation["autres"]) % {"n": invitation["autres"],
+                                 "categorie": invitation["categorie"].nom,
+                                 "langue": _nom_langue(invitation["langue"])}
+
+
+def envoyer_digest(user, dry_run=False, cache=None) -> int:
+    """Envoie le digest du membre ; renvoie le nombre de suggestions et d'invitations
+    annoncees (0 : rien a envoyer). Une invitation a lancer une equipe (fiche 6.3) suffit."""
+    from . import invitations as module_invitations
+
     with transaction.atomic():
         suggestions = list(_nouvelles(user).select_related(
             "annonce_equipe__profil", "annonce_equipe__course",
             "annonce_equipier__profil", "annonce_equipier__course"))
-        if not suggestions:
+        invitations = module_invitations.invitations_pour(user, cache)
+        if not suggestions and not invitations:
             return 0
         if dry_run:
-            return len(suggestions)
+            return len(suggestions) + len(invitations)
         with translation.override(user.langue):
             courses = contenu(user, suggestions)
-            objet = sujet(len(suggestions), courses)
+            if suggestions:
+                objet = sujet(len(suggestions), courses)
+            else:
+                objet = str(_("Il ne manque peut-être qu'un capitaine"))
+            for invitation in invitations:
+                invitation["phrase"] = _phrase_invitation(invitation)
         mails.envoyer(
             destinataire=user.email, utilisateur=user, langue=user.langue,
             type="digest_suggestions", sujet=objet,
             gabarit="matchmaking/digest", entetes=entetes(user),
             contexte={"courses": courses, "frequence": user.frequence_suggestions,
+                      "invitations": invitations,
                       "lien_suggestions": f"{settings.SITE_URL}/moi/suggestions",
                       "lien_preferences": f"{settings.SITE_URL}/compte",
                       "lien_desinscription": lien_page(user)})
@@ -176,4 +198,5 @@ def envoyer_digest(user, dry_run=False) -> int:
         Suggestion.objects.filter(pk__in=ids, annonce_equipier__profil__user=user
                                   ).update(notifiee_equipier_le=maintenant)
         User.objects.filter(pk=user.pk).update(dernier_digest_le=maintenant)
-    return len(suggestions)
+        module_invitations.enregistrer(invitations)
+    return len(suggestions) + len(invitations)
