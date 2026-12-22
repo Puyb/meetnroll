@@ -101,9 +101,10 @@ def supprimer_mon_compte(request, donnees: ConfirmationIn):
         raise erreur_champ("confirmation", "Saisissez SUPPRIMER pour confirmer.")
     if not did_recently_reauthenticate(request):
         return 401, {"ok": False}
-    user = request.user
+    # Deconnexion seulement si la suppression a eu lieu : un refus (409, course non terminee)
+    # laisse le membre connecte (revue de code du 22/12/2026, point 18).
+    supprimer_compte(request.user, motif="demande")
     logout(request)
-    supprimer_compte(user, motif="demande")
     return 204, None
 
 

@@ -113,6 +113,23 @@ class SuppressionTests(TestCase):
         self.assertEqual(reponse.status_code, 204)
         self.assertFalse(get_user_model().objects.filter(pk=user.pk).exists())
 
+    def test_api_refus_409_garde_la_session(self):
+        """Point 18 : une suppression refusee ne deconnecte pas le membre."""
+        user = UserFactory(verifie=True)
+        CourseFactory(proprietaire=user)
+        self.client.force_login(user)
+        with self.captureOnCommitCallbacks(execute=True):
+            self.client.post("/_allauth/browser/v1/auth/reauthenticate/code/request",
+                             {"email": user.email}, content_type="application/json")
+        code = re.search(r"^\s{4}(\S+)\s*$", mail.outbox[-1].body, re.M).group(1)
+        self.client.post("/_allauth/browser/v1/auth/reauthenticate/code/confirm",
+                         {"code": code}, content_type="application/json")
+        reponse = self.client.post("/api/v1/moi/supprimer", {"confirmation": "SUPPRIMER"},
+                                   content_type="application/json")
+        self.assertEqual((reponse.status_code, reponse.json()["code"]),
+                         (409, "course_non_terminee"))
+        self.assertEqual(self.client.get("/api/v1/moi").status_code, 200)
+
 
 @override_settings(MAILS_SYNCHRONES=True)
 class PurgeTests(TestCase):
