@@ -20,6 +20,15 @@ msgstr "Template subject"
 msgid "En attente"
 msgstr "Pending"
 
+msgid "En cours d'envoi"
+msgstr "In progress"
+
+msgid "tentatives"
+msgstr "attempts"
+
+msgid "confié au worker le"
+msgstr "handed to the worker on"
+
 msgid "Envoyé"
 msgstr "Sent"
 

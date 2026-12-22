@@ -21,6 +21,15 @@ msgstr "Oggetto del modello"
 msgid "En attente"
 msgstr "In attesa"
 
+msgid "En cours d'envoi"
+msgstr "Invio in corso"
+
+msgid "tentatives"
+msgstr "tentativi"
+
+msgid "confié au worker le"
+msgstr "affidato al worker il"
+
 msgid "Envoyé"
 msgstr "Inviato"
 

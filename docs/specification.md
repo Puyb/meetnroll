@@ -248,7 +248,7 @@ Une annonce est listée publiquement si elle est `active` **et** `publique`. Les
 
 ### 4.9 MailLog
 
-Journal des e-mails sortants (destinataire, type, sujet, statut, erreur, bounce), sur le modèle de `Mail` dans enduroller. Le corps des messages, lui, n'est stocké que dans `Message`.
+Journal des e-mails sortants (destinataire, type, sujet, statut, erreur, bounce), sur le modèle de `Mail` dans enduroller. Le corps des messages, lui, n'est stocké durablement que dans `Message` : le `MailLog` ne garde l'e-mail que le temps de l'envoi, pour pouvoir le renvoyer s'il se perd, et l'efface dès que l'envoi aboutit ou échoue définitivement.
 
 ---
 

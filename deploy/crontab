@@ -8,6 +8,9 @@
 30 3 * * *  cd /app && ./manage.py purge_comptes_non_verifies
 0 9 * * *   cd /app && ./manage.py envoie_rappels_actualite
 
+# Fiche 0.5 : e-mails restes en attente (file perdue, erreur SMTP passagere)
+*/5 * * * * cd /app && ./manage.py renvoie_mails
+
 # Fiche 3.3 : notifications groupees des messages
 * * * * *   cd /app && ./manage.py envoie_notifications_messages
 

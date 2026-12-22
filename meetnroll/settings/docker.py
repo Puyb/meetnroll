@@ -31,7 +31,14 @@ REDIS_PORT = int(env("REDIS_PORT", "6379"))
 CHANNEL_LAYERS = {
     "default": {
         "BACKEND": "channels_redis.core.RedisChannelLayer",
-        "CONFIG": {"hosts": [(REDIS_HOST, REDIS_PORT)]},
+        "CONFIG": {
+            "hosts": [(REDIS_HOST, REDIS_PORT)],
+            # Par defaut : 100 messages et 60 s, si bien qu'un gros envoi (digests) ou un
+            # redemarrage du worker perdait des e-mails. Un message perdu quand meme est renvoye
+            # par renvoie_mails (MailLog.contenu), apres un delai superieur a cette duree de vie.
+            "capacity": 100_000,
+            "expiry": 15 * 60,
+        },
     }
 }
 # Cache partage par tous les processus (uwsgi, worker, cron) : les limites de debit d'allauth et

@@ -4,11 +4,13 @@ from django.utils.translation import gettext_lazy as _
 
 
 class MailLog(models.Model):
-    """Journal des e-mails sortants. Le corps n'est jamais stocke (spec §4.9) :
-    le contenu des messages entre membres n'existe que dans messagerie.Message."""
+    """Journal des e-mails sortants. Le corps n'est garde (``contenu``) que le temps de l'envoi,
+    pour pouvoir le renvoyer, puis efface (spec §4.9) : le contenu des messages entre membres
+    n'existe durablement que dans messagerie.Message."""
 
     class Statut(models.TextChoices):
         EN_ATTENTE = "en_attente", _("En attente")
+        EN_COURS = "en_cours", _("En cours d'envoi")
         ENVOYE = "envoye", _("Envoyé")
         ERREUR = "erreur", _("Erreur")
         BOUNCE = "bounce", _("Bounce")
@@ -30,6 +32,11 @@ class MailLog(models.Model):
         _("statut"), max_length=20, choices=Statut.choices, default=Statut.EN_ATTENTE
     )
     erreur = models.TextField(_("erreur"), blank=True)
+    # Message a envoyer (format du canal ``mail``), efface des que l'envoi aboutit ou echoue
+    # definitivement : il permet de renvoyer un e-mail perdu (renvoie_mails).
+    contenu = models.JSONField(null=True, blank=True, editable=False)
+    tentatives = models.PositiveSmallIntegerField(_("tentatives"), default=0)
+    publie_le = models.DateTimeField(_("confié au worker le"), null=True, blank=True)
     cree_le = models.DateTimeField(_("créé le"), auto_now_add=True)
     envoye_le = models.DateTimeField(_("envoyé le"), null=True, blank=True)
     bounce_le = models.DateTimeField(_("bounce le"), null=True, blank=True)

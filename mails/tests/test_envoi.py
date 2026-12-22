@@ -159,12 +159,28 @@ class EnvoyerTests(TestCase):
 
     def test_autre_erreur(self):
         with mock.patch("django.core.mail.EmailMultiAlternatives.send",
-                        side_effect=ConnectionRefusedError("refus")), \
+                        side_effect=RuntimeError("boum")), \
                 self.assertLogs("mails.envoi", "ERROR"):
             maillog = self.envoyer()
         maillog.refresh_from_db()
         self.assertEqual(maillog.statut, MailLog.Statut.ERREUR)
-        self.assertIn("ConnectionRefusedError", maillog.erreur)
+        self.assertIn("RuntimeError", maillog.erreur)
+        self.assertIsNone(maillog.contenu)
+
+    def test_contenu_efface_apres_envoi(self):
+        maillog = self.envoyer()
+        maillog.refresh_from_db()
+        self.assertEqual((maillog.statut, maillog.contenu, maillog.tentatives),
+                         (MailLog.Statut.ENVOYE, None, 1))
+
+    def test_destinataire_refuse_temporairement(self):
+        erreur = smtplib.SMTPRecipientsRefused({"alice@example.com": (450, b"Greylisted")})
+        with mock.patch("django.core.mail.EmailMultiAlternatives.send", side_effect=erreur), \
+                self.assertLogs("mails.envoi", "WARNING"):
+            maillog = self.envoyer()
+        maillog.refresh_from_db()
+        self.assertEqual(maillog.statut, MailLog.Statut.EN_ATTENTE)
+        self.assertIsNotNone(maillog.contenu)
 
     @override_settings(MAILS_SYNCHRONES=False)
     def test_publication_sur_le_canal(self):
@@ -220,3 +236,97 @@ class ConsommateurTests(TestCase):
         brut = construire(message).message()
         self.assertIn("notifications@meet.example", brut["From"])
         self.assertNotIn("\n", brut["From"])
+
+
+@override_settings(MAILS_SYNCHRONES=False, DEFAULT_FROM_EMAIL="notifications@meet.example")
+class FileDurableTests(TestCase):
+    """Point 13 de la revue du 22/12/2026 : aucun e-mail ne se perd sans trace."""
+
+    def setUp(self):
+        reglages = self.settings(TEMPLATES=reglages_gabarits())
+        reglages.enable()
+        self.addCleanup(reglages.disable)
+
+    def envoyer(self):
+        with self.captureOnCommitCallbacks(execute=True):
+            return envoyer(destinataire="alice@example.com", sujet="Code", gabarit="test_exemple",
+                           contexte={"prenom": "Alice"}, type="compte")
+
+    def renvoyer(self):
+        from io import StringIO
+
+        from django.core.management import call_command
+
+        with self.settings(MAILS_SYNCHRONES=True):  # le worker envoie aussitot
+            call_command("renvoie_mails", stdout=StringIO())
+
+    def vieillir(self, maillog, minutes=30):
+        from django.utils import timezone
+
+        passe = timezone.now() - timezone.timedelta(minutes=minutes)
+        MailLog.objects.filter(pk=maillog.pk).update(cree_le=passe, publie_le=passe)
+
+    def test_redis_indisponible_puis_renvoi(self):
+        with mock.patch("mails.envoi.get_channel_layer") as couche, \
+                self.assertLogs("mails.envoi", "ERROR"):
+            couche.return_value.send = mock.AsyncMock(side_effect=ConnectionError("redis"))
+            maillog = self.envoyer()  # ne leve pas : l'action de l'utilisateur a abouti
+        maillog.refresh_from_db()
+        self.assertEqual(maillog.statut, MailLog.Statut.EN_ATTENTE)
+        self.renvoyer()
+        self.assertEqual(mail.outbox, [])  # trop tot : la copie peut encore etre dans la file
+        self.vieillir(maillog)
+        self.renvoyer()
+        self.assertEqual(len(mail.outbox), 1)
+        maillog.refresh_from_db()
+        self.assertEqual((maillog.statut, maillog.contenu), (MailLog.Statut.ENVOYE, None))
+
+    def test_erreur_smtp_passagere_retentee(self):
+        with mock.patch("mails.envoi.get_channel_layer") as couche:
+            couche.return_value.send = mock.AsyncMock()
+            maillog = self.envoyer()
+        with mock.patch("django.core.mail.EmailMultiAlternatives.send",
+                        side_effect=smtplib.SMTPServerDisconnected("coupure")), \
+                self.assertLogs("mails.envoi", "WARNING"):
+            expedier(MailLog.objects.get(pk=maillog.pk).contenu)
+        maillog.refresh_from_db()
+        self.assertEqual((maillog.statut, maillog.tentatives), (MailLog.Statut.EN_ATTENTE, 1))
+        self.vieillir(maillog)
+        self.renvoyer()
+        self.assertEqual(len(mail.outbox), 1)
+        maillog.refresh_from_db()
+        self.assertEqual((maillog.statut, maillog.tentatives), (MailLog.Statut.ENVOYE, 2))
+
+    def test_abandon_apres_le_nombre_maximal_de_tentatives(self):
+        from mails.envoi import TENTATIVES_MAX
+
+        with mock.patch("mails.envoi.get_channel_layer") as couche:
+            couche.return_value.send = mock.AsyncMock()
+            maillog = self.envoyer()
+        MailLog.objects.filter(pk=maillog.pk).update(tentatives=TENTATIVES_MAX - 1)
+        with mock.patch("django.core.mail.EmailMultiAlternatives.send",
+                        side_effect=TimeoutError()), self.assertLogs("mails.envoi", "ERROR"):
+            expedier(MailLog.objects.get(pk=maillog.pk).contenu)
+        maillog.refresh_from_db()
+        self.assertEqual((maillog.statut, maillog.contenu), (MailLog.Statut.ERREUR, None))
+
+    def test_recu_deux_fois_part_une_fois(self):
+        with mock.patch("mails.envoi.get_channel_layer") as couche:
+            couche.return_value.send = mock.AsyncMock()
+            maillog = self.envoyer()
+        contenu = MailLog.objects.get(pk=maillog.pk).contenu
+        expedier(contenu)
+        expedier(contenu)
+        self.assertEqual(len(mail.outbox), 1)
+
+    def test_envoi_interrompu_renvoye(self):
+        with mock.patch("mails.envoi.get_channel_layer") as couche:
+            couche.return_value.send = mock.AsyncMock()
+            maillog = self.envoyer()
+        MailLog.objects.filter(pk=maillog.pk).update(statut=MailLog.Statut.EN_COURS)
+        self.vieillir(maillog, minutes=30)
+        self.renvoyer()
+        self.assertEqual(mail.outbox, [])  # peut-etre encore en cours
+        self.vieillir(maillog, minutes=90)
+        self.renvoyer()
+        self.assertEqual(len(mail.outbox), 1)

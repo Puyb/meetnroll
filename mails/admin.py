@@ -9,6 +9,7 @@ class MailLogAdmin(admin.ModelAdmin):
     list_filter = ("statut", "type")
     search_fields = ("destinataire",)
     date_hierarchy = "cree_le"
+    exclude = ("contenu",)  # corps de l'e-mail en attente d'envoi : jamais montre
 
     def has_add_permission(self, request):
         return False

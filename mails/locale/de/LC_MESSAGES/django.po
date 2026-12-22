@@ -21,6 +21,15 @@ msgstr "Betreff der Vorlage"
 msgid "En attente"
 msgstr "Ausstehend"
 
+msgid "En cours d'envoi"
+msgstr "Wird gesendet"
+
+msgid "tentatives"
+msgstr "Versuche"
+
+msgid "confié au worker le"
+msgstr "an den Worker übergeben am"
+
 msgid "Envoyé"
 msgstr "Gesendet"
 
