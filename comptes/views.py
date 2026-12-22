@@ -6,8 +6,8 @@ from django.views.decorators.csrf import csrf_exempt
 
 
 @csrf_exempt
-def refus_mot_de_passe(request, *args, **kwargs):
-    """Meet and Roll n'a pas de mot de passe : ces points d'entree d'allauth n'existent pas."""
+def point_d_entree_desactive(request, *args, **kwargs):
+    """Points d'entree d'allauth sans objet ici (mot de passe, gestion des adresses)."""
     raise Http404
 
 

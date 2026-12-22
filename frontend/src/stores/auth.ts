@@ -87,8 +87,6 @@ export const useAuthStore = defineStore('auth', () => {
   const confirmerCode = async (code: string) =>
     appliquer(await appelAllauth('POST', '/auth/code/confirm', { code }))
 
-  const changerEmail = async (email: string) => appelAllauth('POST', '/account/email', { email })
-
   async function deconnecter() {
     await appliquer(await appelAllauth('DELETE', '/auth/session'))
     moi.value = null
@@ -114,7 +112,6 @@ export const useAuthStore = defineStore('auth', () => {
     verifierEmail,
     demanderCode,
     confirmerCode,
-    changerEmail,
     deconnecter,
     enregistrerLangue,
   }

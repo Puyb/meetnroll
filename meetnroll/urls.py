@@ -2,25 +2,27 @@ from django.conf import settings
 from django.contrib import admin
 from django.urls import include, path, re_path
 
-from comptes.views import connexion_admin, refus_mot_de_passe
+from comptes.views import connexion_admin, point_d_entree_desactive
 
 from .api import api
 from .views import alias_ou_spa, spa
 
-# Aucun mot de passe (fiche 0.2) : ces points d'entree d'allauth repondent 404.
-# Ils sont declares AVANT l'include d'allauth ; le test des 404 sert de garde-fou
-# a chaque montee de version d'allauth (les chemins peuvent changer).
-CHEMINS_MOT_DE_PASSE = [
+# Aucun mot de passe (fiche 0.2) et adresse e-mail non modifiable (revue de code du 22/12/2026,
+# point 11) : ces points d'entree d'allauth repondent 404. Ils sont declares AVANT l'include
+# d'allauth ; le test des 404 sert de garde-fou a chaque montee de version d'allauth (les
+# chemins peuvent changer).
+CHEMINS_DESACTIVES = [
     "auth/login",
     "auth/reauthenticate",
     "auth/password/request",
     "auth/password/reset",
     "account/password/change",
+    "account/email",  # ajout, changement, suppression d'adresse
 ]
 refus = [
-    path(f"_allauth/{client}/v1/{chemin}", refus_mot_de_passe)
+    path(f"_allauth/{client}/v1/{chemin}", point_d_entree_desactive)
     for client in ("browser", "app")
-    for chemin in CHEMINS_MOT_DE_PASSE
+    for chemin in CHEMINS_DESACTIVES
 ]
 
 urlpatterns = [

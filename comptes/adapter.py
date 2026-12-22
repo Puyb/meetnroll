@@ -24,8 +24,8 @@ class AccountAdapter(DefaultAccountAdapter):
         return user
 
     def clean_email(self, email):
-        """Inscription et changement d'adresse : une adresse bannie (fiche 4.3) est refusee avec
-        un message generique, sans mentionner le bannissement."""
+        """Inscription (l'adresse d'un compte ne se change pas) : une adresse bannie (fiche 4.3)
+        est refusee avec un message generique, sans mentionner le bannissement."""
         from django import forms
         from django.utils.translation import gettext as _
 

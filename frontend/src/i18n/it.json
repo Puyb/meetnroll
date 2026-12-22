@@ -70,10 +70,7 @@
   },
   "compte": {
     "titre": "Il mio account",
-    "nouvel_email": "Nuovo indirizzo e-mail",
-    "changer_email": "Cambia indirizzo",
-    "code_envoye": "Abbiamo inviato un codice a {email}. Inseriscilo per confermare il nuovo indirizzo.",
-    "email_modifie": "Il tuo indirizzo e-mail è stato modificato.",
+    "email_fixe": "L'indirizzo e-mail di un account non può essere modificato.",
     "langue_emails": "Lingua delle e-mail",
     "langue_emails_aide": "Lingua delle e-mail che ricevi",
     "session": "Sessione",

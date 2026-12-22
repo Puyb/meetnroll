@@ -70,10 +70,7 @@
   },
   "compte": {
     "titre": "Mein Konto",
-    "nouvel_email": "Neue E-Mail-Adresse",
-    "changer_email": "Adresse ändern",
-    "code_envoye": "Ein Code wurde an {email} gesendet. Geben Sie ihn ein, um die neue Adresse zu bestätigen.",
-    "email_modifie": "Ihre E-Mail-Adresse wurde geändert.",
+    "email_fixe": "Die E-Mail-Adresse eines Kontos kann nicht geändert werden.",
     "langue_emails": "Sprache der E-Mails",
     "langue_emails_aide": "Sprache der E-Mails, die Sie erhalten",
     "session": "Sitzung",

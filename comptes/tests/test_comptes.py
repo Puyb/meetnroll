@@ -174,6 +174,22 @@ class AucunMotDePasseTests(TestCase):
                                            content_type="application/json")
                 self.assertEqual(reponse.status_code, 404, f"{client} {chemin}")
 
+    def test_adresse_e_mail_non_modifiable(self):
+        """Revue de code du 22/12/2026, point 11 : l'adresse d'un compte ne se change pas."""
+        user = UserFactory(email="gil@example.com", verifie=True)
+        self.client.force_login(user)
+        for client in ("browser", "app"):
+            for methode in ("get", "post", "put", "patch", "delete"):
+                reponse = getattr(self.client, methode)(
+                    f"/_allauth/{client}/v1/account/email", {"email": "autre@example.com"},
+                    content_type="application/json")
+                self.assertEqual(reponse.status_code, 404, f"{client} {methode}")
+        user.refresh_from_db()
+        self.assertEqual(user.email, "gil@example.com")
+        self.assertEqual(list(EmailAddress.objects.values_list("email", flat=True)),
+                         ["gil@example.com"])
+        self.assertEqual(mail.outbox, [])
+
     def test_createsuperuser_sans_mot_de_passe(self):
         from django.core.management import call_command
 

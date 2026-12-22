@@ -209,7 +209,11 @@ ACCOUNT_EMAIL_VERIFICATION = "mandatory"
 ACCOUNT_EMAIL_VERIFICATION_BY_CODE_ENABLED = True
 ACCOUNT_LOGIN_BY_CODE_ENABLED = True
 ACCOUNT_LOGIN_ON_EMAIL_CONFIRMATION = True
-ACCOUNT_CHANGE_EMAIL = True
+# L'adresse d'un compte ne se change pas (revue de code du 22/12/2026, point 11) : sans mot de
+# passe, la changer revenait a prendre le compte. Les points d'entree account/email repondent 404
+# (meetnroll/urls.py) ; une seule adresse par compte.
+ACCOUNT_CHANGE_EMAIL = False
+ACCOUNT_MAX_EMAIL_ADDRESSES = 1
 ACCOUNT_SIGNUP_FORM_CLASS = "comptes.forms.InscriptionForm"
 ACCOUNT_ADAPTER = "comptes.adapter.AccountAdapter"
 ACCOUNT_EMAIL_SUBJECT_PREFIX = ""
