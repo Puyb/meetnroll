@@ -41,6 +41,12 @@ const course = ref<CoursePublic | null>(null)
 const terminee = ref<CourseTerminee | null>(null)
 const filtres = ref<Filtres>(filtresVides())
 const resultat = ref<PageEquipes | PageEquipiers | null>(null)
+/** Type de la liste a laquelle appartient ``resultat`` (les deux onglets partagent la vue). */
+const typeResultat = ref<'equipes' | 'equipiers' | null>(null)
+/** Resultat de l'onglet affiche, jamais celui de l'autre onglet. */
+const resultatAffiche = computed(() => (typeResultat.value === type.value ? resultat.value : null))
+/** Numero de la derniere requete : une reponse arrivee apres une plus recente est ecartee. */
+let derniereRequete = 0
 const chargement = ref(false)
 const panneauOuvert = ref(typeof window === 'undefined' || window.innerWidth >= 768)
 
@@ -62,17 +68,21 @@ async function chargerCourse() {
 
 async function chargerListe() {
   if (etatCourse.value !== 'ok') return
+  const numero = ++derniereRequete
+  const typeDemande = type.value
   chargement.value = true
   try {
     const query = { ...queryDepuisFiltres(filtres.value), page: filtres.value.page }
     const params = { params: { path: { uid: uid.value }, query: query as never } }
     const { data } =
-      type.value === 'equipes'
+      typeDemande === 'equipes'
         ? await api.GET('/api/v1/courses/{uid}/annonces-equipes', params)
         : await api.GET('/api/v1/courses/{uid}/annonces-equipiers', params)
+    if (numero !== derniereRequete) return
     resultat.value = data ?? null
+    typeResultat.value = typeDemande
   } finally {
-    chargement.value = false
+    if (numero === derniereRequete) chargement.value = false
   }
 }
 
@@ -283,16 +293,16 @@ const nbFiltres = computed(() => nombreDeFiltres(filtres.value))
       </form>
     </details>
 
-    <ProgressSpinner v-if="chargement && !resultat" class="mnr-chargement" />
-    <template v-else-if="resultat">
+    <ProgressSpinner v-if="chargement && !resultatAffiche" class="mnr-chargement" />
+    <template v-else-if="resultatAffiche">
       <p class="mnr-total" data-test="total">
         {{
           type === 'equipes'
-            ? t('liste.total_equipes', { n: resultat.total }, resultat.total)
-            : t('liste.total_equipiers', { n: resultat.total }, resultat.total)
+            ? t('liste.total_equipes', { n: resultatAffiche.total }, resultatAffiche.total)
+            : t('liste.total_equipiers', { n: resultatAffiche.total }, resultatAffiche.total)
         }}
       </p>
-      <p v-if="resultat.total === 0" data-test="liste-vide">
+      <p v-if="resultatAffiche.total === 0" data-test="liste-vide">
         {{
           nbFiltres
             ? t('liste.vide_filtres')
@@ -304,24 +314,24 @@ const nbFiltres = computed(() => nombreDeFiltres(filtres.value))
       <div class="mnr-grille" :class="{ 'mnr-attente': chargement }">
         <template v-if="type === 'equipes'">
           <CarteAnnonceEquipe
-            v-for="a in (resultat as PageEquipes).items"
+            v-for="a in (resultatAffiche as PageEquipes).items"
             :key="a.id"
             :annonce="a"
           />
         </template>
         <template v-else>
           <CarteAnnonceEquipier
-            v-for="a in (resultat as PageEquipiers).items"
+            v-for="a in (resultatAffiche as PageEquipiers).items"
             :key="a.id"
             :annonce="a"
           />
         </template>
       </div>
       <Paginator
-        v-if="resultat.total > PAR_PAGE"
+        v-if="resultatAffiche.total > PAR_PAGE"
         :first="(filtres.page - 1) * PAR_PAGE"
         :rows="PAR_PAGE"
-        :total-records="resultat.total"
+        :total-records="resultatAffiche.total"
         @page="appliquer($event.page + 1)"
       />
     </template>

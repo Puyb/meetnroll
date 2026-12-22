@@ -123,4 +123,38 @@ describe('liste des équipiers', () => {
       '/courses/roller/equipiers/9/contacter',
     )
   })
+
+  it('changement d onglet : la reponse en retard de l autre onglet est ecartee', async () => {
+    simulerFetch({
+      'GET /api/v1/referentiels': [{ status: 200, body: REFERENTIELS }],
+      'GET /api/v1/courses/roller': [{ status: 200, body: COURSE }],
+      'GET /api/v1/courses/roller/annonces-equipes': [
+        { status: 200, body: { items: [], total: 0, page: 1 } },
+      ],
+    })
+    // La liste des equipiers ne repond qu'a la fin, apres celle des equipes.
+    const simule = globalThis.fetch
+    let repondre: () => void = () => {}
+    const retard = new Promise<void>((r) => (repondre = r))
+    vi.stubGlobal('fetch', async (url: string | Request, options?: RequestInit) => {
+      const requete = url instanceof Request ? url : new Request(`http://localhost${url}`, options)
+      if (requete.url.includes('/annonces-equipiers')) {
+        await retard
+        return new Response(JSON.stringify({ items: [ANNONCE], total: 1, page: 1 }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        })
+      }
+      return simule(url, options)
+    })
+    const { wrapper, routeur } = await monterApp('/courses/roller/equipiers')
+    await flushPromises()
+    await routeur.push('/courses/roller/equipes')
+    await flushPromises()
+    expect(wrapper.find('[data-test="total"]').text()).toBe('Aucune équipe')
+    repondre()
+    await flushPromises()
+    expect(wrapper.find('[data-test="carte-equipier"]').exists()).toBe(false)
+    expect(wrapper.find('[data-test="total"]').text()).toBe('Aucune équipe')
+  })
 })
