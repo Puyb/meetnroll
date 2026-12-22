@@ -416,6 +416,7 @@
     }
   },
   "messagerie": {
+    "plus_anciens": "Afficher les messages précédents",
     "titre": "Mes messages",
     "onglet": {
       "conversations": "Conversations",

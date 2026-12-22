@@ -104,6 +104,42 @@ describe('fil de conversation', () => {
     expect(wrapper.find('[data-test="accepter"]').text()).toBe('Rejoindre cette équipe')
   })
 
+  it('au-delà de 100 messages : nouveaux messages détectés et plus anciens chargés', async () => {
+    const message = (id: number) => ({
+      ...MESSAGES[1]!,
+      id,
+      corps: `m${id}`,
+      piece_jointe_ignoree: false,
+    })
+    // Du plus recent au plus ancien, comme l'API : 101 a 200, puis 102 a 201, puis 1 a 100.
+    const page = (dernier: number) => Array.from({ length: 100 }, (_, i) => message(dernier - i))
+    const { wrapper, appels } = await monter(detail(), {
+      'POST /api/v1/messagerie/conversations/5/messages': [{ status: 201, body: { id: 201 } }],
+      'GET /api/v1/messagerie/conversations/5/messages': [
+        { status: 200, body: page(200) },
+        { status: 200, body: page(201) },
+        { status: 200, body: page(100) },
+      ],
+    })
+    const lus = () => appels.filter((a) => a.cle.endsWith('/lu')).length
+    expect(lus()).toBe(1)
+    // J'envoie le 201e message : le fil est recharge (toujours 100 messages dans la page).
+    await wrapper.find('form.mnr-saisie textarea').setValue('m201')
+    await wrapper.find('form.mnr-saisie').trigger('submit')
+    await flushPromises()
+    expect(lus()).toBe(2) // meme nombre de messages, mais un nouveau : marque lu
+    const textes = () => wrapper.findAll('[data-test="message"] .mnr-texte').map((m) => m.text())
+    expect(textes().at(-1)).toBe('m201')
+    expect(textes()).toHaveLength(101) // 101 garde, 102 a 201 recus
+
+    await wrapper.find('[data-test="plus-anciens"]').trigger('click')
+    await flushPromises()
+    expect(appels.at(-1)!.query).toContain('avant=101')
+    expect(textes()).toHaveLength(201)
+    expect(textes()[0]).toBe('m1')
+    expect(wrapper.find('[data-test="plus-anciens"]').exists()).toBe(true) // page pleine
+  })
+
   it('proposition de l autre partie mise en avant, puis conclusion', async () => {
     vi.spyOn(window, 'confirm').mockReturnValue(true)
     const { wrapper } = await monter(detail({ l_autre_a_accepte: true }), {

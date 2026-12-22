@@ -41,13 +41,19 @@ async function lireCorps(requete: Request): Promise<unknown> {
 
 /** Simule fetch : une file de reponses par « METHODE chemin ». */
 export function simulerFetch(reponses: Record<string, Reponse[]>) {
-  const appels: { cle: string; corps?: unknown; entetes: Record<string, string> }[] = []
+  const appels: {
+    cle: string
+    query: string
+    corps?: unknown
+    entetes: Record<string, string>
+  }[] = []
   const espion = vi.fn(async (url: string | Request, options: RequestInit = {}) => {
     const requete = url instanceof Request ? url : new Request(`http://localhost${url}`, options)
     const chemin = new URL(requete.url).pathname
     const cle = `${requete.method} ${chemin}`
     appels.push({
       cle,
+      query: new URL(requete.url).search,
       corps: await lireCorps(requete),
       entetes: Object.fromEntries(requete.headers.entries()),
     })

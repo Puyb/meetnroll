@@ -416,6 +416,7 @@
     }
   },
   "messagerie": {
+    "plus_anciens": "Frühere Nachrichten anzeigen",
     "titre": "Meine Nachrichten",
     "onglet": {
       "conversations": "Unterhaltungen",

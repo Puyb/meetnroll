@@ -33,6 +33,10 @@ const envoi = ref(false)
 const erreur = ref('')
 const contexteOuvert = ref(true)
 const fil = ref<HTMLElement | null>(null)
+/** Page de l'API (100 au plus) ; une page pleine laisse supposer des messages plus anciens. */
+const PAGE = 100
+const plusAnciens = ref(false)
+const chargementAnciens = ref(false)
 let minuterie: ReturnType<typeof setInterval> | null = null
 
 const nomAutre = computed(() => {
@@ -60,14 +64,21 @@ async function chargerDetail() {
   else introuvable.value = true
 }
 
+/**
+ * Derniers messages. Un nouveau message se reconnait a l'id du dernier, pas au nombre (plafonne
+ * par la page) ; les messages plus anciens deja charges sont conserves.
+ */
 async function chargerMessages(defiler = false) {
   const { data } = await api.GET('/api/v1/messagerie/conversations/{id}/messages', {
-    params: { path: { id: id.value }, query: { limite: 100 } },
+    params: { path: { id: id.value }, query: { limite: PAGE } },
   })
   if (!data) return
-  const nouveaux = [...data].reverse()
-  const changement = nouveaux.length !== messages.value.length
-  messages.value = nouveaux
+  const recents = [...data].reverse()
+  const premier = messages.value.length === 0
+  if (premier) plusAnciens.value = data.length === PAGE
+  const changement = recents.at(-1)?.id !== messages.value.at(-1)?.id
+  const debut = recents[0]?.id ?? Infinity
+  messages.value = [...messages.value.filter((m) => m.id < debut), ...recents]
   if (changement) {
     await api.POST('/api/v1/messagerie/conversations/{id}/lu', {
       params: { path: { id: id.value } },
@@ -80,10 +91,31 @@ async function chargerMessages(defiler = false) {
   }
 }
 
+async function chargerAnciens() {
+  const premier = messages.value[0]
+  if (!premier) return
+  chargementAnciens.value = true
+  try {
+    const { data } = await api.GET('/api/v1/messagerie/conversations/{id}/messages', {
+      params: { path: { id: id.value }, query: { limite: PAGE, avant: premier.id } },
+    })
+    if (!data) return
+    plusAnciens.value = data.length === PAGE
+    const hauteur = fil.value?.scrollHeight ?? 0
+    messages.value = [...[...data].reverse(), ...messages.value]
+    await nextTick()
+    // Garde a l'ecran le message qui y etait.
+    if (fil.value) fil.value.scrollTop += fil.value.scrollHeight - hauteur
+  } finally {
+    chargementAnciens.value = false
+  }
+}
+
 async function charger() {
   introuvable.value = false
   detail.value = null
   messages.value = []
+  plusAnciens.value = false
   await chargerDetail()
   if (detail.value) await chargerMessages(true)
 }
@@ -312,6 +344,16 @@ function heure(iso: string) {
     </div>
 
     <ol ref="fil" class="mnr-messages" data-test="messages">
+      <li v-if="plusAnciens" class="mnr-plus-anciens">
+        <Button
+          :label="t('messagerie.plus_anciens')"
+          :loading="chargementAnciens"
+          size="small"
+          text
+          data-test="plus-anciens"
+          @click="chargerAnciens"
+        />
+      </li>
       <li v-for="m in messages" :key="m.id" :class="{ moi: m.moi }" data-test="message">
         <div class="mnr-bulle">
           <p class="mnr-texte">
@@ -438,6 +480,9 @@ function heure(iso: string) {
 }
 .mnr-messages li.moi {
   justify-content: flex-end;
+}
+.mnr-messages li.mnr-plus-anciens {
+  justify-content: center;
 }
 .mnr-bulle {
   max-width: 85%;
