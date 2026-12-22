@@ -1,16 +1,56 @@
 """Images envoyees par les membres : logo de course, photo de profil, logo d'equipe.
 
-JPEG, PNG ou WebP, ``TAILLE_MAX_IMAGE`` (5 Mo) avant redimensionnement. Le redimensionnement
-et la suppression des metadonnees EXIF sont faits par django-resized (``keep_meta=False``).
+JPEG, PNG ou WebP, ``TAILLE_MAX_IMAGE`` (5 Mo) avant redimensionnement. Le champ
+``ImageSansMetadonnees`` redimensionne l'image et la re-encode sans aucune metadonnee (EXIF, XMP,
+commentaires, chunks texte du PNG) : django-resized ne retire que l'EXIF, et l'XMP peut contenir
+des coordonnees GPS. Seuls le profil de couleurs ICC et la transparence sont gardes.
 """
 import os
+from io import BytesIO
 
 from django import forms
 from django.conf import settings
 from django.core.exceptions import ValidationError
+from django.core.files.base import ContentFile
 from django.utils.translation import gettext as _
+from django_resized import ResizedImageField
+from django_resized.forms import ResizedImageFieldFile
+from PIL import Image, ImageFile, ImageOps
 
 FORMATS_ACCEPTES = {"JPEG", "PNG", "WEBP"}
+# Informations de l'image source recopiees a l'enregistrement : tout le reste est retire.
+INFOS_GARDEES = ("icc_profile", "transparency")
+
+
+class FichierImageSansMetadonnees(ResizedImageFieldFile):
+    def save(self, name, content, save=True):
+        content.seek(0)
+        with Image.open(content) as source:
+            format_ = source.format
+            infos = {cle: source.info[cle] for cle in INFOS_GARDEES if cle in source.info}
+            # Applique l'orientation EXIF aux pixels, puisque l'EXIF disparait.
+            image = ImageOps.exif_transpose(source)
+        image.info = {}
+        image.thumbnail(self.field.size, Image.Resampling.LANCZOS)
+        ImageFile.MAXBLOCK = max(ImageFile.MAXBLOCK, image.size[0] * image.size[1])
+        if self.field.quality not in (None, -1):
+            infos["quality"] = self.field.quality
+        tampon = BytesIO()
+        image.save(tampon, format=format_, **infos)
+        super(ResizedImageFieldFile, self).save(
+            self.get_name(name, format_), ContentFile(tampon.getvalue()), save)
+
+
+class ImageSansMetadonnees(ResizedImageField):
+    """``ResizedImageField`` reduit a ``size`` et ``quality``, sans aucune metadonnee."""
+
+    attr_class = FichierImageSansMetadonnees
+
+    def deconstruct(self):
+        name, path, args, kwargs = super().deconstruct()
+        for option in ("crop", "scale", "keep_meta", "force_format"):
+            kwargs.pop(option, None)
+        return name, path, args, kwargs
 
 
 def valider_image(fichier, champ="fichier"):

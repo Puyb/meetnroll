@@ -16,10 +16,10 @@ from django.dispatch import receiver
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from django_countries.fields import CountryField
-from django_resized import ResizedImageField
 
 from courses.eligibilite import age_a
 from courses.models import aujourd_hui
+from meetnroll.images import ImageSansMetadonnees
 
 from .choix import (
     STATUTS_CLOS,
@@ -96,8 +96,8 @@ class ProfilEquipier(models.Model):
                                             choices=ExperienceEndurance.choices, blank=True)
     courses_passees = models.TextField(_("courses passées"), blank=True)
     presentation = models.TextField(_("présentation"), blank=True)
-    photo = ResizedImageField(_("photo"), size=[800, 800], keep_meta=False, quality=85,
-                              upload_to=chemin_photo, blank=True)
+    photo = ImageSansMetadonnees(_("photo"), size=[800, 800], quality=85,
+                                 upload_to=chemin_photo, blank=True)
     cree_le = models.DateTimeField(auto_now_add=True)
     modifie_le = models.DateTimeField(auto_now=True)
 
@@ -127,8 +127,8 @@ class ProfilEquipe(models.Model):
     region = models.CharField(_("région"), max_length=200, blank=True)
     langues_acceptees = _liste_langues(_("langues acceptées"))
     site_web = models.URLField(_("site web"), blank=True)
-    logo = ResizedImageField(_("logo"), size=[800, 800], keep_meta=False,
-                             upload_to=chemin_logo, blank=True)
+    logo = ImageSansMetadonnees(_("logo"), size=[800, 800], upload_to=chemin_logo,
+                                blank=True)
     pratiques = _liste_pratiques()
     niveau = models.CharField(_("niveau"), max_length=20, choices=Niveau.choices)
     experience_endurance = models.CharField(_("expérience de l'endurance"), max_length=10,

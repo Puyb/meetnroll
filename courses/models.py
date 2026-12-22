@@ -8,7 +8,8 @@ from django.db.models import F, Q
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from django_countries.fields import CountryField
-from django_resized import ResizedImageField
+
+from meetnroll.images import ImageSansMetadonnees
 
 from .constantes import (
     AGE_MAJORITE,
@@ -91,7 +92,7 @@ class Course(models.Model):
     pays = CountryField(_("pays"), default="FR")
     url = models.URLField(_("site web de la course"))
     url_inscription = models.URLField(_("inscriptions officielles"), blank=True)
-    logo = ResizedImageField(
+    logo = ImageSansMetadonnees(
         _("logo"), size=[600, 600], upload_to="courses/logos", blank=True, null=True
     )
     description = models.TextField(_("description"), blank=True)
