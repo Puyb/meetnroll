@@ -60,6 +60,22 @@ def connexion_par_code(page, email, suite="/"):
     expect(page).not_to_have_url(re.compile(r".*/connexion.*"))
 
 
+def creer_compte(page, email):
+    """Sur /inscription (page commune, Q30) : creation du compte, puis code saisi sur la meme
+    page ; le navigateur revient ensuite sur la page demandee (``next``)."""
+    debut = maintenant_mailpit()
+    expect(page).to_have_url(re.compile(r".*/inscription\?next=.*"))
+    bloc = page.locator("[data-test=bloc-inscription]")
+    bloc.locator("[data-test=email-inscription]").fill(email)
+    bloc.locator("[data-test=majeur] input").check()
+    bloc.locator("[data-test=accepte-cgu] input").check()
+    bloc.get_by_role("button", name="Créer mon compte").click()
+    mail = dernier_mail(email, "Confirmez votre adresse", apres=debut)
+    page.fill("[data-test=code]", code_verification(mail))
+    page.get_by_role("button", name="Valider").click()
+    expect(page).not_to_have_url(re.compile(r".*/inscription.*"))
+
+
 def repondre_par_email(expediteur, jeton, corps):
     """Depose une reponse .eml, traitee par releve_mails --fichier cote serveur."""
     message = EmailMessage()

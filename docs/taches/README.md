@@ -12,7 +12,7 @@ meetnroll/              # projet Django : settings/, urls.py, asgi.py, api.py (N
 comptes/                # User personnalisé (connexion par e-mail), intégration allauth, préférences
 courses/                # Course, Categorie, éligibilité
 annonces/               # ProfilEquipier, ProfilEquipe, AnnonceEquipier, AnnonceEquipe
-messagerie/             # Conversation, ParticipantConversation, Message, MessageEnAttente, Blocage, réception des mails
+messagerie/             # Conversation, ParticipantConversation, Message, Blocage, réception des mails
 matchmaking/            # Suggestion, moteur de score, digests
 moderation/             # Signalement, suspensions, limites de débit
 mails/                  # MailLog, envoi asynchrone (canal Channels `mail`), gabarits d'e-mails
@@ -92,7 +92,7 @@ Les tâches marquées **MVP** doivent être livrées avant l'ouverture publique 
 | 2.6 | [Fiches détaillées](2.6-fiches-detaillees.md) | M | 2.3 bis |
 | 2.7 | [Mon espace](2.7-mon-espace.md) | M | 2.4 |
 | 2.8 | [Tâches planifiées des annonces](2.8-taches-planifiees-annonces.md) | M | 2.1, 0.5 |
-| 2.9 | [Candidature en une étape](2.9-candidature-une-etape.md) | L | 2.4, 3.1, 0.2 |
+| 2.9 | [Candidature](2.9-candidature-une-etape.md) | L | 2.4, 3.1, 0.2 |
 
 ### Lot 3 : Messagerie (MVP)
 

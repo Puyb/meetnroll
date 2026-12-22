@@ -1,7 +1,5 @@
 <script setup lang="ts">
 import Button from 'primevue/button'
-import Checkbox from 'primevue/checkbox'
-import InputText from 'primevue/inputtext'
 import Message from 'primevue/message'
 import ProgressSpinner from 'primevue/progressspinner'
 import RadioButton from 'primevue/radiobutton'
@@ -24,17 +22,15 @@ import type { CoursePublic } from '@/courses/types'
 import TurnstileWidget from '@/components/TurnstileWidget.vue'
 import { messageModeration } from '@/moderation'
 import { corpsEquipe, corpsEquipier, equipeVide, equipierVide } from '@/profils/types'
-import { useAuthStore } from '@/stores/auth'
 import PageIntrouvable from '@/views/PageIntrouvable.vue'
 
 /**
- * Candidature en une etape (fiche 2.9) : compte, profil, annonce et message en un seul
- * formulaire, puis code recu par e-mail saisi sur la meme page (sans changer de route).
+ * Candidature (fiche 2.9) : profil, annonce et message en un seul formulaire. Reservee aux
+ * membres connectes (Q33) : le routeur envoie un visiteur sur /inscription, puis le ramene ici.
  */
 type Etat = components['schemas']['EtatCandidatureOut']
 const { t } = useI18n()
 const route = useRoute()
-const auth = useAuthStore()
 
 const typeCible = computed(
   () => route.meta.typeCandidature as 'annonce_equipe' | 'annonce_equipier',
@@ -44,9 +40,6 @@ const etat = ref<Etat | null>(null)
 const course = ref<CoursePublic | null>(null)
 const introuvable = ref(false)
 
-const email = ref('')
-const majeur = ref(false)
-const accepteCgu = ref(false)
 const profilEquipier = ref(equipierVide())
 const profilEquipe = ref(equipeVide())
 /** Photo (equipier) ou logo (equipe) du profil cree par la candidature. */
@@ -59,10 +52,8 @@ const eligibilite = ref<Eligibilite[] | null>(null)
 const erreurs = ref<Record<string, string>>({})
 const refus = ref<string | null>(null)
 const envoi = ref(false)
-const etape = ref<'formulaire' | 'code' | 'envoye'>('formulaire')
-const code = ref('')
+const envoye = ref(false)
 const conversationId = ref<number | null>(null)
-const codeRenvoye = ref(false)
 const turnstile = ref('')
 const widget = ref<InstanceType<typeof TurnstileWidget> | null>(null)
 
@@ -96,11 +87,7 @@ onMounted(async () => {
     params: { path: { uid: etat.value.cible.course_uid } },
   })
   course.value = reponse.data ?? null
-  if (
-    etat.value.cote === 'equipier' &&
-    etat.value.etat !== 'anonyme' &&
-    etat.value.etat !== 'sans_profil'
-  ) {
+  if (etat.value.cote === 'equipier' && etat.value.etat !== 'sans_profil') {
     const elig = await api.GET('/api/v1/courses/{uid}/eligibilite/moi', {
       params: { path: { uid: etat.value.cible.course_uid } },
     })
@@ -129,10 +116,9 @@ watch(
   },
 )
 
-const montrerCompte = computed(() => etat.value?.etat === 'anonyme')
 const montrerProfil = computed(() => {
   if (!etat.value) return false
-  if (etat.value.etat === 'anonyme' || etat.value.etat === 'sans_profil') return true
+  if (etat.value.etat === 'sans_profil') return true
   return etat.value.cote === 'equipe' && equipeChoisie.value === 'nouvelle'
 })
 const montrerAnnonce = computed(() => !!etat.value && etat.value.etat !== 'pret')
@@ -181,13 +167,6 @@ async function envoyer() {
     message: message.value,
     turnstile_token: turnstile.value,
   }
-  if (montrerCompte.value) {
-    corps.compte = {
-      email: email.value,
-      certifie_majeur: majeur.value,
-      accepte_cgu: accepteCgu.value,
-    }
-  }
   if (montrerProfil.value) {
     if (cote === 'equipier') corps.profil_equipier = corpsEquipier(profilEquipier.value)
     else corps.profil_equipe = corpsEquipe(profilEquipe.value)
@@ -213,10 +192,8 @@ async function envoyer() {
       body: formulaire as unknown as { donnees: components['schemas']['CandidatureIn'] },
     })
     if (response.status === 201 && data) {
-      conversationId.value = data.conversation_id ?? null
-      etape.value = 'envoye'
-    } else if (response.status === 202) {
-      etape.value = 'code'
+      conversationId.value = data.conversation_id
+      envoye.value = true
     } else if (response.status === 409) {
       refus.value = libelleRefus((error as unknown as { code?: string })?.code ?? '')
     } else if (messageModeration(error, t)) {
@@ -228,25 +205,6 @@ async function envoyer() {
     envoi.value = false
     widget.value?.reinitialiser()
   }
-}
-
-async function confirmer() {
-  envoi.value = true
-  erreurs.value = {}
-  try {
-    const { response } = await api.POST('/api/v1/candidatures/code', { body: { code: code.value } })
-    if (response.ok) {
-      etape.value = 'envoye'
-      await auth.chargerSession()
-    } else erreurs.value = { code: t('commun.code_invalide') }
-  } finally {
-    envoi.value = false
-  }
-}
-
-async function renvoyer() {
-  await api.POST('/api/v1/candidatures/code/renvoyer')
-  codeRenvoye.value = true
 }
 </script>
 
@@ -272,37 +230,12 @@ async function renvoyer() {
       <span v-if="etat.cible.categories.length"> · {{ etat.cible.categories.join(', ') }}</span>
     </p>
 
-    <Message v-if="etape === 'envoye'" severity="success" data-test="envoye">
+    <Message v-if="envoye" severity="success" data-test="envoye">
       {{ t('candidature.envoye', { nom: etat.cible.nom }) }}
       <RouterLink v-if="conversationId" :to="`/moi/messages/${conversationId}`">
         {{ t('candidature.voir_conversation') }}
       </RouterLink>
     </Message>
-
-    <div v-else-if="etape === 'code'" class="mnr-code" data-test="etape-code">
-      <p>{{ t('candidature.code_envoye', { email: email }) }}</p>
-      <div class="mnr-champ">
-        <label for="cand-code">{{ t('commun.code') }}</label>
-        <InputText id="cand-code" v-model="code" autocomplete="one-time-code" data-test="code" />
-        <small v-if="erreurs.code" class="mnr-erreur">{{ erreurs.code }}</small>
-      </div>
-      <div class="mnr-boutons">
-        <Button
-          :label="t('commun.valider')"
-          :loading="envoi"
-          data-test="valider-code"
-          @click="confirmer"
-        />
-        <Button :label="t('connexion.nouveau_code')" text @click="renvoyer" />
-        <Button
-          :label="t('candidature.modifier_adresse')"
-          text
-          data-test="modifier-adresse"
-          @click="etape = 'formulaire'"
-        />
-      </div>
-      <small v-if="codeRenvoye">{{ t('candidature.code_renvoye') }}</small>
-    </div>
 
     <Message v-else-if="etat.raison_refus" severity="warn" data-test="refus">
       {{ libelleRefus(etat.raison_refus) }}
@@ -316,46 +249,6 @@ async function renvoyer() {
         }}</RouterLink>
       </Message>
       <p class="mnr-aide">{{ t('candidature.email_jamais_montre') }}</p>
-
-      <fieldset v-if="montrerCompte" data-test="bloc-compte">
-        <legend>{{ t('candidature.votre_compte') }}</legend>
-        <div class="mnr-champ">
-          <label for="cand-email">{{ t('commun.email') }}</label>
-          <InputText
-            id="cand-email"
-            v-model="email"
-            type="email"
-            autocomplete="email"
-            data-test="email"
-          />
-          <small v-if="erreurs['compte.email']" class="mnr-erreur">{{
-            erreurs['compte.email']
-          }}</small>
-        </div>
-        <label class="mnr-case-a-cocher">
-          <Checkbox v-model="majeur" binary input-id="cand-majeur" data-test="majeur" />
-          {{ t('inscription.majeur') }}
-        </label>
-        <small v-if="erreurs['compte.certifie_majeur']" class="mnr-erreur">
-          {{ erreurs['compte.certifie_majeur'] }}
-        </small>
-        <label class="mnr-case-a-cocher">
-          <Checkbox v-model="accepteCgu" binary input-id="cand-cgu" data-test="accepte-cgu" />
-          <i18n-t keypath="legal.j_accepte" tag="span">
-            <template #cgu
-              ><RouterLink to="/cgu" target="_blank">{{ t('pied.cgu') }}</RouterLink></template
-            >
-            <template #confidentialite>
-              <RouterLink to="/confidentialite" target="_blank">{{
-                t('legal.politique')
-              }}</RouterLink>
-            </template>
-          </i18n-t>
-        </label>
-        <small v-if="erreurs['compte.accepte_cgu']" class="mnr-erreur">{{
-          erreurs['compte.accepte_cgu']
-        }}</small>
-      </fieldset>
 
       <fieldset
         v-if="etat.cote === 'equipe' && etat.profils_equipe.length"
@@ -425,8 +318,7 @@ async function renvoyer() {
 .mnr-cible {
   color: var(--mnr-texte-doux);
 }
-.mnr-form-candidature,
-.mnr-code {
+.mnr-form-candidature {
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -455,11 +347,6 @@ legend {
 .mnr-case-a-cocher {
   display: flex;
   align-items: center;
-  gap: 8px;
-}
-.mnr-boutons {
-  display: flex;
-  flex-wrap: wrap;
   gap: 8px;
 }
 .mnr-aide {

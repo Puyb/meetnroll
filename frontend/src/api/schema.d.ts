@@ -1033,7 +1033,7 @@ export interface paths {
         };
         /**
          * Etat Candidature
-         * @description Champs a afficher selon le visiteur ; fonctionne sans session (etat « anonyme »).
+         * @description Champs a afficher selon le membre (profil, annonce, conversation existante).
          */
         get: operations["annonces_api_etat_candidature"];
         put?: never;
@@ -1056,46 +1056,9 @@ export interface paths {
         /**
          * Candidater
          * @description ``multipart/form-data`` : partie JSON ``donnees``, et ``photo`` (equipier) ou ``logo``
-         *     (equipe) facultatif. Un seul jeton Turnstile pour tout l'envoi ; pas redemande au code.
+         *     (equipe) facultatif.
          */
         post: operations["annonces_api_candidater"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/candidatures/code": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Confirmer Code
-         * @description Meme reponse pour un nouveau compte et pour une adresse deja inscrite.
-         */
-        post: operations["annonces_api_confirmer_code"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/candidatures/code/renvoyer": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Renvoyer Code */
-        post: operations["annonces_api_renvoyer_code"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3211,7 +3174,7 @@ export interface components {
              * Etat
              * @enum {string}
              */
-            etat: "anonyme" | "sans_profil" | "sans_annonce" | "pret";
+            etat: "sans_profil" | "sans_annonce" | "pret";
             /**
              * Cote
              * @enum {string}
@@ -3229,12 +3192,7 @@ export interface components {
         /** CandidatureOut */
         CandidatureOut: {
             /** Conversation Id */
-            conversation_id?: number | null;
-            /**
-             * Verification Requise
-             * @default false
-             */
-            verification_requise: boolean;
+            conversation_id: number;
         };
         /** AnnonceCandidatureIn */
         AnnonceCandidatureIn: {
@@ -3283,7 +3241,6 @@ export interface components {
         /** CandidatureIn */
         CandidatureIn: {
             cible: components["schemas"]["CibleIn"];
-            compte?: components["schemas"]["CompteIn"] | null;
             profil_equipier?: components["schemas"]["ProfilEquipierIn"] | null;
             profil_equipe?: components["schemas"]["ProfilEquipeIn"] | null;
             /** Profil Equipe Id */
@@ -3306,29 +3263,6 @@ export interface components {
             type: "annonce_equipe" | "annonce_equipier";
             /** Id */
             id: number;
-        };
-        /** CompteIn */
-        CompteIn: {
-            /**
-             * Email
-             * @default
-             */
-            email: string;
-            /**
-             * Certifie Majeur
-             * @default false
-             */
-            certifie_majeur: boolean;
-            /**
-             * Accepte Cgu
-             * @default false
-             */
-            accepte_cgu: boolean;
-        };
-        /** CodeOut */
-        CodeOut: {
-            /** Ok */
-            ok: boolean;
         };
         /** AutrePartieResume */
         AutrePartieResume: {
@@ -5851,68 +5785,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CandidatureOut"];
-                };
-            };
-            /** @description Accepted */
-            202: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CandidatureOut"];
-                };
-            };
-        };
-    };
-    annonces_api_confirmer_code: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CodeIn"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CodeOut"];
-                };
-            };
-            /** @description Bad Request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CodeOut"];
-                };
-            };
-        };
-    };
-    annonces_api_renvoyer_code: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CodeOut"];
                 };
             };
         };

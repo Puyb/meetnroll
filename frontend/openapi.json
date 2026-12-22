@@ -3282,13 +3282,13 @@
             }
           }
         },
-        "description": "Champs a afficher selon le visiteur ; fonctionne sans session (etat « anonyme »).",
+        "description": "Champs a afficher selon le membre (profil, annonce, conversation existante).",
         "tags": [
           "annonces"
         ],
         "security": [
           {
-            "_Public": []
+            "SessionAuth": []
           }
         ]
       }
@@ -3308,19 +3308,9 @@
                 }
               }
             }
-          },
-          "202": {
-            "description": "Accepted",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CandidatureOut"
-                }
-              }
-            }
           }
         },
-        "description": "``multipart/form-data`` : partie JSON ``donnees``, et ``photo`` (equipier) ou ``logo``\n(equipe) facultatif. Un seul jeton Turnstile pour tout l'envoi ; pas redemande au code.",
+        "description": "``multipart/form-data`` : partie JSON ``donnees``, et ``photo`` (equipier) ou ``logo``\n(equipe) facultatif.",
         "tags": [
           "annonces"
         ],
@@ -3355,82 +3345,7 @@
         },
         "security": [
           {
-            "_Public": []
-          }
-        ]
-      }
-    },
-    "/api/v1/candidatures/code": {
-      "post": {
-        "operationId": "annonces_api_confirmer_code",
-        "summary": "Confirmer Code",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CodeOut"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CodeOut"
-                }
-              }
-            }
-          }
-        },
-        "description": "Meme reponse pour un nouveau compte et pour une adresse deja inscrite.",
-        "tags": [
-          "annonces"
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CodeIn"
-              }
-            }
-          },
-          "required": true
-        },
-        "security": [
-          {
-            "_Public": []
-          }
-        ]
-      }
-    },
-    "/api/v1/candidatures/code/renvoyer": {
-      "post": {
-        "operationId": "annonces_api_renvoyer_code",
-        "summary": "Renvoyer Code",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CodeOut"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "annonces"
-        ],
-        "security": [
-          {
-            "_Public": []
+            "SessionAuth": []
           }
         ]
       }
@@ -8622,7 +8537,6 @@
         "properties": {
           "etat": {
             "enum": [
-              "anonyme",
               "sans_profil",
               "sans_annonce",
               "pret"
@@ -8687,22 +8601,13 @@
       "CandidatureOut": {
         "properties": {
           "conversation_id": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Conversation Id"
-          },
-          "verification_requise": {
-            "default": false,
-            "title": "Verification Requise",
-            "type": "boolean"
+            "title": "Conversation Id",
+            "type": "integer"
           }
         },
+        "required": [
+          "conversation_id"
+        ],
         "title": "CandidatureOut",
         "type": "object"
       },
@@ -8788,16 +8693,6 @@
           "cible": {
             "$ref": "#/components/schemas/CibleIn"
           },
-          "compte": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/CompteIn"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
           "profil_equipier": {
             "anyOf": [
               {
@@ -8882,40 +8777,6 @@
           "id"
         ],
         "title": "CibleIn",
-        "type": "object"
-      },
-      "CompteIn": {
-        "properties": {
-          "email": {
-            "default": "",
-            "title": "Email",
-            "type": "string"
-          },
-          "certifie_majeur": {
-            "default": false,
-            "title": "Certifie Majeur",
-            "type": "boolean"
-          },
-          "accepte_cgu": {
-            "default": false,
-            "title": "Accepte Cgu",
-            "type": "boolean"
-          }
-        },
-        "title": "CompteIn",
-        "type": "object"
-      },
-      "CodeOut": {
-        "properties": {
-          "ok": {
-            "title": "Ok",
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "ok"
-        ],
-        "title": "CodeOut",
         "type": "object"
       },
       "AutrePartieResume": {

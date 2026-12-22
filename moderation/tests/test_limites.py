@@ -56,19 +56,6 @@ class LimitesTests(TestCase):
             AnnonceEquipierFactory(profil=profil)
         limites.verifier(profil.user, "annonce")
 
-    def test_messages_en_attente_comptes(self):
-        from messagerie.models import MessageEnAttente
-        conversation = ConversationFactory()
-        user = UserFactory()
-        for _ in range(3):
-            MessageEnAttente.objects.create(
-                expediteur=user, course=conversation.course,
-                profil_equipe=conversation.profil_equipe,
-                profil_equipier=conversation.profil_equipier, sens="equipier_vers_equipe",
-                corps="x")
-        with self.assertRaises(limites.LimiteAtteinte):
-            limites.verifier(user, "nouvelle_conversation")
-
 
 class ApiLimitesTests(TestCase):
     def test_429_a_la_quatrieme_annonce(self):
@@ -145,7 +132,6 @@ class TurnstileTests(TestCase):
         self.assertEqual((reponse.status_code, reponse.json()["code"]),
                          (400, "captcha_invalide"))
         cible = AnnonceEquipeFactory(course=course)
-        self.client.logout()
         reponse = self.client.post("/api/v1/candidatures", {"donnees": json.dumps({
             "cible": {"type": "annonce_equipe", "id": cible.pk}, "message": "x"})})
         self.assertEqual(reponse.status_code, 400)

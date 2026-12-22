@@ -356,17 +356,8 @@ msgstr "Sie suchen noch? Reaktivieren Sie sie mit einem Klick"
 msgid "Réactiver en un clic"
 msgstr "Mit einem Klick reaktivieren"
 
-msgid "Vous êtes déjà connecté."
-msgstr "Sie sind bereits angemeldet."
-
-msgid "Indiquez votre adresse e-mail."
-msgstr "Geben Sie Ihre E-Mail-Adresse ein."
-
 msgid "Équipe inconnue."
 msgstr "Unbekanntes Team."
-
-msgid "Acceptez les CGU et la politique de confidentialité."
-msgstr "Akzeptieren Sie die Nutzungsbedingungen und die Datenschutzerklärung."
 
 msgid "Nombre positif ou nul."
 msgstr "Null oder eine positive Zahl."

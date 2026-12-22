@@ -15,7 +15,7 @@ declare module 'vue-router' {
     typeListe?: 'equipes' | 'equipiers'
     /** Fiche d'annonce (fiche 2.6). */
     typeFiche?: 'equipier' | 'equipe'
-    /** Candidature en une etape (fiche 2.9). */
+    /** Candidature (fiche 2.9), reservee aux membres connectes (Q33). */
     typeCandidature?: 'annonce_equipe' | 'annonce_equipier'
     /** Pages legales (fiche 4.4). */
     pageLegale?: 'mentions-legales' | 'confidentialite' | 'cgu'
@@ -211,13 +211,22 @@ export const routes: RouteRecordRaw[] = [
     path: '/courses/:uid/equipes/:id(\\d+)/candidater',
     name: 'candidater',
     component: () => import('@/views/annonces/CandidatureVue.vue'),
-    meta: { titre: 'liste.candidater', typeCandidature: 'annonce_equipe' },
+    // Q33 : un visiteur sans compte passe d'abord par /inscription, puis revient ici.
+    meta: {
+      titre: 'liste.candidater',
+      typeCandidature: 'annonce_equipe',
+      requiresVerifiedEmail: true,
+    },
   },
   {
     path: '/courses/:uid/equipiers/:id(\\d+)/contacter',
     name: 'contacter',
     component: () => import('@/views/annonces/CandidatureVue.vue'),
-    meta: { titre: 'liste.contacter', typeCandidature: 'annonce_equipier' },
+    meta: {
+      titre: 'liste.contacter',
+      typeCandidature: 'annonce_equipier',
+      requiresVerifiedEmail: true,
+    },
   },
   ...(['mentions-legales', 'confidentialite', 'cgu'] as const).map((page) => ({
     path: `/${page}`,

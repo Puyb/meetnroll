@@ -1,7 +1,6 @@
 """Services de la messagerie (fiche 3.1). Toute regle metier passe par ici : l'API, la reception
-des e-mails (3.4) et la candidature en une etape (2.9) n'ecrivent jamais les modeles."""
+des e-mails (3.4) et la candidature (2.9) n'ecrivent jamais les modeles."""
 from django.conf import settings
-from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.utils import timezone
 
@@ -16,7 +15,6 @@ from .models import (
     Blocage,
     Conversation,
     Message,
-    MessageEnAttente,
     ParticipantConversation,
     Role,
     Sens,
@@ -52,7 +50,7 @@ def _responsables(profil_equipe, profil_equipier):
 # --- Ouverture ---
 
 def _controles_ouverture(expediteur, course, profil_equipe, profil_equipier, sens):
-    """Controles communs a l'ouverture et au message en attente (sans l'e-mail verifie)."""
+    """Controles de l'ouverture, hors e-mail verifie (verifie par ouvrir_conversation)."""
     if profil_equipe is None or profil_equipier is None:
         raise ContactRefuse("profil_requis")
     responsable, equipier = _responsables(profil_equipe, profil_equipier)
@@ -125,50 +123,6 @@ def ouvrir_conversation(expediteur, course, profil_equipe, profil_equipier, sens
 
     notifier_changement(conversation)  # regle 9 : la paire n'est plus suggeree
     return conversation
-
-
-def creer_message_en_attente(expediteur, course, profil_equipe, profil_equipier, sens, corps):
-    """Meme controles qu'a l'ouverture, sauf l'e-mail verifie : le message partira a la
-    verification (convertir_messages_en_attente)."""
-    corps = _corps(corps)
-    _controles_ouverture(expediteur, course, profil_equipe, profil_equipier, sens)
-    _verifier_limite(expediteur, "nouvelle_conversation")
-    return MessageEnAttente.objects.create(
-        expediteur=expediteur, course=course, profil_equipe=profil_equipe,
-        profil_equipier=profil_equipier, sens=sens, corps=corps)
-
-
-def convertir_messages_en_attente(user, ids=None) -> list:
-    """A la verification de l'adresse : chaque message en attente ouvre sa conversation.
-
-    Sans ``ids`` : seulement les attentes d'un compte cree par la candidature (``donnees``
-    vide). Avec ``ids`` (connexion par code ouverte par la candidature, dans la meme session) :
-    ces attentes-la, profil et annonce etant crees au besoin a partir du formulaire garde.
-    Un echec (inscriptions fermees entre-temps...) supprime l'attente et previent l'expediteur.
-    """
-    from annonces.candidature import materialiser
-
-    from . import notifications
-
-    attentes = MessageEnAttente.objects.filter(expediteur=user)
-    attentes = attentes.filter(pk__in=ids) if ids is not None else attentes.filter(
-        donnees__isnull=True)
-    conversations = []
-    for attente in attentes.select_related("course"):
-        try:
-            with transaction.atomic():
-                if attente.donnees is not None:
-                    materialiser(attente)
-                # Supprimee avant l'ouverture : elle ne compte pas deux fois dans les limites.
-                MessageEnAttente.objects.filter(pk=attente.pk).delete()
-                conversations.append(ouvrir_conversation(
-                    user, attente.course, attente.profil_equipe, attente.profil_equipier,
-                    attente.sens, attente.corps))
-        except (ContactRefuse, ValidationError, limites.LimiteAtteinte) as refus:
-            notifications.message_en_attente_non_envoye(
-                attente, getattr(refus, "code", "limite_atteinte"))
-        MessageEnAttente.objects.filter(pk=attente.pk).delete()
-    return conversations
 
 
 # --- Messages ---

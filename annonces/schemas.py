@@ -386,17 +386,11 @@ class ActualiteOut(Schema):
     inscriptions_ouvertes: bool
 
 
-# --- Candidature en une etape (fiche 2.9) ---
+# --- Candidature (fiche 2.9) ---
 
 class CibleIn(Schema):
     type: Literal["annonce_equipe", "annonce_equipier"]
     id: int
-
-
-class CompteIn(Schema):
-    email: str = ""
-    certifie_majeur: bool = False
-    accepte_cgu: bool = False
 
 
 class AnnonceCandidatureIn(Schema):
@@ -414,7 +408,6 @@ class AnnonceCandidatureIn(Schema):
 
 class CandidatureIn(Schema):
     cible: CibleIn
-    compte: CompteIn | None = None
     profil_equipier: ProfilEquipierIn | None = None
     profil_equipe: ProfilEquipeIn | None = None
     profil_equipe_id: int | None = None
@@ -434,7 +427,7 @@ class CibleOut(Schema):
 
 
 class EtatCandidatureOut(Schema):
-    etat: Literal["anonyme", "sans_profil", "sans_annonce", "pret"]
+    etat: Literal["sans_profil", "sans_annonce", "pret"]
     cote: Literal["equipier", "equipe"]
     conversation_id: int | None = None
     raison_refus: str | None = None
@@ -444,13 +437,4 @@ class EtatCandidatureOut(Schema):
 
 
 class CandidatureOut(Schema):
-    conversation_id: int | None = None
-    verification_requise: bool = False
-
-
-class CodeIn(Schema):
-    code: str
-
-
-class CodeOut(Schema):
-    ok: bool
+    conversation_id: int

@@ -356,17 +356,8 @@ msgstr "Cerchi ancora? Riattivalo con un clic"
 msgid "Réactiver en un clic"
 msgstr "Riattiva con un clic"
 
-msgid "Vous êtes déjà connecté."
-msgstr "Hai già effettuato l'accesso."
-
-msgid "Indiquez votre adresse e-mail."
-msgstr "Inserisci il tuo indirizzo e-mail."
-
 msgid "Équipe inconnue."
 msgstr "Squadra sconosciuta."
-
-msgid "Acceptez les CGU et la politique de confidentialité."
-msgstr "Accetta le condizioni d'uso e l'informativa sulla privacy."
 
 msgid "Nombre positif ou nul."
 msgstr "Numero positivo o zero."

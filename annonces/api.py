@@ -48,8 +48,6 @@ from .schemas import (
     AnnonceIn,
     CandidatureIn,
     CandidatureOut,
-    CodeIn,
-    CodeOut,
     EquipeProprietaire,
     EquipierProprietaire,
     EtatCandidatureOut,
@@ -494,7 +492,7 @@ def executer_lien_actualite(request, donnees: JetonIn):
     return _etat(annonce, action)
 
 
-# --- Candidature en une etape (fiche 2.9) ---
+# --- Candidature (fiche 2.9), reservee aux membres connectes (Q33) ---
 
 def _cible(annonce_equipe, annonce_equipier):
     try:
@@ -516,38 +514,27 @@ def _resume_cible(annonce):
     }
 
 
-@router.get("/candidatures/etat", response=EtatCandidatureOut)
+@router.get("/candidatures/etat", response=EtatCandidatureOut, auth=session)
+@membre_verifie
 def etat_candidature(request, annonce_equipe: int | None = None,
                      annonce_equipier: int | None = None, profil_equipe: int | None = None):
-    """Champs a afficher selon le visiteur ; fonctionne sans session (etat « anonyme »)."""
+    """Champs a afficher selon le membre (profil, annonce, conversation existante)."""
     annonce = _cible(annonce_equipe, annonce_equipier)
     resultat = candidature.etat(request.user, annonce, profil_equipe)
     return {**resultat, "cote": candidature.cote(annonce), "cible": _resume_cible(annonce)}
 
 
-@router.post("/candidatures", response={201: CandidatureOut, 202: CandidatureOut})
+@router.post("/candidatures", response={201: CandidatureOut}, auth=session)
+@membre_verifie
 def candidater(request, donnees: CandidatureIn, photo: File[UploadedFile] = None,
                logo: File[UploadedFile] = None):
     """``multipart/form-data`` : partie JSON ``donnees``, et ``photo`` (equipier) ou ``logo``
-    (equipe) facultatif. Un seul jeton Turnstile pour tout l'envoi ; pas redemande au code."""
+    (equipe) facultatif."""
     turnstile.exiger(request, donnees.turnstile_token)
     annonce = _cible(*((donnees.cible.id, None) if donnees.cible.type == "annonce_equipe"
                        else (None, donnees.cible.id)))
     image = photo if candidature.cote(annonce) == "equipier" else logo
     with erreurs_en_422():
-        resultat = candidature.traiter(request, annonce, donnees.model_dump(mode="json"), image)
-    if resultat["statut"] == 201:
-        return 201, {"conversation_id": resultat["conversation_id"]}
-    return 202, {"verification_requise": True}
-
-
-@router.post("/candidatures/code", response={200: CodeOut, 400: CodeOut})
-def confirmer_code(request, donnees: CodeIn):
-    """Meme reponse pour un nouveau compte et pour une adresse deja inscrite."""
-    ok = candidature.confirmer_code(request, donnees.code.strip())
-    return (200 if ok else 400), {"ok": ok}
-
-
-@router.post("/candidatures/code/renvoyer", response=CodeOut)
-def renvoyer_code(request):
-    return {"ok": candidature.renvoyer_code(request)}
+        conversation_id = candidature.traiter(request.user, annonce,
+                                              donnees.model_dump(mode="json"), image)
+    return 201, {"conversation_id": conversation_id}

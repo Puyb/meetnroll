@@ -150,7 +150,6 @@ def supprimer_compte(user, motif="demande"):
         Blocage,
         Conversation,
         Message,
-        MessageEnAttente,
         ParticipantConversation,
     )
     from moderation.models import Signalement
@@ -174,7 +173,6 @@ def supprimer_compte(user, motif="demande"):
     ProfilEquipe.objects.filter(responsable=user).delete()
     Message.objects.filter(auteur=user).update(auteur=None)
     ParticipantConversation.objects.filter(user=user).delete()
-    MessageEnAttente.objects.filter(expediteur=user).delete()
     Blocage.objects.filter(user=user).delete()
     Blocage.objects.filter(bloque=user).delete()
     Signalement.objects.filter(auteur=user).update(auteur=None)

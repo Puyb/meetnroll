@@ -30,13 +30,10 @@ def _dates_annonces(user, depuis):
 
 
 def _dates_conversations(user, depuis):
-    from messagerie.models import Conversation, MessageEnAttente
+    from messagerie.models import Conversation
 
-    dates = list(Conversation.objects.filter(initiateur=user, creee_le__gte=depuis)
-                 .values_list("creee_le", flat=True))
-    dates += list(MessageEnAttente.objects.filter(expediteur=user, cree_le__gte=depuis)
-                  .values_list("cree_le", flat=True))
-    return dates
+    return list(Conversation.objects.filter(initiateur=user, creee_le__gte=depuis)
+                .values_list("creee_le", flat=True))
 
 
 def limite(user, action) -> int:

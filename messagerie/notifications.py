@@ -198,17 +198,3 @@ def acceptation_annulee(conversation, role, motif):
              "acceptation_annulee", sujet,
              {"motif": motif, "nom_parti": _nom_ou_supprime(conversation, role,
                                                             destinataire.user.langue)}, None)
-
-
-def message_en_attente_non_envoye(attente, code):
-    user = attente.expediteur
-    mails.envoyer(
-        destinataire=user.email,
-        sujet=f"Meet and Roll : {attente.course.nom}",
-        gabarit="messagerie/message_en_attente_non_envoye",
-        contexte={"course": attente.course, "code": code,
-                  "lien_course": f"{settings.SITE_URL}/courses/{attente.course.uid}"},
-        type="message_en_attente_non_envoye",
-        langue=user.langue,
-        utilisateur=user,
-    )

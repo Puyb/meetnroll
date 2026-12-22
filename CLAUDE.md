@@ -10,7 +10,7 @@ Livré : les lots 0 à 8 (une branche `tache/lot-<n>-…` par lot, un commit par
 
 La conception :
 
-- `docs/specification.md` : la spécification. **Elle fait foi.** Toutes les décisions du porteur sont tracées au §11 (Q1 à Q29), avec les sections concernées.
+- `docs/specification.md` : la spécification. **Elle fait foi.** Toutes les décisions du porteur sont tracées au §11 (Q1 à Q33), avec les sections concernées.
 - `docs/taches/README.md` : conventions du code, gabarit des fiches et index des tâches avec leurs dépendances.
 - `docs/taches/<id>-<slug>.md` : une fiche par tâche du §12 (lots 0 à 8 ; le MVP correspond aux lots 0 à 4). Chaque fiche donne les modèles, l'API, les écrans, les critères d'acceptation et les tests.
 - `docs/recherche IA pour DEV site meet and roll.docx` : le cahier des charges d'origine (v1, conçu pour Wix). Il est largement dépassé par la spec.
@@ -55,7 +55,7 @@ Les apps Django (`comptes`, `courses`, `annonces`, `messagerie`, `matchmaking`, 
 ## Règles métier transverses (à connaître avant de toucher au code)
 
 - **Course à un seul niveau** : pas d'« édition ». On recrée une course chaque année par duplication (`dupliquee_de`). Chaque course a un **propriétaire unique**, sans système d'accréditation, et doit être activée par l'admin du site. Les bornes de dates suivent la règle d'enduroller : inscriptions fermées **à partir du jour** de `date_fermeture_inscriptions`, course visible le jour de la course puis invisible le lendemain.
-- **Profils et annonces** : un profil (d'équipier, ou d'équipe) est permanent, alors qu'une annonce vaut pour une seule course. Une annonce peut être **publique ou privée**. Un profil suffit pour contacter : la candidature d'un visiteur sans compte se fait en une seule étape (fiche 2.9). Les champs propres à une course (`participations_course`, `meilleur_temps`) vont dans l'annonce, pas dans le profil.
+- **Profils et annonces** : un profil (d'équipier, ou d'équipe) est permanent, alors qu'une annonce vaut pour une seule course. Une annonce peut être **publique ou privée**. Un profil suffit pour contacter : profil, annonce et message tiennent dans un seul formulaire (fiche 2.9), réservé aux membres connectés ; un visiteur sans compte passe d'abord par la page de création de compte, puis revient sur le formulaire (Q33). Les champs propres à une course (`participations_course`, `meilleur_temps`) vont dans l'annonce, pas dans le profil.
 - **Confidentialité** : seuls **l'âge (et la date de naissance) et l'e-mail** sont masqués. La règle est appliquée par des schémas de sortie distincts dans l'API (fiche 2.3 bis), pas seulement dans l'interface. Aucun filtre ni aucune explication de score ne doit permettre de retrouver l'âge. Le service est réservé aux majeurs.
 - **Éligibilité aux catégories** : uniquement des règles déclaratives évaluées côté serveur (âge, sexe, patins). La fonction de validation JavaScript des catégories d'enduroller n'est pas reprise.
 - **Messagerie** : chaque conversation relie un profil d'équipe et un profil d'équipier, pour une course. Elle fonctionne par **double acceptation** : quand les deux parties ont accepté, l'équipe perd une place, et les annonces passent « pourvue » quand il le faut. Refuser ferme la conversation. Une conversation conclue accepte toujours des messages.

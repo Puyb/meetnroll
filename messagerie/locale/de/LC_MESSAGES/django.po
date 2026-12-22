@@ -47,23 +47,8 @@ msgstr "Teilnehmer"
 msgid "message"
 msgstr "Nachricht"
 
-msgid "message en attente"
-msgstr "ausstehende Nachricht"
-
-msgid "messages en attente"
-msgstr "ausstehende Nachrichten"
-
 msgid "blocage"
 msgstr "Blockierung"
-
-msgid "Votre message n'a pas pu être envoyé"
-msgstr "Ihre Nachricht konnte nicht gesendet werden"
-
-msgid "Votre adresse e-mail est confirmée, mais le message que vous aviez écrit pour %(course)s n'a pas pu être envoyé : le contact n'est plus possible (inscriptions closes ou annonce retirée, par exemple)."
-msgstr "Ihre E-Mail-Adresse ist bestätigt, aber die Nachricht, die Sie für %(course)s geschrieben hatten, konnte nicht gesendet werden: Eine Kontaktaufnahme ist nicht mehr möglich (zum Beispiel weil die Anmeldung geschlossen oder die Anzeige zurückgezogen wurde)."
-
-msgid "Voir la course"
-msgstr "Rennen ansehen"
 
 msgid "membre supprimé"
 msgstr "gelöschtes Mitglied"

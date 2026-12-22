@@ -21,7 +21,7 @@ Changements par rapport au cahier, qui visait un module Wix dédié aux 24h du M
 |---|---|
 | Une seule course (24h du Mans), catégories écrites en dur | **Plusieurs courses**, créées par leurs organisateurs, activées par l'admin du site, avec des catégories configurables |
 | Module intégré à 24rollers.com | **Site autonome**, une page par course (lien direct utilisable depuis le site de la course) |
-| Il faut une annonce pour exister | **Un profil suffit** pour candidater auprès d'une équipe, en une seule étape. Publier une annonce est facultatif |
+| Il faut une annonce pour exister | **Un profil suffit** pour candidater auprès d'une équipe, dans un seul formulaire (après la création du compte, Q33). Publier une annonce est facultatif |
 | Contact par e-mail *ou* messagerie privée : deux mécanismes | **Un seul mécanisme** : une conversation stockée sur le site, notifiée par e-mail, à laquelle on peut répondre par e-mail. Les adresses restent masquées |
 | Consultation manuelle uniquement | En plus : **suggestions automatiques** (matchmaking) et e-mails périodiques |
 | — | **Intégration optionnelle avec enduroller** |
@@ -64,24 +64,21 @@ Il n'y a **pas de système d'accréditation**. Une course a **un seul propriéta
   - **« J'ai une équipe qui propose des places »**.
 - Le bouton « Je veux participer » mène à la **liste des équipes** de la course, d'où l'on candidate (§3.3), avec en évidence la possibilité de « Publier mon annonce sans contacter d'équipe ». Le bouton « J'ai une équipe » mène symétriquement à la liste des équipiers et à « Publier l'annonce de mon équipe ».
 
-### 3.3 Équipier : candidater en une étape, publier une annonce si on veut
+### 3.3 Équipier : candidater en un formulaire, publier une annonce si on veut
 
-**Principe (Q5)** : pour contacter une équipe, il faut un **profil**, pas une annonce publiée. Le premier contact doit tenir en **une seule étape**, même pour quelqu'un qui n'a pas encore de compte.
+**Principe (Q5)** : pour contacter une équipe, il faut un **profil**, pas une annonce publiée. Le premier contact tient en **un seul formulaire** (profil, annonce et message).
 
-**Candidater depuis la fiche d'une équipe** : le bouton « Candidater » ouvre un formulaire unique, qui dépend de l'état du visiteur.
+**Il faut un compte (Q33)** : un visiteur sans compte qui clique sur « Candidater » (ou « Contacter », côté équipe) arrive sur la page commune « créer un compte / se connecter » (§8.3, Q30), comme pour « Publier mon annonce ». Après la saisie du code, il revient directement sur le formulaire de contact. Aucun compte, profil ni message n'est donc créé pour une adresse saisie dans le formulaire de contact : une adresse ne peut pas recevoir de candidature ou de code de connexion à l'initiative d'un tiers.
 
-| État du visiteur | Le formulaire contient |
+**Candidater depuis la fiche d'une équipe** : le bouton « Candidater » ouvre un formulaire unique, qui dépend de l'état du membre.
+
+| État du membre | Le formulaire contient |
 |---|---|
-| Pas de compte | E-mail, case « 18 ans ou plus » + **profil d'équipier** (§4.4) + **annonce pour cette course** : catégories visées (seules les catégories éligibles sont proposées, §5), objectif, participations à cette course, meilleur temps (§4.6) + **message** à l'équipe + case **« Publier aussi mon annonce pour cette course »** |
-| Compte sans profil d'équipier | Même chose, sans l'e-mail |
+| Compte sans profil d'équipier | **Profil d'équipier** (§4.4) + **annonce pour cette course** : catégories visées (seules les catégories éligibles sont proposées, §5), objectif, participations à cette course, meilleur temps (§4.6) + **message** à l'équipe + case **« Publier aussi mon annonce pour cette course »** |
 | Profil, mais rien sur cette course | Annonce pour cette course (préremplie depuis son annonce sur la course d'origine si celle-ci a été dupliquée, sinon objectif repris de sa dernière annonce), message, case « Publier aussi mon annonce » |
 | Profil et annonce (publique ou non) sur cette course | Le message seul |
 
-À l'envoi d'un formulaire sans compte :
-
-1. Le compte, le profil et l'annonce pour cette course sont créés. L'annonce est **privée** si la case n'est pas cochée (§4.6).
-2. Un code de vérification est envoyé par e-mail et saisi **sur la même page**, sans rechargement ni changement d'écran. Le message est conservé « en attente » jusque-là.
-3. Une fois l'e-mail vérifié, le message part à l'équipe et la conversation s'ouvre (§3.5). Si le code n'est jamais saisi, rien n'est envoyé ; le compte non vérifié est purgé après 7 jours.
+À l'envoi, le profil et l'annonce pour cette course sont créés au besoin (l'annonce est **privée** si la case n'est pas cochée, §4.6), puis le message part et la conversation s'ouvre (§3.5).
 
 **Ensuite, depuis son profil**, le membre peut :
 
@@ -241,7 +238,6 @@ Une annonce est listée publiquement si elle est `active` **et** `publique`. Les
 ### 4.7 Messagerie
 
 - **Conversation** : `course`, `profil_equipe`, `profil_equipier` (unique par triplet), `annonce_equipe` et `annonce_equipier` (FK vers les annonces de cette course, utilisées pour le contexte et la double acceptation. Une annonce existe toujours des deux côtés, éventuellement privée : le formulaire du premier contact la crée si besoin, §3.3 et §3.4), `statut` (ouverte / conclue / refusee), `acceptee_equipe_le`, `acceptee_equipier_le`, `conclue_le`, `refusee_le`, `refusee_par`, `creee_le`.
-- **MessageEnAttente** : premier message conservé tant que l'e-mail de l'expéditeur n'est pas vérifié (§3.3), purgé avec le compte non vérifié.
 - **ParticipantConversation** : `conversation`, `user`, `jeton_reponse` (aléatoire, 128 bits, révocable), `lu_jusqua`, `archivee`.
 - **Message** : `conversation`, `auteur`, `corps` (texte brut), `source` (web / e-mail), `cree_le`, `message_id_entrant` (déduplication).
 - **Blocage** (`user`, `bloque`) ; **Signalement** (`auteur`, cible générique annonce / message / profil, `motif`, `statut`, `traite_par`).
@@ -511,7 +507,7 @@ Sur la page d'une édition enduroller qui a une course Meet and Roll associée :
 | Q3 | Mineurs | **Aucune gestion : service réservé aux majeurs** | Contrôles §8.3 et §9.2 ; catégories « Jeunes » sans équipiers éligibles |
 | Q6 | Infrastructure mail | **Serveur existant, qui gère le sous-adressage** | Réception en IMAP, sans prestataire (§7.3, lot 3.4) |
 | Q4 | Fiches d'équipiers publiques ? | **Consultables librement, sans e-mail ni âge** | §4.4, §9.2 ; schémas d'API distincts (§8.1) ; pas de filtre sur l'âge |
-| Q5 | Faut-il une annonce pour contacter ? | **Non, un profil suffit.** Création du profil et candidature **en une seule étape**, avec la possibilité de publier aussi l'annonce. Une fois créé, le profil permet de contacter d'autres équipes et/ou de publier son annonce | §3.3, §3.4 ; annonces publiques ou privées (§4.6) ; conversation entre profils (§4.7) ; lot 2.9 |
+| Q5 | Faut-il une annonce pour contacter ? | **Non, un profil suffit.** Création du profil et candidature **dans un seul formulaire** (pour un membre connecté depuis Q33), avec la possibilité de publier aussi l'annonce. Une fois créé, le profil permet de contacter d'autres équipes et/ou de publier son annonce | §3.3, §3.4 ; annonces publiques ou privées (§4.6) ; conversation entre profils (§4.7) ; lot 2.9 |
 | Q7 | Langues de l'interface | **FR et EN au MVP, puis DE et IT** | §8.4 |
 | Q8 | Hébergement | **Même serveur qu'enduroller, mais séparable** | §8.1 bis |
 | Q9 | Comptes communs avec enduroller ? | **Non** : liens signés et API | §10 |
@@ -538,6 +534,7 @@ Sur la page d'une édition enduroller qui a une course Meet and Roll associée :
 | Q30 | Connexion d'un visiteur sans compte | **Une seule page pour créer un compte ou se connecter**, puis retour direct à la page demandée (publication d'annonce…) | §8.3 ; lot 0.2 |
 | Q31 | Couleurs et sélecteur de langue | **Couleurs d'enduroller** pour la page (Bootstrap 3 : liens #337ab7, barre de navigation sombre), sans reprendre la charte des 24h Rollers. Composants PrimeVue : thème **Aura sans personnalisation** pour l'instant, sans mode sombre. Langues en **drapeaux** : le sélecteur d'interface montre les drapeaux des autres langues, les annonces ceux des langues parlées (Royaume-Uni pour l'anglais) | Lots 0.4, 2.5 et 8.2 ; précise Q13 |
 | Q32 | Changement d'adresse e-mail | **Impossible** : sans mot de passe, il reviendrait à prendre le compte (revue de code du 22/12/2026) | §8.3 ; lots 0.2 et 4.3 |
+| Q33 | Candidature d'un visiteur sans compte | **Création du compte d'abord** : « Candidater » et « Contacter » mènent un visiteur sans compte à la page commune de création de compte et de connexion (Q30), puis au formulaire de contact. Remplace le parcours en une étape avec compte créé dans le formulaire, qui permettait d'usurper une adresse, de révéler si elle était inscrite et de bloquer un membre (revue de code du 22/12/2026) | §3.3, §4.7 ; lots 2.9, 3.1, 4.1, 4.6 ; précise Q5 |
 
 
 ---
@@ -580,13 +577,13 @@ Tailles relatives : **S** ≈ quelques heures, **M** ≈ 1 à 3 jours, **L** ≈
 | 2.6 | Fiches détaillées (équipier : tout sauf l'âge et l'e-mail ; équipe : complète) et balises meta | M |
 | 2.7 | « Mon espace » : mes profils, mes annonces (publier ou rendre privée, modifier, désactiver, réactiver, « trouvé », supprimer) | M |
 | 2.8 | Tâches planifiées : rappels « toujours d'actualité ? », désactivation automatique, expiration, purge des comptes non vérifiés après 7 jours | M |
-| 2.9 | **Candidature en une étape** (§3.3, §3.4) : formulaire unique qui s'adapte à l'état du visiteur (compte, profil, annonce, message, case « publier »), vérification de l'e-mail par code sur la même page, `MessageEnAttente` envoyé après vérification. Dépend de 3.1 | L |
+| 2.9 | **Candidature** (§3.3, §3.4) : formulaire unique qui s'adapte à l'état du membre (profil, annonce, message, case « publier ») ; un visiteur sans compte passe d'abord par la page commune de création de compte et de connexion (Q33). Dépend de 3.1 | L |
 
 ### Lot 3 : Messagerie (MVP)
 
 | # | Tâche | Taille |
 |---|---|---|
-| 3.1 | Modèles `Conversation` (entre profils, par course, avec statut et double acceptation), `ParticipantConversation`, `Message`, `MessageEnAttente`, `Blocage` + règle « profil requis pour contacter » | M |
+| 3.1 | Modèles `Conversation` (entre profils, par course, avec statut et double acceptation), `ParticipantConversation`, `Message`, `Blocage` + règle « profil requis pour contacter » | M |
 | 3.2 | Interface : liste des conversations, fil, envoi, état lu ou non lu, archivage, boutons « Accepter » et « Refuser » | L |
 | 3.3 | Notifications sortantes : `Reply-To` à jeton, ligne de coupure, `References`, regroupement sur 10 minutes | M |
 | 3.4 | Réception : DNS du sous-domaine `reply.` (MX), boîte de sous-adressage, commande `releve_mails` en IMAP (IDLE ou relève à la minute, dossiers `traites/` et `rejetes/`), vérification de l'expéditeur, anti-boucle, nettoyage des citations, déduplication | L |
@@ -602,7 +599,7 @@ Tailles relatives : **S** ≈ quelques heures, **M** ≈ 1 à 3 jours, **L** ≈
 | 4.3 | Suspension manuelle et revue des suspensions automatiques (admin ou propriétaire de la course), bannissement par l'admin avec liste d'adresses bannies | S |
 | 4.4 | Pages légales au nom de l'organisateur des 24h du Mans : confidentialité, CGU (dont « réservé aux majeurs »), mentions légales | S |
 | 4.5 | Export JSON et suppression du compte, purge planifiée selon les durées de conservation | M |
-| 4.6 | Parcours Playwright de bout en bout : création de course → activation → annonce publiée côté équipe → candidature d'un visiteur sans compte en une étape → conversation → réponse par e-mail simulée | M |
+| 4.6 | Parcours Playwright de bout en bout : création de course → activation → annonce publiée côté équipe → candidature d'un visiteur sans compte (création du compte, puis formulaire) → conversation → réponse par e-mail simulée | M |
 
 **→ Mise en ligne du MVP.**
 

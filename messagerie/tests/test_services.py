@@ -1,9 +1,8 @@
 import datetime
 import threading
 
-from django.core import mail
 from django.db import connection
-from django.test import TestCase, TransactionTestCase, override_settings
+from django.test import TestCase, TransactionTestCase
 
 from annonces.acces import peut_voir_annonce
 from annonces.factories import (
@@ -17,7 +16,7 @@ from courses.factories import CourseFactory
 from meetnroll.tests_outils import date_figee
 from messagerie import services, signals
 from messagerie.factories import ConversationFactory
-from messagerie.models import Blocage, Conversation, MessageEnAttente, Sens
+from messagerie.models import Blocage, Conversation, Sens
 from messagerie.services import ContactRefuse
 
 EQUIPIER = Sens.EQUIPIER_VERS_EQUIPE
@@ -143,39 +142,6 @@ class MessagesTests(Contexte):
         self.assertIsNone(conversation.profil_equipier)
         self.assertEqual(conversation.messages.filter(auteur__isnull=True).count(), 1)
         self.assertEqual(conversation.messages.count(), 2)
-
-
-@override_settings(MAILS_SYNCHRONES=True)
-class EnAttenteTests(Contexte):
-    def test_conversion_a_la_verification(self):
-        nouveau = UserFactory()
-        profil = ProfilEquipierFactory(user=nouveau)
-        AnnonceEquipierFactory(course=self.course, profil=profil)
-        services.creer_message_en_attente(nouveau, self.course, self.equipe, profil, EQUIPIER,
-                                          "Je candidate")
-        self.assertFalse(Conversation.objects.exists())
-        from allauth.account.models import EmailAddress
-        adresse = EmailAddress.objects.create(user=nouveau, email=nouveau.email, primary=True,
-                                              verified=True)
-        from allauth.account.signals import email_confirmed
-        with self.captureOnCommitCallbacks(execute=True):
-            email_confirmed.send(sender=EmailAddress, request=None, email_address=adresse)
-        conversation = Conversation.objects.get()
-        self.assertEqual(conversation.messages.get().corps, "Je candidate")
-        self.assertFalse(MessageEnAttente.objects.exists())
-
-    def test_echec_apres_fermeture(self):
-        nouveau = UserFactory(verifie=True)
-        profil = ProfilEquipierFactory(user=nouveau)
-        AnnonceEquipierFactory(course=self.course, profil=profil)
-        MessageEnAttente.objects.create(expediteur=nouveau, course=self.course,
-                                        profil_equipe=self.equipe, profil_equipier=profil,
-                                        sens=EQUIPIER, corps="x")
-        with date_figee(self.course.date_fermeture_inscriptions), \
-                self.captureOnCommitCallbacks(execute=True):
-            self.assertEqual(services.convertir_messages_en_attente(nouveau), [])
-        self.assertFalse(MessageEnAttente.objects.exists())
-        self.assertIn("n'a pas pu être envoyé", mail.outbox[0].subject)
 
 
 class DoubleAcceptationTests(Contexte):

@@ -53,6 +53,21 @@ describe('Creer un compte ou se connecter sur une seule page', () => {
     expect(wrapper.text()).toContain('vous reviendrez ensuite directement à la page demandée')
   })
 
+  it('« Candidater » et « Contacter » sans compte : /inscription, puis retour (Q33)', async () => {
+    for (const chemin of [
+      '/courses/roller/equipes/4/candidater',
+      '/courses/roller/equipiers/7/contacter',
+    ]) {
+      simulerFetch({ 'GET /_allauth/browser/v1/auth/session': [NON_CONNECTE] })
+      const { wrapper, routeur } = await monter(chemin)
+      expect(routeur.currentRoute.value.path).toBe('/inscription')
+      expect(routeur.currentRoute.value.query.next).toBe(chemin)
+      expect(wrapper.find('[data-test="bloc-inscription"]').exists()).toBe(true)
+      wrapper.unmount()
+      vi.unstubAllGlobals()
+    }
+  })
+
   it('le lien « Se connecter » de l’en-tête montre la connexion en premier', async () => {
     simulerFetch({ 'GET /_allauth/browser/v1/auth/session': [NON_CONNECTE] })
     const { wrapper } = await monter('/connexion')
@@ -109,7 +124,7 @@ describe('Creer un compte ou se connecter sur une seule page', () => {
     expect(routeur.currentRoute.value.query.next).toBe(PUBLIER)
   })
 
-  it("code de connexion accepte mais adresse non verifiee : page de verification, pas « code expire »", async () => {
+  it('code de connexion accepte mais adresse non verifiee : page de verification, pas « code expire »', async () => {
     const appels = simulerFetch({
       'GET /_allauth/browser/v1/auth/session': [NON_CONNECTE],
       'POST /_allauth/browser/v1/auth/code/confirm': [VERIFICATION_EN_ATTENTE],

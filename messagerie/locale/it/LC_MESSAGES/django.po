@@ -47,23 +47,8 @@ msgstr "partecipante"
 msgid "message"
 msgstr "messaggio"
 
-msgid "message en attente"
-msgstr "messaggio in attesa"
-
-msgid "messages en attente"
-msgstr "messaggi in attesa"
-
 msgid "blocage"
 msgstr "blocco"
-
-msgid "Votre message n'a pas pu être envoyé"
-msgstr "Non è stato possibile inviare il tuo messaggio"
-
-msgid "Votre adresse e-mail est confirmée, mais le message que vous aviez écrit pour %(course)s n'a pas pu être envoyé : le contact n'est plus possible (inscriptions closes ou annonce retirée, par exemple)."
-msgstr "Il tuo indirizzo e-mail è confermato, ma il messaggio che avevi scritto per %(course)s non è stato inviato: il contatto non è più possibile (ad esempio iscrizioni chiuse o annuncio ritirato)."
-
-msgid "Voir la course"
-msgstr "Vedi la gara"
 
 msgid "membre supprimé"
 msgstr "membro eliminato"

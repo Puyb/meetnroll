@@ -5,8 +5,8 @@ import re
 from aides import (
     accepter_dialogues,
     choisir,
-    code_verification,
     connexion_par_code,
+    creer_compte,
     dernier_mail,
     jeton_reponse,
     maintenant_mailpit,
@@ -72,17 +72,17 @@ def test_3_annonce_de_l_equipe(acteurs):
     expect(page.locator("[data-test=carte-equipe]", has_text="Les Rouleurs")).to_be_visible()
 
 
-def test_4_candidature_en_une_etape(acteurs):
+def test_4_candidature_d_un_visiteur_sans_compte(acteurs):
+    """Q33 : creation du compte sur /inscription, puis retour direct sur le formulaire."""
     page = acteurs("visiteur").new_page()
     page.goto("/")
     page.locator("[data-test=carte-course]", has_text=COURSE).locator(
         "[data-test=bouton-equipes]").click()
     page.get_by_role("link", name="Les Rouleurs").first.click()
     page.click("[data-test=contacter]")
-    expect(page.locator("[data-test=bloc-compte]")).to_be_visible()
-    page.fill("[data-test=email]", VISITEUR)
-    page.locator("[data-test=majeur] input").check()
-    page.locator("[data-test=accepte-cgu] input").check()
+    creer_compte(page, VISITEUR)
+    expect(page).to_have_url(re.compile(r".*/equipes/\d+/candidater$"))
+    expect(page.locator("[data-test=bloc-compte]")).to_have_count(0)
     page.fill("[data-test=pseudo]", "Visiteur")
     page.fill("[data-test=date_naissance]", dans(-30 * 365 - 10))
     choisir(page, "#eq-sexe", "Homme")
@@ -94,15 +94,8 @@ def test_4_candidature_en_une_etape(acteurs):
     choisir(page, "#an-objectif", "Le plaisir d'une belle performance")
     expect(page.locator("[data-test=publique] input")).not_to_be_checked()
     page.fill("[data-test=message]", "Bonjour, je cherche une équipe pour cette course !")
-    debut = maintenant_mailpit()
     page.click("[data-test=envoyer]")
-    expect(page.locator("[data-test=etape-code]")).to_be_visible()
-    url = page.url
-    mail = dernier_mail(VISITEUR, "", apres=debut)
-    page.fill("[data-test=code]", code_verification(mail))
-    page.click("[data-test=valider-code]")
     expect(page.locator("[data-test=envoye]")).to_contain_text("Les Rouleurs")
-    assert page.url == url  # meme page, sans changement de route
 
 
 def test_5_conversation_cote_capitaine(acteurs):

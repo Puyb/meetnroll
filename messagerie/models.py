@@ -177,39 +177,9 @@ class Message(models.Model):
 
 
 def chemin_image_en_attente(instance, nom_fichier):
+    """Utilise par la migration 0005 (MessageEnAttente, supprime par la migration 0006)."""
     extension = os.path.splitext(nom_fichier)[1].lower()[:5]
     return f"candidatures/{uuid.uuid4().hex}{extension}"
-
-
-class MessageEnAttente(models.Model):
-    """Premier message en attente de la verification de l'adresse (fiche 2.9).
-
-    Deux cas :
-    - compte cree par la candidature (adresse jamais verifiee) : profils deja crees, ``donnees``
-      vide ; converti a la verification ;
-    - adresse deja inscrite : rien n'est cree, le formulaire est garde dans ``donnees`` ; converti
-      seulement a la connexion par code ouverte dans la meme session (jamais a une connexion
-      ulterieure : sinon un tiers ferait partir un message au nom du titulaire).
-    """
-
-    expediteur = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
-                                   related_name="messages_en_attente")
-    course = models.ForeignKey("courses.Course", on_delete=models.CASCADE, related_name="+")
-    profil_equipe = models.ForeignKey("annonces.ProfilEquipe", on_delete=models.CASCADE,
-                                      null=True, related_name="+")
-    profil_equipier = models.ForeignKey("annonces.ProfilEquipier", on_delete=models.CASCADE,
-                                        null=True, related_name="+")
-    sens = models.CharField(max_length=20, choices=Sens.choices)
-    corps = models.TextField()
-    donnees = models.JSONField(null=True, blank=True)
-    # Adresse deja inscrite : photo ou logo du profil a creer, gardee jusqu'au code (fiche 2.9).
-    # Le fichier est supprime avec l'attente (recepteurs._supprimer_image_en_attente).
-    image = models.FileField(_("image"), upload_to=chemin_image_en_attente, blank=True)
-    cree_le = models.DateTimeField(auto_now_add=True)
-
-    class Meta:
-        verbose_name = _("message en attente")
-        verbose_name_plural = _("messages en attente")
 
 
 class Blocage(models.Model):

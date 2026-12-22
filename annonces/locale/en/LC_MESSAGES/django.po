@@ -356,17 +356,8 @@ msgstr "Still looking? Reactivate it in one click"
 msgid "Réactiver en un clic"
 msgstr "Reactivate in one click"
 
-msgid "Vous êtes déjà connecté."
-msgstr "You are already logged in."
-
-msgid "Indiquez votre adresse e-mail."
-msgstr "Enter your email address."
-
 msgid "Équipe inconnue."
 msgstr "Unknown team."
-
-msgid "Acceptez les CGU et la politique de confidentialité."
-msgstr "Accept the terms of use and the privacy policy."
 
 msgid "Nombre positif ou nul."
 msgstr "Zero or a positive number."

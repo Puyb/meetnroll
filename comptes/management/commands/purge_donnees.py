@@ -30,9 +30,9 @@ class Command(BaseCommand):
         self.stdout.write(("[simulation] " if self.simulation else "") + texte)
 
     def _courses_passees(self, jours):
-        """Annonces, conversations, attentes et suspensions ; la course reste (dupliquee_de)."""
+        """Annonces, conversations et suspensions ; la course reste (dupliquee_de)."""
         from annonces.models import AnnonceEquipe, AnnonceEquipier
-        from messagerie.models import Conversation, MessageEnAttente
+        from messagerie.models import Conversation
         from moderation.models import Suspension
 
         limite = timezone.localdate() - datetime.timedelta(days=jours)
@@ -40,8 +40,6 @@ class Command(BaseCommand):
             "annonces d'equipiers": AnnonceEquipier.objects.filter(course__date_course__lt=limite),
             "annonces d'equipes": AnnonceEquipe.objects.filter(course__date_course__lt=limite),
             "conversations": Conversation.objects.filter(course__date_course__lt=limite),
-            "messages en attente": MessageEnAttente.objects.filter(
-                course__date_course__lt=limite),
             "suspensions": Suspension.objects.filter(course__date_course__lt=limite),
         }
         for nom, qs in objets.items():

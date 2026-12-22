@@ -1,7 +1,7 @@
 """Service reserve aux majeurs (§9.2)."""
 import datetime
 
-from aides import choisir
+from aides import choisir, creer_compte
 from playwright.sync_api import expect
 
 
@@ -17,9 +17,7 @@ def test_candidature_a_17_ans(page):
     page.goto("/courses/e2e-ouverte/equipes")
     page.get_by_role("link", name="Les Rouleurs").first.click()
     page.click("[data-test=contacter]")
-    page.fill("[data-test=email]", "ado@e2e.test")
-    page.locator("[data-test=majeur] input").check()
-    page.locator("[data-test=accepte-cgu] input").check()
+    creer_compte(page, "ado@e2e.test")  # la case « 18 ans ou plus » ne suffit pas
     page.fill("[data-test=pseudo]", "Ado")
     aujourd_hui = datetime.date.today()
     page.fill("[data-test=date_naissance]",
