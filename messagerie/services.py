@@ -157,8 +157,16 @@ def envoyer_message(auteur, conversation, corps, source=Source.WEB, message_id_e
         piece_jointe_ignoree=piece_jointe_ignoree)
     Conversation.objects.filter(pk=conversation.pk).update(dernier_message_le=message.cree_le)
     conversation.dernier_message_le = message.cree_le
-    participant.lu_jusqua = message.cree_le
-    participant.save(update_fields=["lu_jusqua"])
+    if source == Source.EMAIL:
+        # Repondre par e-mail ne vaut lecture que de ce qui a ete notifie : un message de l'autre
+        # partie arrive depuis, jamais vu, reste non lu et sera notifie (revue de code du
+        # 22/12/2026, point 15). Ses propres messages ne comptent jamais comme non lus.
+        lu = max(filter(None, [participant.lu_jusqua, participant.notifie_jusqua]), default=None)
+    else:
+        lu = message.cree_le
+    if lu != participant.lu_jusqua:
+        participant.lu_jusqua = lu
+        participant.save(update_fields=["lu_jusqua"])
     conversation.participants.exclude(pk=participant.pk).update(archivee=False)
     transaction.on_commit(lambda: signals.message_cree.send(sender=Message, message=message))
     noter_activite(auteur)

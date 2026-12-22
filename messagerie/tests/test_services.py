@@ -110,6 +110,26 @@ class OuvertureTests(Contexte):
 
 
 class MessagesTests(Contexte):
+    def test_reponse_par_email_ne_lit_que_le_notifie(self):
+        """Point 15 : un message arrive apres la notification reste non lu et sera notifie."""
+        from messagerie import lecture
+        from messagerie.models import Source
+        from messagerie.notifications import _a_notifier
+
+        conversation = self.ouvrir()  # message du candidat, notifie au responsable
+        moi = conversation.participants.get(user=self.responsable)
+        moi.notifie_jusqua = conversation.messages.get().cree_le
+        moi.save()
+        inedit = services.envoyer_message(self.candidat, conversation, "Encore moi")
+        services.envoyer_message(self.responsable, conversation, "Réponse", source=Source.EMAIL)
+        moi.refresh_from_db()
+        self.assertLess(moi.lu_jusqua, inedit.cree_le)
+        self.assertEqual(lecture.non_lus(self.responsable), 1)
+        self.assertEqual(_a_notifier(moi), [inedit])
+        # Depuis le site, envoyer vaut lecture de tout le fil.
+        services.envoyer_message(self.responsable, conversation, "Vu", source=Source.WEB)
+        self.assertEqual(lecture.non_lus(self.responsable), 0)
+
     def test_envoi_et_lecture(self):
         recus = []
         signals.message_cree.connect(lambda **k: recus.append(k["message"]), weak=False,
