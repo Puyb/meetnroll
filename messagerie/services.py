@@ -245,6 +245,17 @@ def _peut_accepter_equipe(annonce):
         raise ContactRefuse("plus_de_place")
 
 
+def _autre_annonce_valide(annonce, role_autre):
+    """Controles de l'annonce de l'autre partie, au moment de conclure. Le refus ne parle que
+    de l'annonce (pas de « publiez d'abord votre annonce », qui s'adresse a son auteur)."""
+    if annonce is None:
+        raise ContactRefuse("annonce_close")
+    if role_autre == Role.EQUIPE:
+        _peut_accepter_equipe(annonce)
+    else:
+        _peut_accepter_equipier(annonce)
+
+
 def _peut_accepter_equipier(annonce):
     if annonce is None:
         raise ContactRefuse("annonce_close")
@@ -267,6 +278,11 @@ def accepter(user, conversation) -> Conversation:
     champ, autre = _champ(role), _champ(Role.EQUIPIER if role == Role.EQUIPE else Role.EQUIPE)
     if getattr(conversation, champ) is not None:
         return conversation  # idempotent
+    if getattr(conversation, autre) is not None:
+        # Conclusion : l'annonce de l'autre partie a pu etre supprimee, suspendue ou close
+        # depuis son acceptation (revue de code du 22/12/2026, point 14).
+        _autre_annonce_valide(annonce_equipe if role == Role.EQUIPIER else annonce_equipier,
+                              Role.EQUIPE if role == Role.EQUIPIER else Role.EQUIPIER)
     maintenant = timezone.now()
     setattr(conversation, champ, maintenant)
     if getattr(conversation, autre) is None:

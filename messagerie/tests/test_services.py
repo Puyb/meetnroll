@@ -238,6 +238,23 @@ class DoubleAcceptationTests(Contexte):
         desactivee.annonce_equipier.desactiver()
         services.accepter(desactivee.profil_equipier.user, desactivee)  # non close : permis
 
+    def test_conclusion_reverifie_l_annonce_de_l_autre_partie(self):
+        """Point 14 : l'autre partie a accepte, puis son annonce a change."""
+        services.accepter(self.candidat, self.conversation)
+        self.annonce_equipier.delete()
+        self.refus("annonce_close", services.accepter, self.responsable, self.conversation)
+
+        autre = ConversationFactory()
+        services.accepter(autre.profil_equipe.responsable, autre)
+        type(autre.annonce_equipe).objects.filter(pk=autre.annonce_equipe_id).update(
+            statut="suspendue")
+        self.refus("annonce_suspendue", services.accepter, autre.profil_equipier.user, autre)
+        autre.refresh_from_db()
+        autre.annonce_equipe.refresh_from_db()
+        self.assertEqual(autre.statut, "ouverte")
+        self.assertIsNone(autre.acceptee_equipier_le)
+        self.assertEqual(autre.annonce_equipe.places, 2)
+
     def test_plus_de_place(self):
         # Annonce active sans place : impossible par la contrainte en base, mais le service le
         # verifie quand meme (places modifiees entre deux lectures).
