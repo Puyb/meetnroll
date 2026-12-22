@@ -150,6 +150,10 @@ class ProfilEquipierTests(Base):
         with override_settings(TAILLE_MAX_IMAGE=100):
             reponse = self.client.post("/api/v1/moi/profil-equipier/photo", {"photo": image()})
             self.assertIn("5 Mo", self.erreurs(reponse)["photo"])
+        with override_settings(PIXELS_MAX_IMAGE=1600 * 1200 - 1):
+            reponse = self.client.post("/api/v1/moi/profil-equipier/photo", {"photo": image()})
+            self.assertIn("40 mégapixels", self.erreurs(reponse)["photo"])
+        self.assertFalse(ProfilEquipier.objects.get(user=self.user).photo)
 
 
 class ProfilEquipeTests(Base):

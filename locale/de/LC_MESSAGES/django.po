@@ -8,6 +8,9 @@ msgstr ""
 msgid "Image trop lourde (5 Mo au maximum)."
 msgstr "Bild zu groß (höchstens 5 MB)."
 
+msgid "Image trop grande (40 mégapixels au maximum)."
+msgstr "Bild zu groß (höchstens 40 Megapixel)."
+
 msgid "Format accepté : JPEG, PNG ou WebP."
 msgstr "Akzeptierte Formate: JPEG, PNG oder WebP."
 

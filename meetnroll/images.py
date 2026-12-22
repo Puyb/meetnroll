@@ -1,6 +1,7 @@
 """Images envoyees par les membres : logo de course, photo de profil, logo d'equipe.
 
-JPEG, PNG ou WebP, ``TAILLE_MAX_IMAGE`` (5 Mo) avant redimensionnement. Le champ
+JPEG, PNG ou WebP, ``TAILLE_MAX_IMAGE`` (5 Mo) avant redimensionnement et ``PIXELS_MAX_IMAGE``
+(40 megapixels) : un petit PNG peut se decompresser en centaines de Mo de memoire. Le champ
 ``ImageSansMetadonnees`` redimensionne l'image et la re-encode sans aucune metadonnee (EXIF, XMP,
 commentaires, chunks texte du PNG) : django-resized ne retire que l'EXIF, et l'XMP peut contenir
 des coordonnees GPS. Seuls le profil de couleurs ICC et la transparence sont gardes.
@@ -22,10 +23,18 @@ FORMATS_ACCEPTES = {"JPEG", "PNG", "WEBP"}
 INFOS_GARDEES = ("icc_profile", "transparency")
 
 
+def verifier_pixels(image, champ="fichier"):
+    """``image`` : image PIL ouverte. Seul l'en-tete est lu, l'image n'est pas decompressee."""
+    largeur, hauteur = image.size
+    if largeur * hauteur > settings.PIXELS_MAX_IMAGE:
+        raise ValidationError({champ: _("Image trop grande (40 mégapixels au maximum).")})
+
+
 class FichierImageSansMetadonnees(ResizedImageFieldFile):
     def save(self, name, content, save=True):
         content.seek(0)
         with Image.open(content) as source:
+            verifier_pixels(source, self.field.name)  # aussi pour l'admin et l'integration
             format_ = source.format
             infos = {cle: source.info[cle] for cle in INFOS_GARDEES if cle in source.info}
             # Applique l'orientation EXIF aux pixels, puisque l'EXIF disparait.
@@ -56,6 +65,13 @@ class ImageSansMetadonnees(ResizedImageField):
 def valider_image(fichier, champ="fichier"):
     if fichier.size > settings.TAILLE_MAX_IMAGE:
         raise ValidationError({champ: _("Image trop lourde (5 Mo au maximum).")})
+    try:
+        with Image.open(fichier) as image:
+            verifier_pixels(image, champ)
+    except (OSError, ValueError):
+        pass  # pas une image : refusee juste apres par forms.ImageField
+    finally:
+        fichier.seek(0)
     try:
         forms.ImageField().clean(fichier)
     except ValidationError as erreur:

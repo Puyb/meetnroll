@@ -1,8 +1,10 @@
-"""Images enregistrees sans metadonnees (revue de code du 22/12/2026, point 7)."""
+"""Images enregistrees sans metadonnees, plafond de pixels (revue de code du 22/12/2026, points 7
+et 8)."""
 import io
 import shutil
 import tempfile
 
+from django.core.exceptions import ValidationError
 from django.core.files.base import ContentFile
 from django.test import TestCase, override_settings
 from PIL import Image, PngImagePlugin
@@ -73,3 +75,14 @@ class ImageSansMetadonneesTests(TestCase):
         course = CourseFactory()
         course.logo.save("logo.png", fichier("PNG", exif=exif_gps(), pnginfo=texte))
         self.verifier_sans_metadonnees(course.logo, "PNG")
+
+    def test_plafond_de_pixels(self):
+        """Aussi pour les enregistrements hors API : admin, logo telecharge depuis enduroller."""
+        course = CourseFactory()
+        with override_settings(PIXELS_MAX_IMAGE=400 * 200 - 1):
+            with self.assertRaises(ValidationError):
+                course.logo.save("logo.png", fichier("PNG"))
+        course.refresh_from_db()
+        self.assertFalse(course.logo)
+        course.logo.save("logo.png", fichier("PNG"))
+        self.assertTrue(course.logo)

@@ -169,6 +169,8 @@ ADMIN_EMAILS: list[str] = []
 MEDIA_URL = "/media/"
 # Taille maximale d'une image envoyee (logo de course, photo de profil). nginx : 10 Mo.
 TAILLE_MAX_IMAGE = 5 * 1024 * 1024
+# Et en pixels, avant decompression (40 Mpx, environ 160 Mo en memoire).
+PIXELS_MAX_IMAGE = 40_000_000
 MEDIA_ROOT = BASE_DIR / "media"
 
 # Domaine et cookies : valeurs par defaut (meet.enduroller.fr, HTTPS), recalculees
