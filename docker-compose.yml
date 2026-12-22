@@ -38,12 +38,16 @@ services:
     command: ./manage.py releve_mails
     restart: unless-stopped
     profiles: ["mail-in"]
+    volumes:
+      - media:/app/media
 
   cron:
     <<: *app
     command: supercronic /app/deploy/crontab
     environment:
       TZ: Europe/Paris  # heures du crontab en heure de Paris
+    volumes:
+      - media:/app/media  # purges : photos et logos des comptes et profils supprimes
 
   db:
     image: postgres:16

@@ -161,12 +161,7 @@ def supprimer_compte(user, motif="demande"):
                       "Demandez à l'admin de la réaffecter à un autre compte.",
                       courses=[{"uid": c.uid, "nom": c.nom} for c in bloquantes])
     adresse, langue = user.email, user.langue
-    for profil in ProfilEquipier.objects.filter(user=user):
-        if profil.photo:
-            profil.photo.delete(save=False)
-    for equipe in ProfilEquipe.objects.filter(responsable=user):
-        if equipe.logo:
-            equipe.logo.delete(save=False)
+    # Photos et logos : supprimes avec les profils, apres le commit (ImageSansMetadonnees).
     conversations = list(Conversation.objects.filter(participants__user=user)
                          .values_list("pk", flat=True))
     ProfilEquipier.objects.filter(user=user).delete()

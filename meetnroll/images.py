@@ -6,6 +6,7 @@ JPEG, PNG ou WebP, ``TAILLE_MAX_IMAGE`` (5 Mo) avant redimensionnement et ``PIXE
 commentaires, chunks texte du PNG) : django-resized ne retire que l'EXIF, et l'XMP peut contenir
 des coordonnees GPS. Seuls le profil de couleurs ICC et la transparence sont gardes.
 """
+import logging
 import os
 from io import BytesIO
 
@@ -13,10 +14,14 @@ from django import forms
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.files.base import ContentFile
+from django.db import transaction
+from django.db.models.signals import post_delete
 from django.utils.translation import gettext as _
 from django_resized import ResizedImageField
 from django_resized.forms import ResizedImageFieldFile
 from PIL import Image, ImageFile, ImageOps
+
+logger = logging.getLogger(__name__)
 
 FORMATS_ACCEPTES = {"JPEG", "PNG", "WEBP"}
 # Informations de l'image source recopiees a l'enregistrement : tout le reste est retire.
@@ -50,10 +55,38 @@ class FichierImageSansMetadonnees(ResizedImageFieldFile):
             self.get_name(name, format_), ContentFile(tampon.getvalue()), save)
 
 
+def supprimer_fichier(fichier):
+    """Supprime le fichier apres le commit. Un fichier introuvable est signale : le processus
+    n'a peut-etre pas le volume ``media`` (le stockage ignore cette erreur sans rien dire)."""
+    if not fichier:
+        return
+    nom, stockage = fichier.name, fichier.storage
+
+    def supprimer():
+        if not stockage.exists(nom):
+            logger.warning("Image introuvable, non supprimee : %s (volume media monte ?)", nom)
+            return
+        stockage.delete(nom)
+
+    transaction.on_commit(supprimer)
+
+
 class ImageSansMetadonnees(ResizedImageField):
-    """``ResizedImageField`` reduit a ``size`` et ``quality``, sans aucune metadonnee."""
+    """``ResizedImageField`` reduit a ``size`` et ``quality``, sans aucune metadonnee.
+
+    Le fichier est supprime avec la ligne, quelle que soit la voie (suppression de compte,
+    cascade, purge, admin) : revue de code du 22/12/2026, point 12."""
 
     attr_class = FichierImageSansMetadonnees
+
+    def contribute_to_class(self, cls, name, *args, **kwargs):
+        super().contribute_to_class(cls, name, *args, **kwargs)
+        if not cls._meta.abstract:
+            post_delete.connect(self._apres_suppression, sender=cls, weak=False,
+                                dispatch_uid=f"image-{cls._meta.label_lower}-{name}")
+
+    def _apres_suppression(self, sender, instance, **kwargs):
+        supprimer_fichier(getattr(instance, self.attname))
 
     def deconstruct(self):
         name, path, args, kwargs = super().deconstruct()

@@ -12,6 +12,7 @@ services:
   cron:
     volumes:
       - ./:/app
+      - media:/app/media
   test:
     volumes:
       - ./:/app

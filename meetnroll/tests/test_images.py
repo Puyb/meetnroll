@@ -1,6 +1,7 @@
 """Images enregistrees sans metadonnees, plafond de pixels (revue de code du 22/12/2026, points 7
 et 8)."""
 import io
+import os
 import shutil
 import tempfile
 
@@ -10,6 +11,7 @@ from django.test import TestCase, override_settings
 from PIL import Image, PngImagePlugin
 
 from annonces.factories import ProfilEquipeFactory, ProfilEquipierFactory
+from annonces.models import ProfilEquipier
 from courses.factories import CourseFactory
 
 XMP = (b'<x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF '
@@ -86,3 +88,39 @@ class ImageSansMetadonneesTests(TestCase):
         self.assertFalse(course.logo)
         course.logo.save("logo.png", fichier("PNG"))
         self.assertTrue(course.logo)
+
+
+class SuppressionDesFichiersTests(TestCase):
+    """Point 12 : le fichier part avec la ligne, y compris par cascade (purges, compte)."""
+
+    def setUp(self):
+        medias = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, medias, ignore_errors=True)
+        reglage = override_settings(MEDIA_ROOT=medias)
+        reglage.enable()
+        self.addCleanup(reglage.disable)
+
+    def test_cascade_depuis_le_compte(self):
+        from django.core.management import call_command
+        from django.utils import timezone
+
+        profil = ProfilEquipierFactory(user__date_joined=timezone.now()
+                                       - timezone.timedelta(days=30))
+        profil.photo.save("photo.jpg", fichier("JPEG"))
+        equipe = ProfilEquipeFactory(responsable=profil.user)
+        equipe.logo.save("logo.png", fichier("PNG"))
+        chemins = [profil.photo.path, equipe.logo.path]
+        self.assertTrue(all(os.path.exists(c) for c in chemins))
+        profil.user.emailaddress_set.update(verified=False)  # compte jamais verifie
+        with self.captureOnCommitCallbacks(execute=True):
+            call_command("purge_comptes_non_verifies", stdout=io.StringIO())
+        self.assertFalse(ProfilEquipier.objects.exists())
+        self.assertFalse(any(os.path.exists(c) for c in chemins))
+
+    def test_fichier_introuvable_signale(self):
+        course = CourseFactory()
+        course.logo.save("logo.png", fichier("PNG"))
+        os.remove(course.logo.path)
+        with self.assertLogs("meetnroll.images", "WARNING"), \
+                self.captureOnCommitCallbacks(execute=True):
+            course.delete()
