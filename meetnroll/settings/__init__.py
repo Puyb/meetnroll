@@ -30,6 +30,8 @@ if len(sys.argv) > 1 and sys.argv[1] == "test":
             "CONFIG": {"capacity": 10000},
         }
     }
+    # Cache propre a chaque lancement : rien ne fuit entre les tests et le Redis de developpement.
+    CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
 else:
     # Prefixe Redis = nom de la base : une instance Redis peut etre partagee sans collision.
     CHANNEL_LAYERS["default"].setdefault("CONFIG", {})["prefix"] = DATABASES["default"]["NAME"]  # noqa: F405

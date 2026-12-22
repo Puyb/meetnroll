@@ -67,6 +67,8 @@ certbot --nginx -d meet.enduroller.fr
 
 Côté Django, avec `HTTPS=True` : `SECURE_PROXY_SSL_HEADER` (en-tête `X-Forwarded-Proto`), `CSRF_TRUSTED_ORIGINS` déduit de `SITE_URL`, cookies `__Host-mnr_session` et `__Host-mnr_csrf`. HSTS est actif **sans** `includeSubDomains`, avec une durée réglable par `HSTS_SECONDES` (1 jour par défaut, à porter à un an une fois le HTTPS stable). Sur `meet.enduroller.fr`, HSTS ne couvre que ce nom ; il n'engage pas le reste d'`enduroller.fr`.
 
+**IP du client** : Django la lit dans la dernière entrée de `X-Forwarded-For`, celle qu'ajoute nginx (`$proxy_add_x_forwarded_for`). Les limites de débit d'allauth (demandes de code, inscriptions) et Turnstile s'en servent. `PROXIES_DE_CONFIANCE` donne le nombre de proxies devant Django : 1 par défaut avec `HTTPS=True`, à passer à 2 si un CDN est placé devant nginx. Une valeur trop basse ferait compter toutes les requêtes sur l'IP du CDN, une valeur trop haute laisserait le client choisir son IP. Les compteurs sont dans le cache Redis (base 1), partagé par tous les processus uwsgi.
+
 **Isolation des cookies** : le vhost ne doit **ni réécrire ni ajouter d'attribut `Domain`** aux cookies (`proxy_cookie_domain` interdit), ni transmettre les cookies d'enduroller par une configuration commune.
 
 ## 5. Vérifications après déploiement

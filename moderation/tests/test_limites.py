@@ -3,7 +3,7 @@ import io
 import json
 from unittest import mock
 
-from django.test import TestCase, override_settings
+from django.test import RequestFactory, TestCase, override_settings
 from django.utils import timezone
 
 from annonces.factories import (
@@ -116,6 +116,22 @@ class TurnstileTests(TestCase):
         with mock.patch("urllib.request.urlopen", side_effect=TimeoutError):
             self.assertFalse(turnstile.verifier_jeton("jeton"))  # injoignable : refus
         self.assertFalse(turnstile.verifier_jeton(""))
+
+    def test_ip_client_derriere_le_proxy(self):
+        """Seule l'entree ajoutee par nginx compte : le debut de X-Forwarded-For vient du client."""
+        requete = RequestFactory().get("/", HTTP_X_FORWARDED_FOR="6.6.6.6, 5.6.7.8",
+                                       REMOTE_ADDR="172.18.0.1")
+        with override_settings(ALLAUTH_TRUSTED_PROXY_COUNT=1):
+            self.assertEqual(turnstile.ip_client(requete), "5.6.7.8")
+        with override_settings(ALLAUTH_TRUSTED_PROXY_COUNT=0):  # acces direct (dev)
+            self.assertEqual(turnstile.ip_client(requete), "172.18.0.1")
+
+    @override_settings(TURNSTILE_SECRET="secret", ALLAUTH_TRUSTED_PROXY_COUNT=1)
+    def test_exiger_transmet_l_ip_du_proxy(self):
+        requete = RequestFactory().get("/", HTTP_X_FORWARDED_FOR="6.6.6.6, 5.6.7.8")
+        with mock.patch.object(turnstile, "verifier_jeton", return_value=True) as verifier:
+            turnstile.exiger(requete, "jeton")
+        verifier.assert_called_once_with("jeton", "5.6.7.8")
 
     @override_settings(TURNSTILE_SECRET="secret")
     def test_endpoints_400_captcha_invalide(self):

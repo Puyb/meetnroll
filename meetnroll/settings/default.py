@@ -122,7 +122,9 @@ MEETNROLL_LIMITES = {
 TURNSTILE_SITEKEY = ""
 TURNSTILE_SECRET = ""
 # allauth limite deja par IP et par adresse les demandes de code, inscriptions et verifications
-# (ACCOUNT_RATE_LIMITS par defaut, verifie pour la fiche 4.1) : pas de surcharge.
+# (ACCOUNT_RATE_LIMITS par defaut, verifie pour la fiche 4.1) : pas de surcharge. Ces limites
+# exigent un cache partage (CACHES, Redis) et l'IP reelle du client (ALLAUTH_TRUSTED_PROXY_COUNT),
+# regles dans docker.py.
 
 # Matchmaking (fiche 5.1) : points par ecart entre valeurs ordinales ; score ramene sur 100
 MATCHMAKING_BAREME = {

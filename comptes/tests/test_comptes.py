@@ -4,7 +4,8 @@ import re
 from allauth.account.models import EmailAddress
 from django.contrib.auth import get_user_model
 from django.core import mail
-from django.test import TestCase
+from django.core.cache import cache
+from django.test import TestCase, override_settings
 
 from comptes.factories import UserFactory
 from mails.models import MailLog
@@ -137,6 +138,30 @@ class ConnexionParCodeTests(TestCase):
         reponse = self.client.patch("/api/v1/moi", {"langue": "xx"},
                                     content_type="application/json")
         self.assertEqual(reponse.status_code, 422)
+
+
+@override_settings(ALLAUTH_TRUSTED_PROXY_COUNT=1)
+class LimitesParIpTests(TestCase):
+    """Derriere nginx, la limite de demandes de code compte par IP du client, pas pour le proxy
+    entier, et un X-Forwarded-For falsifie n'y echappe pas (revue du 22/12/2026, point 6)."""
+
+    def setUp(self):
+        cache.clear()
+        self.addCleanup(cache.clear)
+
+    def demander_code(self, n, xff):
+        return self.client.post(f"{API}/auth/code/request", {"email": f"u{n}@example.com"},
+                                content_type="application/json", REMOTE_ADDR="172.18.0.1",
+                                HTTP_X_FORWARDED_FOR=xff)
+
+    def test_limite_par_client(self):
+        for n in range(20):  # request_login_code : 20/m/ip par defaut
+            reponse = self.demander_code(n, f"10.0.0.{n}, 5.6.7.8")
+            self.assertEqual(reponse.status_code, 401)
+        reponse = self.demander_code(20, "10.0.0.99, 5.6.7.8")
+        self.assertEqual(reponse.status_code, 400)
+        self.assertEqual(reponse.json()["errors"][0]["code"], "too_many_login_attempts")
+        self.assertEqual(self.demander_code(21, "1.2.3.4").status_code, 401)
 
 
 class AucunMotDePasseTests(TestCase):

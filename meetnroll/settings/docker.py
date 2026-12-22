@@ -26,10 +26,22 @@ DATABASES = {
     }
 }
 
+REDIS_HOST = env("REDIS_HOST", "redis")
+REDIS_PORT = int(env("REDIS_PORT", "6379"))
 CHANNEL_LAYERS = {
     "default": {
         "BACKEND": "channels_redis.core.RedisChannelLayer",
-        "CONFIG": {"hosts": [(env("REDIS_HOST", "redis"), int(env("REDIS_PORT", "6379")))]},
+        "CONFIG": {"hosts": [(REDIS_HOST, REDIS_PORT)]},
+    }
+}
+# Cache partage par tous les processus (uwsgi, worker, cron) : les limites de debit d'allauth et
+# de l'API d'integration y comptent leurs appels. Le cache en memoire par defaut compterait
+# processus par processus. Base Redis 1 (0 pour Channels), prefixe = nom de la base de donnees.
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.redis.RedisCache",
+        "LOCATION": f"redis://{REDIS_HOST}:{REDIS_PORT}/1",
+        "KEY_PREFIX": DATABASES["default"]["NAME"],
     }
 }
 
@@ -70,6 +82,12 @@ MEDIA_ROOT = env("MEDIA_ROOT", "/app/media")
 # Serveur Vite (rechargement a chaud) seulement en developpement, si VITE_DEV=True
 DJANGO_VITE["default"]["dev_mode"] = DEBUG and env_bool("VITE_DEV", False)  # noqa: F405
 DJANGO_VITE["default"]["dev_server_host"] = env("VITE_HOTE", "localhost")  # noqa: F405
+
+# Nombre de reverse proxies devant Django. L'IP du client est l'entree de X-Forwarded-For ajoutee
+# par le dernier d'entre eux (nginx : $proxy_add_x_forwarded_for) ; les entrees precedentes viennent
+# du client et ne sont pas fiables. Sert aux limites de debit d'allauth et a Turnstile.
+# Par defaut 1 avec HTTPS (nginx en facade, deploy/README.md), 0 sans (acces direct en dev).
+ALLAUTH_TRUSTED_PROXY_COUNT = int(env("PROXIES_DE_CONFIANCE", "1" if HTTPS else "0"))  # noqa: F405
 
 if env_bool("HTTPS", True):
     # Derriere le reverse proxy (fiche 0.6)

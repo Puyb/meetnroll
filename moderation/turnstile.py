@@ -4,7 +4,9 @@ import logging
 import urllib.parse
 import urllib.request
 
+from allauth.account.adapter import get_adapter
 from django.conf import settings
+from django.core.exceptions import PermissionDenied
 
 logger = logging.getLogger(__name__)
 URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify"
@@ -33,8 +35,17 @@ def verifier_jeton(jeton, ip=None) -> bool:
         return False
 
 
+def ip_client(request):
+    """IP du client, lue comme les limites de debit d'allauth : l'entree de X-Forwarded-For ajoutee
+    par le proxy de confiance (ALLAUTH_TRUSTED_PROXY_COUNT), jamais la premiere, que le client
+    peut falsifier."""
+    try:
+        return get_adapter(request).get_client_ip(request)
+    except PermissionDenied:
+        return None
+
+
 def exiger(request, jeton):
     """Leve CaptchaInvalide (400 captcha_invalide dans l'API)."""
-    ip = request.META.get("HTTP_X_FORWARDED_FOR", request.META.get("REMOTE_ADDR", ""))
-    if not verifier_jeton(jeton, ip.split(",")[0].strip() or None):
+    if not verifier_jeton(jeton, ip_client(request)):
         raise CaptchaInvalide
